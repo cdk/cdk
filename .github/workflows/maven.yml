@@ -13,7 +13,7 @@ jobs:
       contents: read
     strategy:
       matrix:
-        java: [ 8, 27 ]
+        java: [ 21, 27 ]
     name: Java ${{ matrix.java }}
 
     steps:
