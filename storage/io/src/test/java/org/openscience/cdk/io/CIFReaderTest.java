@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.interfaces.ICrystal;
 import org.openscience.cdk.silent.ChemFile;
@@ -105,6 +106,44 @@ class CIFReaderTest extends ChemObjectIOTest {
         Assertions.assertTrue(Math.abs(beta  -  98.4090) < 1E-5);
         Assertions.assertTrue(Math.abs(gamma - 102.7470) < 1E-5);
         cifReader.close();
+    }
+
+    @Test
+    void readsCifTypeSymbol() throws IOException, CDKException {
+        ICrystal crystal = readCrystal("data_test\nloop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_type_symbol\n"
+                + "MgM1 .25 Mg\n"
+                + "Cl1 .50 Cu2+other\n"
+                + "O1 .75 ?\n");
+        IAtom atom = crystal.getAtom(0);
+        Assertions.assertEquals(12, atom.getAtomicNumber());
+        Assertions.assertEquals("MgM1", atom.getID());
+        Assertions.assertEquals("Cl", crystal.getAtom(1).getSymbol());
+        Assertions.assertEquals("O", crystal.getAtom(2).getSymbol());
+    }
+
+    @Test
+    void readsDottedTypeSymbol() throws IOException, CDKException {
+        ICrystal crystal = readCrystal("data_test\nloop_\n_atom_site.type_symbol\n_atom_site_fract_x\n_atom_site_label\n"
+                + "Fe .25 FeA1\n"
+                + "Cu2+ .50 CuA1\n"
+                + "X .75 C1\n");
+        Assertions.assertEquals("Fe", crystal.getAtom(0).getSymbol());
+        Assertions.assertEquals("Cu", crystal.getAtom(1).getSymbol());
+        Assertions.assertEquals("CuA1", crystal.getAtom(1).getID());
+        Assertions.assertEquals("R", crystal.getAtom(2).getSymbol());
+    }
+
+    @Test
+    void usesLabelWithoutTypeSymbolColumn() throws IOException, CDKException {
+        ICrystal crystal = readCrystal("data_test\nloop_\n_atom_site_label\nCl1\n");
+        Assertions.assertEquals("Cl", crystal.getAtom(0).getSymbol());
+    }
+
+    private static ICrystal readCrystal(String contents) throws IOException, CDKException {
+        try (CIFReader cifReader = new CIFReader(new java.io.StringReader(contents))) {
+            IChemFile chemFile = cifReader.read(new ChemFile());
+            return chemFile.getChemSequence(0).getChemModel(0).getCrystal();
+        }
     }
 
 }

@@ -23,6 +23,7 @@
  */
 package org.openscience.cdk.io;
 
+import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.geometry.CrystalGeometryTools;
 import org.openscience.cdk.interfaces.*;
@@ -285,6 +286,7 @@ public class CIFReader extends DefaultChemObjectReader {
     private String processAtomLoopBlock(String firstLine) throws IOException {
         int atomLabel = -1; // -1 means not found in this block
         int atomSymbol = -1;
+        boolean dottedTypeSymbol = false;
         int atomFractX = -1;
         int atomFractY = -1;
         int atomFractZ = -1;
@@ -324,8 +326,9 @@ public class CIFReader extends DefaultChemObjectReader {
                 atomRealZ = headerCount;
                 hasParsableInformation = true;
                 logger.info("cart z found in col: ", atomRealZ);
-            } else if (line.equals("_atom_site.type_symbol")) {
+            } else if (line.equals("_atom_site_type_symbol") || line.equals("_atom_site.type_symbol")) {
                 atomSymbol = headerCount;
+                dottedTypeSymbol = line.equals("_atom_site.type_symbol");
                 hasParsableInformation = true;
                 logger.info("type_symbol found in col: ", atomSymbol);
             } else {
@@ -353,6 +356,7 @@ public class CIFReader extends DefaultChemObjectReader {
                 int colIndex = 0;
                 // process one row
                 IAtom atom = crystal.getBuilder().newInstance(IAtom.class, "C");
+                String symbol = null;
                 Point3d frac = new Point3d();
                 Point3d real = new Point3d();
                 boolean hasFractional = false;
@@ -362,11 +366,6 @@ public class CIFReader extends DefaultChemObjectReader {
                     String field = tokenizer.nextToken();
                     logger.debug("Parsing col,token: ", colIndex, "=", field);
                     if (colIndex == atomLabel) {
-                        if (atomSymbol == -1) {
-                            // no atom symbol found, use label
-                            String element = extractFirstLetters(field);
-                            atom.setSymbol(element);
-                        }
                         atom.setID(field);
                     } else if (colIndex == atomFractX) {
                         hasFractional = true;
@@ -378,7 +377,7 @@ public class CIFReader extends DefaultChemObjectReader {
                         hasFractional = true;
                         frac.z = parseIntoDouble(field);
                     } else if (colIndex == atomSymbol) {
-                        atom.setSymbol(field);
+                        symbol = stripChargeSuffix(field);
                     } else if (colIndex == atomRealX) {
                         hasCartesian = true;
                         logger.debug("Adding x3: ", parseIntoDouble(field));
@@ -392,6 +391,13 @@ public class CIFReader extends DefaultChemObjectReader {
                         logger.debug("Adding x3: ", parseIntoDouble(field));
                         real.z = parseIntoDouble(field);
                     }
+                }
+                // Preserve the unknown element for an unrecognized dotted type symbol.
+                if (!dottedTypeSymbol && atom.getID() != null && !Elements.isValid(symbol)) {
+                    symbol = extractFirstLetters(atom.getID());
+                }
+                if (symbol != null) {
+                    atom.setSymbol(symbol);
                 }
                 if (hasCartesian) {
                     Vector3d a = crystal.getA();
@@ -442,6 +448,18 @@ public class CIFReader extends DefaultChemObjectReader {
      */
     private boolean isDigit(char ch) {
         return ch >= '0' && ch <= '9';
+    }
+
+    private String stripChargeSuffix(String value) {
+        int end = value.length() - 1;
+        char sign = value.charAt(end);
+        if (sign == '+' || sign == '-') {
+            while (end > 0 && isDigit(value.charAt(end - 1))) {
+                end--;
+            }
+            return value.substring(0, end);
+        }
+        return value;
     }
 
     private String extractFirstLetters(String value) {
