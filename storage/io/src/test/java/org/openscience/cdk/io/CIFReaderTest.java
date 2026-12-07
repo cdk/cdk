@@ -33,6 +33,7 @@ import org.openscience.cdk.test.io.ChemObjectIOTest;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringReader;
 
 import javax.vecmath.Vector3d;
 
@@ -47,6 +48,28 @@ class CIFReaderTest extends ChemObjectIOTest {
     @BeforeAll
     static void setup() {
         setChemObjectIO(new CIFReader());
+    }
+
+    @Test
+    void readsQuotedHermannMauguinSymbol() throws IOException, CDKException {
+        Assertions.assertEquals("P 1 21/c 1", readHermannMauguinSymbol("'P 1 21/c 1'"));
+    }
+
+    @Test
+    void readsUnquotedHermannMauguinSymbol() throws IOException, CDKException {
+        Assertions.assertEquals("P21/c", readHermannMauguinSymbol("P21/c"));
+    }
+
+    private static String readHermannMauguinSymbol(String value) throws IOException, CDKException {
+        String cif = "data_test\n_symmetry_space_group_name_H-M   " + value + "\n"
+                + "_cell_length_a 5\n_cell_length_b 6\n_cell_length_c 7\n"
+                + "_cell_angle_alpha 90\n_cell_angle_beta 100\n_cell_angle_gamma 90\n"
+                + "loop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\n"
+                + "C1 0.1 0.2 0.3\n";
+        try (CIFReader reader = new CIFReader(new StringReader(cif))) {
+            IChemFile chemFile = reader.read(new ChemFile());
+            return chemFile.getChemSequence(0).getChemModel(0).getCrystal().getSpaceGroup();
+        }
     }
 
     /**

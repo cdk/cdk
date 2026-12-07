@@ -180,7 +180,13 @@ public class CIFReader extends DefaultChemObjectReader {
                     line = processLoopBlock();
                     continue;
                 } else if (command.equals("_symmetry_space_group_name_H-M")) {
-                    String value = line.substring(29).trim();
+                    String value = line.substring(command.length()).trim();
+                    if (value.length() > 1) {
+                        char quote = value.charAt(0);
+                        if ((quote == '\'' || quote == '"') && value.charAt(value.length() - 1) == quote) {
+                            value = value.substring(1, value.length() - 1);
+                        }
+                    }
                     crystal.setSpaceGroup(value);
                 } else {
                     // skip command
