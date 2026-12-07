@@ -22,7 +22,10 @@
  *  */
 package org.openscience.cdk.io.cml;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 
 import javax.vecmath.Point2d;
@@ -51,8 +54,12 @@ import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemModel;
 import org.openscience.cdk.interfaces.IPseudoAtom;
 import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.interfaces.ITetrahedralChirality;
 import org.openscience.cdk.io.CMLReader;
+import org.openscience.cdk.io.CMLWriter;
 import org.openscience.cdk.libio.cml.Convertor;
+import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -407,6 +414,62 @@ class CMLRoundTripTest extends CDKTestCase {
         Assertions.assertEquals(1, roundTrippedMol.getBondCount());
         IBond roundTrippedBond = roundTrippedMol.getBond(0);
         Assertions.assertEquals(bond.getDisplay(), roundTrippedBond.getDisplay());
+    }
+
+    @Test
+    void testTetrahedralStereoAlanineEnantiomers() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        ITetrahedralChirality.Stereo lStereo = assertTetrahedralRoundTrip(parser.parseSmiles("C[C@H](N)C(=O)O"));
+        ITetrahedralChirality.Stereo dStereo = assertTetrahedralRoundTrip(parser.parseSmiles("C[C@@H](N)C(=O)O"));
+        Assertions.assertEquals(lStereo.invert(), dStereo);
+    }
+
+    @Test
+    void testTetrahedralStereoWithFourExplicitLigands() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        assertTetrahedralRoundTrip(parser.parseSmiles("F[C@](Cl)(Br)I"));
+    }
+
+    @Test
+    void testNoAtomParityWithoutAbsoluteStereo() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        assertNoAtomParity(parser.parseSmiles("CC(N)C(=O)O"));
+        assertNoAtomParity(parser.parseSmiles("C[C@H](N)C(=O)O |&1:1|"));
+        assertNoAtomParity(parser.parseSmiles("C[C@H](N)C(=O)O |o1:1|"));
+
+        IAtomContainer unspecified = parser.parseSmiles("F[C@](Cl)(Br)I");
+        unspecified.stereoElements().iterator().next().setConfigOrder(0);
+        assertNoAtomParity(unspecified);
+    }
+
+    private static void assertNoAtomParity(IAtomContainer mol) throws Exception {
+        Assertions.assertFalse(new String(writeCML(mol), StandardCharsets.ISO_8859_1).contains("atomParity"));
+    }
+
+    private static ITetrahedralChirality.Stereo assertTetrahedralRoundTrip(IAtomContainer mol) throws Exception {
+        ITetrahedralChirality expected = (ITetrahedralChirality) mol.stereoElements().iterator().next();
+        ITetrahedralChirality.Stereo expectedStereo = expected.getStereo();
+        try (CMLReader reader = new CMLReader(new ByteArrayInputStream(writeCML(mol)))) {
+            IAtomContainer copy = ChemFileManipulator.getAllAtomContainers(reader.read(new ChemFile())).get(0);
+            Iterator<IStereoElement> stereo = copy.stereoElements().iterator();
+            Assertions.assertTrue(stereo.hasNext(), "Expected a tetrahedral stereo element");
+            ITetrahedralChirality actual = Assertions.assertInstanceOf(ITetrahedralChirality.class, stereo.next());
+            Assertions.assertFalse(stereo.hasNext());
+            Assertions.assertEquals(expectedStereo, actual.getStereo());
+            Assertions.assertEquals(expected.getChiralAtom().getID(), actual.getChiralAtom().getID());
+            for (int i = 0; i < 4; i++) {
+                Assertions.assertEquals(expected.getCarriers().get(i).getID(), actual.getCarriers().get(i).getID());
+            }
+            return actual.getStereo();
+        }
+    }
+
+    private static byte[] writeCML(IAtomContainer mol) throws Exception {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        try (CMLWriter writer = new CMLWriter(output)) {
+            writer.write(mol);
+        }
+        return output.toByteArray();
     }
 
     @Test

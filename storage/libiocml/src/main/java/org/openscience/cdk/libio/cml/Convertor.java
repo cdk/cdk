@@ -47,6 +47,7 @@ import org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator;
 import org.openscience.cdk.tools.manipulator.ReactionSchemeManipulator;
 import org.xmlcml.cml.base.CMLElement;
 import org.xmlcml.cml.element.CMLAtom;
+import org.xmlcml.cml.element.CMLAtomParity;
 import org.xmlcml.cml.element.CMLBond;
 import org.xmlcml.cml.element.CMLBondStereo;
 import org.xmlcml.cml.element.CMLBondType;
@@ -460,13 +461,34 @@ public class Convertor {
             cmlMolecule.appendChild(ident);
         }
         if (!isRef) {
-            for (int i = 0; i < structure.getAtomCount(); i++) {
+            CMLAtom[] cmlAtoms = new CMLAtom[structure.getAtomCount()];
+            for (int i = 0; i < cmlAtoms.length; i++) {
                 IAtom cdkAtom = structure.getAtom(i);
                 CMLAtom cmlAtom = cdkAtomToCMLAtom(structure, cdkAtom);
                 if (structure.getConnectedSingleElectronsCount(cdkAtom) > 0) {
                     cmlAtom.setSpinMultiplicity(structure.getConnectedSingleElectronsCount(cdkAtom) + 1);
                 }
                 cmlMolecule.addAtom(cmlAtom);
+                cmlAtoms[i] = cmlAtom;
+            }
+            for (IStereoElement<?, ?> stereo : structure.stereoElements()) {
+                if (!(stereo instanceof ITetrahedralChirality)) continue;
+                // The CML reader treats signed atom parity as absolute stereochemistry.
+                if (stereo.getGroupInfo() != IStereoElement.GRP_ABS) continue;
+                int order = stereo.getConfigOrder();
+                if (order != IStereoElement.LEFT && order != IStereoElement.RIGHT) continue;
+                ITetrahedralChirality tetrahedral = (ITetrahedralChirality) stereo;
+                IAtom[] ligands = tetrahedral.getLigands();
+                String[] atomRefs4 = new String[4];
+                // An implicit hydrogen or lone pair is represented by the focus atom in the ligand list.
+                for (int i = 0; i < atomRefs4.length; i++) {
+                    atomRefs4[i] = cmlAtoms[structure.indexOf(ligands[i])].getId();
+                }
+                CMLAtomParity atomParity = new CMLAtomParity();
+                this.checkPrefix(atomParity);
+                atomParity.setAtomRefs4(atomRefs4);
+                atomParity.appendChild(order == IStereoElement.RIGHT ? "1" : "-1");
+                cmlAtoms[structure.indexOf(tetrahedral.getChiralAtom())].appendChild(atomParity);
             }
             for (int i = 0; i < structure.getBondCount(); i++) {
                 CMLBond cmlBond = cdkBondToCMLBond(structure.getBond(i));
