@@ -40,6 +40,7 @@ import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.interfaces.IChemModel;
 import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.interfaces.IChemObjectBuilder;
 import org.openscience.cdk.interfaces.IChemSequence;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.PubChemASNFormat;
@@ -50,6 +51,7 @@ import org.openscience.cdk.tools.LoggingToolFactory;
  * Reads an object from ASN formated input for PubChem Compound entries. The following
  * bits are supported: atoms.aid, atoms.element, bonds.aid1, bonds.aid2. Additionally,
  * it extracts the InChI and canonical SMILES properties.
+ * Each member of a {@code PC-Compounds} sequence is read as a separate molecule.
  *
  * @cdk.iooptions
  *
@@ -136,26 +138,90 @@ public class PCCompoundASNReader extends DefaultChemObjectReader {
     // private procedures
 
     private IChemFile readChemFile(IChemFile file) throws Exception {
-        IChemSequence chemSequence = file.getBuilder().newInstance(IChemSequence.class);
-        IChemModel chemModel = file.getBuilder().newInstance(IChemModel.class);
-        IAtomContainerSet moleculeSet = file.getBuilder().newInstance(IAtomContainerSet.class);
-        molecule = file.getBuilder().newInstance(IAtomContainer.class);
-        atomIDs = new HashMap<>();
+        IChemObjectBuilder builder = file.getBuilder();
+        IChemSequence chemSequence = builder.newInstance(IChemSequence.class);
+        IChemModel chemModel = builder.newInstance(IChemModel.class);
+        IAtomContainerSet moleculeSet = builder.newInstance(IAtomContainerSet.class);
 
         String line = input.readLine();
-        while (input.ready() && line != null) {
+        boolean ready = input.ready();
+        while (ready && line != null && line.indexOf('{') == -1) {
+            logger.warn("Skipping non-block: " + line);
+            line = input.readLine();
+            ready = input.ready();
+        }
+        if (line != null && "PC-Compounds ::=".equals(getCommand(line))) {
+            processCompounds(line.substring(line.indexOf('{') + 1), builder, moleculeSet);
+        } else {
+            moleculeSet.addAtomContainer(processCompound(builder, ready ? line : null));
+        }
+        chemModel.setMoleculeSet(moleculeSet);
+        chemSequence.addChemModel(chemModel);
+        file.addChemSequence(chemSequence);
+        return file;
+    }
+
+    private IAtomContainer processCompound(IChemObjectBuilder builder, String line) throws Exception {
+        molecule = builder.newInstance(IAtomContainer.class);
+        atomIDs = new HashMap<>();
+        while (line != null) {
             if (line.indexOf('{') != -1) {
                 processBlock(line);
             } else {
                 logger.warn("Skipping non-block: " + line);
             }
             line = input.readLine();
+            if (!input.ready())
+                break;
         }
-        moleculeSet.addAtomContainer(molecule);
-        chemModel.setMoleculeSet(moleculeSet);
-        chemSequence.addChemModel(chemModel);
-        file.addChemSequence(chemSequence);
-        return file;
+        return molecule;
+    }
+
+    private void processCompounds(String line, IChemObjectBuilder builder, IAtomContainerSet moleculeSet) throws Exception {
+        while (line != null) {
+            line = line.trim();
+            if (line.startsWith(",")) {
+                line = line.substring(1).trim();
+            }
+            if (line.startsWith("}")) {
+                return;
+            }
+            if (!line.startsWith("{")) {
+                line = input.readLine();
+                continue;
+            }
+
+            // A field parser may stop inside an unsupported field. Bound it to this member.
+            StringBuilder body = new StringBuilder();
+            line = readMemberBody(line.substring(1), body);
+            try (PCCompoundASNReader member = new PCCompoundASNReader(new StringReader(body.toString().trim()))) {
+                moleculeSet.addAtomContainer(member.processCompound(builder, member.input.readLine()));
+            }
+        }
+    }
+
+    private String readMemberBody(String line, StringBuilder body) throws IOException {
+        int depth = 1;
+        boolean quoted = false;
+        while (line != null) {
+            for (int i = 0; i < line.length(); i++) {
+                char ch = line.charAt(i);
+                if (ch == '"') {
+                    quoted = !quoted;
+                } else if (!quoted && ch == '{') {
+                    depth++;
+                } else if (!quoted && ch == '}') {
+                    depth--;
+                    if (depth == 0) {
+                        body.append(line, 0, i);
+                        return line.substring(i + 1);
+                    }
+                }
+            }
+            body.append(line).append('\n');
+            line = input.readLine();
+        }
+        return null;
     }
 
     private void processBlock(String line) throws Exception {
