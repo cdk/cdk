@@ -27,6 +27,7 @@ import org.openscience.cdk.geometry.GeometryUtil;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.interfaces.IChemObject;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.Bounds;
 import org.openscience.cdk.renderer.elements.ElementGroup;
@@ -140,9 +141,9 @@ final class StandardSgroupGenerator {
                     IAtom beg = bond.getBegin();
                     IAtom end = bond.getEnd();
                     if (atoms.contains(beg)) {
-                        StandardGenerator.hideFully(beg);
+                        StandardGenerator.hide(beg);
                     } else {
-                        StandardGenerator.hideFully(end);
+                        StandardGenerator.hide(end);
                     }
                 }
             }
@@ -154,8 +155,16 @@ final class StandardSgroupGenerator {
                                       Set<IAtom> hidden) {
         // make sure it is visible!
         Set<IAtom> atoms = sgroup.getAtoms();
+        IAtom attach = null;
+        for (IBond bond : sgroup.getBonds()) {
+            if (atoms.contains(bond.getBegin()))
+                attach = bond.getBegin();
+            else if (atoms.contains(bond.getEnd()))
+                attach = bond.getEnd();
+        }
+
         for (IAtom atom : atoms) {
-            if (!hidden.contains(atom))
+            if (!hidden.contains(atom) && !atom.equals(attach))
                 StandardGenerator.unhide(atom);
         }
         for (IBond bond : container.bonds()) {
@@ -314,27 +323,27 @@ final class StandardSgroupGenerator {
             }
         }
 
+        IAtom attach = null;
+        for (IBond bond : crossing) {
+            if (atoms.contains(bond.getBegin()))
+                attach = bond.getBegin();
+            else if (atoms.contains(bond.getEnd()))
+                attach = bond.getEnd();
+        }
+
+        if (attach != null)
+            symbolRemap.put(attach, sgroup.getSubscript());
+
         for (IAtom atom : atoms) {
-            StandardGenerator.hide(atom);
-            hidden.add(atom);
+            if (!atom.equals(attach)) {
+                StandardGenerator.hide(atom);
+                hidden.add(atom);
+            }
         }
         for (IBond bond : container.bonds()) {
-            if (atoms.contains(bond.getBegin()) ||
+            if (atoms.contains(bond.getBegin()) &&
                 atoms.contains(bond.getEnd()))
                 StandardGenerator.hide(bond);
-        }
-        for (IBond bond : crossing) {
-            StandardGenerator.unhide(bond);
-            IAtom a1 = bond.getBegin();
-            IAtom a2 = bond.getEnd();
-            StandardGenerator.unhide(a1);
-            StandardGenerator.unhide(a2);
-            hidden.remove(a1);
-            hidden.remove(a2);
-            if (atoms.contains(a1))
-                symbolRemap.put(a1, sgroup.getSubscript());
-            else if (atoms.contains(a2))
-                symbolRemap.put(a2, sgroup.getSubscript());
         }
     }
 

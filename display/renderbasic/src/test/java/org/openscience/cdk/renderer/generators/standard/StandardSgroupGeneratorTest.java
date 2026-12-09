@@ -85,6 +85,42 @@ class StandardSgroupGeneratorTest {
     }
 
     @Test
+    void testBasicAbbreviationManuallyHidden() throws InvalidSmilesException {
+        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
+
+        Map<IAtom,String> remap = new HashMap<>();
+        StandardSgroupGenerator.prepareDisplayShortcuts(container, remap);
+        Assertions.assertEquals(0, remap.size());
+
+        // Ph contraction the first 6 atoms and the 6th bond between C and O
+        Sgroup sgroup = new Sgroup();
+        for (int i=0; i<6; i++)
+            sgroup.addAtom(container.getAtom(i));
+        sgroup.setType(SgroupType.CtabAbbreviation);
+        sgroup.addBond(container.getBond(6)); // C-O
+        sgroup.setSubscript("Ph");
+        Sgroup.add(container, sgroup);
+
+        // this atom is manually hidden - i.e. when the label is being updated
+        container.getAtom(5).set(IChemObject.HIDDEN);
+
+        StandardSgroupGenerator.prepareDisplayShortcuts(container, remap);
+        Assertions.assertEquals(1, remap.size());
+        Assertions.assertEquals("Ph", remap.get(container.getAtom(5)));
+        assertHiddenAtoms(6, container);
+        assertHiddenBonds(6, container);
+
+        // we now expand, it is still hidden
+        sgroup.putValue(SgroupKey.CtabExpansion, true);
+        StandardSgroupGenerator.prepareDisplayShortcuts(container, remap);
+        Assertions.assertEquals(1, remap.size());
+        Assertions.assertEquals("Ph", remap.get(container.getAtom(5)));
+        assertHiddenAtoms(1, container);
+        assertHiddenBonds(0, container);
+    }
+
+    @Test
     void testBasicAbbreviationPartialHighlight() throws InvalidSmilesException {
         SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");

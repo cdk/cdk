@@ -139,12 +139,6 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
      */
     public final static String          ITALIC_DISPLAY_PREFIX = "std.itl:";
 
-    /**
-     * Marks atoms and bonds as being hidden from the actual depiction. Set this
-     * property to non-null to indicate this.
-     */
-    public final static String          HIDDEN_FULLY = "stdgen.hidden.fully";
-
     private final Font                  font;
     private final StandardAtomGenerator atomGenerator;
 
@@ -667,7 +661,7 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
 
             final IAtom atom = container.getAtom(i);
 
-            if (isHiddenFully(atom))
+            if (atom.is(IChemObject.HIDDEN))
                 continue;
 
             if (atom instanceof IPseudoAtom) {
@@ -1199,17 +1193,9 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
     }
 
     /**
-     * Is the chem object hidden fully?
-     * @param chemobj a chem object
-     * @return whether it is hidden
-     */
-    static boolean isHiddenFully(IChemObject chemobj) {
-        return Boolean.TRUE.equals(chemobj.getProperty(HIDDEN_FULLY));
-    }
-
-    /**
-     * Hide the specified chemobj, if an atom still use the bounds of its
-     * symbol.
+     * The specified ChemObject should not be rendered. You can set this flag
+     * yourself, it will also be set within the renderer on some atoms/bonds
+     * when handling abbreviations, positional variation etc.
      *
      * @param chemobj a chem obj (atom or bond) to hide
      */
@@ -1218,21 +1204,11 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
     }
 
     /**
-     * Hide the specified chemobj and don't use the bounds of its symbol.
-     * @param chemobj a chem obj (atom or bond) to hide
-     */
-    static void hideFully(IChemObject chemobj) {
-        chemobj.set(IChemObject.HIDDEN);
-        chemobj.setProperty(HIDDEN_FULLY, true);
-    }
-
-    /**
      * Unhide the specified chemobj.
      * @param chemobj a chem obj (atom or bond) to unhide
      */
     static void unhide(IChemObject chemobj) {
         chemobj.clear(IChemObject.HIDDEN);
-        chemobj.setProperty(HIDDEN_FULLY, false);
     }
 
     /**
