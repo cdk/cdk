@@ -159,8 +159,14 @@ final class ReactionDepiction extends Depiction {
             }
         }
 
-        double arrowWidth = (required.xOffsets[arrowIdx+1] - required.xOffsets[arrowIdx]) -
-                            (arrowHeadBeg + arrowHeadEnd);
+        double arrowWidth = 0;
+        // note we may not have an arrow if we are the last step in a reaction
+        // set depiction
+        if (arrowIdx+1 < required.xOffsets.length) {
+            arrowWidth = (required.xOffsets[arrowIdx + 1] -
+                          required.xOffsets[arrowIdx]) -
+                         (arrowHeadBeg + arrowHeadEnd);
+        }
 
         double aboveWidth = required.xOffsetAbove[nAboveCol] + (nAboveCol-1) * padding;
         double aboveCentering = Math.max(arrowWidth - aboveWidth, 0) / 2;
