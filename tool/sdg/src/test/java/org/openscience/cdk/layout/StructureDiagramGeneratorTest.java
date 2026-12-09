@@ -1289,6 +1289,8 @@ class StructureDiagramGeneratorTest {
             if (isCrossing(mol.getBond(i), mol.getBond(11)))
                 numCrossing++;
         }
+
+        Assertions.assertEquals(2, numCrossing);
     }
 
     @Test

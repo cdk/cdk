@@ -2965,7 +2965,7 @@ public class StructureDiagramGenerator {
     private void placePositionalVariation(final IAtomContainer mol) {
 
         final List<Sgroup> sgroups = Sgroup.get(mol);
-        if (!sgroups.isEmpty())
+        if (sgroups.isEmpty())
             return;
 
         boolean hasMultiAttach = false;
