@@ -44,7 +44,7 @@
         <mockito.version>4.11.0</mockito.version>
 
         <log4j.version>2.26.1</log4j.version>
-        <cmlxom.version>4.20</cmlxom.version>
+        <cmlxom.version>4.21</cmlxom.version>
     </properties>
     <licenses>
         <license>
