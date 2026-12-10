@@ -227,6 +227,69 @@ public class StructureDiagramGenerator {
     }
 
     /**
+     * Generate a layout keeping some atoms/bonds fixed in placed.
+     *
+     * @param mol the molecule
+     * @param fixedAtoms the atoms to keep fix in place
+     * @param fixedBonds the bonds to keep fix in place (for collision resolution)
+     * @throws CDKException something went wrong
+     */
+    public static void generate(IAtomContainer mol,
+                                Set<IAtom> fixedAtoms,
+                                Set<IBond> fixedBonds) throws CDKException {
+        StructureDiagramGenerator sdg = new StructureDiagramGenerator();
+        sdg.setMolecule(mol, false, fixedAtoms, fixedBonds);
+        sdg.generateCoordinates();
+    }
+
+    /**
+     * Generate a layout keeping some atoms fixed in placed, any bonds between
+     * these atoms will also be fixed.
+     *
+     * @param mol the molecule
+     * @param fixedAtoms the atoms to keep fix in place
+     * @throws CDKException something went wrong
+     */
+    public static void generate(IAtomContainer mol,
+                                Set<IAtom> fixedAtoms) throws CDKException {
+        Set<IBond> fixedBonds = new HashSet<>();
+        for (IBond bond : mol.bonds()) {
+            if (fixedAtoms.contains(bond.getBegin()) &&
+                fixedAtoms.contains(bond.getEnd())) {
+                fixedBonds.add(bond);
+            }
+        }
+        generate(mol, fixedAtoms, fixedBonds);
+    }
+
+    /**
+     * Generate a new layout for parts of the structure. Any existing
+     * coordinates are discarded.
+     *
+     * @param mol the molecule
+     * @throws CDKException something went wrong
+     */
+    public static void generate(IAtomContainer mol) throws CDKException {
+        generate(mol, Collections.emptySet(), Collections.emptySet());
+    }
+
+    /**
+     * Convenience function to generate a layout only for parts of the structure
+     * which don't currently have coordinates (missing).
+     *
+     * @param mol the molecule
+     * @throws CDKException something went wrong
+     */
+    public static void generateMissing(IAtomContainer mol) throws CDKException {
+        Set<IAtom> fixedAtoms = new HashSet<>();
+        for (IAtom atom : mol.atoms()) {
+            if (atom.getPoint2d() != null)
+                fixedAtoms.add(atom);
+        }
+        generate(mol, fixedAtoms);
+    }
+
+    /**
      * We will be caching coordinates on a substructure {@link Pattern} which
      * is passed int. To ensure consistent behaviour in a multithreading
      * environment we use a static global lock.
