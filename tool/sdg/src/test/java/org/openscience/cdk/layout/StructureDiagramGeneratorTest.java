@@ -1546,4 +1546,29 @@ class StructureDiagramGeneratorTest {
             }
         }
     }
+
+    @Test
+    void testGenerateMissing() throws CDKException {
+        String smi = "C1=CC=CC=C1C(=O)O |(7.374,-7.546,;;8.708,-9.856,;10.041,-9.086,;10.041,-7.546,;8.708,-6.776,;;;)|";
+        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        IAtomContainer mol = smipar.parseSmiles(smi);
+        int acount = mol.getAtomCount();
+        Point2d[] before = new Point2d[acount];
+        for (int i = 0; i < acount; i++) {
+            Point2d p = mol.getAtom(i).getPoint2d();
+            before[i] = p != null ? new Point2d(p) : p;
+        }
+        StructureDiagramGenerator.generateMissing(mol);
+        for (int i=0; i<acount; i++) {
+            if (before[i] == null) {
+                // missing coordinates are now generated
+                Assertions.assertNotNull(mol.getAtom(i).getPoint2d());
+            } else {
+                // old coordinates are unchanged
+                Point2d p = mol.getAtom(i).getPoint2d();
+                Assertions.assertEquals(before[i].x, p.x, 0.0001);
+                Assertions.assertEquals(before[i].y, p.y, 0.0001);
+            }
+        }
+    }
 }
