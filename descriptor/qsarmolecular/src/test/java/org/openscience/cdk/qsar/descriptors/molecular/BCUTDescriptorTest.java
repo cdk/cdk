@@ -218,4 +218,30 @@ class BCUTDescriptorTest extends MolecularDescriptorTest {
         Assertions.assertEquals(3.374638, res.get(4), 0.00001);
         Assertions.assertEquals(5.033583, res.get(5), 0.00001);
     }
+
+    @Test
+    void testIsotopeLabelledWater() throws Exception {
+        assertFiniteBcut("[2H]O[3H]", 6);
+    }
+
+    @Test
+    void testLabelledHydrogensLeaveEigenvaluesUnchanged() throws Exception {
+        descriptor.setParameters(new Object[]{0, 5, true});
+        DoubleArrayResult protio = assertFiniteBcut("COC(=O)N", 15);
+        DoubleArrayResult labelled = assertFiniteBcut("[2H]C([3H])([1H])OC(=O)N", 15);
+        // Both inputs have the same connectivity, with different indices for the heavy atoms.
+        for (int i = 0; i < protio.length(); i++)
+            Assertions.assertEquals(protio.get(i), labelled.get(i), 1e-12, "BCUT value " + i);
+    }
+
+    private DoubleArrayResult assertFiniteBcut(String smiles, int length) throws Exception {
+        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        DescriptorValue value = descriptor.calculate(sp.parseSmiles(smiles));
+        Assertions.assertNull(value.getException(), smiles);
+        DoubleArrayResult result = (DoubleArrayResult) value.getValue();
+        Assertions.assertEquals(length, result.length(), smiles);
+        for (int i = 0; i < result.length(); i++)
+            Assertions.assertTrue(Double.isFinite(result.get(i)), "Non-finite BCUT at " + i + " for " + smiles);
+        return result;
+    }
 }
