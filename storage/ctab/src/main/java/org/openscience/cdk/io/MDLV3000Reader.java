@@ -34,8 +34,14 @@ import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.MDLV3000Format;
 import org.openscience.cdk.io.setting.BooleanIOSetting;
 import org.openscience.cdk.io.setting.IOSetting;
-import org.openscience.cdk.isomorphism.matchers.*;
+import org.openscience.cdk.isomorphism.matchers.Expr;
+import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
+import org.openscience.cdk.isomorphism.matchers.IQueryBond;
+import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
+import org.openscience.cdk.isomorphism.matchers.QueryBond;
 import org.openscience.cdk.renderer.selection.AtomBondSelection;
+import org.openscience.cdk.renderer.selection.ChemObjSelection;
+import org.openscience.cdk.renderer.selection.IChemObjectSelection;
 import org.openscience.cdk.sgroup.Sgroup;
 import org.openscience.cdk.sgroup.SgroupType;
 import org.openscience.cdk.stereo.StereoElementFactory;
@@ -51,7 +57,14 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.StringReader;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -178,7 +191,7 @@ public class MDLV3000Reader extends DefaultChemObjectReader {
         // true if the molecule has query features, false otherwise
         boolean isQuery = false;
         Map<Integer, Integer> stereoflags = null;
-        AtomBondSelection selection = null;
+        ChemObjSelection selection = null;
         final Map<IAtom, Integer> stereo0d = new HashMap<>();
 
         // atom/bond ids need not be sequential, we could use map but more
@@ -510,7 +523,7 @@ public class MDLV3000Reader extends DefaultChemObjectReader {
         }
     }
 
-    private void parseSelection(AtomBondSelection selection,
+    private void parseSelection(ChemObjSelection selection,
                                 IAtomContainer mol,
                                 String str) throws CDKException {
         int i = "MDLV30/HILITE".length();
@@ -602,7 +615,7 @@ public class MDLV3000Reader extends DefaultChemObjectReader {
                 parseStereoGroup(state.stereoflags, command, IStereoElement.GRP_ABS);
             } else if (command.startsWith("MDLV30/HILITE")) {
                 if (state.selection == null)
-                    state.selection = new AtomBondSelection();
+                    state.selection = new ChemObjSelection();
                 parseSelection(state.selection, state.mol, command);
             }
         }

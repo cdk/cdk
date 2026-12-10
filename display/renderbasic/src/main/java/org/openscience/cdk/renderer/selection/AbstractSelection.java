@@ -38,13 +38,6 @@ public abstract class AbstractSelection implements IChemObjectSelection {
      * Static implementation of an empty selection.
      */
     public static IChemObjectSelection EMPTY_SELECTION = new AbstractSelection() {
-
-                                                           /** {@inheritDoc} */
-                                                           @Override
-                                                           public IAtomContainer getConnectedAtomContainer() {
-                                                               return null;
-                                                           }
-
                                                            /** {@inheritDoc} */
                                                            @Override
                                                            public boolean isFilled() {
