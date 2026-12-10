@@ -43,11 +43,4 @@ public class AtomSymbolElement extends TextElement {
         this.hydrogenCount = hydrogenCount != null ? hydrogenCount : -1;
         this.alignment = alignment;
     }
-
-    /** {@inheritDoc} */
-    @Override
-    public void accept(IRenderingVisitor v) {
-        v.visit(this);
-    }
-
 }

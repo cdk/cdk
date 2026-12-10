@@ -46,11 +46,4 @@ public class PathElement implements IRenderingElement {
         this.points = points;
         this.color = color;
     }
-
-    /** {@inheritDoc} **/
-    @Override
-    public void accept(IRenderingVisitor v) {
-        v.visit(this);
-    }
-
 }
