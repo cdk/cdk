@@ -696,11 +696,17 @@ public final class SmilesParser {
             final int numCoords = cxstate.atomCoords.size();
             final int lim = Math.min(numAtoms, numCoords);
             if (cxstate.coordFlag) {
-                for (int i = 0; i < lim; i++)
-                    atoms.get(i).setPoint3d(new Point3d(cxstate.atomCoords.get(i)));
+                for (int i = 0; i < lim; i++) {
+                    if (cxstate.atomCoords.get(i) != null) {
+                        atoms.get(i).setPoint3d(new Point3d(cxstate.atomCoords.get(i)));
+                    }
+                }
             } else {
-                for (int i = 0; i < lim; i++)
-                    atoms.get(i).setPoint2d(new Point2d(cxstate.atomCoords.get(i)));
+                for (int i = 0; i < lim; i++) {
+                    if (cxstate.atomCoords.get(i) != null) {
+                        atoms.get(i).setPoint2d(new Point2d(cxstate.atomCoords.get(i)));
+                    }
+                }
             }
         }
 
