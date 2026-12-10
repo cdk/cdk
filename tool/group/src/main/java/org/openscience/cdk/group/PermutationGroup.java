@@ -359,24 +359,41 @@ public class PermutationGroup {
      * Enter the permutation g into this group.
      *
      * @param g a permutation to add to the group
+     * @throws IllegalArgumentException if the permutation has a different size
      */
     public void enter(Permutation g) {
-        int deg = size;
         int i = test(g);
-        if (i == deg) {
+        if (i == size) {
             return;
-        } else {
-            permutations[i][g.get(base.get(i))] = new Permutation(g);
         }
 
-        for (int j = 0; j <= i; j++) {
-            for (int a = 0; a < deg; a++) {
+        Permutation representative = new Permutation(g);
+        permutations[i][g.get(base.get(i))] = representative;
+
+        // Snapshot the factors before recursion adds representatives. Form each
+        // product just before sifting so pending products need no arrays.
+        List<Permutation> rightFactors = new ArrayList<>();
+        List<Permutation> leftFactors = new ArrayList<>();
+        for (int j = 0; j < size; j++) {
+            int identityColumn = base.get(j);
+            for (int a = 0; a < size; a++) {
                 Permutation h = permutations[j][a];
-                if (h != null) {
-                    Permutation f = g.multiply(h);
-                    enter(f);
+                if (h == null || a == identityColumn) {
+                    continue;
+                }
+                if (j <= i) {
+                    rightFactors.add(h);
+                }
+                if (j >= i && h != representative) {
+                    leftFactors.add(h);
                 }
             }
+        }
+        for (Permutation h : rightFactors) {
+            enter(representative.multiply(h));
+        }
+        for (Permutation h : leftFactors) {
+            enter(h.multiply(representative));
         }
     }
 
@@ -386,10 +403,18 @@ public class PermutationGroup {
      *
      * @param permutation the one to test
      * @return the position it should be in the group, if any
+     * @throws IllegalArgumentException if the permutation has a different size
      */
     public int test(Permutation permutation) {
+        if (permutation.size() != size) {
+            throw new IllegalArgumentException("permutations are different size");
+        }
         for (int i = 0; i < size; i++) {
-            int x = permutation.get(base.get(i));
+            int basePoint = base.get(i);
+            int x = permutation.get(basePoint);
+            if (x == basePoint) {
+                continue;
+            }
             Permutation h = permutations[i][x];
             if (h == null) {
                 return i;

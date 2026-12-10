@@ -22,8 +22,12 @@
  */
 package org.openscience.cdk.group;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -102,7 +106,7 @@ class PermutationGroupTest {
 
     @Test
     void makeSymNTest() {
-        int size = 4;
+        int size = 6;
         PermutationGroup sym = PermutationGroup.makeSymN(size);
         Assertions.assertEquals(size, sym.getSize());
         Assertions.assertEquals(factorial(size), sym.order());
@@ -237,6 +241,7 @@ class PermutationGroupTest {
         int position = group.test(p);
         // this means p is a member of G
         Assertions.assertTrue(position == group.getSize());
+        Assertions.assertTrue(p.isIdentity());
     }
 
     @Test
@@ -254,6 +259,64 @@ class PermutationGroupTest {
         PermutationGroup group = new PermutationGroup(size);
         group.enter(new Permutation(1, 0, 3, 2));
         Assertions.assertEquals(2, group.order());
+    }
+
+    @Test
+    void closesSixPointGroup() {
+        assertGroupClosure(new int[]{0, 1, 2, 3, 5, 4}, new int[]{4, 0, 5, 1, 3, 2});
+    }
+
+    @Test
+    void closesSevenPointGroup() {
+        assertGroupClosure(new int[]{0, 4, 2, 3, 6, 5, 1}, new int[]{4, 1, 2, 3, 5, 0, 6});
+    }
+
+    @Test
+    void rejectsPermutationOfDifferentSize() {
+        PermutationGroup group = new PermutationGroup(2);
+        Permutation outside = new Permutation(0, 1, 3, 2);
+        Assertions.assertThrows(IllegalArgumentException.class, () -> group.test(outside));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> group.enter(outside));
+    }
+
+    private void assertGroupClosure(int[]... generators) {
+        List<Permutation> copies = new ArrayList<>();
+        // Sifting mutates the permutations passed to the group.
+        for (int[] generator : generators) {
+            copies.add(new Permutation(generator.clone()));
+        }
+        PermutationGroup group = new PermutationGroup(generators[0].length, copies);
+        Set<Permutation> expected = closure(generators);
+        List<Permutation> all = group.all();
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(expected.size(), group.order(), "group order"),
+                () -> Assertions.assertEquals(expected.size(), all.size(), "enumeration size"),
+                () -> Assertions.assertEquals(expected, new HashSet<>(all), "enumerated group"));
+    }
+
+    private Set<Permutation> closure(int[][] generators) {
+        int size = generators[0].length;
+        int[] identity = new int[size];
+        for (int i = 0; i < size; i++) {
+            identity[i] = i;
+        }
+        Set<Permutation> seen = new HashSet<>();
+        Deque<int[]> pending = new ArrayDeque<>();
+        seen.add(new Permutation(identity));
+        pending.add(identity);
+        while (!pending.isEmpty()) {
+            int[] next = pending.remove();
+            for (int[] generator : generators) {
+                int[] product = new int[size];
+                for (int i = 0; i < size; i++) {
+                    product[i] = generator[next[i]];
+                }
+                if (seen.add(new Permutation(product))) {
+                    pending.add(product);
+                }
+            }
+        }
+        return seen;
     }
 
     @Test
