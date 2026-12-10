@@ -44,6 +44,7 @@ import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
 import org.openscience.cdk.renderer.selection.AtomBondSelection;
+import org.openscience.cdk.renderer.selection.ChemObjSelection;
 import org.openscience.cdk.sgroup.Sgroup;
 import org.openscience.cdk.sgroup.SgroupKey;
 import org.openscience.cdk.sgroup.SgroupType;
@@ -1501,7 +1502,7 @@ class MDLV3000WriterTest {
     @Test
     void testSelectionWrittenAsHILITE() throws Exception {
         IAtomContainer mol = TestMoleculeFactory.makeAlphaPinene();
-        AtomBondSelection selection = new AtomBondSelection();
+        ChemObjSelection selection = new ChemObjSelection();
         selection.select(mol.getBond(1));
         selection.select(mol.getAtom(1));
         selection.select(mol.getAtom(2));

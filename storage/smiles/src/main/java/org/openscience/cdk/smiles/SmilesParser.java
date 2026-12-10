@@ -40,6 +40,7 @@ import org.openscience.cdk.interfaces.ISingleElectron;
 import org.openscience.cdk.interfaces.IStereoElement;
 import org.openscience.cdk.io.IChemObjectReader;
 import org.openscience.cdk.renderer.selection.AtomBondSelection;
+import org.openscience.cdk.renderer.selection.ChemObjSelection;
 import org.openscience.cdk.sgroup.Sgroup;
 import org.openscience.cdk.sgroup.SgroupKey;
 import org.openscience.cdk.sgroup.SgroupType;
@@ -1104,7 +1105,7 @@ public final class SmilesParser {
             Sgroup.set(e.getKey(), new ArrayList<>(e.getValue()));
 
         if (cxstate.atomHighlight != null || cxstate.bongHighlight != null) {
-            AtomBondSelection selection = new AtomBondSelection();
+            ChemObjSelection selection = new ChemObjSelection();
             if (cxstate.atomHighlight != null)
                 for (Integer idx : cxstate.atomHighlight)
                     selection.select(atoms.get(idx));

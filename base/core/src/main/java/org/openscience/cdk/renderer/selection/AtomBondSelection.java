@@ -14,7 +14,9 @@ import java.util.Set;
 /**
  * A simple implementation of an {@link IChemObjectSelection} which wraps
  * a HashSet. This selection only allows select
+ * @deprecated Use {@link ChemObjSelection}
  */
+@Deprecated
 public class AtomBondSelection implements IChemObjectSelection {
 
     private final Set<IChemObject> selected = new HashSet<>();
@@ -54,28 +56,6 @@ public class AtomBondSelection implements IChemObjectSelection {
             for (IBond bond : mol.bonds())
                 this.selected.add(bond);
         }
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public IAtomContainer getConnectedAtomContainer() {
-        IAtomContainer result = null;
-        for (IAtom atom : elements(IAtom.class)) {
-            if (result == null) result = atom.getBuilder().newAtomContainer();
-            result.addAtom(atom);
-        }
-
-        if (result != null) {
-            for (IBond bond : elements(IBond.class)) {
-                if (result.contains(bond.getBegin()) &&
-                    result.contains(bond.getEnd()))
-                    result.addBond(bond);
-            }
-        }
-
-        return result;
     }
 
     /**

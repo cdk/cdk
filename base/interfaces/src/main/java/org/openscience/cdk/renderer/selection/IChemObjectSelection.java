@@ -19,11 +19,13 @@
  */
 package org.openscience.cdk.renderer.selection;
 
-import java.util.Collection;
-
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemModel;
 import org.openscience.cdk.interfaces.IChemObject;
+
+import java.util.Collection;
 
 /**
  * A selection of some atoms and bonds from an {@link IAtomContainer} or
@@ -46,12 +48,29 @@ public interface IChemObjectSelection {
     void select(IChemModel chemModel);
 
     /**
-     * Make an IAtomContainer where all the bonds
-     * only have atoms that are in the selection.
+     * Make a valid atom container, that contains all the atoms
+     * but only the bonds that have both atoms in the selection. Depsite the
+     * naming, the container may not actually be "connected".
      *
-     * @return a well defined atom container.
+     * @return a valid atom container
      */
-    IAtomContainer getConnectedAtomContainer();
+    default IAtomContainer getConnectedAtomContainer() {
+        IAtomContainer fragment = null;
+        for (IAtom atom : elements(IAtom.class)) {
+            if (fragment == null) fragment = atom.getBuilder().newAtomContainer();
+            fragment.addAtom(atom);
+        }
+
+        if (fragment != null) {
+            for (IBond bond : elements(IBond.class)) {
+                if (fragment.contains(bond.getBegin()) &&
+                    fragment.contains(bond.getEnd()))
+                    fragment.addBond(bond);
+            }
+        }
+
+        return fragment;
+    }
 
     /**
      * The opposite of a method like "isEmpty".
