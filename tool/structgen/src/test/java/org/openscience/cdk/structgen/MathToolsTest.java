@@ -30,6 +30,7 @@ class MathToolsTest {
         super();
     }
 
+    @Test
     void testMax_arraydouble() {
         double[] doubles = {2.0, 1.0, 3.0, 5.0, 4.0};
         Assertions.assertEquals(5.0, MathTools.max(doubles), 0.001);
