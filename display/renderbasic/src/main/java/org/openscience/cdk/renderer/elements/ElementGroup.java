@@ -81,11 +81,4 @@ public class ElementGroup implements IRenderingElement, Iterable<IRenderingEleme
             child.accept(visitor);
         }
     }
-
-    /** {@inheritDoc} */
-    @Override
-    public void accept(IRenderingVisitor v) {
-        v.visit(this);
-    }
-
 }

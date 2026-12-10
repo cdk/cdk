@@ -99,14 +99,6 @@ public final class MarkedElement implements IRenderingElement {
     }
 
     /**
-     *{@inheritDoc}
-     */
-    @Override
-    public void accept(IRenderingVisitor visitor) {
-        visitor.visit(this);
-    }
-
-    /**
      * Access the element of which the id and classes apply.
      *
      * @return rendering element

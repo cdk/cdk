@@ -140,13 +140,4 @@ public class TextGroupElement extends TextElement {
     public void addChild(String text, String subscript, Position position) {
         this.children.add(new Child(text, subscript, position));
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void accept(IRenderingVisitor v) {
-        v.visit(this);
-    }
-
 }

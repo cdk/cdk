@@ -29,6 +29,8 @@ public interface IRenderingElement {
      *
      * @param visitor Toolkit specific widget factory.
      */
-    void accept(IRenderingVisitor visitor);
+    default void accept(IRenderingVisitor visitor) {
+        visitor.visit(this);
+    }
 
 }

@@ -118,12 +118,6 @@ public class GeneralPath implements IRenderingElement {
         return new GeneralPath(elements, color, winding, newStroke, false);
     }
 
-    /** {@inheritDoc} */
-    @Override
-    public void accept(IRenderingVisitor v) {
-        v.visit(this);
-    }
-
     /**
      * Create a filled path of the specified Java 2D Shape and color.
      *

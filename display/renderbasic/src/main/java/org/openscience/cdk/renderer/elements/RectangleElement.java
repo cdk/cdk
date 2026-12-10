@@ -89,11 +89,4 @@ public class RectangleElement implements IRenderingElement {
                                     2*size, 2*-size,
                                     filled, color);
     }
-
-    /** {@inheritDoc }**/
-    @Override
-    public void accept(IRenderingVisitor visitor) {
-        visitor.visit(this);
-    }
-
 }
