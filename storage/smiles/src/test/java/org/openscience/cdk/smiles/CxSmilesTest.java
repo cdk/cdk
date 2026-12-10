@@ -754,4 +754,19 @@ class CxSmilesTest {
         Assertions.assertEquals("C[C@H](O)CN>>C[C@H](O)CN(=O)=O |&1:1,a:6|",
                                 smigen.create(reaction));
     }
+
+    // allow ';;' to define a null coordinate in CXSMILES
+    @Test
+    void testPartialCoordinates() throws CDKException {
+        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        SmilesParser smipar = new SmilesParser(bldr);
+        IAtomContainer mol = smipar.parseSmiles("C1=CC=CC=C1C(=O)O |(7.374,-7.546,;;8.708,-9.856,;10.041,-9.086,;10.041,-7.546,;8.708,-6.776,;;;)|");
+        Assertions.assertEquals(9, mol.getAtomCount());
+        Assertions.assertNotNull(mol.getAtom(0).getPoint2d());
+        Assertions.assertNull(mol.getAtom(1).getPoint2d());
+        Assertions.assertNotNull(mol.getAtom(2).getPoint2d());
+        Assertions.assertNotNull(mol.getAtom(3).getPoint2d());
+        Assertions.assertNull(mol.getAtom(7).getPoint2d());
+        Assertions.assertNull(mol.getAtom(8).getPoint2d());
+    }
 }

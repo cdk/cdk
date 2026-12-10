@@ -169,17 +169,21 @@ final class CxSmilesParser {
                 return true;
             }
 
-            double x = readDouble(iter);
-            if (!iter.nextIf(','))
-                return false;
-            double y = readDouble(iter);
-            if (!iter.nextIf(','))
-                return false;
-            double z = readDouble(iter);
-            iter.nextIf(';');
+            if (iter.nextIf(';')) {
+                state.atomCoords.add(null);
+            } else {
+                double x = readDouble(iter);
+                if (!iter.nextIf(','))
+                    return false;
+                double y = readDouble(iter);
+                if (!iter.nextIf(','))
+                    return false;
+                double z = readDouble(iter);
+                iter.nextIf(';');
 
-            state.coordFlag = state.coordFlag || z != 0;
-            state.atomCoords.add(new double[]{x, y, z});
+                state.coordFlag = state.coordFlag || z != 0;
+                state.atomCoords.add(new double[]{x, y, z});
+            }
         }
         return false;
     }
