@@ -185,8 +185,10 @@ public class ShelXWriter extends DefaultChemObjectWriter {
         /* write atoms */
         for (int i = 0; i < crystal.getAtomCount(); i++) {
             IAtom atom = crystal.getAtom(i);
-            Point3d cartCoord = atom.getPoint3d();
-            Point3d fracCoord = CrystalGeometryTools.cartesianToFractional(a, b, c, cartCoord);
+            Point3d fracCoord = atom.getFractionalPoint3d();
+            if (fracCoord == null) {
+                fracCoord = CrystalGeometryTools.cartesianToFractional(a, b, c, atom.getPoint3d());
+            }
             String symbol = atom.getSymbol();
             String output = symbol + (i + 1);
             write(output);
