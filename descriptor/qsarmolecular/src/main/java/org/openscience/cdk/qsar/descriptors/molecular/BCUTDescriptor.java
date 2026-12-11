@@ -25,6 +25,7 @@ import org.openscience.cdk.config.Isotopes;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.graph.PathTools;
 import org.openscience.cdk.graph.matrix.AdjacencyMatrix;
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IChemObject;
 import org.openscience.cdk.interfaces.IElement;
@@ -250,18 +251,16 @@ public class BCUTDescriptor extends AbstractMolecularDescriptor implements IMole
 
     static private class BurdenMatrix {
 
-        static double[][] evalMatrix(IAtomContainer atomContainer, double[] vsd) {
-            IAtomContainer local = AtomContainerManipulator.removeHydrogens(atomContainer);
-
-            int natom = local.getAtomCount();
+        static double[][] evalMatrix(IAtomContainer heavy, double[] vsd) {
+            int natom = heavy.getAtomCount();
             double[][] matrix = new double[natom][natom];
             for (int i = 0; i < natom; i++)
                 Arrays.fill(matrix[i], 0.001);
 
             /* set the off diagonal entries */
-            for (IBond bond : local.bonds()) {
-                int i = local.indexOf(bond.getBegin());
-                int j = local.indexOf(bond.getEnd());
+            for (IBond bond : heavy.bonds()) {
+                int i = heavy.indexOf(bond.getBegin());
+                int j = heavy.indexOf(bond.getEnd());
                 if (bond.getFlag(IChemObject.AROMATIC))
                     matrix[i][j] = 0.15;
                 else if (bond.getOrder() == Order.SINGLE)
@@ -270,8 +269,8 @@ public class BCUTDescriptor extends AbstractMolecularDescriptor implements IMole
                     matrix[i][j] = 0.2;
                 else if (bond.getOrder() == Order.TRIPLE) matrix[i][j] = 0.3;
                 // is terminal?
-                if (local.getConnectedBondsCount(i) == 1 ||
-                    local.getConnectedBondsCount(j) == 1) {
+                if (heavy.getConnectedBondsCount(i) == 1 ||
+                    heavy.getConnectedBondsCount(j) == 1) {
                     matrix[i][j] += 0.01;
                 }
                 matrix[j][i] = matrix[i][j];
@@ -299,7 +298,6 @@ public class BCUTDescriptor extends AbstractMolecularDescriptor implements IMole
      */
     @Override
     public DescriptorValue calculate(IAtomContainer container) {
-        int counter;
         IAtomContainer molecule;
         try {
             molecule = container.clone();
@@ -332,30 +330,40 @@ public class BCUTDescriptor extends AbstractMolecularDescriptor implements IMole
             }
         }
 
-        // find number of heavy atoms
-        int nheavy = 0;
-        for (int i = 0; i < molecule.getAtomCount(); i++) {
-            if (molecule.getAtom(i).getAtomicNumber() != IElement.H) nheavy++;
+        // Keep the heavy atoms in molecule order for the matrix and its weights.
+        IAtomContainer heavy = molecule.getBuilder().newAtomContainer();
+        for (IAtom atom : molecule.atoms()) {
+            if (atom.getAtomicNumber() != IElement.H)
+                heavy.addAtom(atom);
         }
 
+        int nheavy = heavy.getAtomCount();
         if (nheavy == 0) return getDummyDescriptorValue(new CDKException("No heavy atoms in the molecule"));
+
+        for (IBond bond : molecule.bonds()) {
+            boolean heavyBond = true;
+            for (IAtom atom : bond.atoms()) {
+                if (atom.getAtomicNumber() == IElement.H) {
+                    heavyBond = false;
+                    break;
+                }
+            }
+            if (heavyBond)
+                heavy.addBond(bond);
+        }
 
         double[] diagvalue = new double[nheavy];
 
         // get atomic mass weighted BCUT
-        counter = 0;
         try {
-            for (int i = 0; i < molecule.getAtomCount(); i++) {
-                if (molecule.getAtom(i).getAtomicNumber() == IElement.H) continue;
-                diagvalue[counter] = Isotopes.major(molecule.getAtom(i).getAtomicNumber())
-                        .getExactMass();
-                counter++;
+            for (int i = 0; i < nheavy; i++) {
+                diagvalue[i] = Isotopes.major(heavy.getAtom(i).getAtomicNumber()).getExactMass();
             }
         } catch (Exception e) {
             return getDummyDescriptorValue(new CDKException("Could not calculate weight: " + e.getMessage(), e));
         }
 
-        double[][] burdenMatrix = BurdenMatrix.evalMatrix(molecule, diagvalue);
+        double[][] burdenMatrix = BurdenMatrix.evalMatrix(heavy, diagvalue);
         if (hasUndefined(burdenMatrix))
             return getDummyDescriptorValue(new CDKException("Burden matrix has undefined values"));
         Matrix matrix = new Matrix(burdenMatrix);
@@ -381,13 +389,10 @@ public class BCUTDescriptor extends AbstractMolecularDescriptor implements IMole
         } catch (Exception e) {
             return getDummyDescriptorValue(new CDKException("Could not calculate partial charges: " + e.getMessage(), e));
         }
-        counter = 0;
-        for (int i = 0; i < molecule.getAtomCount(); i++) {
-            if (molecule.getAtom(i).getAtomicNumber() == IElement.H) continue;
-            diagvalue[counter] = molecule.getAtom(i).getCharge();
-            counter++;
+        for (int i = 0; i < nheavy; i++) {
+            diagvalue[i] = heavy.getAtom(i).getCharge();
         }
-        burdenMatrix = BurdenMatrix.evalMatrix(molecule, diagvalue);
+        burdenMatrix = BurdenMatrix.evalMatrix(heavy, diagvalue);
         if (hasUndefined(burdenMatrix))
             return getDummyDescriptorValue(new CDKException("Burden matrix has undefined values"));
         matrix = new Matrix(burdenMatrix);
@@ -398,14 +403,10 @@ public class BCUTDescriptor extends AbstractMolecularDescriptor implements IMole
 
         // get polarizability weighted BCUT
         Polarizability pol = new Polarizability();
-        counter = 0;
-        for (int i = 0; i < molecule.getAtomCount(); i++) {
-            if (molecule.getAtom(i).getAtomicNumber() == IElement.H) continue;
-            diagvalue[counter] = pol.calculateGHEffectiveAtomPolarizability(molecule, molecule.getAtom(i), false,
-                    topoDistance);
-            counter++;
+        for (int i = 0; i < nheavy; i++) {
+            diagvalue[i] = pol.calculateGHEffectiveAtomPolarizability(molecule, heavy.getAtom(i), false, topoDistance);
         }
-        burdenMatrix = BurdenMatrix.evalMatrix(molecule, diagvalue);
+        burdenMatrix = BurdenMatrix.evalMatrix(heavy, diagvalue);
         if (hasUndefined(burdenMatrix))
             return getDummyDescriptorValue(new CDKException("Burden matrix has undefined values"));
         matrix = new Matrix(burdenMatrix);
