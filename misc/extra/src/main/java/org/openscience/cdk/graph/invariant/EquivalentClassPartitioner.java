@@ -65,15 +65,16 @@ public class EquivalentClassPartitioner {
     public EquivalentClassPartitioner(IAtomContainer atomContainer) {
         adjaMatrix = ConnectionMatrix.getMatrix(atomContainer);
         apspMatrix = PathTools.computeFloydAPSP(adjaMatrix);
-        layerNumber = 1;
         nodeNumber = atomContainer.getAtomCount();
+        // Keep the matrix widths returned by the public helpers for a single atom.
+        layerNumber = nodeNumber == 1 ? 1 : 0;
 
         for (int i = 1; i < atomContainer.getAtomCount(); i++) {
             for (int j = 0; j < i; j++) {
-                // define the number of layer equal to the longest path obtained
-                // by calculating the all-pair-shortest path
-                if (apspMatrix[i][j] > layerNumber) {
-                    layerNumber = apspMatrix[i][j];
+                // A finite shortest path uses fewer edges than there are atoms.
+                int distance = apspMatrix[i][j];
+                if (distance < nodeNumber && distance > layerNumber) {
+                    layerNumber = distance;
                 }
                 // correct adjacency matrix to consider aromatic bonds as such
                 if (adjaMatrix[i][j] > 0) {
