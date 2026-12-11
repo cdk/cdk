@@ -147,9 +147,9 @@ public class IsProtonInAromaticSystemDescriptor extends AbstractAtomicDescriptor
                         (int) Double.NaN), NAMES, e);
             }
         }
-        List<IAtom> neighboor = mol.getConnectedAtomsList(clonedAtom);
-        IAtom neighbour0 = neighboor.get(0);
         if (atom.getAtomicNumber() == IElement.H) {
+            List<IAtom> neighboor = mol.getConnectedAtomsList(clonedAtom);
+            IAtom neighbour0 = neighboor.get(0);
             //logger.debug("aromatic proton");
             if (neighbour0.getFlag(IChemObject.AROMATIC)) {
                 isProtonInAromaticSystem = 1;
