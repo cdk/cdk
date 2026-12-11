@@ -30,6 +30,7 @@ import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IPseudoAtom;
 import org.openscience.cdk.io.MDLV2000Reader;
+import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -260,6 +261,38 @@ class EquivalentClassPartitionerTest {
         Assertions.assertNotNull(partitioner);
 
         int[] classes = partitioner.getTopoEquivClassbyHuXu(mol);
+    }
+
+    @Test
+    void testHex3Yne() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CCC#CCC");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+
+        // The class count is followed by labels assigned in first-atom order.
+        int[] expected = {3, 1, 2, 3, 3, 2, 1};
+        Assertions.assertArrayEquals(expected, partitioner.getTopoEquivClassbyHuXu(mol));
+
+        IBond triple = mol.getBuilder().newInstance(IBond.class, mol.getAtom(3), mol.getAtom(2), IBond.Order.TRIPLE);
+        mol.setBonds(new IBond[]{mol.getBond(4), mol.getBond(3), triple, mol.getBond(1), mol.getBond(0)});
+        partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(expected, partitioner.getTopoEquivClassbyHuXu(mol));
+    }
+
+    @Test
+    void testCyanogen() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("N#CC#N");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(new int[]{2, 1, 2, 2, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
+    }
+
+    @Test
+    void testHexane() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CCCCCC");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(new int[]{3, 1, 2, 3, 3, 2, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
     }
 
     /**
