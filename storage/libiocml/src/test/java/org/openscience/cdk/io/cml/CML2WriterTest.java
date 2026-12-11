@@ -22,6 +22,8 @@
  *  */
 package org.openscience.cdk.io.cml;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.io.Writer;
@@ -29,6 +31,8 @@ import java.io.Writer;
 import javax.vecmath.Point3d;
 import javax.vecmath.Vector3d;
 
+import nu.xom.Builder;
+import nu.xom.Element;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -44,14 +48,18 @@ import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IAtomContainerSet;
 import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.interfaces.IChemModel;
 import org.openscience.cdk.interfaces.ICrystal;
 import org.openscience.cdk.interfaces.IIsotope;
 import org.openscience.cdk.interfaces.IMolecularFormula;
 import org.openscience.cdk.interfaces.IReaction;
 import org.openscience.cdk.interfaces.IReactionScheme;
+import org.openscience.cdk.io.CMLReader;
 import org.openscience.cdk.io.CMLWriter;
+import org.openscience.cdk.libio.cml.Convertor;
 import org.openscience.cdk.silent.AtomContainerSet;
+import org.openscience.cdk.silent.ChemFile;
 import org.openscience.cdk.silent.ChemModel;
 import org.openscience.cdk.silent.Crystal;
 import org.openscience.cdk.silent.Reaction;
@@ -169,24 +177,66 @@ class CML2WriterTest {
 
     @Test
     void testCMLCrystal() throws Exception {
-        StringWriter writer = new StringWriter();
+        ICrystal crystal = createCrystal();
+        String group = "P 1 21/c 1";
+        crystal.setSpaceGroup(group);
+        byte[] cml = writeCML(crystal);
+        Element symmetry = getCrystalSymmetry(cml);
+        Assertions.assertNotNull(symmetry, "Expected a symmetry child of crystal");
+        Assertions.assertEquals(group, symmetry.getAttributeValue("spaceGroup"));
+
+        try (CMLReader reader = new CMLReader(new ByteArrayInputStream(cml))) {
+            IChemFile file = reader.read(new ChemFile());
+            ICrystal copy = file.getChemSequence(0).getChemModel(0).getCrystal();
+            Assertions.assertEquals(group, copy.getSpaceGroup());
+            Assertions.assertEquals(1, copy.getAtomCount());
+            Assertions.assertEquals(crystal.getZ(), copy.getZ());
+            Assertions.assertTrue(crystal.getA().epsilonEquals(copy.getA(), 1e-8), "a axis");
+            Assertions.assertTrue(crystal.getB().epsilonEquals(copy.getB(), 1e-8), "b axis");
+            Assertions.assertTrue(crystal.getC().epsilonEquals(copy.getC(), 1e-8), "c axis");
+        }
+    }
+
+    @Test
+    void testCMLCrystalDefaultSpaceGroup() throws Exception {
+        Element symmetry = getCrystalSymmetry(writeCML(createCrystal()));
+        Assertions.assertNotNull(symmetry, "Expected a symmetry child for the default group");
+        Assertions.assertEquals("P1", symmetry.getAttributeValue("spaceGroup"));
+    }
+
+    @Test
+    void testCMLCrystalWithoutSpaceGroup() throws Exception {
+        ICrystal crystal = createCrystal();
+        for (String spaceGroup : new String[]{null, "", "  "}) {
+            crystal.setSpaceGroup(spaceGroup);
+            Assertions.assertNull(getCrystalSymmetry(writeCML(crystal)));
+        }
+    }
+
+    private static ICrystal createCrystal() {
         ICrystal crystal = new Crystal();
         IAtom silicon = new Atom("Si");
         silicon.setFractionalPoint3d(new Point3d(0.0, 0.0, 0.0));
         crystal.addAtom(silicon);
-        crystal.setA(new Vector3d(1.5, 0.0, 0.0));
-        crystal.setB(new Vector3d(0.0, 2.0, 0.0));
-        crystal.setC(new Vector3d(0.0, 0.0, 1.5));
-        CMLWriter cmlWriter = new CMLWriter(writer);
+        crystal.setA(new Vector3d(5, 0, 0));
+        crystal.setB(new Vector3d(0, 6, 0));
+        crystal.setC(new Vector3d(-2, 0, 7));
+        crystal.setZ(4);
+        return crystal;
+    }
 
-        cmlWriter.write(crystal);
-        cmlWriter.close();
-        String cmlContent = writer.toString();
-        logger.debug("****************************** testCMLCrystal()");
-        logger.debug(cmlContent);
-        logger.debug("******************************");
-        Assertions.assertTrue(cmlContent.contains("</crystal>")); // the cystal info has to be present
-        Assertions.assertTrue(cmlContent.contains("<atom")); // an Atom has to be present
+    private static byte[] writeCML(ICrystal crystal) throws Exception {
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        try (CMLWriter writer = new CMLWriter(output)) {
+            writer.write(crystal);
+        }
+        return output.toByteArray();
+    }
+
+    private static Element getCrystalSymmetry(byte[] cml) throws Exception {
+        Element molecule = new Builder().build(new ByteArrayInputStream(cml)).getRootElement();
+        Element crystal = molecule.getFirstChildElement("crystal", Convertor.NS_CML);
+        return crystal.getFirstChildElement("symmetry", Convertor.NS_CML);
     }
 
     @Test
