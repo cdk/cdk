@@ -23,6 +23,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.IntegerResult;
 import org.openscience.cdk.smiles.SmilesParser;
@@ -64,5 +65,21 @@ class IsProtonInAromaticSystemDescriptorTest extends AtomicDescriptorTest {
         Assertions.assertEquals(0, ((IntegerResult) descriptor.calculate(mol.getAtom(14), mol).getValue()).intValue());
         Assertions.assertEquals(0, ((IntegerResult) descriptor.calculate(mol.getAtom(15), mol).getValue()).intValue());
         Assertions.assertEquals(1, ((IntegerResult) descriptor.calculate(mol.getAtom(16), mol).getValue()).intValue());
+    }
+
+    @Test
+    void testSodiumAcetate() throws Exception {
+        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = sp.parseSmiles("[Na+].CC(=O)[O-]");
+        addExplicitHydrogens(mol);
+
+        assertThat(mol.getAtom(5).getSymbol(), is("H"));
+        DescriptorValue hydrogen = descriptor.calculate(mol.getAtom(5), mol);
+        Assertions.assertNull(hydrogen.getException());
+        Assertions.assertEquals(0, ((IntegerResult) hydrogen.getValue()).intValue());
+
+        DescriptorValue sodium = descriptor.calculate(mol.getAtom(0), mol);
+        Assertions.assertNull(sodium.getException());
+        Assertions.assertEquals(0, ((IntegerResult) sodium.getValue()).intValue());
     }
 }
