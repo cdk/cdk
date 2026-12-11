@@ -69,6 +69,7 @@ import org.xmlcml.cml.element.CMLReactionStep;
 import org.xmlcml.cml.element.CMLScalar;
 import org.xmlcml.cml.element.CMLSubstance;
 import org.xmlcml.cml.element.CMLSubstanceList;
+import org.xmlcml.cml.element.CMLSymmetry;
 
 /**
  * @cdk.keyword      CML
@@ -384,6 +385,13 @@ public class Convertor {
         double[] params = CrystalGeometryTools.cartesianToNotional(crystal.getA(), crystal.getB(), crystal.getC());
         logger.debug("Number of cell params: ", params.length);
         cmlCrystal.setCellParameters(params);
+        String spaceGroup = crystal.getSpaceGroup();
+        if (spaceGroup != null && !spaceGroup.trim().isEmpty()) {
+            CMLSymmetry symmetry = new CMLSymmetry();
+            this.checkPrefix(symmetry);
+            symmetry.setSpaceGroup(spaceGroup);
+            cmlCrystal.addSymmetry(symmetry);
+        }
         molecule.appendChild(cmlCrystal);
         return molecule;
     }
