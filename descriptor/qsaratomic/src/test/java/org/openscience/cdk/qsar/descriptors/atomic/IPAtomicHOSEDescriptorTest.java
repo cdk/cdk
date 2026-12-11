@@ -21,10 +21,16 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.Atom;
 import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.exception.NoSuchAtomException;
+import org.openscience.cdk.exception.NoSuchAtomTypeException;
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.DoubleResult;
+import org.openscience.cdk.smiles.InvPair;
 import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.tools.LonePairElectronChecker;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -172,6 +178,57 @@ class IPAtomicHOSEDescriptorTest extends AtomicDescriptorTest {
 
         Assertions.assertEquals(resultAccordingNIST, result, 0.02);
     }
+
+    @Test
+    void testPreservesInput() throws Exception {
+        IAtomContainer mol = sp.parseSmiles("CCCCl");
+        AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
+        IAtom chlorine = mol.getAtom(3);
+        int lonePairs = mol.getLonePairCount();
+        String carbonType = mol.getAtom(0).getAtomTypeName();
+        chlorine.setProperty(InvPair.CANONICAL_LABEL, 42L);
+
+        DescriptorValue result = descriptor.calculate(chlorine, mol);
+
+        Assertions.assertEquals(10.8, ((DoubleResult) result.getValue()).doubleValue(), 0.00001);
+        Assertions.assertEquals(lonePairs, mol.getLonePairCount());
+        Assertions.assertEquals(carbonType, mol.getAtom(0).getAtomTypeName());
+        Assertions.assertEquals(Long.valueOf(42), chlorine.getProperty(InvPair.CANONICAL_LABEL, Long.class));
+    }
+
+    @Test
+    void testPreparationErrorPreservesInput() throws Exception {
+        IAtomContainer mol = sp.parseSmiles("CCCCl");
+        AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
+        mol.addAtom(new Atom("H") {
+            @Override
+            public String getAtomTypeName() {
+                return "unregistered";
+            }
+        });
+        int lonePairs = mol.getLonePairCount();
+
+        DescriptorValue result = descriptor.calculate(mol.getAtom(3), mol);
+
+        Assertions.assertInstanceOf(NoSuchAtomTypeException.class, result.getException());
+        Assertions.assertTrue(Double.isNaN(((DoubleResult) result.getValue()).doubleValue()));
+        Assertions.assertEquals(lonePairs, mol.getLonePairCount());
+    }
+
+    @Test
+    void testFailedLookupPreservesInput() throws Exception {
+        IAtomContainer mol = sp.parseSmiles("CCCCl");
+        addExplicitHydrogens(mol);
+        IAtom chlorine = mol.getAtom(3).clone();
+        int lonePairs = mol.getLonePairCount();
+        int flags = chlorine.flags();
+
+        Assertions.assertThrows(NoSuchAtomException.class, () -> descriptor.calculate(chlorine, mol));
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(lonePairs, mol.getLonePairCount(), "Lone pairs after the failed lookup"),
+                () -> Assertions.assertEquals(flags, chlorine.flags(), "Flags of the supplied atom"));
+    }
+
     //    /**
     //	 *  A unit test for JUnit with C-C-O
     //	 *
