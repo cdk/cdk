@@ -295,6 +295,37 @@ class EquivalentClassPartitionerTest {
         Assertions.assertArrayEquals(new int[]{3, 1, 2, 3, 3, 2, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
     }
 
+    @Test
+    void testIdenticalComponents() throws Exception {
+        assertDisconnectedPartition("CC.CC", 1, 1, 1, 1, 1);
+    }
+
+    @Test
+    void testDifferentComponents() throws Exception {
+        assertDisconnectedPartition("CCO.O", 4, 1, 2, 3, 4);
+    }
+
+    private static void assertDisconnectedPartition(String smiles, int... expected) throws Exception {
+        IAtomContainer mol = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles(smiles);
+        EquivalentClassPartitioner partitioner;
+        try {
+            partitioner = new EquivalentClassPartitioner(mol);
+        } catch (OutOfMemoryError e) {
+            // JUnit aborts the run if this allocation error escapes the test.
+            throw new AssertionError("Could not allocate Hu-Xu layers for " + smiles, e);
+        }
+        Assertions.assertArrayEquals(expected, partitioner.getTopoEquivClassbyHuXu(mol));
+    }
+
+    @Test
+    void testSingleAtom() throws Exception {
+        IAtomContainer mol = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles("C");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(new int[]{1, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
+        Assertions.assertArrayEquals(new double[]{1, 0}, partitioner.buildNodeMatrix(new double[]{1})[0]);
+        Assertions.assertArrayEquals(new double[]{0}, partitioner.buildBondMatrix()[0]);
+    }
+
     /**
      * Test if aromatic bonds are being considered as such.
      * Azulene has an aromatic outer ring and if bonds are considered only as a sequence of single and double bonds
