@@ -58,6 +58,7 @@ import org.openscience.cdk.stereo.StereoElementFactory;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
+import org.openscience.cdk.tools.manipulator.HydrogenState;
 import org.openscience.cdk.tools.manipulator.ReactionManipulator;
 
 import javax.vecmath.Point2d;
@@ -1570,5 +1571,29 @@ class StructureDiagramGeneratorTest {
                 Assertions.assertEquals(before[i].y, p.y, 0.0001);
             }
         }
+    }
+
+    @Test
+    void testTerminalAlignment() throws CDKException {
+        String smi = "O=C1C=C2[C@](C)(CC1)[C@H]3CC[C@]4(C)[C@H](CC[C@H]4[C@@H]3CC2)O";
+        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        IAtomContainer mol = smipar.parseSmiles(smi);
+        AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Depiction);
+        StructureDiagramGenerator.generate(mol);
+        int count = 0;
+        for (IAtom atom : mol.atoms()) {
+            if (atom.getBondCount() == 1 &&
+                atom.getAtomicNumber() != IElement.O) {
+                ++count;
+                IBond bond = atom.bonds().iterator().next();
+                Point2d pB = bond.getBegin().getPoint2d();
+                Point2d pE = bond.getEnd().getPoint2d();
+                Assertions.assertEquals(pB.x, pE.x, 0.01);
+                Assertions.assertEquals(StructureDiagramGenerator.DEFAULT_BOND_LENGTH,
+                                        Math.abs(pB.y - pE.y),
+                                        0.01);
+            }
+        }
+        Assertions.assertEquals(5, count);
     }
 }
