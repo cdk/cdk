@@ -98,13 +98,11 @@ final class CxSmilesParser {
                         rollback = iter.pos;
                         if (iter.nextIf('&') && iter.nextIf('#') && iter.nextIfDigit()) {
                             while (iter.nextIfDigit()){} // more digits
-                            if (!iter.nextIf(';')) {
-                                iter.pos = rollback;
-                            } else {
-                            }
-                        } else {
-                            iter.pos = rollback;
+                            if (iter.nextIf(';'))
+                                continue; // consumed a complete &#NN; escape
                         }
+                        // not an escape: keep '&' as a literal character and move on
+                        iter.pos = rollback + 1;
                     }
                     else if (iter.curr() == ';')
                         break;
@@ -985,7 +983,7 @@ final class CxSmilesParser {
         }
 
         public char peek() {
-            return pos < str.length() ? str.charAt(pos+1) : '\0';
+            return pos + 1 < str.length() ? str.charAt(pos+1) : '\0';
         }
 
 
