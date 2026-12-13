@@ -32,6 +32,7 @@ import org.openscience.cdk.renderer.elements.PathElement;
 import org.openscience.cdk.renderer.elements.RectangleElement;
 import org.openscience.cdk.renderer.elements.TextElement;
 import org.openscience.cdk.renderer.elements.TextGroupElement;
+import org.openscience.cdk.renderer.elements.TextInputElement;
 import org.openscience.cdk.renderer.elements.WedgeLineElement;
 import org.openscience.cdk.renderer.elements.path.Type;
 import org.openscience.cdk.renderer.font.AWTFontManager;
@@ -39,6 +40,9 @@ import org.openscience.cdk.renderer.font.IFontManager;
 import org.openscience.cdk.renderer.generators.BasicBondGenerator.WedgeWidth;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator.ArrowHeadWidth;
+import org.openscience.cdk.renderer.generators.BasicSceneGenerator.BackgroundColor;
+import org.openscience.cdk.renderer.generators.BasicSceneGenerator.ForegroundColor;
+import org.openscience.cdk.renderer.generators.BasicSceneGenerator.HoverColor;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator.Scale;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator.UseAntiAliasing;
 
@@ -47,6 +51,7 @@ import javax.vecmath.Vector2d;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.RenderingHints;
@@ -257,9 +262,9 @@ public class AWTDrawVisitor extends AbstractAWTDrawVisitor {
     }
 
     private Color getBackgroundColor() {
-        if (rendererModel == null) return new BasicSceneGenerator.BackgroundColor().getDefault();
+        if (rendererModel == null) return new BackgroundColor().getDefault();
 
-        return rendererModel.getParameter(BasicSceneGenerator.BackgroundColor.class).getValue();
+        return rendererModel.getParameter(BackgroundColor.class).getValue();
     }
 
     private void visit(TextElement textElement) {
@@ -278,8 +283,84 @@ public class AWTDrawVisitor extends AbstractAWTDrawVisitor {
             this.graphics.setColor(textElement.backColor);
             this.graphics.fill(textBounds);
         }
-        this.graphics.setColor(textElement.color);
+
+        if (textElement.color != null) {
+            this.graphics.setColor(textElement.color);
+        } else {
+            this.graphics.setColor(rendererModel.get(ForegroundColor.class));
+        }
+
         this.graphics.drawString(textElement.text, point.x, point.y);
+    }
+
+    private void visit(TextInputElement e) {
+
+        final Color bgColor = e.t.backColor != null
+                                ? e.t.backColor
+                                : rendererModel.get(BackgroundColor.class);
+        final Color fgColor = e.t.color != null
+                              ? e.t.color
+                              : rendererModel.get(ForegroundColor.class);
+
+        this.graphics.setFont(this.fontManager.getFont());
+        String str = e.t.text;
+        Point point = this.getTextBasePoint(str,
+                                            e.t.xCoord,
+                                            e.t.yCoord,
+                                            e.t.align,
+                                            graphics);
+        double halfPad = TEXT_X_PAD;
+        Rectangle2D textBounds = this.getTextBounds(str,
+                                                    e.t.xCoord,
+                                                    e.t.yCoord,
+                                                    e.t.align,
+                                                    graphics);
+        textBounds.setRect(textBounds.getMinX()-halfPad,
+                           textBounds.getMinY(),
+                           textBounds.getWidth(),
+                           textBounds.getHeight());
+
+        // draw the background and a box around the text with a square dot at
+        // the end (indication left-to-right)
+        this.graphics.setColor(bgColor);
+        this.graphics.fill(textBounds);
+        this.graphics.setColor(fgColor);
+        this.graphics.draw(textBounds);
+        this.graphics.fill(new Rectangle2D.Double(textBounds.getMaxX(),
+                                                  textBounds.getCenterY() - 2,
+                                                  4,
+                                                  4));
+
+        FontMetrics fontMetrics = graphics.getFontMetrics();
+
+        // some text is selected, we use the Hover color to display the selection
+        if (e.hasSelection()) {
+            Rectangle2D selectionBegin = fontMetrics.getStringBounds(str,
+                                                                      0,
+                                                                      e.selectBeg,
+                                                                      graphics);
+            Rectangle2D selectionEnd = fontMetrics.getStringBounds(str,
+                                                                   e.selectBeg,
+                                                                   e.selectEnd,
+                                                                   graphics);
+            this.graphics.setColor(rendererModel.get(HoverColor.class));
+            this.graphics.fill(new Rectangle2D.Double(textBounds.getMinX() + halfPad + selectionBegin.getWidth(),
+                                                      textBounds.getMinY(),
+                                                      selectionEnd.getWidth(),
+                                                      textBounds.getHeight()));
+        }
+
+        // draw the caret, we could make it blink but static is fine
+        Rectangle2D caretBounds = fontMetrics.getStringBounds(str.substring(0, e.caret),
+                                                              graphics);
+        this.graphics.setColor(fgColor);
+        this.graphics.fill(new Rectangle2D.Double(textBounds.getMinX() + halfPad + caretBounds.getWidth(),
+                                                  textBounds.getMinY(),
+                                                  1,
+                                                  textBounds.getHeight()));
+
+        // now draw the actual string
+        this.graphics.drawString(str, point.x, point.y);
     }
 
     private void visit(WedgeLineElement wedge) {
@@ -670,11 +751,13 @@ public class AWTDrawVisitor extends AbstractAWTDrawVisitor {
             visit((GeneralPath) element);
         else if (element instanceof ArrowElement)
             visit((ArrowElement) element);
-        else if (element instanceof Bounds) {
+        else if (element instanceof Bounds)
             visit(((Bounds) element).root());
-        } else if (element instanceof MarkedElement) {
+        else if (element instanceof TextInputElement)
+            visit((TextInputElement) element);
+        else if (element instanceof MarkedElement)
             visit(((MarkedElement) element).element());
-        } else
+        else
             System.err.println("Visitor method for " + element.getClass().getName() + " is not implemented");
         this.graphics.setColor(savedColor);
     }
