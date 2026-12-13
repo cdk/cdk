@@ -138,7 +138,8 @@ public class EquivalentClassPartitioner {
                     if (order == IBond.Order.SINGLE)
                         nodeSequence[i] = 18;// NH2-
                     else if (order == IBond.Order.DOUBLE) {
-                        if (atom.getCharge() == -1.0)
+                        Integer formalCharge = atom.getFormalCharge();
+                        if (formalCharge != null && formalCharge == -1)
                             nodeSequence[i] = 27;// N= contains -1 charge
                         else
                             nodeSequence[i] = 20;// NH=

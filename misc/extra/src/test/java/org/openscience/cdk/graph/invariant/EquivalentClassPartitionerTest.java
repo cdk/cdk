@@ -419,4 +419,38 @@ class EquivalentClassPartitionerTest {
         Assertions.assertEquals("12321", strEquivalent, "Wrong class assignment");
     }
 
+    @Test
+    void testImineWithoutPartialCharge() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CC(=N)C");
+        EquivalentClassPartitioner it = new EquivalentClassPartitioner(mol);
+
+        int[] classes = it.getTopoEquivClassbyHuXu(mol);
+        // The array starts with the class count. The two methyl carbons share class 1.
+        Assertions.assertArrayEquals(new int[]{3, 1, 2, 3, 1}, classes);
+        Assertions.assertEquals(20.0, it.prepareNode(mol)[2]);
+    }
+
+    @Test
+    void testIminideWithoutPartialCharge() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CC(=[N-])C");
+        EquivalentClassPartitioner it = new EquivalentClassPartitioner();
+
+        Assertions.assertEquals(27.0, it.prepareNode(mol)[2]);
+        mol.getAtom(2).setFormalCharge(null);
+        Assertions.assertEquals(20.0, it.prepareNode(mol)[2]);
+    }
+
+    @Test
+    void testDiiminePartitionIgnoresPartialCharge() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("N=CC=N");
+        mol.getAtom(0).setCharge(0.0);
+        mol.getAtom(3).setCharge(-1.0);
+        EquivalentClassPartitioner it = new EquivalentClassPartitioner(mol);
+
+        Assertions.assertArrayEquals(new int[]{2, 1, 2, 2, 1}, it.getTopoEquivClassbyHuXu(mol));
+    }
+
 }
