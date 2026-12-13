@@ -170,11 +170,11 @@ public class EquivalentClassPartitioner {
                         nodeSequence[i] = 2;// -CH2-
                     else if (order0 == IBond.Order.DOUBLE && order1 == IBond.Order.DOUBLE)
                         nodeSequence[i] = 10;// =C=
-                    else if ((order0 == IBond.Order.SINGLE || bond1.getOrder() == IBond.Order.SINGLE)
-                            && (order0 == IBond.Order.DOUBLE || bond1.getOrder() == IBond.Order.DOUBLE))
+                    else if ((order0 == IBond.Order.SINGLE && order1 == IBond.Order.DOUBLE) ||
+                             (order0 == IBond.Order.DOUBLE && order1 == IBond.Order.SINGLE))
                         nodeSequence[i] = 5;// -CH=
-                    else if ((order0 == IBond.Order.SINGLE || order1 == IBond.Order.SINGLE)
-                            && (order0 == IBond.Order.TRIPLE || order1 == IBond.Order.TRIPLE))
+                    else if ((order0 == IBond.Order.SINGLE && order1 == IBond.Order.TRIPLE) ||
+                             (order0 == IBond.Order.TRIPLE && order1 == IBond.Order.SINGLE))
                         nodeSequence[i] = 9;// -C#
                     // case 3 would not allow to reach this statement as there
                     // is no aromatic bond order
@@ -185,14 +185,14 @@ public class EquivalentClassPartitioner {
                         nodeSequence[i] = 19;// -NH-
                     else if (order0 == IBond.Order.DOUBLE && order1 == IBond.Order.DOUBLE)
                         nodeSequence[i] = 28;// =N= with charge=-1
-                    else if ((order0 == IBond.Order.SINGLE || bond1.getOrder() == IBond.Order.SINGLE)
-                            && (order0 == IBond.Order.DOUBLE || bond1.getOrder() == IBond.Order.DOUBLE))
+                    else if ((order0 == IBond.Order.SINGLE && order1 == IBond.Order.DOUBLE) ||
+                             (order0 == IBond.Order.DOUBLE && order1 == IBond.Order.SINGLE))
                         nodeSequence[i] = 22;// -N=
-                    else if ((order0 == IBond.Order.DOUBLE || bond1.getOrder() == IBond.Order.DOUBLE)
-                            && (order0 == IBond.Order.TRIPLE || bond1.getOrder() == IBond.Order.TRIPLE))
+                    else if ((order0 == IBond.Order.DOUBLE && order1 == IBond.Order.TRIPLE) ||
+                             (order0 == IBond.Order.TRIPLE && order1 == IBond.Order.DOUBLE))
                         nodeSequence[i] = 26;// =N#
-                    else if ((order0 == IBond.Order.SINGLE || bond1.getOrder() == IBond.Order.SINGLE)
-                            && (order0 == IBond.Order.TRIPLE || bond1.getOrder() == IBond.Order.TRIPLE))
+                    else if ((order0 == IBond.Order.SINGLE && order1 == IBond.Order.TRIPLE) ||
+                             (order0 == IBond.Order.TRIPLE && order1 == IBond.Order.SINGLE))
                         nodeSequence[i] = 29;// -N# with charge=+1
                     // case 3 would not allow to reach this statement as there
                     // is no aromatic bond order
