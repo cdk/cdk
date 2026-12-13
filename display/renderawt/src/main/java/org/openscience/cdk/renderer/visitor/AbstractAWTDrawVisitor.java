@@ -38,6 +38,11 @@ import java.awt.geom.Rectangle2D;
 public abstract class AbstractAWTDrawVisitor implements IDrawVisitor {
 
     /**
+     * This maybe should be a rendering parameter but okay for now.
+     */
+    protected static final double TEXT_X_PAD = 1.5d;
+
+    /**
      * This is initially null, and must be set in the setTransform method!
      */
     protected AffineTransform transform = null;
@@ -99,7 +104,7 @@ public abstract class AbstractAWTDrawVisitor implements IDrawVisitor {
         FontMetrics fontMetrics = graphics.getFontMetrics();
         Rectangle2D bounds = fontMetrics.getStringBounds(text, graphics);
 
-        double widthPad = 3;
+        double widthPad = 2*TEXT_X_PAD;
         double heightPad = 1;
 
         double width = bounds.getWidth() + widthPad;
