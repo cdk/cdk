@@ -31,6 +31,7 @@ Marco Glur
 Nimish Gopal
 Saulius Gražulis
 Rajarshi Guha
+Sharang Gupta
 Martin Gütlein
 Yonquan Han
 Thierry Hanser
