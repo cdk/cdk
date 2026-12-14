@@ -32,7 +32,9 @@ public interface IFontManager {
         /** Regular font style. */
         NORMAL,
         /** Bold font style. */
-        BOLD
+        BOLD,
+        /** Italic */
+        ITALIC
     }
 
     /**
