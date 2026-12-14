@@ -57,13 +57,15 @@ public class AWTFontManager extends AbstractFontManager {
             // combinations should also be possible, e.g. Bold+Italic, this is
             // better with a set rather than a dedicated BOLD_ITALIC option
             int style = Font.PLAIN;
-            switch (super.getFontStyle()) {
-                case ITALIC:
-                    style = Font.ITALIC;
-                    break;
-                case BOLD:
-                    style = Font.BOLD;
-                    break;
+            if (super.getFontStyle() != null) {
+                switch (super.getFontStyle()) {
+                    case ITALIC:
+                        style = Font.ITALIC;
+                        break;
+                    case BOLD:
+                        style = Font.BOLD;
+                        break;
+                }
             }
             this.fontSizeToFontMap.put(size, new Font(super.getFontName(), style, size));
             this.registerFontSizeMapping(scale, size);
