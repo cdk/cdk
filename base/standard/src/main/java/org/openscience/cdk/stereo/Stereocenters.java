@@ -392,8 +392,12 @@ public final class Stereocenters {
                     visited[symmetry[w]] = false;
 
                 // neighbors are constitutionally different
-                if (nUnique == ws.length)
-                    stereocenters[v] = Stereocenter.True;
+                elements[v].distinctNeighbors = nUnique == ws.length;
+                if (elements[v].distinctNeighbors) {
+                    // nitrogen with three single bonds can still support an atropisomeric axis
+                    if (elements[v].type != Type.Tricoordinate || ((Tricoordinate) elements[v]).other >= 0)
+                        stereocenters[v] = Stereocenter.True;
+                }
 
                 // all the symmetric neighbors are terminal then 'v' can not
                 // be a stereocenter. There is an automorphism which inverts
@@ -427,11 +431,12 @@ public final class Stereocenters {
                 else if (stereocenters[v] == Stereocenter.True) trueCentres.add(elements[v]);
             }
 
-            // there is only 1 potential and 0 true stereocenters in this cycle
-            // the element is not a stereocenter
+            // a lone candidate with equivalent neighbors cannot give ring stereo
             if (potential.size() + trueCentres.size() < 2) {
-                for (StereoElement element : potential)
-                    stereocenters[element.focus] = Stereocenter.Non;
+                for (StereoElement element : potential) {
+                    if (!element.distinctNeighbors)
+                        stereocenters[element.focus] = Stereocenter.Non;
+                }
                 continue;
             }
 
@@ -848,6 +853,7 @@ public final class Stereocenters {
         int   focus;
         int[] neighbors;
         Type  type;
+        boolean distinctNeighbors;
     }
 
     /** Represents a tetrahedral stereocenter with 2 neighbors. */

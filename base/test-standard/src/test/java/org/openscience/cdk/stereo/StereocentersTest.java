@@ -166,6 +166,17 @@ class StereocentersTest {
     }
 
     @Test
+    void unbridgedTertiaryNitrogenDoesNotCreateStereoCenters() throws Exception {
+        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+
+        IAtomContainer amine = parser.parseSmiles("CCN(C)CCC");
+        assertThat(Stereocenters.of(amine).isStereocenter(2), is(false));
+
+        IAtomContainer phenylbutazone = parser.parseSmiles("CCCCC1C(=O)N(N(C1=O)c1ccccc1)c1ccccc1");
+        assertThat(Stereocenters.of(phenylbutazone).isStereocenter(4), is(false));
+    }
+
+    @Test
     void nitrogen_v3_neutral_in_small_ring() throws Exception {
         tetrahedral("N(C)(C1)O1");
         tetrahedral("N(C)(C1)C1C");
@@ -175,6 +186,8 @@ class StereocentersTest {
     void nitrogen_v3_neutral_in_larger_ring() throws Exception {
         none("N(C)(C1)CCCC1"); // n.b. equivalence checked later
         nonTetrahedral("N(C)(C1)CCCC1C");
+        // the lone candidate in the lactam ring can support an N-aryl axis
+        test("N1(c2c(C)cccc2Br)CCCC1=O", Stereocenters.Type.Tricoordinate, true);
     }
 
     /**
