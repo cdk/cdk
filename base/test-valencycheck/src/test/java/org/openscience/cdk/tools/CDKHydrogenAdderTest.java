@@ -45,6 +45,7 @@ import org.openscience.cdk.interfaces.IElement;
 import org.openscience.cdk.interfaces.IMolecularFormula;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
@@ -217,6 +218,19 @@ class CDKHydrogenAdderTest extends CDKTestCase {
         Assertions.assertEquals(1, mol.getAtomCount());
         Assertions.assertNotNull(atom.getImplicitHydrogenCount());
         Assertions.assertEquals(2, atom.getImplicitHydrogenCount().intValue());
+    }
+
+    @Test
+    void testSulfurTrioxide() throws Exception {
+        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        IAtomContainer molecule = parser.parseSmiles("O=S(=O)=O");
+        IAtom sulfur = molecule.getAtom(1);
+        sulfur.setImplicitHydrogenCount(null);
+
+        AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
+        adder.addImplicitHydrogens(molecule);
+
+        Assertions.assertEquals(0, sulfur.getImplicitHydrogenCount());
     }
 
     @Test
