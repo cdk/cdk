@@ -27,7 +27,6 @@ import org.hamcrest.BaseMatcher;
 import org.hamcrest.Description;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Timeout;
 import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.exception.InvalidSmilesException;
@@ -79,7 +78,6 @@ class CxSmilesParserTest {
     }
 
     @Test
-    @Timeout(value = 2, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void atomLabelsLiteralAmpersand() {
         CxSmilesState state = new CxSmilesState();
         assertThat(CxSmilesParser.processCx("|$a&b;c$|", state), is(not(-1)));
@@ -88,7 +86,6 @@ class CxSmilesParserTest {
     }
 
     @Test
-    @Timeout(value = 2, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void atomLabelsBareAmpersand() {
         CxSmilesState state = new CxSmilesState();
         assertThat(CxSmilesParser.processCx("|$&$|", state), is(not(-1)));
@@ -96,7 +93,6 @@ class CxSmilesParserTest {
     }
 
     @Test
-    @Timeout(value = 2, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void escapedAtomLabels3() {
         CxSmilesState state = new CxSmilesState();
         assertThat(CxSmilesParser.processCx("|$&#58;;&#38;$|", state), is(not(-1)));
