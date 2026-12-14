@@ -91,7 +91,7 @@ class XYZReaderTest extends SimpleChemObjectReaderTest {
         String xyz = "3\noptional charges and vectors\n"
                 + "O 0 0 0 -0.834 1 2 3\n"
                 + "H 1 0 0\n"
-                + "H 0 1 0 4 5 6\n";
+                + "H 0 1 0 0\n";
         try (XYZReader reader = new XYZReader(new StringReader(xyz))) {
             ChemFile file = reader.read(new ChemFile());
             IAtomContainer molecule = file.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
