@@ -54,11 +54,18 @@ public class AWTFontManager extends AbstractFontManager {
         this.fontSizeToFontMap = new HashMap<>();
 
         for (int i = 0; i < 20; i++) {
-            if (super.getFontStyle() == IFontManager.FontStyle.NORMAL) {
-                this.fontSizeToFontMap.put(size, new Font(super.getFontName(), Font.PLAIN, size));
-            } else {
-                this.fontSizeToFontMap.put(size, new Font(super.getFontName(), Font.BOLD, size));
+            // combinations should also be possible, e.g. Bold+Italic, this is
+            // better with a set rather than a dedicated BOLD_ITALIC option
+            int style = Font.PLAIN;
+            switch (super.getFontStyle()) {
+                case ITALIC:
+                    style = Font.ITALIC;
+                    break;
+                case BOLD:
+                    style = Font.BOLD;
+                    break;
             }
+            this.fontSizeToFontMap.put(size, new Font(super.getFontName(), style, size));
             this.registerFontSizeMapping(scale, size);
             size += 1;
             scale += 0.1;
@@ -80,6 +87,19 @@ public class AWTFontManager extends AbstractFontManager {
      * @return the font at this zoom level
      */
     public Font getFont() {
+        return currentFont;
+    }
+
+    /**
+     * Utility to access the font for a given zoom.
+     *
+     * @param zoom the zoom level
+     * @return the font size
+     */
+    public Font getFont(double zoom) {
+        int size = this.getFontSizeForZoom(zoom);
+        if (size != -1)
+            return currentFont.deriveFont((float)size);
         return currentFont;
     }
 }
