@@ -35,7 +35,11 @@ import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
 import org.openscience.cdk.interfaces.IStereoElement;
 import org.openscience.cdk.interfaces.ITetrahedralChirality;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.smiles.SmiFlavor;
+import org.openscience.cdk.smiles.SmilesGenerator;
+import org.openscience.cdk.stereo.ExtendedCisTrans;
 import org.openscience.cdk.stereo.ExtendedTetrahedral;
+import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.io.StringWriter;
 import java.util.Collection;
@@ -322,6 +326,27 @@ class InChIToStructureTest {
                 Assertions.fail("Expected onl extended cis/trans");
         }
         Assertions.assertEquals(1, nExtendedCisTrans);
+    }
+
+    @Test
+    void testExtendedCisTransWithExplicitHydrogens() throws Exception {
+        IAtomContainer mol = InChIGeneratorFactory.getInstance()
+                .getInChIToStructure("InChI=1S/C6H8/c1-3-5-6-4-2/h3-4H,1-2H3/b4-3+",
+                        SilentChemObjectBuilder.getInstance()).getAtomContainer();
+        ExtendedCisTrans stereo = Assertions.assertInstanceOf(ExtendedCisTrans.class,
+                mol.stereoElements().iterator().next());
+        IAtom[] ends = ExtendedCisTrans.findTerminalAtoms(mol, stereo.getFocus());
+        List<IBond> carriers = stereo.getCarriers();
+        SmilesGenerator smiles = new SmilesGenerator(SmiFlavor.Absolute);
+
+        Assertions.assertAll(
+                () -> Assertions.assertTrue(carriers.get(0).contains(ends[0]),
+                        "First carrier must be attached to the first terminal atom"),
+                () -> Assertions.assertTrue(carriers.get(1).contains(ends[1]),
+                        "Second carrier must be attached to the second terminal atom"),
+                () -> Assertions.assertDoesNotThrow(() -> smiles.create(mol)),
+                () -> Assertions.assertEquals("C/C=C=C=C/C",
+                        smiles.create(AtomContainerManipulator.suppressHydrogens(mol))));
     }
 
     /**
