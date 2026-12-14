@@ -852,19 +852,6 @@ public final class SmilesParser {
                 Set<IBond> xbonds = new HashSet<>();
 
                 IAtomContainer mol = null;
-                for (Integer idx : psgroup.bonds) {
-                    if (idx >= atoms.size())
-                        continue;
-                    IBond bond = bonds.get(idx);
-                    IAtomContainer bmol = atomToMol.get(bond.getBegin());
-                    if (mol == null)
-                        mol = bmol;
-                    else if (bmol != mol)
-                        continue PolySgroup;
-                    xbonds.add(bond);
-                }
-
-
                 for (Integer idx : psgroup.atoms) {
                     if (idx >= atoms.size())
                         continue;
@@ -882,6 +869,18 @@ public final class SmilesParser {
 
                 if (mol == null)
                     continue;
+
+                if (psgroup.outerAtoms != null) {
+                    IAtom node = sgroupAtoms.iterator().next();
+                    for (int idx : psgroup.outerAtoms) {
+                        if (idx >= atoms.size())
+                            continue PolySgroup;
+                        IBond bond = node.getBond(atoms.get(idx));
+                        if (bond == null)
+                            continue PolySgroup;
+                        xbonds.add(bond);
+                    }
+                }
 
                 // special case, if we have a single atom it may have been a link
                 // node if there is exactly 2 ring bonds we shouldn't need users
