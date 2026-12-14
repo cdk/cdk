@@ -510,7 +510,7 @@ public class InChIToStructure {
                         continue; // warn on invalid input?
                     IAtom[] ends = ExtendedCisTrans.findTerminalAtoms(molecule, stereoBond);
                     assert ends != null;
-                    if (ends[0] != a)
+                    if (!ends[0].equals(a))
                         flip(stereoBond);
                 } else {
                     if (!stereoBond.getBegin().equals(a))
