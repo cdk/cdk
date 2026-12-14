@@ -1,0 +1,68 @@
+PC-Compounds ::= {
+  {
+    id {
+      type deposited
+    },
+    atoms {
+      aid {
+        1,
+        2
+      },
+      element {
+        o,
+        o
+      }
+    },
+    bonds {
+      aid1 {
+        1
+      },
+      aid2 {
+        2
+      },
+      order {
+        double
+      }
+    },
+    props {
+      {
+        urn {
+          label "Example"
+        },
+        value slist {
+          "left ""quoted"" {"
+        }
+      }
+    }
+  }, {
+    id {
+      type deposited
+    },
+    atoms {
+      aid {
+        2,
+        1,
+        3
+      },
+      element {
+        o,
+        h,
+        h
+      }
+    },
+    bonds {
+      aid1 {
+        2,
+        2
+      },
+      aid2 {
+        1,
+        3
+      },
+      order {
+        single,
+        single
+      }
+    }
+  }
+}

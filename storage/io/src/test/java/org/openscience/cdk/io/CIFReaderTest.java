@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.interfaces.ICrystal;
 import org.openscience.cdk.silent.ChemFile;
@@ -33,6 +34,7 @@ import org.openscience.cdk.test.io.ChemObjectIOTest;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringReader;
 
 import javax.vecmath.Vector3d;
 
@@ -47,6 +49,28 @@ class CIFReaderTest extends ChemObjectIOTest {
     @BeforeAll
     static void setup() {
         setChemObjectIO(new CIFReader());
+    }
+
+    @Test
+    void readsQuotedHermannMauguinSymbol() throws IOException, CDKException {
+        Assertions.assertEquals("P 1 21/c 1", readHermannMauguinSymbol("'P 1 21/c 1'"));
+    }
+
+    @Test
+    void readsUnquotedHermannMauguinSymbol() throws IOException, CDKException {
+        Assertions.assertEquals("P21/c", readHermannMauguinSymbol("P21/c"));
+    }
+
+    private static String readHermannMauguinSymbol(String value) throws IOException, CDKException {
+        String cif = "data_test\n_symmetry_space_group_name_H-M   " + value + "\n"
+                + "_cell_length_a 5\n_cell_length_b 6\n_cell_length_c 7\n"
+                + "_cell_angle_alpha 90\n_cell_angle_beta 100\n_cell_angle_gamma 90\n"
+                + "loop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_fract_y\n_atom_site_fract_z\n"
+                + "C1 0.1 0.2 0.3\n";
+        try (CIFReader reader = new CIFReader(new StringReader(cif))) {
+            IChemFile chemFile = reader.read(new ChemFile());
+            return chemFile.getChemSequence(0).getChemModel(0).getCrystal().getSpaceGroup();
+        }
     }
 
     /**
@@ -105,6 +129,44 @@ class CIFReaderTest extends ChemObjectIOTest {
         Assertions.assertTrue(Math.abs(beta  -  98.4090) < 1E-5);
         Assertions.assertTrue(Math.abs(gamma - 102.7470) < 1E-5);
         cifReader.close();
+    }
+
+    @Test
+    void readsCifTypeSymbol() throws IOException, CDKException {
+        ICrystal crystal = readCrystal("data_test\nloop_\n_atom_site_label\n_atom_site_fract_x\n_atom_site_type_symbol\n"
+                + "MgM1 .25 Mg\n"
+                + "Cl1 .50 Cu2+other\n"
+                + "O1 .75 ?\n");
+        IAtom atom = crystal.getAtom(0);
+        Assertions.assertEquals(12, atom.getAtomicNumber());
+        Assertions.assertEquals("MgM1", atom.getID());
+        Assertions.assertEquals("Cl", crystal.getAtom(1).getSymbol());
+        Assertions.assertEquals("O", crystal.getAtom(2).getSymbol());
+    }
+
+    @Test
+    void readsDottedTypeSymbol() throws IOException, CDKException {
+        ICrystal crystal = readCrystal("data_test\nloop_\n_atom_site.type_symbol\n_atom_site_fract_x\n_atom_site_label\n"
+                + "Fe .25 FeA1\n"
+                + "Cu2+ .50 CuA1\n"
+                + "X .75 C1\n");
+        Assertions.assertEquals("Fe", crystal.getAtom(0).getSymbol());
+        Assertions.assertEquals("Cu", crystal.getAtom(1).getSymbol());
+        Assertions.assertEquals("CuA1", crystal.getAtom(1).getID());
+        Assertions.assertEquals("R", crystal.getAtom(2).getSymbol());
+    }
+
+    @Test
+    void usesLabelWithoutTypeSymbolColumn() throws IOException, CDKException {
+        ICrystal crystal = readCrystal("data_test\nloop_\n_atom_site_label\nCl1\n");
+        Assertions.assertEquals("Cl", crystal.getAtom(0).getSymbol());
+    }
+
+    private static ICrystal readCrystal(String contents) throws IOException, CDKException {
+        try (CIFReader cifReader = new CIFReader(new java.io.StringReader(contents))) {
+            IChemFile chemFile = cifReader.read(new ChemFile());
+            return chemFile.getChemSequence(0).getChemModel(0).getCrystal();
+        }
     }
 
 }

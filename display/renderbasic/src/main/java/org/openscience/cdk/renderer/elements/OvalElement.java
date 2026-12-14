@@ -103,12 +103,6 @@ public class OvalElement implements IRenderingElement {
         return new OvalElement(xCoord, yCoord, radius, stroke, fill, color);
     }
 
-    /** {@inheritDoc} **/
-    @Override
-    public void accept(IRenderingVisitor visitor) {
-        visitor.visit(this);
-    }
-
     public Area toArea() {
         if (!fill) {
             double halfStroke = stroke / 2;

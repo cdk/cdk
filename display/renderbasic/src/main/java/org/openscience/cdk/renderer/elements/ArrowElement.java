@@ -65,10 +65,4 @@ public class ArrowElement implements IRenderingElement {
         this.color = color;
         this.direction = direction;
     }
-
-    /** {@inheritDoc} */
-    @Override
-    public void accept(IRenderingVisitor v) {
-        v.visit(this);
-    }
 }

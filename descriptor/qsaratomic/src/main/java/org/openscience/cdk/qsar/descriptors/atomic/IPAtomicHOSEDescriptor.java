@@ -28,10 +28,9 @@ import java.util.List;
 import java.util.StringTokenizer;
 
 import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.exception.NoSuchAtomException;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond.Order;
 import org.openscience.cdk.qsar.AbstractAtomicDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
@@ -124,33 +123,24 @@ public class IPAtomicHOSEDescriptor extends AbstractAtomicDescriptor {
     @Override
     public DescriptorValue calculate(IAtom atom, IAtomContainer container) {
         double value;
-        // FIXME: for now I'll cache a few modified atomic properties, and restore them at the end of this method
-        String originalAtomtypeName = atom.getAtomTypeName();
-        Integer originalNeighborCount = atom.getFormalNeighbourCount();
-        Integer originalValency = atom.getValency();
-        Double originalBondOrderSum = atom.getBondOrderSum();
-        Order originalMaxBondOrder = atom.getMaxBondOrder();
-        IAtomType.Hybridization originalHybridization = atom.getHybridization();
-
-        if (!isCachedAtomContainer(container)) {
-            try {
-                AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(container);
-                LonePairElectronChecker lpcheck = new LonePairElectronChecker();
-                lpcheck.saturate(container);
-            } catch (CDKException e) {
-                return new DescriptorValue(getSpecification(), getParameterNames(), getParameters(), new DoubleResult(
-                        Double.NaN), NAMES, e);
+        try {
+            IAtomContainer copy = container.clone();
+            if (!isCachedAtomContainer(container)) {
+                AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(copy);
+                new LonePairElectronChecker().saturate(copy);
             }
 
+            int index = container.indexOf(atom);
+            if (index >= 0)
+                atom = copy.getAtom(index);
+            else if (familyHalogen(atom))
+                throw new NoSuchAtomException("Atom does not belong to the container");
+
+            value = db.extractIP(copy, atom);
+        } catch (CDKException | CloneNotSupportedException e) {
+            return new DescriptorValue(getSpecification(), getParameterNames(), getParameters(), new DoubleResult(
+                    Double.NaN), NAMES, e);
         }
-        value = db.extractIP(container, atom);
-        // restore original props
-        atom.setAtomTypeName(originalAtomtypeName);
-        atom.setFormalNeighbourCount(originalNeighborCount);
-        atom.setValency(originalValency);
-        atom.setHybridization(originalHybridization);
-        atom.setMaxBondOrder(originalMaxBondOrder);
-        atom.setBondOrderSum(originalBondOrderSum);
 
         return new DescriptorValue(getSpecification(), getParameterNames(), getParameters(), new DoubleResult(value),
                                    NAMES);

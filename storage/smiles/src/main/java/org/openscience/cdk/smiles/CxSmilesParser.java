@@ -88,8 +88,8 @@ final class CxSmilesParser {
                 int rollback;
                 while (iter.hasNext()) {
 
-                    if (iter.pos == beg && iter.curr() == '_' &&
-                        iter.peek() == 'R') {
+                    // We ignore the '_' if '_R'
+                    if (iter.pos == beg && iter.nextIf("_R")) {
                         ++beg;
                     }
 
@@ -98,13 +98,11 @@ final class CxSmilesParser {
                         rollback = iter.pos;
                         if (iter.nextIf('&') && iter.nextIf('#') && iter.nextIfDigit()) {
                             while (iter.nextIfDigit()){} // more digits
-                            if (!iter.nextIf(';')) {
-                                iter.pos = rollback;
-                            } else {
-                            }
-                        } else {
-                            iter.pos = rollback;
+                            if (iter.nextIf(';'))
+                                continue; // consumed a complete &#NN; escape
                         }
+                        // not an escape: keep '&' as a literal character and move on
+                        iter.pos = rollback + 1;
                     }
                     else if (iter.curr() == ';')
                         break;
@@ -169,17 +167,21 @@ final class CxSmilesParser {
                 return true;
             }
 
-            double x = readDouble(iter);
-            if (!iter.nextIf(','))
-                return false;
-            double y = readDouble(iter);
-            if (!iter.nextIf(','))
-                return false;
-            double z = readDouble(iter);
-            iter.nextIf(';');
+            if (iter.nextIf(';')) {
+                state.atomCoords.add(null);
+            } else {
+                double x = readDouble(iter);
+                if (!iter.nextIf(','))
+                    return false;
+                double y = readDouble(iter);
+                if (!iter.nextIf(','))
+                    return false;
+                double z = readDouble(iter);
+                iter.nextIf(';');
 
-            state.coordFlag = state.coordFlag || z != 0;
-            state.atomCoords.add(new double[]{x, y, z});
+                state.coordFlag = state.coordFlag || z != 0;
+                state.atomCoords.add(new double[]{x, y, z});
+            }
         }
         return false;
     }
@@ -979,11 +981,6 @@ final class CxSmilesParser {
         char next() {
             return str.charAt(pos++);
         }
-
-        public char peek() {
-            return pos < str.length() ? str.charAt(pos+1) : '\0';
-        }
-
 
         /**
          * Access a substring from the iterator.

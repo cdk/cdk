@@ -64,12 +64,6 @@ public class LineElement implements IRenderingElement {
         this.color = color;
     }
 
-    /** {@inheritDoc} **/
-    @Override
-    public void accept(IRenderingVisitor visitor) {
-        visitor.visit(this);
-    }
-
     /**
      * Convert the Line to an awt.Area, by default the line will have an
      * approximation of rounded end caps.

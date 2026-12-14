@@ -79,10 +79,4 @@ public class TextElement implements IRenderingElement {
     public TextElement(double xCoord, double yCoord, String text, Align align) {
         this(xCoord, yCoord, text, Color.BLACK, null, align);
     }
-
-    /** {@inheritDoc} */
-    @Override
-    public void accept(IRenderingVisitor visotor) {
-        visotor.visit(this);
-    }
 }

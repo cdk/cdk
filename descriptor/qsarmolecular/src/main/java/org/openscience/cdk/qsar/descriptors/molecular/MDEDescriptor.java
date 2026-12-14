@@ -326,7 +326,7 @@ public class MDEDescriptor extends AbstractMolecularDescriptor implements IMolec
     }
 
     private double evalCValue(int[][] distmat, int[][] codemat, int type1, int type2) {
-        double lambda = 1;
+        double logSum = 0;
         double n = 0;
 
         List<Integer> v1 = new ArrayList<>();
@@ -342,19 +342,19 @@ public class MDEDescriptor extends AbstractMolecularDescriptor implements IMolec
                 int b = integer;
                 if (a == b) continue;
                 double distance = distmat[a][b];
-                lambda = lambda * distance;
+                logSum += Math.log(distance);
                 n++;
             }
         }
 
         if (type1 == type2) {
-            lambda = Math.sqrt(lambda);
+            logSum /= 2;
             n = n / 2;
         }
         if (n == 0)
             return 0.0;
         else
-            return n / Math.pow(Math.pow(lambda, 1.0 / (2.0 * n)), 2);
+            return n / Math.exp(logSum / n);
     }
 
     /**

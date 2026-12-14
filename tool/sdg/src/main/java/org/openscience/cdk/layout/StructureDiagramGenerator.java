@@ -227,6 +227,69 @@ public class StructureDiagramGenerator {
     }
 
     /**
+     * Generate a layout keeping some atoms/bonds fixed in placed.
+     *
+     * @param mol the molecule
+     * @param fixedAtoms the atoms to keep fix in place
+     * @param fixedBonds the bonds to keep fix in place (for collision resolution)
+     * @throws CDKException something went wrong
+     */
+    public static void generate(IAtomContainer mol,
+                                Set<IAtom> fixedAtoms,
+                                Set<IBond> fixedBonds) throws CDKException {
+        StructureDiagramGenerator sdg = new StructureDiagramGenerator();
+        sdg.setMolecule(mol, false, fixedAtoms, fixedBonds);
+        sdg.generateCoordinates();
+    }
+
+    /**
+     * Generate a layout keeping some atoms fixed in placed, any bonds between
+     * these atoms will also be fixed.
+     *
+     * @param mol the molecule
+     * @param fixedAtoms the atoms to keep fix in place
+     * @throws CDKException something went wrong
+     */
+    public static void generate(IAtomContainer mol,
+                                Set<IAtom> fixedAtoms) throws CDKException {
+        Set<IBond> fixedBonds = new HashSet<>();
+        for (IBond bond : mol.bonds()) {
+            if (fixedAtoms.contains(bond.getBegin()) &&
+                fixedAtoms.contains(bond.getEnd())) {
+                fixedBonds.add(bond);
+            }
+        }
+        generate(mol, fixedAtoms, fixedBonds);
+    }
+
+    /**
+     * Generate a new layout for parts of the structure. Any existing
+     * coordinates are discarded.
+     *
+     * @param mol the molecule
+     * @throws CDKException something went wrong
+     */
+    public static void generate(IAtomContainer mol) throws CDKException {
+        generate(mol, Collections.emptySet(), Collections.emptySet());
+    }
+
+    /**
+     * Convenience function to generate a layout only for parts of the structure
+     * which don't currently have coordinates (missing).
+     *
+     * @param mol the molecule
+     * @throws CDKException something went wrong
+     */
+    public static void generateMissing(IAtomContainer mol) throws CDKException {
+        Set<IAtom> fixedAtoms = new HashSet<>();
+        for (IAtom atom : mol.atoms()) {
+            if (atom.getPoint2d() != null)
+                fixedAtoms.add(atom);
+        }
+        generate(mol, fixedAtoms);
+    }
+
+    /**
      * We will be caching coordinates on a substructure {@link Pattern} which
      * is passed int. To ensure consistent behaviour in a multithreading
      * environment we use a static global lock.
@@ -1271,10 +1334,10 @@ public class StructureDiagramGenerator {
     }
 
     private List<IBond> getNonContractedNonTerminalBonds(IAtomContainer mol, boolean includeRingBonds) {
-        List<Sgroup> sgroups = mol.getProperty(CDKConstants.CTAB_SGROUPS);
+        List<Sgroup> sgroups = Sgroup.get(mol);
         List<IBond> result = new ArrayList<>();
         Set<IBond> xbonds = new HashSet<>();
-        if (sgroups != null) {
+        if (!sgroups.isEmpty()) {
             Set<IAtom> hidden = new HashSet<>();
             for (Sgroup sgroup : sgroups) {
                 if (sgroup.getType() == SgroupType.CtabAbbreviation) {
@@ -1490,8 +1553,8 @@ public class StructureDiagramGenerator {
         if (minXAdjust < 0) minmax[0] += minXAdjust;
         if (maxXAdjust > 0) minmax[2] += maxXAdjust;
 
-        List<Sgroup> sgroups = mol.getProperty(CDKConstants.CTAB_SGROUPS);
-        if (sgroups != null && !sgroups.isEmpty()) {
+        List<Sgroup> sgroups = Sgroup.get(mol);
+        if (!sgroups.isEmpty()) {
             // TODO better logic we can place the bracket then work out the
             //  bounds!
             boolean hasBracket = false;
@@ -1975,8 +2038,8 @@ public class StructureDiagramGenerator {
         }
 
         // multi-attach metal pi bonds charges should not be considered
-        List<Sgroup> sgroups = molecule.getProperty(CDKConstants.CTAB_SGROUPS);
-        if (sgroups != null) {
+        List<Sgroup> sgroups = Sgroup.get(molecule);
+        if (!sgroups.isEmpty()) {
             for (Sgroup sgroup : sgroups) {
                 if (sgroup.getType() == SgroupType.ExtMulticenter) {
                     Set<IBond> bonds = sgroup.getBonds();
@@ -2772,14 +2835,8 @@ public class StructureDiagramGenerator {
      * @param mol molecule to place the multiple groups of
      */
     private void placeMultipleGroups(IAtomContainer mol) {
-        final List<Sgroup> sgroups = mol.getProperty(CDKConstants.CTAB_SGROUPS);
-        if (sgroups == null)
-            return;
-        final List<Sgroup> multipleGroups = new ArrayList<>();
-        for (Sgroup sgroup : sgroups) {
-            if (sgroup.getType() == SgroupType.CtabMultipleGroup)
-                multipleGroups.add(sgroup);
-        }
+        final List<Sgroup> multipleGroups
+                = Sgroup.get(mol, SgroupType.CtabMultipleGroup);
         if (multipleGroups.isEmpty())
             return;
 
@@ -2970,8 +3027,8 @@ public class StructureDiagramGenerator {
 
     private void placePositionalVariation(final IAtomContainer mol) {
 
-        final List<Sgroup> sgroups = mol.getProperty(CDKConstants.CTAB_SGROUPS);
-        if (sgroups == null)
+        final List<Sgroup> sgroups = Sgroup.get(mol);
+        if (sgroups.isEmpty())
             return;
 
         boolean hasMultiAttach = false;
@@ -3456,8 +3513,8 @@ public class StructureDiagramGenerator {
      * @param mol molecule
      */
     private void placeSgroupBrackets(IAtomContainer mol) {
-        List<Sgroup> sgroups = mol.getProperty(CDKConstants.CTAB_SGROUPS);
-        if (sgroups == null) return;
+        List<Sgroup> sgroups = Sgroup.get(mol);
+        if (sgroups.isEmpty()) return;
 
         // index all crossing bonds
         final Map<IBond,List<Sgroup>> bondMap = new HashMap<>();

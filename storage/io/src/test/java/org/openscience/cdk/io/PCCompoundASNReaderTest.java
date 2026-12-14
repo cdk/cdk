@@ -30,8 +30,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -84,5 +85,40 @@ class PCCompoundASNReaderTest extends SimpleChemObjectReaderTest {
         // some extracted props
         Assertions.assertEquals("InChI=1/C9H17NO4/c1-7(11)14-8(5-9(12)13)6-10(2,3)4/h8H,5-6H2,1-4H3", molecule.getProperty(CDKConstants.INCHI));
         Assertions.assertEquals("CC(=O)OC(CC(=O)[O-])C[N+](C)(C)C", molecule.getProperty(CDKConstants.SMILES));
+    }
+
+    @Test
+    void testReadingPubChemEthanol() throws Exception {
+        try (PCCompoundASNReader reader = new PCCompoundASNReader(getClass().getResourceAsStream("cid702.asn"))) {
+            List<IAtomContainer> containers = ChemFileManipulator.getAllAtomContainers(reader.read(new ChemFile()));
+            Assertions.assertEquals(1, containers.size());
+            IAtomContainer molecule = containers.get(0);
+            Assertions.assertEquals(9, molecule.getAtomCount());
+            Assertions.assertEquals(8, molecule.getBondCount());
+        }
+    }
+
+    @Test
+    void testReadingMultipleCompounds() throws Exception {
+        try (PCCompoundASNReader reader = new PCCompoundASNReader(getClass().getResourceAsStream("pc-compounds.asn"))) {
+            List<IAtomContainer> containers = ChemFileManipulator.getAllAtomContainers(reader.read(new ChemFile()));
+            Assertions.assertEquals(2, containers.size());
+
+            IAtomContainer first = containers.get(0);
+            Assertions.assertEquals(2, first.getAtomCount());
+            Assertions.assertEquals(1, first.getBondCount());
+            Assertions.assertSame(first.getAtom(0), first.getBond(0).getBegin());
+            Assertions.assertSame(first.getAtom(1), first.getBond(0).getEnd());
+            Assertions.assertEquals(IBond.Order.DOUBLE, first.getBond(0).getOrder());
+
+            IAtomContainer second = containers.get(1);
+            Assertions.assertEquals(3, second.getAtomCount());
+            Assertions.assertEquals(2, second.getBondCount());
+            Assertions.assertSame(second.getAtom(0), second.getBond(0).getBegin());
+            Assertions.assertSame(second.getAtom(1), second.getBond(0).getEnd());
+            Assertions.assertSame(second.getAtom(0), second.getBond(1).getBegin());
+            Assertions.assertSame(second.getAtom(2), second.getBond(1).getEnd());
+            Assertions.assertEquals(IBond.Order.SINGLE, second.getBond(0).getOrder());
+        }
     }
 }

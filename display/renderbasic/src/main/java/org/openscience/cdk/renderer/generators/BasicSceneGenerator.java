@@ -19,16 +19,16 @@
  */
 package org.openscience.cdk.renderer.generators;
 
-import java.awt.Color;
-import java.util.Arrays;
-import java.util.List;
-
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.ElementGroup;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 import org.openscience.cdk.renderer.font.IFontManager.FontStyle;
 import org.openscience.cdk.renderer.generators.parameter.AbstractGeneratorParameter;
+
+import java.awt.Color;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * This generator does not create any elements, but acts as a holding place
@@ -175,6 +175,23 @@ public class BasicSceneGenerator implements IGenerator<IAtomContainer> {
 
     private final IGeneratorParameter<Color> foregroundColor = new ForegroundColor();
 
+
+    /**
+     * The highlight/hover color for a UI when an atom/bond or other object is
+     * under the mouse.
+     */
+    public static class HoverColor extends AbstractGeneratorParameter<Color> {
+
+        /** Returns the default value.
+         * @return the highlight color */
+        @Override
+        public Color getDefault() {
+            return new Color(141, 204, 224);
+        }
+    }
+
+    private final IGeneratorParameter<Color> hoverColor = new HoverColor();
+
     /**
      * If set to true, uses anti-aliasing for drawing. Anti-aliasing makes
      * drawing slower, but at lower resolutions it makes drawings look more
@@ -269,8 +286,9 @@ public class BasicSceneGenerator implements IGenerator<IAtomContainer> {
     /** {@inheritDoc} */
     @Override
     public List<IGeneratorParameter<?>> getParameters() {
-        return Arrays.asList(new IGeneratorParameter<?>[]{backgroundColor, foregroundColor, margin, useAntiAliasing,
-                fontStyle, fontName, zoomFactor, scale, bondLength, fitToScreen, showMoleculeTitle, showTooltip,
-                arrowHeadWidth, new ShowReactionTitle()});
+        return Arrays.asList(new IGeneratorParameter<?>[]{backgroundColor, foregroundColor, hoverColor,
+                                                          margin, useAntiAliasing,
+                                                          fontStyle, fontName, zoomFactor, scale, bondLength, fitToScreen, showMoleculeTitle, showTooltip,
+                                                          arrowHeadWidth, new ShowReactionTitle()});
     }
 }
