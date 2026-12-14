@@ -52,6 +52,7 @@ import javax.vecmath.Point3d;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -431,6 +432,37 @@ class CxSmilesTest {
         IAtomContainer mol = smipar.parseSmiles("CN1CCCCC1.CO.O |Sg:c:0,1,2,3,4,5,6::,Sg:c:7,8::,Sg:c:9::,Sg:mix:0,1,2,3,4,5,6,7,8,9::,Sg:mix:7,8,9::,SgH:3:4.0,4:2.1|");
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.CxSmiles);
         assertThat(smigen.create(mol), is("CN1CCCCC1.CO.O |Sg:c:0,1,2,3,4,5,6:c:,Sg:c:7,8:c:,Sg:c:9:c:,Sg:mix:0,1,2,3,4,5,6,7,8,9:mix:,Sg:mix:7,8,9:mix:,SgH:3:0.4,4:1.2|"));
+    }
+
+    @Test
+    void roundTripDataSgroupValuesWithDelimiters() {
+        Assertions.assertAll(() -> assertDataSgroupValueRoundTrip("a&#58;b", "a:b"),
+                             () -> assertDataSgroupValueRoundTrip("a&#44;b", "a,b"));
+    }
+
+    private void assertDataSgroupValueRoundTrip(String escaped, String value) throws CDKException {
+        IAtomContainer mol = smipar.parseSmiles("CCO |SgD:0:NAME:" + escaped + "|");
+        SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default | SmiFlavor.CxDataSgroups);
+        String smi = smigen.create(mol);
+        assertThat(smi, containsString(escaped));
+        IAtomContainer roundTrip = smipar.parseSmiles(smi);
+        assertThat(roundTrip.getTitle(), is(""));
+        List<Sgroup> sgroups = Sgroup.get(roundTrip);
+        assertThat(sgroups.size(), is(1));
+        assertEquals(value, sgroups.get(0).getValue(SgroupKey.Data));
+    }
+
+    @Test
+    void roundTripPolymerSubscriptWithComma() throws CDKException {
+        IAtomContainer mol = smipar.parseSmiles("*CC* |Sg:n:1:a&#44;b:ht|");
+        SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
+        String smi = smigen.create(mol);
+        assertThat(smi, containsString("a&#44;b"));
+        IAtomContainer roundTrip = smipar.parseSmiles(smi);
+        assertThat(roundTrip.getTitle(), is(""));
+        List<Sgroup> sgroups = Sgroup.get(roundTrip);
+        assertThat(sgroups.size(), is(1));
+        assertThat(sgroups.get(0).getSubscript(), is("a,b"));
     }
 
     static List<Atropisomeric> findAtropisomerStereos(IAtomContainer mol) {

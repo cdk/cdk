@@ -40,6 +40,8 @@ import java.util.TreeMap;
 
 public class CxSmilesGenerator {
 
+    private static final String SGROUP_UNESCAPED_SYMBOLS = " ><\"!@#$%()[]./\\?-+*^_~=";
+
     // calculate the inverse of a permutation
     private static int[] inverse(int[] perm) {
         int[] inv = new int[perm.length];
@@ -48,17 +50,16 @@ public class CxSmilesGenerator {
         return inv;
     }
 
-    private static String encode_alias(String label) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < label.length(); i++) {
-            char c = label.charAt(i);
-            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_') {
+    private static void appendEscaped(StringBuilder sb, String text, String unescapedSymbols) {
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') ||
+                unescapedSymbols.indexOf(c) >= 0) {
                 sb.append(c);
             } else {
-                sb.append("&#").append(Integer.toString(c)).append(";");
+                sb.append("&#").append((int) c).append(';');
             }
         }
-        return sb.toString();
     }
 
     private static int compare(Comparator<Integer> comp, List<Integer> a, List<Integer> b) {
@@ -156,7 +157,7 @@ public class CxSmilesGenerator {
                 String label = state.atomLabels.get(idx);
                 if (label == null || label.isEmpty()) label = "";
                 else nonempty_cnt++;
-                sb.append(encode_alias(label));
+                appendEscaped(sb, label, "_");
                 // don't need to write anymore more ';'
                 if (nonempty_cnt == state.atomLabels.size())
                     break;
@@ -177,7 +178,7 @@ public class CxSmilesGenerator {
                 String label = state.atomValues.get(idx);
                 if (label == null || label.isEmpty()) label = "";
                 else nonempty_cnt++;
-                sb.append(encode_alias(label));
+                appendEscaped(sb, label, "_");
                 // don't need to write anymore more ';'
                 if (nonempty_cnt == state.atomValues.size())
                     break;
@@ -349,7 +350,7 @@ public class CxSmilesGenerator {
                 appendIntegers(ordering, ',', sb, cxPolymerSgroup.atoms);
                 sb.append(':');
                 if (cxPolymerSgroup.subscript != null)
-                    sb.append(cxPolymerSgroup.subscript);
+                    appendEscaped(sb, cxPolymerSgroup.subscript, SGROUP_UNESCAPED_SYMBOLS);
                 sb.append(':');
                 if (cxPolymerSgroup.supscript != null &&
                     !cxPolymerSgroup.supscript.equals("eu"))
@@ -384,17 +385,17 @@ public class CxSmilesGenerator {
                 appendIntegers(ordering, ',', sb, cxDataSgroup.atoms);
                 sb.append(':');
                 if (cxDataSgroup.field != null)
-                    sb.append(cxDataSgroup.field);
+                    appendEscaped(sb, cxDataSgroup.field, SGROUP_UNESCAPED_SYMBOLS);
                 sb.append(':');
                 if (cxDataSgroup.value != null)
-                    sb.append(cxDataSgroup.value);
+                    appendEscaped(sb, cxDataSgroup.value, SGROUP_UNESCAPED_SYMBOLS);
                 if (cxDataSgroup.operator != null || cxDataSgroup.unit != null) {
                     sb.append(':');
                     if (cxDataSgroup.operator != null)
-                        sb.append(cxDataSgroup.operator);
+                        appendEscaped(sb, cxDataSgroup.operator, SGROUP_UNESCAPED_SYMBOLS);
                     if (cxDataSgroup.unit != null) {
                         sb.append(':');
-                        sb.append(cxDataSgroup.unit);
+                        appendEscaped(sb, cxDataSgroup.unit, SGROUP_UNESCAPED_SYMBOLS);
                     }
                 }
                 // fmt (t/f/n) + coords?
