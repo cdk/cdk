@@ -194,6 +194,16 @@ class CxSmilesTest {
     }
 
     @Test
+    void cxWedgedBondsPreserveDirectionAtTheNamedAtom() throws InvalidSmilesException {
+        String coords = "(1.5,1.29904,;0.75,0,;1.5,-1.29904,;"
+                      + "-0.75,0,;-1.5,1.29904,;-1.5,-1.29904,)";
+        IAtomContainer up = smipar.parseSmiles("C[C@@H](N)C(=O)O |" + coords + ",wU:1.0|");
+        IAtomContainer down = smipar.parseSmiles("C[C@H](N)C(=O)O |" + coords + ",wD:1.0|");
+        assertThat(up.getBond(0).getDisplay(), is(IBond.Display.WedgeEnd));
+        assertThat(down.getBond(0).getDisplay(), is(IBond.Display.WedgedHashEnd));
+    }
+
+    @Test
     void atomValues() throws InvalidSmilesException {
         IAtomContainer mol = smipar.parseSmiles("N1CN=CC1 |$_AV:HydDonor;;HydAcceptor$|");
         assertThat(mol.getAtom(0).getProperty(CDKConstants.COMMENT, String.class), is("HydDonor"));
