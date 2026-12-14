@@ -39,6 +39,7 @@ Cyrus Harmon
 Kai Hartmann
 Tobias Helmus
 Steffen Heuckeroth
+Nils Hoffmann
 Christian Hoppe
 Oliver Horlacher
 Miguel Howard
