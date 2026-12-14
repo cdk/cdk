@@ -148,6 +148,28 @@ class InChITautomerGeneratorTest {
     }
 
     @Test
+    void generatingTautomersPreservesAcetamide() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CC(=O)N");
+        AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
+
+        List<IAtomContainer> tautomers = tautomerGenerator.getTautomers(mol);
+        Assertions.assertEquals(2, tautomers.size());
+        Assertions.assertEquals(IBond.Order.DOUBLE, mol.getBond(1).getOrder());
+        Assertions.assertEquals(5, AtomContainerManipulator.getTotalHydrogenCount(mol));
+    }
+
+    @Test
+    void amidiniumTautomersPreserveHydrogenCount() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("C[NH+]=C(C)N");
+        AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
+
+        List<IAtomContainer> tautomers = tautomerGenerator.getTautomers(mol);
+        Assertions.assertFalse(tautomers.isEmpty());
+        for (IAtomContainer tautomer : tautomers)
+            Assertions.assertEquals(9, AtomContainerManipulator.getTotalHydrogenCount(tautomer));
+    }
+
+    @Test
     // bail out on dots in formula
     void testFail1() throws Exception {
         Assertions.assertThrows(CDKException.class, () -> {
