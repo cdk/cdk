@@ -44,6 +44,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -586,7 +587,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
                 // lets see if it is a terminal bond
                 for (IAtom atom : bond.atoms()) {
-                    if (atomContainer.getConnectedBondsCount(atom) == 1) {
+                    if (!isNonTerminalEndpoint(atomContainer, bond, atom)) {
                         isTerminal = true;
                         break;
                     }
@@ -596,6 +597,19 @@ public class ExhaustiveFragmenter implements IFragmenter {
             }
         }
         return splittableBondSet.toArray(new IBond[0]);
+    }
+
+    private static boolean isNonTerminalEndpoint(IAtomContainer atomContainer, IBond bond, IAtom atom) {
+        if (Objects.equals(atom.getAtomicNumber(), IAtom.H)) return false;
+
+        for (IBond connected : atomContainer.getConnectedBondsList(atom)) {
+            for (IAtom neighbor : connected.atoms()) {
+                if (!bond.contains(neighbor) && !Objects.equals(neighbor.getAtomicNumber(), IAtom.H)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

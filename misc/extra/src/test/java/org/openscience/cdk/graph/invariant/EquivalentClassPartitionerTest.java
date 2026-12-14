@@ -30,6 +30,7 @@ import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IPseudoAtom;
 import org.openscience.cdk.io.MDLV2000Reader;
+import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -262,6 +263,69 @@ class EquivalentClassPartitionerTest {
         int[] classes = partitioner.getTopoEquivClassbyHuXu(mol);
     }
 
+    @Test
+    void testHex3Yne() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CCC#CCC");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+
+        // The class count is followed by labels assigned in first-atom order.
+        int[] expected = {3, 1, 2, 3, 3, 2, 1};
+        Assertions.assertArrayEquals(expected, partitioner.getTopoEquivClassbyHuXu(mol));
+
+        IBond triple = mol.getBuilder().newInstance(IBond.class, mol.getAtom(3), mol.getAtom(2), IBond.Order.TRIPLE);
+        mol.setBonds(new IBond[]{mol.getBond(4), mol.getBond(3), triple, mol.getBond(1), mol.getBond(0)});
+        partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(expected, partitioner.getTopoEquivClassbyHuXu(mol));
+    }
+
+    @Test
+    void testCyanogen() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("N#CC#N");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(new int[]{2, 1, 2, 2, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
+    }
+
+    @Test
+    void testHexane() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CCCCCC");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(new int[]{3, 1, 2, 3, 3, 2, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
+    }
+
+    @Test
+    void testIdenticalComponents() throws Exception {
+        assertDisconnectedPartition("CC.CC", 1, 1, 1, 1, 1);
+    }
+
+    @Test
+    void testDifferentComponents() throws Exception {
+        assertDisconnectedPartition("CCO.O", 4, 1, 2, 3, 4);
+    }
+
+    private static void assertDisconnectedPartition(String smiles, int... expected) throws Exception {
+        IAtomContainer mol = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles(smiles);
+        EquivalentClassPartitioner partitioner;
+        try {
+            partitioner = new EquivalentClassPartitioner(mol);
+        } catch (OutOfMemoryError e) {
+            // JUnit aborts the run if this allocation error escapes the test.
+            throw new AssertionError("Could not allocate Hu-Xu layers for " + smiles, e);
+        }
+        Assertions.assertArrayEquals(expected, partitioner.getTopoEquivClassbyHuXu(mol));
+    }
+
+    @Test
+    void testSingleAtom() throws Exception {
+        IAtomContainer mol = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles("C");
+        EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
+        Assertions.assertArrayEquals(new int[]{1, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
+        Assertions.assertArrayEquals(new double[]{1, 0}, partitioner.buildNodeMatrix(new double[]{1})[0]);
+        Assertions.assertArrayEquals(new double[]{0}, partitioner.buildBondMatrix()[0]);
+    }
+
     /**
      * Test if aromatic bonds are being considered as such.
      * Azulene has an aromatic outer ring and if bonds are considered only as a sequence of single and double bonds
@@ -384,6 +448,40 @@ class EquivalentClassPartitionerTest {
         Assertions.assertNotNull(equivalentClass, "Equivalent class was null");
         Assertions.assertEquals(3, equivalentClass[0], "Wrong number of equivalent classes");
         Assertions.assertEquals("12321", strEquivalent, "Wrong class assignment");
+    }
+
+    @Test
+    void testImineWithoutPartialCharge() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CC(=N)C");
+        EquivalentClassPartitioner it = new EquivalentClassPartitioner(mol);
+
+        int[] classes = it.getTopoEquivClassbyHuXu(mol);
+        // The array starts with the class count. The two methyl carbons share class 1.
+        Assertions.assertArrayEquals(new int[]{3, 1, 2, 3, 1}, classes);
+        Assertions.assertEquals(20.0, it.prepareNode(mol)[2]);
+    }
+
+    @Test
+    void testIminideWithoutPartialCharge() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CC(=[N-])C");
+        EquivalentClassPartitioner it = new EquivalentClassPartitioner();
+
+        Assertions.assertEquals(27.0, it.prepareNode(mol)[2]);
+        mol.getAtom(2).setFormalCharge(null);
+        Assertions.assertEquals(20.0, it.prepareNode(mol)[2]);
+    }
+
+    @Test
+    void testDiiminePartitionIgnoresPartialCharge() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("N=CC=N");
+        mol.getAtom(0).setCharge(0.0);
+        mol.getAtom(3).setCharge(-1.0);
+        EquivalentClassPartitioner it = new EquivalentClassPartitioner(mol);
+
+        Assertions.assertArrayEquals(new int[]{2, 1, 2, 2, 1}, it.getTopoEquivClassbyHuXu(mol));
     }
 
 }

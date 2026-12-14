@@ -107,6 +107,93 @@ public class AtomPlacer {
     }
 
     /**
+     * Specialised placement of terminal atoms that are connected to a ring
+     * fusion (3 ring bonds). To improve aesthetics we prefer to
+     * place these vertically either above or below. The atom may be moved
+     * later during refinement but many standard ring fusions. Bridgehead atoms
+     * also fall into this function, we do not place these if the sweep
+     * of any two neighbors is &gt; 180 degrees.
+     *
+     * @param atom the ring fusion/bridgehead
+     * @param placedNeighbours the placed neighbours
+     * @param unplacedNeighbours the unplaced neighbours
+     * @param bondLength the bond length to use
+     * @return the unplaced neighbor was a candidate and handled
+     */
+    private boolean placeTerminalOnRingFusion(IAtom atom,
+                                              IAtomContainer placedNeighbours,
+                                              IAtomContainer unplacedNeighbours,
+                                              double bondLength) {
+        if (!atom.isInRing())
+          return false;
+        if (placedNeighbours.getAtomCount() != 3)
+          return false;
+        if (unplacedNeighbours.getAtomCount() != 1)
+          return false;
+        // unplaced atom should be terminal (degree 1)
+        if (molecule.getConnectedBondsCount(unplacedNeighbours.getAtom(0)) != 1)
+          return false;
+        // all placed bonds should be in rings
+        for (IAtom nbor : placedNeighbours.atoms()) {
+          if (!molecule.getBond(atom, nbor).isInRing()) {
+            return false;
+          }
+        }
+
+        // get the polar angles of the connected bonds
+        double[] angles = new double[3];
+        for (int i=0; i<3; i++) {
+          javax.vecmath.Vector2d v = newVector(placedNeighbours.getAtom(i).getPoint2d(),
+                                               atom.getPoint2d());
+          angles[i] = Math.atan2(v.y, v.x) - Math.PI/2;
+          if (angles[i] <= -Math.PI)
+            angles[i] += 2*Math.PI;
+        }
+        Arrays.sort(angles);
+
+        // find the min angle if we were to place above or below
+        double minAbove = 0;
+        double minBelow = 0;
+        for (int i=0; i<3; i++) {
+          double next = angles[(i + 1) % 3];
+          double prev = angles[i];
+          double sweep = next - prev;
+
+          if (sweep < 0)
+            sweep += 2*Math.PI;
+
+          // probably a bridgehead! abort!
+          if (sweep > Math.PI)
+            return false;
+
+          if (prev < 0 && 0 < next) {
+            minAbove = Math.min(Math.abs(prev), Math.abs(next));
+          } else if (prev > next) {
+            minBelow = Math.min(Math.abs(Math.PI - prev),
+                                Math.abs(Math.PI + next));
+          }
+        }
+
+        // we now choose the max of min angles for our placement with a min
+        // threshold to ensure we don't place too close to another atom
+        Point2d p;
+        double min = Math.PI / 12; // at least 15 deg clear
+        if (minAbove > minBelow && minAbove > min) {
+          p = new Point2d(atom.getPoint2d().x,
+                          atom.getPoint2d().y + bondLength);
+        } else if (minBelow > minAbove && minBelow > min) {
+          p = new Point2d(atom.getPoint2d().x,
+                          atom.getPoint2d().y - bondLength);
+        } else {
+          return false;
+        }
+
+        unplacedNeighbours.getAtom(0).setPoint2d(p);
+        markPlaced(unplacedNeighbours);
+        return true;
+    }
+
+    /**
      *  Distribute the bonded atoms (neighbours) of an atom such that they fill the
      *  remaining space around an atom in a geometrically nice way.
      *  IMPORTANT: This method is not supposed to handle the
@@ -123,6 +210,7 @@ public class AtomPlacer {
      */
     public void distributePartners(IAtom atom, IAtomContainer placedNeighbours, Point2d sharedAtomsCenter,
             IAtomContainer unplacedNeighbours, double bondLength) {
+
         double occupiedAngle;
         //double smallestDistance = Double.MAX_VALUE;
         //IAtom[] nearestAtoms = new IAtom[2];
@@ -194,6 +282,9 @@ public class AtomPlacer {
              */
             startAngle = 0.0;
             populatePolygonCorners(atomsToDraw, new Point2d(atom.getPoint2d()), startAngle, addAngle, bondLength);
+            return;
+        }
+        else if (placeTerminalOnRingFusion(atom, placedNeighbours, unplacedNeighbours, bondLength)) {
             return;
         }
 
