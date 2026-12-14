@@ -65,6 +65,6 @@ public class TextInputElement implements IRenderingElement {
    * @return some of the text is selected.
    */
   public boolean hasSelection() {
-    return selectBeg != selectEnd;
+    return selectBeg != selectEnd && selectBeg < t.text.length();
   }
 }
