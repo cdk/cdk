@@ -584,6 +584,29 @@ class CxSmilesTest {
                                 sg.create(rxn));
     }
 
+    @Test
+    void dataSgroupWithEmptyCoordinateField() throws InvalidSmilesException {
+        IAtomContainer mol = smipar.parseSmiles("CCO |SgD:0,1,2:MW:46.07::::|");
+        assertDataSgroup(mol, "MW", "46.07");
+    }
+
+    @Test
+    void dataSgroupFollowedByAtomCoordinates() throws InvalidSmilesException {
+        IAtomContainer mol = smipar.parseSmiles("CCCC |SgD:3,2,1,0:name:data:like:unit:t:(-1),(0,0,;1,0,;2,0,;3,0,)|");
+        assertThat(mol.getAtom(1).getPoint2d(), is(new Point2d(1, 0)));
+        assertDataSgroup(mol, "name", "data");
+    }
+
+    private static void assertDataSgroup(IAtomContainer mol, String field, String value) {
+        assertEquals("", mol.getTitle());
+        List<Sgroup> sgroups = Sgroup.get(mol);
+        assertEquals(1, sgroups.size());
+        Sgroup sgroup = sgroups.get(0);
+        assertEquals(SgroupType.CtabData, sgroup.getType());
+        assertEquals(field, sgroup.getValue(SgroupKey.DataFieldName));
+        assertEquals(value, sgroup.getValue(SgroupKey.Data));
+    }
+
 
     @Test
     void testEpamHighlight() throws CDKException {
