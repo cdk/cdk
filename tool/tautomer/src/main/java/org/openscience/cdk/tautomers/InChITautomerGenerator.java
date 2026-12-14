@@ -434,28 +434,29 @@ public final class InChITautomerGenerator {
                                                     int totalMobHydrCount) throws CloneNotSupportedException, CDKException {
         List<IAtomContainer> tautomers = new ArrayList<>();
 
-        //Tautomeric skeleton generation
+        // Build a separate skeleton for the tautomer search.
         IAtomContainer skeleton = inputMolecule.getBuilder().newAtomContainer();
 
-        Set<IAtom> included = new HashSet<>();
+        Map<IAtom, IAtom> skeletonAtoms = new HashMap<>();
         for (IAtom atom : inputMolecule.atoms()) {
             int position = Integer.parseInt(atom.getID());
-            if (mobileHydrogensAttach.contains(position) ||
-                nextToDoubleBond(atom)) {
-                skeleton.addAtom(atom);
-                included.add(atom);
-                if (mobileHydrogensAttach.contains(position))
-                    atom.setImplicitHydrogenCount(0);
+            boolean mobile = mobileHydrogensAttach.contains(position);
+            if (mobile || nextToDoubleBond(atom)) {
+                IAtom copy = skeleton.newAtom(atom);
+                copy.setID(atom.getID());
+                skeletonAtoms.put(atom, copy);
+                if (mobile)
+                    copy.setImplicitHydrogenCount(0);
             }
         }
         for (IBond bond : inputMolecule.bonds()) {
-            IAtom beg = bond.getBegin();
-            IAtom end = bond.getEnd();
-            if (included.contains(beg) && included.contains(end)) {
-                skeleton.addBond(bond);
-            } else if (included.contains(beg)) {
+            IAtom beg = skeletonAtoms.get(bond.getBegin());
+            IAtom end = skeletonAtoms.get(bond.getEnd());
+            if (beg != null && end != null) {
+                skeleton.newBond(beg, end, bond.getOrder());
+            } else if (beg != null) {
                 beg.setValency(beg.getValency() - bond.getOrder().numeric());
-            }else if (included.contains(end)) {
+            } else if (end != null) {
                 end.setValency(end.getValency() - bond.getOrder().numeric());
             }
         }
