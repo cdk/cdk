@@ -677,13 +677,13 @@ final class CxSmilesParser {
                     if (iter.nextIf('D')) {
                         if (!iter.nextIf(':'))
                             return -1;
-                        if (!processWedges(iter, state, IBond.Display.WedgeBegin))
+                        if (!processWedges(iter, state, IBond.Display.WedgedHashBegin))
                             return -1;
                     }
                     else if (iter.nextIf('U')) {
                         if (!iter.nextIf(':'))
                             return -1;
-                        if (!processWedges(iter, state, IBond.Display.WedgedHashBegin))
+                        if (!processWedges(iter, state, IBond.Display.WedgeBegin))
                             return -1;
                     }
                     break;

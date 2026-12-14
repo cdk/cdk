@@ -1338,11 +1338,11 @@ public final class SmilesParser {
                     }
 
                     int cfg = 0;
-                    if (bond1dir == IBond.Display.WedgeBegin ||
-                        bond2dir == IBond.Display.WedgedHashBegin) {
+                    if (bond1dir == IBond.Display.WedgedHashBegin ||
+                        bond2dir == IBond.Display.WedgeBegin) {
                         cfg = IStereoElement.LEFT;
-                    } else if (bond1dir == IBond.Display.WedgedHashBegin ||
-                               bond2dir == IBond.Display.WedgeBegin) {
+                    } else if (bond1dir == IBond.Display.WedgeBegin ||
+                               bond2dir == IBond.Display.WedgedHashBegin) {
                         cfg = IStereoElement.RIGHT;
                     }
 
