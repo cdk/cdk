@@ -66,6 +66,7 @@ import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -255,15 +256,17 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
         donutGenerator.generate();
 
         String enantiomerText = determineEnantiomerText(container);
+        Map<IChemObject,String> stereoGroupLabels = Collections.emptyMap();
         if (enantiomerText == null) {
             // no global 'enantiomer text' add them per atom if exists
-            addStereoGroupAnnotations(container);
+            stereoGroupLabels = getStereoGroupLabel(container);
         }
 
         AtomSymbol[] symbols = generateAtomSymbols(container, symbolRemap,
                                                    visibility, parameters,
                                                    annotations, foreground,
-                                                   stroke, donutGenerator);
+                                                   stroke, donutGenerator,
+                                                   stereoGroupLabels);
         IRenderingElement[] bondElements;
         bondElements = StandardBondGenerator.generateBonds(container, symbols,
                                                            parameters, stroke,
@@ -550,9 +553,10 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
      * Adds &1 and or1 to each atom in the those stereo groups.
      * @param container the container
      */
-    private void addStereoGroupAnnotations(IAtomContainer container) {
+    private Map<IChemObject,String> getStereoGroupLabel(IAtomContainer container) {
+        Map<IChemObject,String> labels = new HashMap<>();
         for (IStereoElement<?,?> se : container.stereoElements()) {
-            // tetrahedral only
+            // for now, we just annotated tetrahedral only
             if (se.getConfigClass() == IStereoElement.TH) {
                 int groupInfo = se.getGroupInfo();
                 if (groupInfo != 0) {
@@ -573,16 +577,16 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
 
                     // attach it to the central atom
                     IAtom focus = (IAtom) se.getFocus();
-                    String annotation = focus.getProperty(StandardGenerator.ANNOTATION_LABEL);
+                    String annotation = labels.get(focus);
                     if (annotation == null)
                         annotation = label;
                     else
                         annotation += ";" + label;
-                    focus.setProperty(StandardGenerator.ANNOTATION_LABEL,
-                                      annotation);
+                    labels.put(focus, annotation);
                 }
             }
         }
+        return labels;
     }
 
     /**
@@ -641,7 +645,8 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
                                              ElementGroup annotations,
                                              Color foreground,
                                              double stroke,
-                                             StandardDonutGenerator donutGen) {
+                                             StandardDonutGenerator donutGen,
+                                             Map<IChemObject,String> extraLabels) {
 
         final double scale = parameters.get(BasicSceneGenerator.Scale.class);
         final double annDist = parameters.get(AnnotationDistance.class)
@@ -740,8 +745,16 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
             }
 
             String label = null;
-            if (!isHidden(atom))
+            if (!isHidden(atom)) {
                 label = getAnnotationLabel(atom);
+                String extraLabel = extraLabels.get(atom);
+                if (extraLabel != null) {
+                    if (label != null)
+                        label = label + ";" + extraLabel;
+                    else
+                        label = extraLabel;
+                }
+            }
             if (label != null && !label.isEmpty()) {
 
                 // to ensure consistent draw distance we need to adjust the annotation distance
