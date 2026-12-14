@@ -279,6 +279,16 @@ final class CxSmilesParser {
             iter.next();
         final String tag = unescape(iter.substr(beg, iter.pos));
 
+        // Skip the optional data Sgroup coordinates.
+        if (iter.nextIf(':') && iter.nextIf('(')) {
+            while (iter.hasNext() && iter.curr() != ')' && iter.curr() != '|')
+                iter.next();
+            if (!iter.nextIf(')'))
+                return false;
+        }
+        if (!iter.hasNext() || (iter.curr() != ',' && iter.curr() != '|'))
+            return false;
+
         state.mysgroups.add(new CxSmilesState.CxDataSgroup(atomset, field, value, operator, unit, tag));
 
         return true;
