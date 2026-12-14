@@ -335,9 +335,9 @@ public class AWTDrawVisitor extends AbstractAWTDrawVisitor {
         // some text is selected, we use the Hover color to display the selection
         if (e.hasSelection()) {
             Rectangle2D selectionBegin = fontMetrics.getStringBounds(str,
-                                                                      0,
-                                                                      e.selectBeg,
-                                                                      graphics);
+                                                                     0,
+                                                                     e.selectBeg,
+                                                                     graphics);
             Rectangle2D selectionEnd = fontMetrics.getStringBounds(str,
                                                                    e.selectBeg,
                                                                    e.selectEnd,
