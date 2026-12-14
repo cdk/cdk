@@ -88,8 +88,8 @@ final class CxSmilesParser {
                 int rollback;
                 while (iter.hasNext()) {
 
-                    if (iter.pos == beg && iter.curr() == '_' &&
-                        iter.peek() == 'R') {
+                    // We ignore the '_' if '_R'
+                    if (iter.pos == beg && iter.nextIf("_R")) {
                         ++beg;
                     }
 
@@ -981,11 +981,6 @@ final class CxSmilesParser {
         char next() {
             return str.charAt(pos++);
         }
-
-        public char peek() {
-            return pos + 1 < str.length() ? str.charAt(pos+1) : '\0';
-        }
-
 
         /**
          * Access a substring from the iterator.
