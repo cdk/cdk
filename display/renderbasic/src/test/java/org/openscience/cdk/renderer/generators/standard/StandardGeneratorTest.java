@@ -3,7 +3,6 @@ package org.openscience.cdk.renderer.generators.standard;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.layout.StructureDiagramGenerator;
@@ -26,7 +25,7 @@ class StandardGeneratorTest {
     RendererModel parameters = new RendererModel();
     parameters.registerParameters(new BasicSceneGenerator());
     parameters.registerParameters(sg);
-    IRenderingElement element = sg.generate(mol, parameters);
+    Assertions.assertNotNull(sg.generate(mol, parameters));
     for (IAtom atom : mol.atoms()) {
       Assertions.assertNull(atom.getProperty(StandardGenerator.ANNOTATION_LABEL));
     }
