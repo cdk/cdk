@@ -764,9 +764,7 @@
   <at:AtomType rdf:ID="S.trioxide">
     <at:formalCharge>0</at:formalCharge>
     <at:hasElement rdf:resource="&elem;S"/>
-    <at:formalNeighbourCount>3</at:formalNeighbourCount>
     <at:lonePairCount>0</at:lonePairCount>
-    <at:piBondCount>3</at:piBondCount>
     <at:hybridization rdf:resource="&at;sp2"/>
     <at:formalBondType rdf:resource="&bo;double"/>
     <at:formalBondType rdf:resource="&bo;double"/>
