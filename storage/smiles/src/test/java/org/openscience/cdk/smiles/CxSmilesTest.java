@@ -55,6 +55,7 @@ import java.util.List;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -567,8 +568,19 @@ class CxSmilesTest {
         SmilesGenerator sg = new SmilesGenerator(SmiFlavor.Default);
         Assertions.assertEquals("C1NC(O)NC1 |Sg:n:2,3:1-3:ht|", sg.create(mol));
 
-        mol = smipar.parseSmiles("C1NC(O)NC1 |LN:2:1.3.1.3|");
+        mol = smipar.parseSmiles("C1NC(O)NC1 |LN:2:1.3.1.4|");
         Assertions.assertEquals("C1NC(O)NC1 |Sg:n:2,3:1-3:ht|", sg.create(mol));
+        assertThat(Sgroup.get(mol).get(0).getBonds(),
+                   containsInAnyOrder(mol.getBond(mol.getAtom(2), mol.getAtom(1)),
+                                      mol.getBond(mol.getAtom(2), mol.getAtom(4))));
+    }
+
+    @Test
+    void linkNodeInChainWithExplicitOuterAtoms() throws CDKException {
+        IAtomContainer mol = smipar.parseSmiles("CCCCC |LN:3:1.3.2.4|");
+        List<Sgroup> sgroups = Sgroup.get(mol, SgroupType.CtabStructureRepeatUnit);
+        assertThat(sgroups.size(), is(1));
+        assertThat(sgroups.get(0).getAtoms(), containsInAnyOrder(mol.getAtom(3)));
     }
 
     @Test

@@ -69,7 +69,6 @@ final class CxSmilesState {
     static class CxSgroup {
         final Set<CxSgroup> children = new HashSet<>();
         List<Integer> atoms = new ArrayList<>();
-        List<Integer> bonds = new ArrayList<>();
         int id = -1;
     }
 
@@ -133,6 +132,7 @@ final class CxSmilesState {
         final String        type;
         final String        subscript;
         final String        supscript;
+        List<Integer>       outerAtoms;
 
         CxPolymerSgroup(String type, List<Integer> atomset, String subscript, String supscript) {
             assert type != null && atomset != null;

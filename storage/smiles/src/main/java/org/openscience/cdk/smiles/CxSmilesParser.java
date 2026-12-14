@@ -414,9 +414,8 @@ final class CxSmilesParser {
                                                                                      Collections.singletonList(aidx),
                                                                                      lowerBound + "-" + upperBound,
                                                                                      "ht");
-            for (int i = 2; i < vals.size(); i++) {
-                sgroup.bonds.add(vals.get(i));
-            }
+            if (vals.size() > 2)
+                sgroup.outerAtoms = vals.subList(2, vals.size());
             state.mysgroups.add(sgroup);
             result = true;
 
