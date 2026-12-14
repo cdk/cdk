@@ -259,14 +259,6 @@ public final class Bounds implements IRenderingElement {
      *{@inheritDoc}
      */
     @Override
-    public void accept(IRenderingVisitor visitor) {
-        visitor.visit(this);
-    }
-
-    /**
-     *{@inheritDoc}
-     */
-    @Override
     public String toString() {
         if (isEmpty()) return "{empty}";
         return String.format("Bounds{x=%.3f..%.3f,y=%.3f..%.3f}",

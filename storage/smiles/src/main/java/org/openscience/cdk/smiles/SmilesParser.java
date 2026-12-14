@@ -40,6 +40,7 @@ import org.openscience.cdk.interfaces.ISingleElectron;
 import org.openscience.cdk.interfaces.IStereoElement;
 import org.openscience.cdk.io.IChemObjectReader;
 import org.openscience.cdk.renderer.selection.AtomBondSelection;
+import org.openscience.cdk.renderer.selection.ChemObjSelection;
 import org.openscience.cdk.sgroup.Sgroup;
 import org.openscience.cdk.sgroup.SgroupKey;
 import org.openscience.cdk.sgroup.SgroupType;
@@ -252,7 +253,7 @@ public final class SmilesParser {
             rset.addReaction(reaction);
             parseRxnCXSMILES(title, rset);
             reaction.setProperty(CDKConstants.TITLE, rset.getProperty(CDKConstants.TITLE));
-            reaction.setProperty(CDKConstants.CTAB_SGROUPS, rset.getProperty(CDKConstants.CTAB_SGROUPS));
+            Sgroup.set(reaction, Sgroup.get(rset));
         } catch (Exception e) {
             throw new InvalidSmilesException("Error parsing CXSMILES", e);
         }
@@ -696,11 +697,17 @@ public final class SmilesParser {
             final int numCoords = cxstate.atomCoords.size();
             final int lim = Math.min(numAtoms, numCoords);
             if (cxstate.coordFlag) {
-                for (int i = 0; i < lim; i++)
-                    atoms.get(i).setPoint3d(new Point3d(cxstate.atomCoords.get(i)));
+                for (int i = 0; i < lim; i++) {
+                    if (cxstate.atomCoords.get(i) != null) {
+                        atoms.get(i).setPoint3d(new Point3d(cxstate.atomCoords.get(i)));
+                    }
+                }
             } else {
-                for (int i = 0; i < lim; i++)
-                    atoms.get(i).setPoint2d(new Point2d(cxstate.atomCoords.get(i)));
+                for (int i = 0; i < lim; i++) {
+                    if (cxstate.atomCoords.get(i) != null) {
+                        atoms.get(i).setPoint2d(new Point2d(cxstate.atomCoords.get(i)));
+                    }
+                }
             }
         }
 
@@ -1095,10 +1102,10 @@ public final class SmilesParser {
 
         // assign Sgroups
         for (Map.Entry<IChemObject, List<Sgroup>> e : sgroupMap.entrySet())
-            e.getKey().setProperty(CDKConstants.CTAB_SGROUPS, new ArrayList<>(e.getValue()));
+            Sgroup.set(e.getKey(), new ArrayList<>(e.getValue()));
 
         if (cxstate.atomHighlight != null || cxstate.bongHighlight != null) {
-            AtomBondSelection selection = new AtomBondSelection();
+            ChemObjSelection selection = new ChemObjSelection();
             if (cxstate.atomHighlight != null)
                 for (Integer idx : cxstate.atomHighlight)
                     selection.select(atoms.get(idx));
@@ -1195,13 +1202,7 @@ public final class SmilesParser {
 
                     rootStructure.add(rDef);
 
-                    List<Sgroup> childSgroups = rDef.getProperty(CDKConstants.CTAB_SGROUPS);
-                    if (childSgroups != null) {
-                        List<Sgroup> mainSgroups = rootStructure.getProperty(CDKConstants.CTAB_SGROUPS);
-                        mainSgroups = mainSgroups != null ? new ArrayList<>(mainSgroups) : new ArrayList<>();
-                        mainSgroups.addAll(childSgroups);
-                        rootStructure.setProperty(CDKConstants.CTAB_SGROUPS, mainSgroups);
-                    }
+                    Sgroup.add(rootStructure, Sgroup.get(rDef));
                 }
             }
         }

@@ -88,12 +88,4 @@ public class WedgeLineElement extends LineElement {
                 direction == Direction.toFirst ? element.firstPointY : element.secondPointY, element.width, type,
                 direction, color);
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void accept(IRenderingVisitor v) {
-        v.visit(this);
-    }
 }

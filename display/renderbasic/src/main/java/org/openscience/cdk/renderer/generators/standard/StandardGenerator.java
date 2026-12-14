@@ -139,12 +139,6 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
      */
     public final static String          ITALIC_DISPLAY_PREFIX = "std.itl:";
 
-    /**
-     * Marks atoms and bonds as being hidden from the actual depiction. Set this
-     * property to non-null to indicate this.
-     */
-    public final static String          HIDDEN_FULLY = "stdgen.hidden.fully";
-
     private final Font                  font;
     private final StandardAtomGenerator atomGenerator;
 
@@ -667,7 +661,7 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
 
             final IAtom atom = container.getAtom(i);
 
-            if (isHiddenFully(atom))
+            if (atom.is(IChemObject.HIDDEN))
                 continue;
 
             if (atom instanceof IPseudoAtom) {
@@ -820,42 +814,36 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
         }
 
         // ligand/attachment ordering annotations on bonds
-        List<Sgroup> sgroups = container.getProperty(CDKConstants.CTAB_SGROUPS);
-        if (sgroups != null) {
+        List<TextOutline> attachNumOutlines = new ArrayList<>();
+        double maxRadius = 0;
 
-            List<TextOutline> attachNumOutlines = new ArrayList<>();
-            double maxRadius = 0;
+        for (Sgroup sgroup : Sgroup.get(container, SgroupType.ExtAttachOrdering)) {
+            int number = 1;
+            Set<IBond> bonds = sgroup.getBonds();
+            // if there is only a single bond we do not need to annotate
+            // the ordering.
+            if (bonds.size() == 1)
+                continue;
+            for (IBond bond : bonds) {
+                Point2d beg = bond.getBegin().getPoint2d();
+                Point2d end = bond.getEnd().getPoint2d();
+                Point2d mid = VecmathUtil.midpoint(beg, end);
 
-            for (Sgroup sgroup : sgroups) {
-                if (sgroup.getType() == SgroupType.ExtAttachOrdering) {
-                    int number = 1;
-                    Set<IBond> bonds = sgroup.getBonds();
-                    // if there is only a single bond we do not need to annotate
-                    // the ordering.
-                    if (bonds.size() == 1)
-                        continue;
-                    for (IBond bond : bonds) {
-                        Point2d beg = bond.getBegin().getPoint2d();
-                        Point2d end = bond.getEnd().getPoint2d();
-                        Point2d mid = VecmathUtil.midpoint(beg, end);
+                final TextOutline outline = generateAnnotation(mid,
+                                                               Integer.toString(number++),
+                                                               new Vector2d(0,0),
+                                                               0,
+                                                               annScale,
+                                                               font.deriveFont(Font.BOLD),
+                                                               null);
 
-                        final TextOutline outline = generateAnnotation(mid,
-                                                                       Integer.toString(number++),
-                                                                       new Vector2d(0,0),
-                                                                       0,
-                                                                       annScale,
-                                                                       font.deriveFont(Font.BOLD),
-                                                                       null);
+                attachNumOutlines.add(outline);
 
-                        attachNumOutlines.add(outline);
-
-                        double w = outline.getBounds().getWidth();
-                        double h = outline.getBounds().getHeight();
-                        double r = Math.sqrt(w * w + h * h)/2;
-                        if (r > maxRadius)
-                            maxRadius = r;
-                    }
-                }
+                double w = outline.getBounds().getWidth();
+                double h = outline.getBounds().getHeight();
+                double r = Math.sqrt(w * w + h * h)/2;
+                if (r > maxRadius)
+                    maxRadius = r;
             }
 
             for (TextOutline outline : attachNumOutlines) {
@@ -1205,17 +1193,9 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
     }
 
     /**
-     * Is the chem object hidden fully?
-     * @param chemobj a chem object
-     * @return whether it is hidden
-     */
-    static boolean isHiddenFully(IChemObject chemobj) {
-        return Boolean.TRUE.equals(chemobj.getProperty(HIDDEN_FULLY));
-    }
-
-    /**
-     * Hide the specified chemobj, if an atom still use the bounds of its
-     * symbol.
+     * The specified ChemObject should not be rendered. You can set this flag
+     * yourself, it will also be set within the renderer on some atoms/bonds
+     * when handling abbreviations, positional variation etc.
      *
      * @param chemobj a chem obj (atom or bond) to hide
      */
@@ -1224,21 +1204,11 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
     }
 
     /**
-     * Hide the specified chemobj and don't use the bounds of its symbol.
-     * @param chemobj a chem obj (atom or bond) to hide
-     */
-    static void hideFully(IChemObject chemobj) {
-        chemobj.set(IChemObject.HIDDEN);
-        chemobj.setProperty(HIDDEN_FULLY, true);
-    }
-
-    /**
      * Unhide the specified chemobj.
      * @param chemobj a chem obj (atom or bond) to unhide
      */
     static void unhide(IChemObject chemobj) {
         chemobj.clear(IChemObject.HIDDEN);
-        chemobj.setProperty(HIDDEN_FULLY, false);
     }
 
     /**

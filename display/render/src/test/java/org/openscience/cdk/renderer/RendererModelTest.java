@@ -314,11 +314,6 @@ class RendererModelTest {
         public void select(IChemModel chemModel) {}
 
         @Override
-        public IAtomContainer getConnectedAtomContainer() {
-            return null;
-        }
-
-        @Override
         public boolean isFilled() {
             return false;
         }

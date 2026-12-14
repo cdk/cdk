@@ -1,0 +1,391 @@
+PC-Compounds ::= {
+  {
+    id {
+      id cid 702
+    },
+    atoms {
+      aid {
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      },
+      element {
+        o,
+        c,
+        c,
+        h,
+        h,
+        h,
+        h,
+        h,
+        h
+      }
+    },
+    bonds {
+      aid1 {
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3
+      },
+      aid2 {
+        2,
+        9,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      },
+      order {
+        single,
+        single,
+        single,
+        single,
+        single,
+        single,
+        single,
+        single
+      }
+    },
+    coords {
+      {
+        type {
+          twod,
+          computed,
+          units-unknown
+        },
+        aid {
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        },
+        conformers {
+          {
+            x {
+              { 37321, 10, -4 },
+              { 2866, 10, -3 },
+              { 2, 10, 0 },
+              { 24675, 10, -4 },
+              { 32646, 10, -4 },
+              { 231, 10, -2 },
+              { 14631, 10, -4 },
+              { 169, 10, -2 },
+              { 4269, 10, -3 }
+            },
+            y {
+              { 25, 10, -2 },
+              { -25, 10, -2 },
+              { 25, 10, -2 },
+              { -7249, 10, -4 },
+              { -7249, 10, -4 },
+              { 7869, 10, -4 },
+              { 56, 10, -2 },
+              { -2869, 10, -4 },
+              { -6, 10, -2 }
+            }
+          }
+        }
+      }
+    },
+    charge 0,
+    props {
+      {
+        urn {
+          label "Compound",
+          name "Canonicalized",
+          datatype uint,
+          release "2025.04.14"
+        },
+        value ival 1
+      },
+      {
+        urn {
+          label "Compound Complexity",
+          datatype double,
+          implementation "E_COMPLEXITY",
+          version "3.4.8.18",
+          software "Cactvs",
+          source "Xemistry GmbH",
+          release "2025.04.14"
+        },
+        value fval { 28, 10, -1 }
+      },
+      {
+        urn {
+          label "Count",
+          name "Hydrogen Bond Acceptor",
+          datatype uint,
+          implementation "E_NHACCEPTORS",
+          version "3.4.8.18",
+          software "Cactvs",
+          source "Xemistry GmbH",
+          release "2025.04.14"
+        },
+        value ival 1
+      },
+      {
+        urn {
+          label "Count",
+          name "Hydrogen Bond Donor",
+          datatype uint,
+          implementation "E_NHDONORS",
+          version "3.4.8.18",
+          software "Cactvs",
+          source "Xemistry GmbH",
+          release "2025.04.14"
+        },
+        value ival 1
+      },
+      {
+        urn {
+          label "Count",
+          name "Rotatable Bond",
+          datatype uint,
+          implementation "E_NROTBONDS",
+          version "3.4.8.18",
+          software "Cactvs",
+          source "Xemistry GmbH",
+          release "2025.04.14"
+        },
+        value ival 0
+      },
+      {
+        urn {
+          label "Fingerprint",
+          name "SubStructure Keys",
+          datatype fingerprint,
+          parameters "extended 2",
+          implementation "E_SCREEN",
+          version "3.4.8.18",
+          software "Cactvs",
+          source "Xemistry GmbH",
+          release "2025.04.14"
+        },
+        value binary '00000371804020000000000000000000000000000000000000000000
+00000000000000000000001A00000800000000A080020200000002000000000000000000000000
+000000000000000010000000000000000000000000000000000000000000000000000000000000
+000000000000000000'H
+      },
+      {
+        urn {
+          label "IUPAC Name",
+          name "Allowed",
+          datatype string,
+          version "2.7.0",
+          software "Lexichem TK",
+          source "OpenEye Scientific Software",
+          release "2025.04.14"
+        },
+        value sval "ethanol"
+      },
+      {
+        urn {
+          label "IUPAC Name",
+          name "CAS-like Style",
+          datatype string,
+          version "2.7.0",
+          software "Lexichem TK",
+          source "OpenEye Scientific Software",
+          release "2025.04.14"
+        },
+        value sval "ethanol"
+      },
+      {
+        urn {
+          label "IUPAC Name",
+          name "Markup",
+          datatype string,
+          version "2.7.0",
+          software "Lexichem TK",
+          source "OpenEye Scientific Software",
+          release "2025.04.14"
+        },
+        value sval "ethanol"
+      },
+      {
+        urn {
+          label "IUPAC Name",
+          name "Preferred",
+          datatype string,
+          version "2.7.0",
+          software "Lexichem TK",
+          source "OpenEye Scientific Software",
+          release "2025.04.14"
+        },
+        value sval "ethanol"
+      },
+      {
+        urn {
+          label "IUPAC Name",
+          name "Systematic",
+          datatype string,
+          version "2.7.0",
+          software "Lexichem TK",
+          source "OpenEye Scientific Software",
+          release "2025.04.14"
+        },
+        value sval "ethanol"
+      },
+      {
+        urn {
+          label "IUPAC Name",
+          name "Traditional",
+          datatype string,
+          version "2.7.0",
+          software "Lexichem TK",
+          source "OpenEye Scientific Software",
+          release "2025.04.14"
+        },
+        value sval "ethanol"
+      },
+      {
+        urn {
+          label "InChI",
+          name "Standard",
+          datatype string,
+          version "1.07.2",
+          software "InChI",
+          source "iupac.org",
+          release "2025.04.14"
+        },
+        value sval "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3"
+      },
+      {
+        urn {
+          label "InChIKey",
+          name "Standard",
+          datatype string,
+          version "1.07.2",
+          software "InChI",
+          source "iupac.org",
+          release "2025.04.14"
+        },
+        value sval "LFQSCWFLJHTTHZ-UHFFFAOYSA-N"
+      },
+      {
+        urn {
+          label "Log P",
+          name "XLogP3-AA",
+          datatype double,
+          version "3.0",
+          source "sioc-ccbg.ac.cn",
+          release "2025.04.14"
+        },
+        value fval { -1, 10, -1 }
+      },
+      {
+        urn {
+          label "Mass",
+          name "Exact",
+          datatype string,
+          version "2.2",
+          software "PubChem",
+          source "ncbi.nlm.nih.gov",
+          release "2025.04.14"
+        },
+        value sval "46.041864811"
+      },
+      {
+        urn {
+          label "Molecular Formula",
+          datatype string,
+          version "2.2",
+          software "PubChem",
+          source "ncbi.nlm.nih.gov",
+          release "2025.04.14"
+        },
+        value sval "C2H6O"
+      },
+      {
+        urn {
+          label "Molecular Weight",
+          datatype string,
+          version "2.2",
+          software "PubChem",
+          source "ncbi.nlm.nih.gov",
+          release "2025.04.14"
+        },
+        value sval "46.07"
+      },
+      {
+        urn {
+          label "SMILES",
+          name "Absolute",
+          datatype string,
+          version "2.3.0",
+          software "OEChem",
+          source "OpenEye Scientific Software",
+          release "2025.04.14"
+        },
+        value sval "CCO"
+      },
+      {
+        urn {
+          label "SMILES",
+          name "Connectivity",
+          datatype string,
+          version "2.3.0",
+          software "OEChem",
+          source "OpenEye Scientific Software",
+          release "2025.06.30"
+        },
+        value sval "CCO"
+      },
+      {
+        urn {
+          label "Topological",
+          name "Polar Surface Area",
+          datatype double,
+          implementation "E_TPSA",
+          version "3.4.8.18",
+          software "Cactvs",
+          source "Xemistry GmbH",
+          release "2025.04.14"
+        },
+        value fval { 202, 10, -1 }
+      },
+      {
+        urn {
+          label "Weight",
+          name "MonoIsotopic",
+          datatype string,
+          version "2.2",
+          software "PubChem",
+          source "ncbi.nlm.nih.gov",
+          release "2025.04.14"
+        },
+        value sval "46.041864811"
+      }
+    },
+    count {
+      heavy-atom 3,
+      atom-chiral 0,
+      atom-chiral-def 0,
+      atom-chiral-undef 0,
+      bond-chiral 0,
+      bond-chiral-def 0,
+      bond-chiral-undef 0,
+      isotope-atom 0,
+      covalent-unit 1,
+      tautomers -1
+    }
+  }
+}

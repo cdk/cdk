@@ -23,7 +23,6 @@ package org.openscience.cdk.layout;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.Atom;
-import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.ChemFile;
 import org.openscience.cdk.ChemObject;
 import org.openscience.cdk.DefaultChemObjectBuilder;
@@ -59,6 +58,7 @@ import org.openscience.cdk.stereo.StereoElementFactory;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
+import org.openscience.cdk.tools.manipulator.HydrogenState;
 import org.openscience.cdk.tools.manipulator.ReactionManipulator;
 
 import javax.vecmath.Point2d;
@@ -69,7 +69,6 @@ import java.io.StringReader;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -1160,8 +1159,7 @@ class StructureDiagramGeneratorTest {
         sgroup.addAtom(mol.getAtom(2));
         sgroup.addBond(mol.getBond(0));
         sgroup.addBond(mol.getBond(2));
-        mol.setProperty(CDKConstants.CTAB_SGROUPS,
-                        Collections.singletonList(sgroup));
+        Sgroup.add(mol, sgroup);
 
         layout(mol);
         List<SgroupBracket> brackets = sgroup.getValue(SgroupKey.CtabBracket);
@@ -1190,8 +1188,7 @@ class StructureDiagramGeneratorTest {
         sgroup.putValue(SgroupKey.CtabConnectivity, "HT");
         for (IAtom atom : mol.atoms())
             sgroup.addAtom(atom);
-        mol.setProperty(CDKConstants.CTAB_SGROUPS,
-                        Collections.singletonList(sgroup));
+        Sgroup.add(mol, sgroup);
 
         layout(mol);
         List<SgroupBracket> brackets = sgroup.getValue(SgroupKey.CtabBracket);
@@ -1235,8 +1232,7 @@ class StructureDiagramGeneratorTest {
         sgroup2.addAtom(mol.getAtom(3));
         sgroup2.addBond(mol.getBond(1));
         sgroup2.addBond(mol.getBond(3));
-        mol.setProperty(CDKConstants.CTAB_SGROUPS,
-                        Arrays.asList(sgroup1, sgroup2));
+        Sgroup.add(mol, Arrays.asList(sgroup1, sgroup2));
 
         layout(mol);
         List<SgroupBracket> brackets1 = sgroup1.getValue(SgroupKey.CtabBracket);
@@ -1284,7 +1280,7 @@ class StructureDiagramGeneratorTest {
         sgroup2.addAtom(mol.getAtom(4));
         sgroup2.addAtom(mol.getAtom(5));
 
-        mol.setProperty(CDKConstants.CTAB_SGROUPS, Arrays.asList(sgroup1, sgroup2));
+        Sgroup.add(mol, Arrays.asList(sgroup1, sgroup2));
         layout(mol);
 
         int numCrossing = 0;
@@ -1294,6 +1290,8 @@ class StructureDiagramGeneratorTest {
             if (isCrossing(mol.getBond(i), mol.getBond(11)))
                 numCrossing++;
         }
+
+        Assertions.assertEquals(2, numCrossing);
     }
 
     @Test
@@ -1313,7 +1311,7 @@ class StructureDiagramGeneratorTest {
                 break;
         }
         sgroup.putValue(SgroupKey.CtabParentAtomList, patoms);
-        mol.setProperty(CDKConstants.CTAB_SGROUPS, Collections.singletonList(sgroup));
+        Sgroup.add(mol, sgroup);
         layout(mol);
         for (int i = 0; i < 6; i++) {
             Assertions2d.assertEquals(mol.getAtom(i).getPoint2d(),
@@ -1548,5 +1546,54 @@ class StructureDiagramGeneratorTest {
                            is(greaterThan(SDG.getBondLength() / 4)));
             }
         }
+    }
+
+    @Test
+    void testGenerateMissing() throws CDKException {
+        String smi = "C1=CC=CC=C1C(=O)O |(7.374,-7.546,;;8.708,-9.856,;10.041,-9.086,;10.041,-7.546,;8.708,-6.776,;;;)|";
+        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        IAtomContainer mol = smipar.parseSmiles(smi);
+        int acount = mol.getAtomCount();
+        Point2d[] before = new Point2d[acount];
+        for (int i = 0; i < acount; i++) {
+            Point2d p = mol.getAtom(i).getPoint2d();
+            before[i] = p != null ? new Point2d(p) : p;
+        }
+        StructureDiagramGenerator.generateMissing(mol);
+        for (int i=0; i<acount; i++) {
+            if (before[i] == null) {
+                // missing coordinates are now generated
+                Assertions.assertNotNull(mol.getAtom(i).getPoint2d());
+            } else {
+                // old coordinates are unchanged
+                Point2d p = mol.getAtom(i).getPoint2d();
+                Assertions.assertEquals(before[i].x, p.x, 0.0001);
+                Assertions.assertEquals(before[i].y, p.y, 0.0001);
+            }
+        }
+    }
+
+    @Test
+    void testTerminalAlignment() throws CDKException {
+        String smi = "O=C1C=C2[C@](C)(CC1)[C@H]3CC[C@]4(C)[C@H](CC[C@H]4[C@@H]3CC2)O";
+        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        IAtomContainer mol = smipar.parseSmiles(smi);
+        AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Depiction);
+        StructureDiagramGenerator.generate(mol);
+        int count = 0;
+        for (IAtom atom : mol.atoms()) {
+            if (atom.getBondCount() == 1 &&
+                atom.getAtomicNumber() != IElement.O) {
+                ++count;
+                IBond bond = atom.bonds().iterator().next();
+                Point2d pB = bond.getBegin().getPoint2d();
+                Point2d pE = bond.getEnd().getPoint2d();
+                Assertions.assertEquals(pB.x, pE.x, 0.01);
+                Assertions.assertEquals(StructureDiagramGenerator.DEFAULT_BOND_LENGTH,
+                                        Math.abs(pB.y - pE.y),
+                                        0.01);
+            }
+        }
+        Assertions.assertEquals(5, count);
     }
 }

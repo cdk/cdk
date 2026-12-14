@@ -31,6 +31,7 @@ import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -121,13 +122,27 @@ class AtomDiscretePartitionRefinerTest {
     }
 
     @Test
-    void getAutomorphismGroupTest() {
+    void getAutomorphismGroupTest() throws Exception {
         String acpString = "C0C1C2O3 0:1(2),0:2(1),1:3(1),2:3(1)";
         IAtomContainer ac = AtomContainerPrinter.fromString(acpString, builder);
         AtomDiscretePartitionRefiner refiner = new AtomDiscretePartitionRefiner();
         PermutationGroup autG = refiner.getAutomorphismGroup(ac);
         Assertions.assertNotNull(autG);
         Assertions.assertEquals(1, autG.order());
+        Assertions.assertEquals(24, automorphismGroupOrder("CC(C)(C)C"));
+        Assertions.assertEquals(72, automorphismGroupOrder("CC(C)(C)C(C)(C)C"));
+        Assertions.assertEquals(8, automorphismGroupOrder("CC(C)C(=O)C(C)C"));
+    }
+
+    @Test
+    void diTertButylKetoneAutomorphismGroupTest() throws Exception {
+        // Each tert-butyl group has 3! methyl permutations, and the groups can be exchanged.
+        Assertions.assertEquals(72, automorphismGroupOrder("CC(C)(C)C(=O)C(C)(C)C"));
+    }
+
+    private long automorphismGroupOrder(String smiles) throws Exception {
+        IAtomContainer mol = new SmilesParser(builder).parseSmiles(smiles);
+        return PartitionRefinement.forAtoms().create().getAutomorphismGroup(mol).order();
     }
 
     @Test

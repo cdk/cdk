@@ -278,6 +278,7 @@ class MolecularFormulaRangeTest {
      *
      *
      */
+    @Test
     void testRemoveIsotope_IIsotope() {
 
         MolecularFormulaRange mfRange = new MolecularFormulaRange();

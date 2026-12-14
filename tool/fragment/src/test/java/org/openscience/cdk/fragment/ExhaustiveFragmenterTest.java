@@ -29,6 +29,7 @@ import org.openscience.cdk.silent.SilentChemObjectBuilder;
 import org.openscience.cdk.smiles.SmiFlavor;
 import org.openscience.cdk.smiles.SmilesGenerator;
 import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -484,6 +485,42 @@ class ExhaustiveFragmenterTest {
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1c1ccccc1"); // Biphenyl
         IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
         Assertions.assertEquals(1, splittableBonds.length);
+    }
+
+    @Test
+    void testGetSplittableBondsOctaneWithExplicitHydrogens() throws Exception {
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCCCCCCC"),
+                "1-2", "2-3", "3-4", "4-5", "5-6");
+    }
+
+    @Test
+    void testGetSplittableBondsEthanolWithExplicitHydrogens() throws Exception {
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCO"));
+    }
+
+    @Test
+    void testGetSplittableBondsWithPseudoAtomAndUnsetAtomicNumber() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("C*CCC");
+        mol.getAtom(3).setAtomicNumber(null);
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(mol, "1-2", "2-3");
+    }
+
+    @Test
+    void testGetSplittableBondsWithBridgingDeuterium() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CB[2H]BC");
+        Assertions.assertArrayEquals(new String[0], splittableBondAtomIndices(mol));
+    }
+
+    private static void assertSplittableBondsBeforeAndAfterHydrogenExpansion(IAtomContainer mol, String... expected) {
+        Assertions.assertArrayEquals(expected, splittableBondAtomIndices(mol), "before hydrogen expansion");
+        AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
+        Assertions.assertArrayEquals(expected, splittableBondAtomIndices(mol), "after hydrogen expansion");
+    }
+
+    private static String[] splittableBondAtomIndices(IAtomContainer mol) {
+        return Arrays.stream(ExhaustiveFragmenter.getSplittableBonds(mol))
+                .map(bond -> mol.indexOf(bond.getBegin()) + "-" + mol.indexOf(bond.getEnd()))
+                .toArray(String[]::new);
     }
 
     /**

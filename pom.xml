@@ -44,7 +44,7 @@
         <mockito.version>4.11.0</mockito.version>
 
         <log4j.version>2.26.1</log4j.version>
-        <cmlxom.version>4.20</cmlxom.version>
+        <cmlxom.version>4.21</cmlxom.version>
     </properties>
     <licenses>
         <license>
@@ -208,6 +208,9 @@
             <name>Saulius Gražulis</name>
         </contributor>
         <contributor>
+            <name>Sharang Gupta</name>
+        </contributor>
+        <contributor>
             <name>Martin Gütlein</name>
         </contributor>
         <contributor>
@@ -293,6 +296,9 @@
         </contributor>
         <contributor>
             <name>Katrin Leinweber</name>
+        </contributor>
+        <contributor>
+            <name>Jiajun Liang</name>
         </contributor>
         <contributor>
             <name>Xavier Linn</name>
