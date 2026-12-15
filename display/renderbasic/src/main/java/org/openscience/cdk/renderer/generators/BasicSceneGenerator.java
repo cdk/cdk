@@ -27,7 +27,6 @@ import org.openscience.cdk.renderer.font.IFontManager.FontStyle;
 import org.openscience.cdk.renderer.generators.parameter.AbstractGeneratorParameter;
 
 import java.awt.Color;
-import java.awt.Font;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
@@ -230,6 +229,7 @@ public class BasicSceneGenerator implements IGenerator<IAtomContainer> {
      * The font style to use for text.
      * @deprecated use {@link FontStyleSet} which allows combinations of styles
      */
+    @Deprecated
     public static class UsedFontStyle extends AbstractGeneratorParameter<FontStyle> {
 
         /** Returns the default value.
@@ -240,6 +240,7 @@ public class BasicSceneGenerator implements IGenerator<IAtomContainer> {
         }
     }
 
+    @Deprecated
     private final IGeneratorParameter<FontStyle> fontStyle = new UsedFontStyle();
 
     public static class FontStyleSet extends AbstractGeneratorParameter<EnumSet<FontStyle>> {
