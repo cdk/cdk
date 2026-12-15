@@ -27,6 +27,7 @@ package org.openscience.cdk.stereo;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.geometry.GeometryUtil;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -199,6 +200,30 @@ class StereoElementFactoryTest {
         assertThat(element.getStereo(), is(TOGETHER));
     }
 
+    @Test
+    void e_but2ene_shortBonds() {
+        for (double length : new double[]{1.5, 0.2}) {
+            IAtomContainer mol = eBut2ene(length);
+            List<IStereoElement> elements = StereoElementFactory.using2DCoordinates(mol).createAll();
+            assertEquals(1, elements.size(), "bond length " + length);
+            assertThat(elements.get(0), instanceOf(IDoubleBondStereochemistry.class));
+            assertThat(((IDoubleBondStereochemistry) elements.get(0)).getStereo(), is(OPPOSITE));
+        }
+    }
+
+    private static IAtomContainer eBut2ene(double length) {
+        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        double height = Math.sqrt(3) * length / 2;
+        mol.addAtom(atom("C", 3, -length / 2, -height));
+        mol.addAtom(atom("C", 1, 0, 0));
+        mol.addAtom(atom("C", 1, length, 0));
+        mol.addAtom(atom("C", 3, 1.5 * length, height));
+        mol.addBond(0, 1, IBond.Order.SINGLE);
+        mol.addBond(1, 2, IBond.Order.DOUBLE);
+        mol.addBond(2, 3, IBond.Order.SINGLE);
+        return mol;
+    }
+
     /**
      * (E)-hexa-2,3,4-triene
      *
@@ -329,7 +354,14 @@ class StereoElementFactoryTest {
         StereoElementFactory factory = StereoElementFactory.using2DCoordinates(m);
         IDoubleBondStereochemistry element = factory.createGeometric(m.getBond(0), null);
 
-        Assertions.assertNull(element);
+        Assertions.assertNotNull(element);
+        assertThat(element.getStereo(), is(OPPOSITE));
+
+        m.getAtom(3).getPoint2d().y = 1.67d;
+        Assertions.assertNull(StereoElementFactory.using2DCoordinates(m).createGeometric(m.getBond(0), null));
+
+        GeometryUtil.scaleMolecule(m, 3);
+        Assertions.assertNull(StereoElementFactory.using2DCoordinates(m).createGeometric(m.getBond(0), null));
     }
 
     @Test

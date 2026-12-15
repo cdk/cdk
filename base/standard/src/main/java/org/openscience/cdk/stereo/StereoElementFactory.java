@@ -487,6 +487,7 @@ public abstract class StereoElementFactory {
          * by coordinates).
          */
         private static final double THRESHOLD = 0.1;
+        private final double threshold;
 
         /**
          * Create a new stereo-element factory for the specified structure.
@@ -497,6 +498,10 @@ public abstract class StereoElementFactory {
          */
         StereoElementFactory2D(IAtomContainer container, int[][] graph, EdgeToBondMap bondMap) {
             super(container, graph, bondMap);
+            // The determinant scales with bond length squared. A median of 1.5 gives the old cutoff.
+            double median = GeometryUtil.getBondLengthMedian(container, 1.5);
+            double scale = median / 1.5;
+            threshold = median > 0 && Double.isFinite(median) ? THRESHOLD * (scale * scale) : THRESHOLD;
         }
 
         /**{@inheritDoc} */
@@ -1027,7 +1032,7 @@ public abstract class StereoElementFactory {
             double det = det(a.x, a.y, b.x, b.y, c.x, c.y);
 
             // unspecified by coordinates
-            if (Math.abs(det) < THRESHOLD) return 0;
+            if (Math.abs(det) < threshold) return 0;
 
             return (int) Math.signum(det);
         }
