@@ -830,6 +830,21 @@ class GeometryUtilTest extends CDKTestCase {
     }
 
     @Test
+    void medianBondLengthWithSmallCapacity() {
+        IAtom origin = atomAt(new Point2d(0, 0));
+        List<IBond> bonds = Arrays.asList(
+                new Bond(origin, atomAt(new Point2d(4, 0))),
+                new Bond(origin, atomAt(new Point2d(1, 0))),
+                new Bond(origin, atomAt(new Point2d(2, 0))),
+                new Bond(origin, atomAt(new Point2d(3, 0))));
+        Assertions.assertAll(
+                () -> assertThat(GeometryUtil.getBondLengthMedian(bonds, 2), is(3.0)),
+                () -> assertThat(GeometryUtil.getBondLengthMedian(bonds, 2, -1), is(3.0)),
+                () -> assertThat(GeometryUtil.getBondLengthMedian(bonds, 0), is(3.0)),
+                () -> assertThat(GeometryUtil.getBondLengthMedian(bonds, 0, -1), is(3.0)));
+    }
+
+    @Test
     void medianBondLengthNoBonds() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
