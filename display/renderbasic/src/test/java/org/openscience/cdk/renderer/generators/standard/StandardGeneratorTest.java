@@ -17,7 +17,7 @@ import java.awt.Font;
 class StandardGeneratorTest {
 
   @Test
-  public void annotationsAreNotModified() throws CDKException {
+  void annotationsAreNotModified() throws CDKException {
     SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
     IAtomContainer mol = sp.parseSmiles("C[C@H](O)C[C@H](N)O |&1:1|");
     StructureDiagramGenerator.generate(mol);

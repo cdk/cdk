@@ -59,7 +59,9 @@ import org.openscience.cdk.sgroup.SgroupType;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Vector2d;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Shape;
 import java.awt.font.TextAttribute;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
@@ -69,7 +71,6 @@ import java.awt.geom.RoundRectangle2D;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -216,13 +217,11 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
             sgroupFontScale                        = new SgroupFontScale(), omitMajorIsotopes = new OmitMajorIsotopes(),
             forceDelocalised                       = new ForceDelocalisedBondDisplay(), delocaliseDonuts = new DelocalisedDonutsBondDisplay(),
             deuteriumSymbol                        = new DeuteriumSymbol(), pseudoFontStyle = new PseudoFontStyle(),
-            rGroupBoxColors                        = new RGroupBoxColors(),
-            fontName = new BasicSceneGenerator.FontName(),
-            fontStyle = new BasicSceneGenerator.FontStyleSet(),
-            fontSize = new BasicSceneGenerator.FontSize();
+            rGroupBoxColors                        = new RGroupBoxColors(), fontName = new BasicSceneGenerator.FontName(),
+            fontStyle                              = new BasicSceneGenerator.FontStyleSet(), fontSize = new BasicSceneGenerator.FontSize();
 
 
-    public static Map<TextAttribute, Object> toTextAttrs(EnumSet<IFontManager.FontStyle> styles) {
+    public static Map<TextAttribute, Object> toTextAttrs(Set<IFontManager.FontStyle> styles) {
         Map<TextAttribute, Object> fontAttr = new HashMap<>();
         if (styles.contains(IFontManager.FontStyle.ITALIC))
             fontAttr.put(TextAttribute.POSTURE, TextAttribute.POSTURE_OBLIQUE);
@@ -1021,7 +1020,7 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
         return Arrays.asList(atomColor, visibility, strokeRatio, separationRatio, wedgeRatio, marginRatio,
                              hatchSections, dashSections, waveSections, fancyBoldWedges, fancyHashedWedges, highlighting, glowWidth,
                              annCol, annDist, annFontSize, sgroupBracketDepth, sgroupFontScale, omitMajorIsotopes, forceDelocalised, delocaliseDonuts,
-                             deuteriumSymbol, pseudoFontStyle, rGroupBoxColors);
+                             deuteriumSymbol, pseudoFontStyle, rGroupBoxColors, fontName, fontSize, fontStyle);
     }
 
     static String getAnnotationLabel(IChemObject chemObject) {
