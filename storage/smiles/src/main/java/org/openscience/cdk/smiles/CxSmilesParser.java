@@ -344,7 +344,10 @@ final class CxSmilesParser {
         while (iter.hasNext() && !isSgroupDelim(iter.curr()))
             iter.next();
         supscript = unescape(iter.substr(beg, iter.pos));
-        if (iter.nextIf(',') || iter.curr() == '|') {
+        while (iter.nextIf(':')) {
+            // Skip empty optional crossing bond and bracket fields.
+        }
+        if (iter.hasNext() && (iter.nextIf(',') || iter.curr() == '|')) {
             state.mysgroups.add(new CxSmilesState.CxPolymerSgroup(keyword, atomset, subscript, supscript));
             return true;
         }
