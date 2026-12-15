@@ -165,6 +165,29 @@ class CxSmilesTest {
     }
 
     @Test
+    void polymerSgroupWithEmptyTrailingFields() throws InvalidSmilesException {
+        for (String smiles : new String[]{"*CC* |Sg:n:1:n:ht|", "*CC* |Sg:n:1:n:ht:::|"}) {
+            IAtomContainer mol = smipar.parseSmiles(smiles);
+            List<Sgroup> sgroups = Sgroup.get(mol);
+            assertEquals(1, sgroups.size(), smiles);
+            Sgroup sgroup = sgroups.get(0);
+            assertEquals(SgroupType.CtabStructureRepeatUnit, sgroup.getType());
+            assertThat(sgroup.getAtoms(), containsInAnyOrder(mol.getAtom(1)));
+            assertEquals("n", sgroup.getSubscript());
+            assertEquals("ht", sgroup.getValue(SgroupKey.CtabConnectivity));
+        }
+    }
+
+    @Test
+    void polymerSgroupWithEmptyTrailingFieldsFollowedByAtomLabel() throws InvalidSmilesException {
+        IAtomContainer mol = smipar.parseSmiles("*CC* |Sg:n:1:n:ht:::,$R1$|");
+        assertEquals("", mol.getTitle());
+        assertEquals(1, Sgroup.get(mol).size());
+        assertThat(mol.getAtom(0), is(instanceOf(IPseudoAtom.class)));
+        assertEquals("R1", ((IPseudoAtom) mol.getAtom(0)).getLabel());
+    }
+
+    @Test
     void markushFragment() throws InvalidSmilesException {
         IAtomContainer mol = smipar.parseSmiles("**.c1ccccc1CC |m:1:2.3.4.5.6.7,Sg:n:8:m:ht,$R';;;;;;;;;_AP1$|");
         List<Sgroup> sgroups = Sgroup.get(mol);
