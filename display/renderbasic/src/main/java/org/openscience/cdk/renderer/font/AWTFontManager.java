@@ -96,7 +96,7 @@ public class AWTFontManager extends AbstractFontManager {
     public Font getFont(double zoom) {
         int size = this.getFontSizeForZoom(zoom);
         if (size != -1)
-            return currentFont.deriveFont((float)size);
+            return this.fontSizeToFontMap.get(size);
         return currentFont;
     }
 }
