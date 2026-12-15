@@ -29,6 +29,7 @@ import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IAtomType;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
 
 /**
@@ -206,6 +207,16 @@ class CDKValencyCheckerTest {
         mol.addBond(new Bond(h1, o3, IBond.Order.SINGLE));
         mol.addBond(new Bond(h2, o4, IBond.Order.SINGLE));
         findAndConfigureAtomTypesForAllAtoms(mol);
+        Assertions.assertTrue(checker.isSaturated(mol));
+    }
+
+    @Test
+    void testIsSaturated_ChargeSeparatedSulfone() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("C[S+2](C)([O-])[O-]");
+        findAndConfigureAtomTypesForAllAtoms(mol);
+        Assertions.assertEquals("S.onyl.charged", mol.getAtom(1).getAtomTypeName());
+        CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Assertions.assertTrue(checker.isSaturated(mol));
     }
 
