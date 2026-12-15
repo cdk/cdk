@@ -22,6 +22,7 @@ package org.openscience.cdk.fragment;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -509,6 +510,30 @@ class ExhaustiveFragmenterTest {
     void testGetSplittableBondsWithBridgingDeuterium() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("CB[2H]BC");
         Assertions.assertArrayEquals(new String[0], splittableBondAtomIndices(mol));
+    }
+
+    /**
+     * Tests that a molecule with more than {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
+     * splittable bonds is rejected instead of being enumerated with an
+     * overflowing counter (which never terminated for 31 splittable bonds).
+     */
+    @Test
+    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    void testGenerateFragmentsRejectsTooManySplittableBonds() throws Exception {
+        for (int splittableBonds = ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1;
+             splittableBonds <= ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 3;
+             splittableBonds++) {
+            // a linear alkane with n + 3 carbon atoms has n splittable bonds
+            StringBuilder smiles = new StringBuilder();
+            for (int i = 0; i < splittableBonds + 3; i++) {
+                smiles.append('C');
+            }
+            IAtomContainer mol = smilesParser.parseSmiles(smiles.toString());
+            Assertions.assertEquals(splittableBonds, ExhaustiveFragmenter.getSplittableBonds(mol).length);
+            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+            Assertions.assertThrows(CDKException.class, () -> fragmenter.generateFragments(mol));
+            Assertions.assertEquals(0, fragmenter.getFragments().length);
+        }
     }
 
     private static void assertSplittableBondsBeforeAndAfterHydrogenExpansion(IAtomContainer mol, String... expected) {
