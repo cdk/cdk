@@ -179,7 +179,7 @@ public class StereoTool {
     public static boolean allCoplanar(Vector3d planeNormal, Point3d pointInPlane, Point3d... points) {
         for (Point3d point : points) {
             double distance = StereoTool.signedDistanceToPlane(planeNormal, pointInPlane, point);
-            if (distance < PLANE_TOLERANCE) {
+            if (Math.abs(distance) < PLANE_TOLERANCE) {
                 continue;
             } else {
                 return false;

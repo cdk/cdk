@@ -244,6 +244,18 @@ class StereoToolTest extends CDKTestCase {
     }
 
     @Test
+    void squarePlanarRejectsTetrahedronTest() {
+        IAtom atomA = new Atom("C", new Point3d(1, 1, 1));
+        IAtom atomB = new Atom("C", new Point3d(1, -1, -1));
+        IAtom atomC = new Atom("C", new Point3d(-1, 1, -1));
+        IAtom atomD = new Atom("C", new Point3d(-1, -1, 1));
+
+        // Swapping two of the first three atoms reverses the plane normal.
+        Assertions.assertFalse(StereoTool.isSquarePlanar(atomA, atomB, atomC, atomD));
+        Assertions.assertFalse(StereoTool.isSquarePlanar(atomA, atomC, atomB, atomD));
+    }
+
+    @Test
     void allCoplanarTest() {
         Point3d pointA = new Point3d(1, 1, 0);
         Point3d pointB = new Point3d(2, 1, 0);
@@ -254,6 +266,11 @@ class StereoToolTest extends CDKTestCase {
 
         Vector3d normal = StereoTool.getNormal(pointA, pointB, pointC);
         Assertions.assertTrue(StereoTool.allCoplanar(normal, pointA, pointB, pointC, pointD, pointE, pointF));
+    }
+
+    @Test
+    void allCoplanarRejectsPointBelowPlaneTest() {
+        Assertions.assertFalse(StereoTool.allCoplanar(ZAXIS, ORIGIN, new Point3d(1, 1, -3)));
     }
 
     @Test
