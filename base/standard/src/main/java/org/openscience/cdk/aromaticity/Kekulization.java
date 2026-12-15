@@ -34,8 +34,11 @@ import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.BitSet;
+import java.util.HashSet;
+import java.util.Set;
 
 import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
+import static org.openscience.cdk.interfaces.IChemObject.SINGLE_OR_DOUBLE;
 import static org.openscience.cdk.graph.GraphUtil.EdgeToBondMap;
 import static org.openscience.cdk.interfaces.IBond.Order.DOUBLE;
 import static org.openscience.cdk.interfaces.IBond.Order.SINGLE;
@@ -95,9 +98,17 @@ public final class Kekulization {
         // determine which atoms are available to have a pi bond placed
         final BitSet available = available(graph, atoms, bonds);
 
+        // Fixed single bonds contribute to valence but cannot take a pi bond.
+        final Set<IBond> matchable = new HashSet<>();
+        for (final IBond bond : ac.bonds()) {
+            if (bond.getOrder() != SINGLE || bond.isAromatic() || bond.getFlag(SINGLE_OR_DOUBLE))
+                matchable.add(bond);
+        }
+        final int[][] matchingGraph = GraphUtil.toAdjListSubgraph(ac, matchable);
+
         // attempt to find a perfect matching such that a pi bond is placed
         // next to each available atom. if not found the solution is ambiguous
-        if (!matching.perfect(graph, available))
+        if (!matching.perfect(matchingGraph, available))
             throw new CDKException("Cannot assign Kekulé structure without randomly creating radicals.");
 
         // propegate bond order information from the matching

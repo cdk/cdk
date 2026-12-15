@@ -34,8 +34,10 @@ import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
+import static org.hamcrest.CoreMatchers.either;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.openscience.cdk.interfaces.IBond.Order.DOUBLE;
@@ -62,6 +64,20 @@ class KekulizationTest {
         m.addBond(bond(m, 3, 4, UNSET, true));
         m.addBond(bond(m, 4, 5, UNSET, true));
         m.addBond(bond(m, 5, 0, UNSET, true));
+        assertBondOrders(m, DOUBLE, SINGLE, DOUBLE, SINGLE, DOUBLE, SINGLE);
+    }
+
+    @Test
+    void benzeneWithSingleOrDoubleBonds() throws Exception {
+        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        for (int i = 0; i < 6; i++)
+            m.addAtom(atom("C", 1, true));
+        for (int i = 0; i < 5; i++) {
+            IBond b = bond(m, i, i + 1, SINGLE, false);
+            b.setFlag(IChemObject.SINGLE_OR_DOUBLE, true);
+            m.addBond(b);
+        }
+        m.addBond(bond(m, 5, 0, SINGLE, false));
         assertBondOrders(m, DOUBLE, SINGLE, DOUBLE, SINGLE, DOUBLE, SINGLE);
     }
 
@@ -397,6 +413,31 @@ class KekulizationTest {
         m.addBond(bond(m, 6, 11, UNSET, true));
         assertBondOrders(m, DOUBLE, SINGLE, DOUBLE, SINGLE, DOUBLE, SINGLE, SINGLE, DOUBLE, SINGLE, DOUBLE, SINGLE,
                 DOUBLE, SINGLE);
+    }
+
+    @Test
+    void biphenylene() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        parser.kekulise(false);
+        IAtomContainer m = parser.parseSmiles("c1cc2-c3ccccc3-c2cc1");
+
+        Kekulization.kekulize(m);
+
+        Assertions.assertAll(
+                () -> assertThat("bond 2-3", m.getBond(m.getAtom(2), m.getAtom(3)).getOrder(), is(SINGLE)),
+                () -> assertThat("bond 8-9", m.getBond(m.getAtom(8), m.getAtom(9)).getOrder(), is(SINGLE)));
+
+        for (IBond bond : m.bonds())
+            assertThat(bond.getOrder(), either(is(SINGLE)).or(is(DOUBLE)));
+
+        for (IAtom atom : m.atoms()) {
+            int doubleBonds = 0;
+            for (IBond bond : atom.bonds()) {
+                if (bond.getOrder() == DOUBLE)
+                    doubleBonds++;
+            }
+            assertThat("double bonds at atom " + atom.getIndex(), doubleBonds, is(1));
+        }
     }
 
     /**
