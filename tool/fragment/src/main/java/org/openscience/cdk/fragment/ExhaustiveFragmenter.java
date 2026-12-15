@@ -44,7 +44,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -53,15 +52,34 @@ import java.util.Set;
  * fragments, an empty list is returned.
  * <p>
  * <strong>Splittable bonds:</strong> A bond is split only if it is a single
- * bond, is not part of a ring, and each of its two atoms is a non-hydrogen
- * atom that is bonded to at least one further non-hydrogen atom besides the
- * other atom of that bond (see {@link #getSplittableBonds(IAtomContainer)}).
+ * bond, is not part of a ring, and each of its two atoms is neither a
+ * hydrogen atom nor a pseudo atom and is bonded to at least one further atom
+ * besides the other atom of that bond that is neither a hydrogen atom nor a
+ * terminal pseudo atom (see {@link #getSplittableBonds(IAtomContainer)}).
  * Hydrogen atoms, i.e. atoms with atomic number 1 including deuterium and
  * tritium, are ignored in this check, so the same bonds are selected whether
  * hydrogen atoms are implicit or explicit. Consequently, bonds to hydrogen
  * atoms are never split, not even bonds to bridging hydrogen atoms like in
- * diborane. Pseudo atoms and atoms without an atomic number count as
- * non-hydrogen atoms in this check.
+ * diborane.
+ * <p>
+ * <strong>Pseudo atoms:</strong> Pseudo atoms are instances of
+ * {@link IPseudoAtom} and atoms with atomic number 0. All other atoms must
+ * have an atomic number, otherwise a {@link NullPointerException} is thrown.
+ * The bonds of pseudo atoms are never split. A pseudo atom with at most one
+ * neighbor that is not a hydrogen atom, e.g. an R group or attachment point
+ * like in {@code CCCC*}, is terminal and treated like a hydrogen atom, i.e. it
+ * does not make its neighbor non-terminal. A pseudo atom with more
+ * neighbors, e.g. in {@code CCC*CCC}, makes its neighbors non-terminal like
+ * any other atom. Hence, the R atoms added by
+ * {@link Saturation#R_SATURATED_FRAGMENTS} behave like hydrogen atoms if a
+ * fragment is fragmented again. Pseudo atoms are not counted for the minimum
+ * fragment size and are returned as {@link IPseudoAtom} instances with their
+ * label and attachment point number; other atoms with atomic number 0 are
+ * returned as pseudo atoms labeled "*". Note that SMILES codes write
+ * all pseudo atoms as {@code *}, so the deduplication does not distinguish
+ * pseudo atoms of the input from R atoms added by the saturation or pseudo
+ * atoms with different labels. A {@link SmilesGenerator} with
+ * {@link SmiFlavor#CxSmiles} also writes labels and attachment points.
  * <p>
  * <strong>Explicit hydrogen atoms:</strong> Apart from the selection of
  * splittable bonds, the fragmentation expects implicit hydrogen atoms.
@@ -186,7 +204,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
         HYDROGEN_SATURATED_FRAGMENTS,
 
         /**
-         * Fragments will be saturated with R atoms.
+         * Fragments will be saturated with R atoms, i.e. {@link IPseudoAtom}
+         * instances labeled "R" with attachment point number 1. They are
+         * terminal pseudo atoms and do not count for the minimum fragment size.
          */
         R_SATURATED_FRAGMENTS,
 
@@ -233,7 +253,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
     /**
      * Constructs an ExhaustiveFragmenter with the default settings:
      * <ul>
-     * <li>Minimum fragment size: 6 atoms (excluding implicit hydrogen)</li>
+     * <li>Minimum fragment size: 6 atoms (excluding implicit hydrogen atoms
+     *     and pseudo atoms)</li>
      * <li>{@link Saturation#UNSATURATED_FRAGMENTS}</li>
      * <li>Default {@link SmilesGenerator}
      *     ({@link SmiFlavor#Unique} | {@link SmiFlavor#UseAromaticSymbols})</li>
@@ -258,7 +279,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * preserved.
      *
      * @param minFragSize minimum number of atoms in a valid fragment
-     *                    (excluding implicit hydrogen).
+     *                    (excluding implicit hydrogen atoms and pseudo
+     *                    atoms).
      * @param saturationSetting determines whether fragments should be saturated
      *                          (with hydrogens or R-atoms) or unsaturated.
      */
@@ -280,7 +302,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * preserved.
      *
      * @param minFragSize minimum number of atoms in a valid fragment
-     *                    (excluding implicit hydrogen).
+     *                    (excluding implicit hydrogen atoms and pseudo
+     *                    atoms).
      */
     public ExhaustiveFragmenter(int minFragSize) {
         this(
@@ -325,7 +348,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *                        creating SMILES strings
      *                        for fragment deduplication and retrieval.
      * @param minFragSize minimum number of atoms in a valid fragment
-     *                    (excluding implicit hydrogen).
+     *                    (excluding implicit hydrogen atoms and pseudo
+     *                    atoms).
      * @param saturationSetting determines whether fragments should be saturated
      *                          (with hydrogens or R-atoms) or unsaturated.
      * @param inclusiveMaxTreeDepth represents the maximum number of bonds that
@@ -363,6 +387,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
     /**
      * Sets the minimum allowed fragment size. This has to be greater than zero.
+     * Implicit hydrogen atoms and pseudo atoms are not counted.
      *
      * @param minFragSize minimum number of atoms in a valid fragment.
      */
@@ -454,6 +479,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @throws CDKException if fragmentation encounters an error or if the
      *                      molecule has more than {@link #MAX_SPLITTABLE_BONDS}
      *                      splittable bonds.
+     * @throws NullPointerException if the molecule is null or an atom that is
+     *                              not an {@link IPseudoAtom} has no atomic
+     *                              number.
      */
     @Override
     public void generateFragments(IAtomContainer atomContainer) throws CDKException {
@@ -478,11 +506,12 @@ public class ExhaustiveFragmenter implements IFragmenter {
         if (atomContainer == null) {
             throw new NullPointerException("No molecule provided");
         }
+        checkAtomicNumbers(atomContainer);
 
         // Return early if the molecule has fewer than 3 bonds
         // (no meaningful splits possible)
         if (atomContainer.getBondCount() < 3 ||
-                atomContainer.getAtomCount() < this.minFragSize ||
+                countNonPseudoAtoms(atomContainer) < this.minFragSize ||
                 atomContainer.isEmpty()) {
             this.fragMap = new HashMap<>(0);
             return;
@@ -556,18 +585,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 // Generate a unique SMILES representation of the fragment
                 String tmpSmiles = this.smilesGenerator.create(partContainer);
 
-                int numberOfAtoms = 0;
-                for (IAtom atom : partContainer.atoms()) {
-
-                    if (atom instanceof IPseudoAtom) {
-                        continue;
-                    }
-                    numberOfAtoms++;
-                }
-
                 // Store the fragment if it meets the size requirement and is
                 // unique
-                if (numberOfAtoms >= minFragSize) {
+                if (countNonPseudoAtoms(partContainer) >= minFragSize) {
                     if (fragMap.size() == Integer.MAX_VALUE) {
                         throw new ArithmeticException(
                             "The maximum size to store the current amount of " +
@@ -584,12 +604,15 @@ public class ExhaustiveFragmenter implements IFragmenter {
     /**
      * Detects and returns the bonds which will be split by an exhaustive
      * fragmentation. A bond is splittable if it is a single bond, is not part
-     * of a ring, and each of its two atoms is a non-hydrogen atom that is
-     * bonded to at least one further non-hydrogen atom besides the other atom
-     * of that bond. Hydrogen atoms (atomic number 1, including deuterium and
-     * tritium) are ignored, so the result does not depend on whether hydrogen
-     * atoms are implicit or explicit. Pseudo atoms and atoms without an atomic
-     * number count as non-hydrogen atoms.
+     * of a ring, and each of its two atoms is neither a hydrogen atom nor a
+     * pseudo atom and is bonded to at least one further atom besides the other
+     * atom of that bond that is neither a hydrogen atom nor a terminal pseudo
+     * atom. Hydrogen atoms (atomic number 1, including deuterium and tritium)
+     * are ignored, so the result does not depend on whether hydrogen atoms are
+     * implicit or explicit. Pseudo atoms are instances of {@link IPseudoAtom}
+     * and atoms with atomic number 0; they are terminal if they have at most
+     * one neighbor that is not a hydrogen atom. Terminal pseudo atoms are thereby treated like hydrogen atoms (see
+     * the class documentation).
      * <p>
      * An exhaustive fragmentation enumerates all 2^n - 1 combinations of the
      * n splittable bonds, so this method is useful to check beforehand whether
@@ -606,6 +629,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *
      * @param atomContainer the container which contains the molecule in question.
      * @return the bonds which would be split by the exhaustive fragmentation.
+     * @throws NullPointerException if the container is null or an atom that
+     *                              is not an {@link IPseudoAtom} has no atomic
+     *                              number.
+     * @throws IllegalArgumentException if the container is empty.
      */
     public static IBond[] getSplittableBonds(IAtomContainer atomContainer) {
         if (atomContainer == null) {
@@ -615,6 +642,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
             throw new IllegalArgumentException("The atom container must contain " +
                     "an actual molecule");
         }
+        checkAtomicNumbers(atomContainer);
 
         // do ring detection
         RingSearch ringSearch = new RingSearch(atomContainer);
@@ -635,9 +663,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 // lets see if it's in a ring
                 if (allRingsContainer.contains(bond)) isInRing = true;
 
-                // lets see if it is a terminal bond
+                // lets see if it is a terminal bond or a bond to a pseudo atom
                 for (IAtom atom : bond.atoms()) {
-                    if (!isNonTerminalEndpoint(atomContainer, bond, atom)) {
+                    if (!isSplittableEndpoint(atomContainer, bond, atom)) {
                         isTerminal = true;
                         break;
                     }
@@ -649,17 +677,107 @@ public class ExhaustiveFragmenter implements IFragmenter {
         return splittableBondSet.toArray(new IBond[0]);
     }
 
-    private static boolean isNonTerminalEndpoint(IAtomContainer atomContainer, IBond bond, IAtom atom) {
-        if (Objects.equals(atom.getAtomicNumber(), IAtom.H)) return false;
+    /**
+     * Checks whether the given atom of the given bond allows the bond to be
+     * split. This is the case if the atom is neither a hydrogen atom nor a
+     * pseudo atom and has at least one further neighbor outside the bond that
+     * is neither a hydrogen atom nor a terminal pseudo atom.
+     *
+     * @param atomContainer the molecule.
+     * @param bond the candidate bond.
+     * @param atom one of the atoms of the candidate bond.
+     * @return whether this atom allows the bond to be split.
+     */
+    private static boolean isSplittableEndpoint(IAtomContainer atomContainer, IBond bond, IAtom atom) {
+        if (isHydrogen(atom) || isPseudoAtom(atom)) return false;
 
         for (IBond connected : atomContainer.getConnectedBondsList(atom)) {
             for (IAtom neighbor : connected.atoms()) {
-                if (!bond.contains(neighbor) && !Objects.equals(neighbor.getAtomicNumber(), IAtom.H)) {
-                    return true;
-                }
+                if (bond.contains(neighbor) || isHydrogen(neighbor)) continue;
+                // terminal pseudo atoms are treated like hydrogen atoms
+                if (isPseudoAtom(neighbor) && isTerminal(atomContainer, neighbor)) continue;
+                return true;
             }
         }
         return false;
+    }
+
+    /**
+     * Checks that all atoms of the given molecule except pseudo atoms
+     * ({@link IPseudoAtom} instances) have an atomic number.
+     *
+     * @param atomContainer the molecule.
+     * @throws NullPointerException if an atom that is not an
+     *                              {@link IPseudoAtom} has no atomic number.
+     */
+    private static void checkAtomicNumbers(IAtomContainer atomContainer) {
+        for (IAtom atom : atomContainer.atoms()) {
+            if (!(atom instanceof IPseudoAtom) && atom.getAtomicNumber() == null) {
+                throw new NullPointerException("The atom at index " +
+                        atomContainer.indexOf(atom) + " has no atomic number");
+            }
+        }
+    }
+
+    /**
+     * Checks whether the given atom is a pseudo atom. Pseudo atoms are instances
+     * of {@link IPseudoAtom} and atoms with atomic number 0. All other atoms
+     * must have an atomic number (see
+     * {@link #checkAtomicNumbers(IAtomContainer)}).
+     *
+     * @param atom the atom to check.
+     * @return whether the atom is a pseudo atom.
+     */
+    private static boolean isPseudoAtom(IAtom atom) {
+        return atom instanceof IPseudoAtom || atom.getAtomicNumber() == 0;
+    }
+
+    /**
+     * Checks whether the given atom is a hydrogen atom, i.e. a non-pseudo atom
+     * with atomic number 1, including deuterium and tritium.
+     *
+     * @param atom the atom to check.
+     * @return whether the atom is a hydrogen atom.
+     */
+    private static boolean isHydrogen(IAtom atom) {
+        return !isPseudoAtom(atom) && atom.getAtomicNumber() == IAtom.H;
+    }
+
+    /**
+     * Checks whether the given atom has at most one neighbour that is not a
+     * hydrogen atom.
+     *
+     * @param atomContainer the molecule.
+     * @param atom the atom to check.
+     * @return whether the atom is terminal, ignoring hydrogen atoms.
+     */
+    private static boolean isTerminal(IAtomContainer atomContainer, IAtom atom) {
+        IAtom firstNeighbor = null;
+        for (IBond connected : atomContainer.getConnectedBondsList(atom)) {
+            for (IAtom neighbor : connected.atoms()) {
+                if (neighbor.equals(atom) || isHydrogen(neighbor)) continue;
+                if (firstNeighbor == null) {
+                    firstNeighbor = neighbor;
+                } else if (!firstNeighbor.equals(neighbor)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Counts the atoms of the given molecule that are not pseudo atoms.
+     *
+     * @param atomContainer the molecule.
+     * @return the number of atoms that are not pseudo atoms.
+     */
+    private static int countNonPseudoAtoms(IAtomContainer atomContainer) {
+        int count = 0;
+        for (IAtom atom : atomContainer.atoms()) {
+            if (!isPseudoAtom(atom)) count++;
+        }
+        return count;
     }
 
     /**
@@ -746,16 +864,42 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
     /**
      * Creates a copy of an atom and adds it to the specified atom container.
+     * Pseudo atoms (see {@link #isPseudoAtom(IAtom)}) are copied as
+     * {@link IPseudoAtom} instances with atomic number 0, keeping the label and
+     * attachment point number of an {@link IPseudoAtom}. Other atoms with
+     * atomic number 0 become pseudo atoms labelled "*".
      *
      * @param originalAtom the atom to be copied.
      * @param atomContainer the destination container where the copied atom will
      *                      be added.
-     * @return A new atom with the same properties as `originalAtom`, added to
-     *         `atomContainer`.
+     * @return A new atom with the same properties as {@code originalAtom},
+     *         added to {@code atomContainer}.
      */
     private static IAtom copyAtom(IAtom originalAtom, IAtomContainer atomContainer) {
-        IAtom copiedAtom = atomContainer.newAtom(originalAtom.getAtomicNumber(),
-                originalAtom.getImplicitHydrogenCount());
+        IAtom newAtom;
+        if (isPseudoAtom(originalAtom)) {
+            IPseudoAtom newPseudoAtom;
+            if (originalAtom instanceof IPseudoAtom) {
+                IPseudoAtom originalPseudoAtom = (IPseudoAtom) originalAtom;
+                newPseudoAtom = atomContainer.getBuilder().newInstance(
+                        IPseudoAtom.class, originalPseudoAtom.getLabel()
+                );
+                newPseudoAtom.setAttachPointNum(originalPseudoAtom.getAttachPointNum());
+            } else {
+                newPseudoAtom = atomContainer.getBuilder().newInstance(
+                        IPseudoAtom.class, "*"
+                );
+            }
+            newPseudoAtom.setAtomicNumber(0);
+            newAtom = newPseudoAtom;
+        } else {
+            newAtom = atomContainer.getBuilder().newAtom();
+            newAtom.setAtomicNumber(originalAtom.getAtomicNumber());
+        }
+        newAtom.setImplicitHydrogenCount(originalAtom.getImplicitHydrogenCount());
+        atomContainer.addAtom(newAtom);
+        // the container may wrap the added atom, so use the instance it holds
+        IAtom copiedAtom = atomContainer.getAtom(atomContainer.getAtomCount() - 1);
         copiedAtom.setIsAromatic(originalAtom.isAromatic());
         copiedAtom.setValency(originalAtom.getValency());
         copiedAtom.setAtomTypeName(originalAtom.getAtomTypeName());

@@ -24,8 +24,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.interfaces.IPseudoAtom;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
 import org.openscience.cdk.smiles.SmiFlavor;
 import org.openscience.cdk.smiles.SmilesGenerator;
@@ -499,11 +501,146 @@ class ExhaustiveFragmenterTest {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCO"));
     }
 
+    /**
+     * Terminal pseudo atoms are treated like hydrogen atoms: their bonds are
+     * not split and they do not make their neighbour non-terminal.
+     */
     @Test
-    void testGetSplittableBondsWithPseudoAtomAndUnsetAtomicNumber() throws Exception {
-        IAtomContainer mol = smilesParser.parseSmiles("C*CCC");
+    void testGetSplittableBondsWithTerminalPseudoAtoms() throws Exception {
+        // same splittable bonds as the internal bonds of hexane
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("*CCCCCC"),
+                "2-3", "3-4", "4-5");
+        // an R-saturated fragment behaves like its hydrogen-saturated counterpart (butane)
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("*CCCC*"),
+                "2-3");
+        // a carbon atom whose only other neighbours are terminal pseudo atoms is terminal
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("*C(*)CC"));
+    }
+
+    /**
+     * Bonds of non-terminal pseudo atoms are not split, but non-terminal
+     * pseudo atoms make their neighbours non-terminal.
+     */
+    @Test
+    void testGetSplittableBondsWithNonTerminalPseudoAtoms() throws Exception {
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCC*CCC"),
+                "1-2", "4-5");
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("C*CCC"),
+                "2-3");
+    }
+
+    /**
+     * Atoms without an atomic number that are not pseudo atoms are rejected,
+     * also by the fragmentation of molecules too small to be fragmented.
+     */
+    @Test
+    void testUnsetAtomicNumberIsRejected() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CCCCCCC");
         mol.getAtom(3).setAtomicNumber(null);
-        assertSplittableBondsBeforeAndAfterHydrogenExpansion(mol, "1-2", "2-3");
+        Assertions.assertThrows(NullPointerException.class, () -> ExhaustiveFragmenter.getSplittableBonds(mol));
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(mol));
+
+        IAtomContainer small = smilesParser.parseSmiles("CC");
+        small.getAtom(0).setAtomicNumber(null);
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(small));
+    }
+
+    /**
+     * Pseudo atoms of the input are copied as pseudo atoms, keeping their
+     * labels and attachment point numbers.
+     */
+    @Test
+    void testFragmentsKeepPseudoAtomLabelsAndAttachmentPoints() throws Exception {
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
+        fragmenter.generateFragments(smilesParser.parseSmiles("[R1]CCCCCC[R2]"));
+        Set<String> labels = new HashSet<>();
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            for (IAtom atom : fragment.atoms()) {
+                if (atom.getAtomicNumber() == null || atom.getAtomicNumber() == 0) {
+                    Assertions.assertInstanceOf(IPseudoAtom.class, atom);
+                    labels.add(((IPseudoAtom) atom).getLabel());
+                }
+            }
+        }
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("R1", "R2")), labels);
+
+        fragmenter.generateFragments(smilesParser.parseSmiles("*CCCCCC |$_AP1$|"));
+        boolean foundAttachmentPoint = false;
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            for (IAtom atom : fragment.atoms()) {
+                if (atom instanceof IPseudoAtom) {
+                    Assertions.assertEquals(1, ((IPseudoAtom) atom).getAttachPointNum());
+                    foundAttachmentPoint = true;
+                }
+            }
+        }
+        Assertions.assertTrue(foundAttachmentPoint);
+    }
+
+    /**
+     * Pseudo atoms of the input are not counted for the minimum fragment size,
+     * like the R atoms added by the R saturation.
+     */
+    @Test
+    void testPseudoAtomsAreNotCountedForFragmentSize() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("*CCCCCCC");
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(5);
+        fragmenter.generateFragments(mol);
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("*CCCC[CH2]", "[CH2]CCCC")),
+                new HashSet<>(Arrays.asList(fragmenter.getFragments())));
+        fragmenter.setMinimumFragmentSize(6);
+        fragmenter.generateFragments(mol);
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+    }
+
+    /**
+     * Since bonds of pseudo atoms are never split, the saturation never adds
+     * hydrogen or R atoms to pseudo atoms.
+     */
+    @Test
+    void testSaturationDoesNotTouchPseudoAtoms() throws Exception {
+        for (ExhaustiveFragmenter.Saturation saturation : ExhaustiveFragmenter.Saturation.values()) {
+            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1, saturation);
+            fragmenter.generateFragments(smilesParser.parseSmiles("C*CCCCC"));
+            Assertions.assertNotEquals(0, fragmenter.getFragments().length);
+            for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+                for (IAtom atom : fragment.atoms()) {
+                    if (!(atom instanceof IPseudoAtom)) continue;
+                    Assertions.assertEquals(0, atom.getImplicitHydrogenCount(), saturation.name());
+                    for (IAtom neighbor : fragment.getConnectedAtomsList(atom)) {
+                        Assertions.assertFalse(neighbor instanceof IPseudoAtom, saturation.name());
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Atoms with atomic number 0 that are not {@link IPseudoAtom} instances are
+     * treated as pseudo atoms and copied as pseudo atoms, keeping their
+     * implicit hydrogen count.
+     */
+    @Test
+    void testAtomicNumberZeroIsTreatedAsPseudoAtom() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CCCCCCC");
+        mol.getAtom(3).setAtomicNumber(0);
+        Assertions.assertFalse(mol.getAtom(3) instanceof IPseudoAtom);
+        Assertions.assertArrayEquals(new String[]{"1-2", "4-5"}, splittableBondAtomIndices(mol));
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
+        fragmenter.generateFragments(mol);
+        boolean foundPseudoAtom = false;
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            for (IAtom atom : fragment.atoms()) {
+                if (atom.getAtomicNumber() == 0) {
+                    Assertions.assertInstanceOf(IPseudoAtom.class, atom);
+                    Assertions.assertEquals(0, atom.getAtomicNumber());
+                    Assertions.assertEquals(2, atom.getImplicitHydrogenCount());
+                    foundPseudoAtom = true;
+                }
+            }
+        }
+        Assertions.assertTrue(foundPseudoAtom);
     }
 
     @Test
