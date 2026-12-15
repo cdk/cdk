@@ -240,6 +240,9 @@ public class BasicSceneGenerator implements IGenerator<IAtomContainer> {
         }
     }
 
+    /**
+     * @deprecated use {@link FontStyleSet} which allows combinations of styles
+     */
     @Deprecated
     private final IGeneratorParameter<FontStyle> fontStyle = new UsedFontStyle();
 
