@@ -49,6 +49,7 @@ import org.openscience.cdk.renderer.elements.path.Close;
 import org.openscience.cdk.renderer.elements.path.LineTo;
 import org.openscience.cdk.renderer.elements.path.MoveTo;
 import org.openscience.cdk.renderer.elements.path.PathElement;
+import org.openscience.cdk.renderer.font.IFontManager;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator;
 import org.openscience.cdk.renderer.generators.IGenerator;
 import org.openscience.cdk.renderer.generators.IGeneratorParameter;
@@ -59,6 +60,7 @@ import org.openscience.cdk.sgroup.SgroupType;
 import javax.vecmath.Point2d;
 import javax.vecmath.Vector2d;
 import java.awt.*;
+import java.awt.font.TextAttribute;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
@@ -67,9 +69,11 @@ import java.awt.geom.RoundRectangle2D;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 
@@ -140,8 +144,9 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
      */
     public final static String          ITALIC_DISPLAY_PREFIX = "std.itl:";
 
-    private final Font                  font;
-    private final StandardAtomGenerator atomGenerator;
+    private boolean fontOveride;
+    private Font                  font;
+    private StandardAtomGenerator atomGenerator;
 
     public enum Alignment {
         /**
@@ -211,7 +216,48 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
             sgroupFontScale                        = new SgroupFontScale(), omitMajorIsotopes = new OmitMajorIsotopes(),
             forceDelocalised                       = new ForceDelocalisedBondDisplay(), delocaliseDonuts = new DelocalisedDonutsBondDisplay(),
             deuteriumSymbol                        = new DeuteriumSymbol(), pseudoFontStyle = new PseudoFontStyle(),
-            rGroupBoxColors                        = new RGroupBoxColors();
+            rGroupBoxColors                        = new RGroupBoxColors(),
+            fontName = new BasicSceneGenerator.FontName(),
+            fontStyle = new BasicSceneGenerator.FontStyleSet(),
+            fontSize = new BasicSceneGenerator.FontSize();
+
+
+    public static Map<TextAttribute, Object> toTextAttrs(EnumSet<IFontManager.FontStyle> styles) {
+        Map<TextAttribute, Object> fontAttr = new HashMap<>();
+        if (styles.contains(IFontManager.FontStyle.ITALIC))
+            fontAttr.put(TextAttribute.POSTURE, TextAttribute.POSTURE_OBLIQUE);
+        if (styles.contains(IFontManager.FontStyle.BOLD))
+            fontAttr.put(TextAttribute.WEIGHT, TextAttribute.WEIGHT_BOLD);
+        if (styles.contains(IFontManager.FontStyle.UNDERLINE))
+            fontAttr.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+        if (styles.contains(IFontManager.FontStyle.STRIKETHROUGH))
+            fontAttr.put(TextAttribute.STRIKETHROUGH, TextAttribute.STRIKETHROUGH_ON);
+        // note you can't have super+sub script
+        if (styles.contains(IFontManager.FontStyle.SUPERSCRIPT))
+            fontAttr.put(TextAttribute.SUPERSCRIPT, TextAttribute.SUPERSCRIPT_SUPER);
+        if (styles.contains(IFontManager.FontStyle.SUBSCRIPT))
+            fontAttr.put(TextAttribute.SUPERSCRIPT, TextAttribute.SUPERSCRIPT_SUB);
+        return fontAttr;
+    }
+
+    private boolean sameFont(RendererModel opts) {
+        if (!font.getName().equals(opts.get(BasicSceneGenerator.FontName.class)))
+            return false;
+        if (Math.abs(font.getSize2D() - opts.get(BasicSceneGenerator.FontSize.class)) >= 0.5)
+            return false;
+        Map<TextAttribute,Object> attrs = toTextAttrs(opts.get(BasicSceneGenerator.FontStyleSet.class));
+        for (Map.Entry<TextAttribute,?> e : font.getAttributes().entrySet()) {
+            Object o = attrs.get(e.getKey());
+            if (o == null) continue;
+            if (!Objects.equals(e.getValue(), attrs.get(e.getKey())))
+                return false;
+        }
+        return true;
+    }
+
+    public StandardGenerator() {
+        fontOveride = true;
+    }
 
     /**
      * Create a new standard generator that utilises the specified font to display atom symbols.
@@ -220,6 +266,7 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
      */
     public StandardGenerator(Font font) {
         this.font = font;
+        this.fontOveride = false;
         this.atomGenerator = new StandardAtomGenerator(font);
     }
 
@@ -231,9 +278,20 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
 
         if (container.getAtomCount() == 0) return new ElementGroup();
 
+        // refresh font if needed
+        if (font == null || fontOveride && !sameFont(parameters)) {
+            font = new Font(parameters.get(BasicSceneGenerator.FontName.class),
+                            Font.PLAIN,
+                            10);
+            font = font.deriveFont(parameters.get(BasicSceneGenerator.FontSize.class));
+            Map<TextAttribute,Object> attrs = toTextAttrs(parameters.get(BasicSceneGenerator.FontStyleSet.class));
+            if (!attrs.isEmpty())
+                font = font.deriveFont(attrs);
+            atomGenerator = new StandardAtomGenerator(font);
+        }
+
         Map<IAtom,String> symbolRemap = new HashMap<>();
         StandardSgroupGenerator.prepareDisplayShortcuts(container, symbolRemap);
-
 
         final double scale = parameters.get(BasicSceneGenerator.Scale.class);
 
