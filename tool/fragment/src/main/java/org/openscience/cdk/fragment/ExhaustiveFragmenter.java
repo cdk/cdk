@@ -249,9 +249,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
             new SmilesGenerator(
                     SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols
             );
-    // assuming each fragment is unique (as if there was no deduplication)
-    // 27 would be the maximum tree depth to hold all fragments in the
-    // hashmap.
+    // the tree depth limits how many bonds are split at once, not how many
+    // bond combinations are enumerated (see MAX_SPLITTABLE_BONDS)
     private static final int DEFAULT_INCLUSIVE_MAX_TREE_DEPTH = 27;
     private static final boolean DEFAULT_COPY_STEREO_INFO = false;
     private static final ILoggingTool logger =
@@ -573,7 +572,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
             splittableBondIndices[i] = splittableBonds[i].getIndex();
         }
 
-        this.fragMap = new HashMap<>(numberOfIterations);
+        // the number of unique fragments is usually far below the number of
+        // bond combinations, so the map is not presized to the latter
+        this.fragMap = new HashMap<>();
 
         // Iterate over all non-empty subsets of splittable bonds
         for (int i = 1; i <= numberOfIterations; i++) {
