@@ -131,14 +131,14 @@ import java.util.Set;
  * fragment may be incorrectly assigned as chiral even if it is not
  * anymore because some of its substituents are now equal.
  * <p>
- * <strong>Example:</strong>the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
+ * <strong>Example:</strong> the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
  * produce the fragment {@code CC[C@@H](Cl)CC} where the stereo configuration is
  * preserved but the structure is actually not chiral anymore.
  * </p>
- * </p>
+ * <p>
  * <strong>Note on Stereochemistry and SMILES:</strong>
  * For stereochemical information to be included in the SMILES strings
- * returned by {@link #getFragments()}, the `smilesGenerator` used by this
+ * returned by {@link #getFragments()}, the {@link SmilesGenerator} used by this
  * fragmenter must be configured with the {@link SmiFlavor#Stereo} flag.
  * If the flag is not set, the SMILES will not contain stereochemistry,
  * even if this setting is enabled and the underlying {@code IAtomContainer}
@@ -146,7 +146,7 @@ import java.util.Set;
  * </p>
  * <p>
  * <strong>Fragment Deduplication:</strong>
- * The `ExhaustiveFragmenter` uses unique SMILES strings for internal
+ * The {@code ExhaustiveFragmenter} uses unique SMILES strings for internal
  * deduplication of generated fragments. This means that after a fragment is
  * generated, its unique SMILES representation is computed (using the default or
  * user specified {@link SmilesGenerator}). If a fragment with the same
@@ -168,9 +168,9 @@ import java.util.Set;
  * fragment obtained via a different bond cleavage, or a fragment that appears
  * different due to explicit hydrogen representation but becomes identical when
  * canonicalized.</li>
- * <li>For example, an unsaturated fragment like `[CH]1CCCCC1` (cyclohexyl
- * radical) might deduplicate with a saturated `C1CCCCC1` (cyclohexane) if
- * `HYDROGEN_SATURATED_FRAGMENTS` is enabled and both forms canonicalize to the
+ * <li>For example, an unsaturated fragment like {@code [CH]1CCCCC1} (cyclohexyl
+ * radical) might deduplicate with a saturated {@code C1CCCCC1} (cyclohexane) if
+ * {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS} is enabled and both forms canonicalize to the
  * same SMILES depending on the exact SMILES generator and atom properties.</li>
  * <li>It is crucial to understand that the uniqueness is based solely on the
  * canonical SMILES string, not on the exact atom-by-atom identity or origin
@@ -364,7 +364,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <li>inclusive max tree depth</li>
      * <li>saturation setting</li>
      * <li>preservation of stereochemistry information</li>
-     * <ul/>
+     * </ul>
      *
      * @param smilesGenerator the {@link SmilesGenerator} instance to use for
      *                        creating SMILES strings
@@ -477,10 +477,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <p>
      * <strong>Note on Stereochemistry and SMILES:</strong>
      * For stereochemical information to be included in the SMILES strings
-     * returned by {@link #getFragments()}, the `smilesGenerator` used by this
+     * returned by {@link #getFragments()}, the {@link SmilesGenerator} used by this
      * fragmenter must be configured with the {@link SmiFlavor#Stereo} flag.
      * If the flag is not set, the SMILES will not contain stereochemistry,
-     * even if this setting is enabled and the underlying `IAtomContainer` objects
+     * even if this setting is enabled and the underlying {@link IAtomContainer} objects
      * have stereo elements.
      * </p>
      *
@@ -494,8 +494,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
     /**
      * Generates fragments for the given molecule.
      * The generated fragments are stored internally and can be retrieved via:
-     * - {@link #getFragments()} (SMILES representation)
-     * - {@link #getFragmentsAsContainers()} (IAtomContainer representation)
+     * <ul>
+     * <li>{@link #getFragments()} (SMILES representation)</li>
+     * <li>{@link #getFragmentsAsContainers()} (IAtomContainer representation)</li>
+     * </ul>
      *
      * @param atomContainer the input molecule.
      * @throws CDKException if the molecule has more than
@@ -832,16 +834,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
     }
 
     /**
-     * Generates a subset from the given array `nums`, determined by the binary
-     * representation of `index`. Each bit in `index` indicates whether the
-     * corresponding element in `nums` is included in the subset. The order of
-     * elements does not matter (i.e., `[1, 2]` and `[2, 1]` are equivalent).
+     * Generates a subset from the given array {@code nums}, determined by the binary
+     * representation of {@code index}. Each bit in {@code index} indicates whether the
+     * corresponding element in {@code nums} is included in the subset. The order of
+     * elements does not matter (i.e., {@code [1, 2]} and {@code [2, 1]} are equivalent).
      *
-     * <p>The total number of possible subsets is (2^n) - 1, where `n` is the
-     * length of `nums`. Subsets are generated using bitwise operations, where
-     * each `1` bit in `index` selects the corresponding element from `nums`.</p>
+     * <p>The total number of possible subsets is (2^n) - 1, where {@code n} is the
+     * length of {@code nums}. Subsets are generated using bitwise operations, where
+     * each {@code 1} bit in {@code index} selects the corresponding element from {@code nums}.</p>
      *
-     * <p>Example output for `nums = [1, 2, 3]`:</p>
+     * <p>Example output for {@code nums = [1, 2, 3]}:</p>
      * <pre>
      *   index = 1  → [1]
      *   index = 2  → [2]
@@ -852,7 +854,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *   index = 7  → [1, 2, 3]
      * </pre>
      *
-     * <p>Example bitwise selection for `index = 5` (`101` in binary):</p>
+     * <p>Example bitwise selection for {@code index = 5} ({@code 101} in binary):</p>
      * <pre>
      * index (binary)   nums    result
      *      1        →   1   →  [1]
@@ -861,11 +863,11 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * </pre>
      *
      * @param index an integer whose binary representation determines the subset
-     *              elements. A `1` bit at position `j` means `nums[j]` is
+     *              elements. A {@code 1} bit at position {@code j} means {@code nums[j]} is
      *              included.
      * @param nums the array from which to generate subsets. Duplicate values
-     *             in `nums` may result in duplicate subset entries.
-     * @return An array containing the subset corresponding to `index`.
+     *             in {@code nums} may result in duplicate subset entries.
+     * @return An array containing the subset corresponding to {@code index}.
      */
     protected static int[] generateSubset(int index, int[] nums) {
         // allocate subset array based on the number of 1-bits in index.
@@ -976,7 +978,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *
      * @param cpyCurrentAtom atom in the new atom container that is connected by
      *                       the bond to be copied.
-     * @param cpyNbor the neighbour of `cpyCurrentAtom` that is connected by the
+     * @param cpyNbor the neighbour of {@code cpyCurrentAtom} that is connected by the
      *                bond one wants to copy.
      * @param origBond the bond in the original molecule.
      * @param atomContainer the new atom container to which the bond is to
@@ -1012,13 +1014,14 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * is considered fully contained if all of its defining atoms and bonds
      * are present in the fragment, based on the provided atom and bond maps.
      * </p>
+     * <p>
      * <strong>Warning:</strong> This process is not reliable and can lead to
      * incorrect stereochemistry in the fragment. When a chiral
      * center is broken during fragmentation, the new fragment may be
      * incorrectly assigned as chiral even if it is not anymore because some of
      * its substituents are now equal.
      * <p>
-     * <strong>Example:</strong>the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
+     * <strong>Example:</strong> the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
      * produce the fragment {@code CC[C@@H](Cl)CC} where the stereo configuration is
      * preserved but the structure is actually not chiral anymore.
      * </p>
@@ -1201,7 +1204,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <p>
      * <strong>Note on Stereochemistry:</strong>
      * Stereochemistry information will only be included in the returned SMILES
-     * strings if the `SmilesGenerator` used by this fragmenter was configured
+     * strings if the {@link SmilesGenerator} used by this fragmenter was configured
      * with the {@link SmiFlavor#Stereo} flag.
      * </p>
      *
