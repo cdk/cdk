@@ -881,7 +881,7 @@ class ExhaustiveFragmenterTest {
                 customSmilesGen,
                 6,
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
-                Integer.SIZE - 1,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
                 false
         );
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1Cc1ccccc1"); // Diphenylmethane
@@ -896,6 +896,32 @@ class ExhaustiveFragmenterTest {
                 }, frags
         );
         Assertions.assertEquals(2, frags.length);
+    }
+
+    /**
+     * Tests that tree depths outside 1 to
+     * {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS} are rejected, both by
+     * the setter and by the constructor.
+     */
+    @Test
+    void testInvalidInclusiveMaxTreeDepthIsRejected() {
+        ExhaustiveFragmenter localFragmenter = new ExhaustiveFragmenter();
+        localFragmenter.setInclusiveMaxTreeDepth(1);
+        localFragmenter.setInclusiveMaxTreeDepth(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS);
+        for (int depth : new int[]{Integer.MIN_VALUE, -1, 0,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1, 32, Integer.MAX_VALUE}) {
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> localFragmenter.setInclusiveMaxTreeDepth(depth),
+                    "depth " + depth);
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> new ExhaustiveFragmenter(
+                            new SmilesGenerator(SmiFlavor.Unique),
+                            6,
+                            ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS,
+                            depth,
+                            false),
+                    "depth " + depth);
+        }
     }
 
     /**
@@ -938,7 +964,7 @@ class ExhaustiveFragmenterTest {
                 standardSmilesGen,
                 4,
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
-                Integer.SIZE - 1,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
                 false
         );
         localFragmenter.setInclusiveMaxTreeDepth(1);
@@ -959,7 +985,7 @@ class ExhaustiveFragmenterTest {
                 standardSmilesGen,
                 4,
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
-                Integer.SIZE - 1,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
                 false
         );
         localFragmenter.setInclusiveMaxTreeDepth(2);
@@ -986,7 +1012,7 @@ class ExhaustiveFragmenterTest {
                 standardSmilesGen,
                 4,
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
-                Integer.SIZE - 1,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
                 false
         );
         localFragmenter.setInclusiveMaxTreeDepth(3);
@@ -1157,7 +1183,7 @@ class ExhaustiveFragmenterTest {
                 smilesGenerator,
                 6,
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
-                31,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
                 true
         );
         fragmenter.generateFragments(mol);
@@ -1203,7 +1229,7 @@ class ExhaustiveFragmenterTest {
                 smilesGenerator,
                 6,
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
-                31,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
                 true
         );
         fragmenter.generateFragments(mol);
@@ -1235,7 +1261,7 @@ class ExhaustiveFragmenterTest {
                 smilesGenerator,
                 6,
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
-                31,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
                 true
         );
         fragmenter.generateFragments(mol);
