@@ -578,13 +578,13 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
         // Iterate over all non-empty subsets of splittable bonds
         for (int i = 1; i <= numberOfIterations; i++) {
-            int[] subset = generateSubset(i, splittableBondIndices);
-            int subsetSize = subset.length;
-
-            // Skip subsets exceeding the allowed depth
-            if (subsetSize > this.inclusiveMaxTreeDepth) {
+            // Skip subsets exceeding the allowed depth before building them;
+            // the number of set bits is the number of bonds in the subset
+            if (Integer.bitCount(i) > this.inclusiveMaxTreeDepth) {
                 continue;
             }
+            int[] subset = generateSubset(i, splittableBondIndices);
+            int subsetSize = subset.length;
 
             // Convert subset indices back to bond objects
             IBond[] bondsToSplit = new IBond[subsetSize];
