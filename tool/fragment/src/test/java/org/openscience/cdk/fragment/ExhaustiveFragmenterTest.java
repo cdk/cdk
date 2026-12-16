@@ -711,6 +711,17 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Getting fragments before generating any throws a
+     * {@link NullPointerException}.
+     */
+    @Test
+    void testGetFragmentsBeforeGenerationThrows() {
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        Assertions.assertThrows(NullPointerException.class, fragmenter::getFragments);
+        Assertions.assertThrows(NullPointerException.class, fragmenter::getFragmentsAsContainers);
+    }
+
+    /**
      * Mass numbers are copied to the fragments, so isotope labels, including
      * those of explicit deuterium atoms, are kept. They appear in the SMILES
      * codes if the SMILES generator has {@link SmiFlavor#Isotope}.

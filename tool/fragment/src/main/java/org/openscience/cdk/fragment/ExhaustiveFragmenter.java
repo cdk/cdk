@@ -1208,7 +1208,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * with the {@link SmiFlavor#Stereo} flag.
      * </p>
      *
-     * @return a String[] of the fragments.
+     * @return a String[] of the fragments of the molecule given to the last
+     *         call of {@link #generateFragments(IAtomContainer)}.
+     * @throws NullPointerException if no fragments have been generated yet.
      */
     @Override
     public String[] getFragments() {
@@ -1222,7 +1224,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
     /**
      * Get the fragments generated as {@link IAtomContainer} objects.
      *
-     * @return a IAtomContainer[] of the fragments.
+     * @return an IAtomContainer[] of the fragments of the molecule given to the
+     *         last call of {@link #generateFragments(IAtomContainer)}.
+     * @throws NullPointerException if no fragments have been generated yet.
      */
     @Override
     public IAtomContainer[] getFragmentsAsContainers() {
