@@ -49,7 +49,8 @@ import java.util.Set;
 /**
  * Performs exhaustive fragmentation of molecules by breaking single non-ring,
  * non-terminal bonds in all combinations. If it is not possible to generate
- * fragments, an empty list is returned.
+ * fragments, {@link #getFragments()} and {@link #getFragmentsAsContainers()}
+ * return empty arrays.
  * <p>
  * <strong>Splittable bonds:</strong> A bond is split only if it is a single
  * bond, is not part of a ring, and each of its two atoms is neither a
