@@ -179,7 +179,7 @@ import java.util.Set;
  * <li>Mass numbers (isotopes) are kept in the fragments, but the default
  * {@link SmilesGenerator} does not write them, so fragments that differ only
  * in isotopes are deduplicated. Use a {@link SmilesGenerator} with
- * {@link SmiFlavor#Isotope} to distinguish them.</li>
+ * {@link SmiFlavor#AtomicMass} to distinguish them.</li>
  * </ul>
  * <p>
  * <strong>Example Usage:</strong>

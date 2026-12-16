@@ -724,7 +724,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Mass numbers are copied to the fragments, so isotope labels, including
      * those of explicit deuterium atoms, are kept. They appear in the SMILES
-     * codes if the SMILES generator has {@link SmiFlavor#Isotope}.
+     * codes if the SMILES generator has {@link SmiFlavor#AtomicMass}.
      */
     @Test
     void testFragmentsKeepMassNumbers() throws Exception {
