@@ -337,41 +337,9 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
         ElementGroup middleLayer = new ElementGroup();
         ElementGroup frontLayer = new ElementGroup();
 
-
         if (style == HighlightStyle.OuterGlowFillRings) {
-            Cycles cycles = Cycles.mcb(container); // MCB/SSSR normally harmful but perfect here
-            for (IAtomContainer ring : cycles.toRingSet()) {
-                if (ring.getAtomCount() > 8)
-                    continue;
-
-                Color highlight = null;
-
-                for (IBond bond : ring.bonds()) {
-                    Color color = getHighlightColor(bond, parameters);
-                    if (color == null)
-                        continue;
-                    if (isHidden(bond)) {
-                        highlight = null;
-                        break;
-                    } else if (highlight == null) {
-                        highlight = color;
-                    } else if (!highlight.equals(color)) {
-                        highlight = null;
-                        break;
-                    }
-                }
-
-
-                if (highlight == null)
-                    continue;
-
-                List<PathElement> path = new ArrayList<>();
-                path.add(new MoveTo(ring.getAtom(0).getPoint2d()));
-                for (int j = 1; j < ring.getAtomCount(); j++)
-                    path.add(new LineTo(ring.getAtom(j).getPoint2d()));
-                path.add(new Close());
-                backLayer.add(MarkedElement.markup(new GeneralPath(path, highlight),
-                                                   "outerflow"));
+            for (IRenderingElement element : generateRingFillHighlight(container, parameters)) {
+                backLayer.add(MarkedElement.markup(element, "outerflowring"));
             }
         }
 
@@ -522,6 +490,64 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
             group.add(GeneralPath.shapeOf(chiralInfo.getOutline(), foreground));
         }
         return MarkedElement.markupMol(group, container);
+    }
+
+
+    static List<IRenderingElement> generateRingFillHighlight(IAtomContainer container,
+                                                             RendererModel params)
+    {
+        // fail fast, only do ring highlights if we have at least one ring bond
+        // highlighted
+        boolean hasHighlight = false;
+        for (IBond bond : container.bonds()) {
+            if (!bond.isInRing()) continue;
+            Color color = getHighlightColor(bond, params);
+            if (color != null) {
+                hasHighlight = true;
+                break;
+            }
+        }
+
+        if (!hasHighlight)
+            return Collections.emptyList();
+
+        Cycles cycles = null;
+        try {
+            // MCB/SSSR normally harmful but perfect here
+            cycles = Cycles.mcb().find(container, 8);
+        } catch (Exception ignored) {
+            return Collections.emptyList();
+        }
+
+        List<IRenderingElement> result = new ArrayList<>();
+        for (IAtomContainer ring : cycles.toRingSet()) {
+            boolean first = true;
+            Color highlight = null;
+            for (IBond bond : ring.bonds()) {
+                Color color = getHighlightColor(bond, params);
+                if (isHidden(bond)) {
+                    highlight = null;
+                    break;
+                } else if (first) {
+                    highlight = color;
+                    first = false;
+                } else if (!Objects.equals(highlight, color)) {
+                    highlight = null;
+                    break;
+                }
+            }
+
+            if (highlight == null)
+                continue;
+
+            List<PathElement> path = new ArrayList<>();
+            path.add(new MoveTo(ring.getAtom(0).getPoint2d()));
+            for (int j = 1; j < ring.getAtomCount(); j++)
+                path.add(new LineTo(ring.getAtom(j).getPoint2d()));
+            path.add(new Close());
+            result.add(new GeneralPath(path, highlight));
+        }
+        return result;
     }
 
     private List<IRenderingElement> generateRGrpLabels(IAtomContainer container,
@@ -1028,7 +1054,7 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
         return obj != null ? obj.toString() : null;
     }
 
-    private Color getHighlightColor(IChemObject bond, RendererModel parameters) {
+    private static Color getHighlightColor(IChemObject bond, RendererModel parameters) {
         Color propCol = getColorProperty(bond, HIGHLIGHT_COLOR);
 
         if (propCol != null) {
