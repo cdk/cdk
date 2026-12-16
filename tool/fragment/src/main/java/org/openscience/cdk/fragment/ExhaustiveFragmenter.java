@@ -149,12 +149,16 @@ import java.util.Set;
  * The `ExhaustiveFragmenter` uses unique SMILES strings for internal
  * deduplication of generated fragments. This means that after a fragment is
  * generated, its unique SMILES representation is computed (using the default or
- * user specified {@link SmilesGenerator}). Be aware that stereo information is
- * only copied and checked for deduplication if
- * {@link ExhaustiveFragmenter#setPreserveStereo} is set to true and the
- * specified {@link SmilesGenerator} (at instantiation!) has {@link SmiFlavor#Stereo}. If a fragment
- * with the same canonical SMILES has already been generated and stored, the new
- * fragment is considered a duplicate and is not added to the results.
+ * user specified {@link SmilesGenerator}). If a fragment with the same
+ * canonical SMILES has already been generated and stored, the new fragment is
+ * considered a duplicate and is not added to the results. Be aware that stereo
+ * elements are copied to the fragments only if
+ * {@link ExhaustiveFragmenter#setPreserveStereo} is set to true, independent of
+ * the {@link SmilesGenerator}. They are written to the SMILES codes, and are
+ * thereby considered in the deduplication, only if, in addition, the
+ * {@link SmilesGenerator} given to the constructor has {@link SmiFlavor#Stereo}.
+ * Otherwise, fragments that differ only in their stereo configuration are
+ * deduplicated.
  * <p>
  * This deduplication strategy is particularly important when considering the
  * {@link Saturation} setting:
