@@ -490,9 +490,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * - {@link #getFragmentsAsContainers()} (IAtomContainer representation)
      *
      * @param atomContainer the input molecule.
-     * @throws CDKException if fragmentation encounters an error or if the
-     *                      molecule has more than {@link #MAX_SPLITTABLE_BONDS}
-     *                      splittable bonds.
+     * @throws CDKException if the molecule has more than
+     *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds or
+     *                      the SMILES code of a fragment cannot be generated.
      * @throws NullPointerException if the molecule is null, an atom that is
      *                              not an {@link IPseudoAtom} has no atomic
      *                              number, or an atom that is not a pseudo
@@ -513,9 +513,13 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * non-terminal single bonds are considered for splitting.
      *
      * @param atomContainer the molecule to be split.
-     * @throws CDKException if an error occurs during hydrogen addition or atom
-     *                      type perception, or if the molecule has more than
-     *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds.
+     * @throws CDKException if the molecule has more than
+     *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds or
+     *                      the SMILES code of a fragment cannot be generated.
+     * @throws NullPointerException if the molecule is null, an atom that is
+     *                              not an {@link IPseudoAtom} has no atomic
+     *                              number, or an atom that is not a pseudo
+     *                              atom has no implicit hydrogen count.
      */
     private void run(IAtomContainer atomContainer) throws CDKException {
         if (atomContainer == null) {
