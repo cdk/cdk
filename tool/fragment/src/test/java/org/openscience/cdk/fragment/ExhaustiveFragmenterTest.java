@@ -710,6 +710,61 @@ class ExhaustiveFragmenterTest {
         Assertions.assertEquals(new HashSet<>(Arrays.asList("Q")), labels);
     }
 
+    /**
+     * Mass numbers are copied to the fragments, so isotope labels, including
+     * those of explicit deuterium atoms, are kept. They appear in the SMILES
+     * codes if the SMILES generator has {@link SmiFlavor#Isotope}.
+     */
+    @Test
+    void testFragmentsKeepMassNumbers() throws Exception {
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                new SmilesGenerator(SmiFlavor.Unique | SmiFlavor.AtomicMass),
+                1,
+                ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS,
+                27,
+                false
+        );
+        fragmenter.generateFragments(smilesParser.parseSmiles("CC[13CH2]CCCCC"));
+        Set<String> fragments = new HashSet<>(Arrays.asList(fragmenter.getFragments()));
+        Assertions.assertTrue(fragments.contains("[13CH2]"), fragments.toString());
+        boolean foundIsotope = false;
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            for (IAtom atom : fragment.atoms()) {
+                if (atom.getMassNumber() != null) {
+                    Assertions.assertEquals(13, atom.getMassNumber());
+                    foundIsotope = true;
+                }
+            }
+        }
+        Assertions.assertTrue(foundIsotope);
+
+        fragmenter.generateFragments(smilesParser.parseSmiles("[2H]CCCCCCC"));
+        Assertions.assertTrue(Arrays.stream(fragmenter.getFragments()).anyMatch(smi -> smi.contains("[2H]")),
+                Arrays.toString(fragmenter.getFragments()));
+    }
+
+    /**
+     * Single electrons (radicals) are copied to the fragments.
+     */
+    @Test
+    void testFragmentsKeepSingleElectrons() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CCCCCCC");
+        mol.addSingleElectron(3);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
+        fragmenter.generateFragments(mol);
+        boolean foundRadical = false;
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            Assertions.assertTrue(fragment.getSingleElectronCount() <= 1);
+            if (fragment.getSingleElectronCount() == 1) {
+                IAtom radicalAtom = fragment.getSingleElectron(0).getAtom();
+                Assertions.assertTrue(fragment.contains(radicalAtom));
+                Assertions.assertEquals(2, radicalAtom.getImplicitHydrogenCount());
+                foundRadical = true;
+            }
+        }
+        Assertions.assertTrue(foundRadical);
+    }
+
     @Test
     void testGetSplittableBondsWithBridgingDeuterium() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("CB[2H]BC");
