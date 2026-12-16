@@ -28,6 +28,7 @@ import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.silent.Atom;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
 import org.openscience.cdk.smiles.SmiFlavor;
 import org.openscience.cdk.smiles.SmilesGenerator;
@@ -654,7 +655,8 @@ class ExhaustiveFragmenterTest {
     /**
      * Atoms with atomic number 0 that are not {@link IPseudoAtom} instances are
      * treated as pseudo atoms and copied as pseudo atoms, keeping their
-     * implicit hydrogen count.
+     * implicit hydrogen count and their symbol as label ("R" for the CDK atom
+     * implementations).
      */
     @Test
     void testAtomicNumberZeroIsTreatedAsPseudoAtom() throws Exception {
@@ -671,11 +673,41 @@ class ExhaustiveFragmenterTest {
                     Assertions.assertInstanceOf(IPseudoAtom.class, atom);
                     Assertions.assertEquals(0, atom.getAtomicNumber());
                     Assertions.assertEquals(2, atom.getImplicitHydrogenCount());
+                    Assertions.assertEquals("R", ((IPseudoAtom) atom).getLabel());
                     foundPseudoAtom = true;
                 }
             }
         }
         Assertions.assertTrue(foundPseudoAtom);
+    }
+
+    /**
+     * The label of a copied atom with atomic number 0 that is not an
+     * {@link IPseudoAtom} is the symbol the atom reports, also if an atom
+     * implementation reports a symbol other than "R".
+     */
+    @Test
+    void testAtomicNumberZeroKeepsSymbolAsLabel() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CCCCCCC");
+        IAtom customAtom = new Atom(0, 2) {
+            @Override
+            public String getSymbol() {
+                return "Q";
+            }
+        };
+        mol.setAtom(3, customAtom);
+        Assertions.assertArrayEquals(new String[]{"1-2", "4-5"}, splittableBondAtomIndices(mol));
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
+        fragmenter.generateFragments(mol);
+        Set<String> labels = new HashSet<>();
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            for (IAtom atom : fragment.atoms()) {
+                if (atom.getAtomicNumber() == 0) {
+                    labels.add(((IPseudoAtom) atom).getLabel());
+                }
+            }
+        }
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("Q")), labels);
     }
 
     @Test

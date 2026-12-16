@@ -75,7 +75,8 @@ import java.util.Set;
  * fragment is fragmented again. Pseudo atoms are not counted for the minimum
  * fragment size and are returned as {@link IPseudoAtom} instances with their
  * label and attachment point number; other atoms with atomic number 0 are
- * returned as pseudo atoms labeled "*". Note that SMILES codes write
+ * returned as pseudo atoms labeled with their symbol, which is "R" for the
+ * CDK atom implementations. Note that SMILES codes write
  * all pseudo atoms as {@code *}, so the deduplication does not distinguish
  * pseudo atoms of the input from R atoms added by the saturation or pseudo
  * atoms with different labels. A {@link SmilesGenerator} with
@@ -900,7 +901,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * Pseudo atoms (see {@link #isPseudoAtom(IAtom)}) are copied as
      * {@link IPseudoAtom} instances with atomic number 0, keeping the label and
      * attachment point number of an {@link IPseudoAtom}. Other atoms with
-     * atomic number 0 become pseudo atoms labelled "*".
+     * atomic number 0 become pseudo atoms labelled with their symbol, which
+     * is "R" for the CDK atom implementations.
      *
      * @param originalAtom the atom to be copied.
      * @param atomContainer the destination container where the copied atom will
@@ -920,7 +922,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 newPseudoAtom.setAttachPointNum(originalPseudoAtom.getAttachPointNum());
             } else {
                 newPseudoAtom = atomContainer.getBuilder().newInstance(
-                        IPseudoAtom.class, "*"
+                        IPseudoAtom.class, originalAtom.getSymbol()
                 );
             }
             newPseudoAtom.setAtomicNumber(0);
