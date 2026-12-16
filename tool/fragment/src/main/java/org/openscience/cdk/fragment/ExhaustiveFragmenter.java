@@ -120,7 +120,9 @@ import java.util.Set;
  * <li>The fragmentation splits at a maximum tree depth of 27, meaning that
  *     maximum 27 bonds are split in one run.</li>
  * <li>The SMILES codes of the fragments are generated with {@link SmiFlavor#Unique}
- *     and {@link SmiFlavor#UseAromaticSymbols}.</li>
+ *     and {@link SmiFlavor#UseAromaticSymbols}. These SMILES codes contain no
+ *     mass numbers, so fragments that differ only in isotopes are
+ *     deduplicated.</li>
  * <li>Stereo information is disregarded</li>
  * </ul>
  * However, users can modify these settings, with the exception that the
@@ -370,6 +372,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @param smilesGenerator the {@link SmilesGenerator} instance to use for
      *                        creating SMILES strings
      *                        for fragment deduplication and retrieval.
+     *                        Fragments that get the same SMILES string are
+     *                        deduplicated, so e.g. isotopes are only
+     *                        distinguished if the generator has
+     *                        {@link SmiFlavor#AtomicMass}.
      * @param minFragSize minimum number of atoms in a valid fragment
      *                    (excluding implicit hydrogen atoms and pseudo
      *                    atoms).
