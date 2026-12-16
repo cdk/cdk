@@ -220,6 +220,16 @@ class CDKValencyCheckerTest {
         Assertions.assertTrue(checker.isSaturated(mol));
     }
 
+    @Test
+    void testIsSaturated_Sulfone() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles("CS(=O)(=O)C");
+        findAndConfigureAtomTypesForAllAtoms(mol);
+        Assertions.assertEquals("S.onyl", mol.getAtom(1).getAtomTypeName());
+        CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
+        Assertions.assertTrue(checker.isSaturated(mol));
+    }
+
     /**
      * Tests if the saturation checker gets a proton right.
      */
