@@ -547,6 +547,41 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Atoms that are not pseudo atoms must have an implicit hydrogen count for
+     * the fragmentation, also if the molecule is too small to be fragmented.
+     * The selection of splittable bonds does not need implicit hydrogen counts.
+     */
+    @Test
+    void testUnsetImplicitHydrogenCountIsRejected() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CCCCCCC");
+        mol.getAtom(3).setImplicitHydrogenCount(null);
+        Assertions.assertEquals(4, ExhaustiveFragmenter.getSplittableBonds(mol).length);
+        for (ExhaustiveFragmenter.Saturation saturation : ExhaustiveFragmenter.Saturation.values()) {
+            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(saturation);
+            Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(mol));
+        }
+
+        IAtomContainer small = smilesParser.parseSmiles("CC");
+        small.getAtom(0).setImplicitHydrogenCount(null);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(small));
+    }
+
+    /**
+     * Pseudo atoms do not need an implicit hydrogen count.
+     */
+    @Test
+    void testUnsetImplicitHydrogenCountOfPseudoAtomIsAccepted() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("*CCCCCCC");
+        mol.getAtom(0).setImplicitHydrogenCount(null);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(5);
+        fragmenter.generateFragments(mol);
+        Assertions.assertEquals(
+                new HashSet<>(Arrays.asList("*CCCC[CH2]", "[CH2]CCCC")),
+                new HashSet<>(Arrays.asList(fragmenter.getFragments())));
+    }
+
+    /**
      * Pseudo atoms of the input are copied as pseudo atoms, keeping their
      * labels and attachment point numbers.
      */

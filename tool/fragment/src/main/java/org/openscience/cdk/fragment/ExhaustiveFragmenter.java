@@ -88,6 +88,16 @@ import java.util.Set;
  * results. Suppress them beforehand where possible, e.g. with
  * {@code AtomContainerManipulator.normalizeHydrogens(IAtomContainer mol, HydrogenState.Minimal)}.
  * <p>
+ * <strong>Implicit hydrogen counts:</strong> All atoms except pseudo atoms
+ * must have an implicit hydrogen count, otherwise
+ * {@link #generateFragments(IAtomContainer)} throws a
+ * {@link NullPointerException}. Some readers and constructors, e.g.
+ * {@code new Atom("C")}, leave it unset. Set it beforehand, e.g. with
+ * {@code CDKHydrogenAdder.addImplicitHydrogens(IAtomContainer)} after atom
+ * type perception, or set it to 0 if all hydrogen atoms are explicit.
+ * {@link #getSplittableBonds(IAtomContainer)} does not need implicit
+ * hydrogen counts.
+ * <p>
  * <strong>Limit on splittable bonds:</strong> All 2^n - 1 combinations of
  * the n splittable bonds of a molecule are enumerated. Therefore, molecules
  * with more than {@link #MAX_SPLITTABLE_BONDS} (30) splittable bonds cannot
@@ -479,9 +489,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @throws CDKException if fragmentation encounters an error or if the
      *                      molecule has more than {@link #MAX_SPLITTABLE_BONDS}
      *                      splittable bonds.
-     * @throws NullPointerException if the molecule is null or an atom that is
+     * @throws NullPointerException if the molecule is null, an atom that is
      *                              not an {@link IPseudoAtom} has no atomic
-     *                              number.
+     *                              number, or an atom that is not a pseudo
+     *                              atom has no implicit hydrogen count.
      */
     @Override
     public void generateFragments(IAtomContainer atomContainer) throws CDKException {
@@ -507,6 +518,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
             throw new NullPointerException("No molecule provided");
         }
         checkAtomicNumbers(atomContainer);
+        checkImplicitHydrogenCounts(atomContainer);
 
         // Return early if the molecule has fewer than 3 bonds
         // (no meaningful splits possible)
@@ -715,6 +727,27 @@ public class ExhaustiveFragmenter implements IFragmenter {
             if (!(atom instanceof IPseudoAtom) && atom.getAtomicNumber() == null) {
                 throw new NullPointerException("The atom at index " +
                         atomContainer.indexOf(atom) + " has no atomic number");
+            }
+        }
+    }
+
+    /**
+     * Checks that all atoms of the given molecule except pseudo atoms (see
+     * {@link #isPseudoAtom(IAtom)}) have an implicit hydrogen count. The
+     * atomic numbers must have been checked before with
+     * {@link #checkAtomicNumbers(IAtomContainer)}.
+     *
+     * @param atomContainer the molecule.
+     * @throws NullPointerException if an atom that is not a pseudo atom has no
+     *                              implicit hydrogen count.
+     */
+    private static void checkImplicitHydrogenCounts(IAtomContainer atomContainer) {
+        for (IAtom atom : atomContainer.atoms()) {
+            if (!isPseudoAtom(atom) && atom.getImplicitHydrogenCount() == null) {
+                throw new NullPointerException("The atom at index " +
+                        atomContainer.indexOf(atom) + " has no implicit hydrogen count; " +
+                        "set it, e.g. with CDKHydrogenAdder, or set it to 0 if all " +
+                        "hydrogen atoms are explicit");
             }
         }
     }
@@ -1103,10 +1136,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
                         switch (this.saturationSetting) {
                             case HYDROGEN_SATURATED_FRAGMENTS:
-                                Integer currImplHCount = atom.getImplicitHydrogenCount();
-                                int newImplHCount =
-                                        (currImplHCount == null ? 0 : currImplHCount) + bondsCutCount;
-                                atom.setImplicitHydrogenCount(newImplHCount);
+                                // cut atoms are never pseudo atoms, so their
+                                // implicit hydrogen count was checked in run()
+                                atom.setImplicitHydrogenCount(
+                                        atom.getImplicitHydrogenCount() + bondsCutCount);
                                 break;
                             case R_SATURATED_FRAGMENTS:
                                 addRAtoms(atom, bondsCutCount, fragmentContainer);
