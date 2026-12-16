@@ -442,11 +442,12 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * Sets the maximum number of bonds that can be simultaneously split in a
      * single fragmentation event.
      * <p>
-     * Must be within the range {@code 0 < inclusiveMaxTreeDepth < 32}. This
-     * limit is important due to the combinatorial explosion of fragments
-     * (which scales with 2^n, where n is the number of splittable bonds) and
-     * Java's use of 32-bit integers for indexing. Setting a lower limit can
-     * help manage computational resources for larger molecules.
+     * Must be within the range {@code 0 < inclusiveMaxTreeDepth < 32}. Since
+     * molecules with more than {@link #MAX_SPLITTABLE_BONDS} splittable bonds
+     * are rejected, a depth of 31 has the same effect as a depth of 30. A
+     * lower depth reduces the number of fragmentations and fragments, but all
+     * 2^n - 1 combinations of the n splittable bonds are still enumerated, so
+     * it does not make molecules with many splittable bonds feasible.
      * </p>
      *
      * @param inclusiveMaxTreeDepth the inclusive maximum number of bonds that
@@ -621,13 +622,6 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 // Store the fragment if it meets the size requirement and is
                 // unique
                 if (countNonPseudoAtoms(partContainer) >= minFragSize) {
-                    if (fragMap.size() == Integer.MAX_VALUE) {
-                        throw new ArithmeticException(
-                            "The maximum size to store the current amount of " +
-                            "molecules would exceed the maximum value for an " +
-                            "integer and overflow"
-                        );
-                    }
                     fragMap.putIfAbsent(tmpSmiles, partContainer);
                 }
             }
