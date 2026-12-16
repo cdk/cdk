@@ -87,7 +87,11 @@ import java.util.Set;
  * Explicit hydrogen atoms are kept in the fragments, appear in their SMILES
  * codes, and count towards the minimum fragment size, so they change the
  * results. Suppress them beforehand where possible, e.g. with
- * {@code AtomContainerManipulator.normalizeHydrogens(IAtomContainer mol, HydrogenState.Minimal)}.
+ * {@code AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Minimal)}
+ * (see
+ * {@link org.openscience.cdk.tools.manipulator.AtomContainerManipulator#normalizeHydrogens(IAtomContainer, org.openscience.cdk.tools.manipulator.HydrogenState)}),
+ * which keeps only hydrogen atoms that cannot safely be made implicit, e.g.
+ * isotopes or bridging hydrogen atoms.
  * <p>
  * <strong>Implicit hydrogen counts:</strong> All atoms except pseudo atoms
  * must have an implicit hydrogen count, otherwise
