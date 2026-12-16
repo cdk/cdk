@@ -137,4 +137,17 @@ class DoubleBondAlignerTest {
         assertAlignment("C(C)(C)=CC |(8.74,-7.59,;9.49,-6.29,;9.49,-8.89,;7.24,-7.59,;6.49,-8.89,),wD:4.3|",
                         Right);
     }
+
+    // the double is not on the fusion bond and easy to handle
+    @Test
+    void test56fusionTrivial() throws InvalidSmilesException {
+        assertAlignment("C12C(CCCC1)=CCC2 |(3.6,-3.25,;3.6,-1.75,;2.3,-1,;1,-1.75,;1,-3.25,;2.3,-4,;5.03,-1.29,;5.91,-2.5,;5.03,-3.71,)|",
+                        Right);
+        assertAlignment("C1CCCC2C1=CCC2 |(8.21,-1,;6.91,-1.75,;6.91,-3.25,;8.21,-4,;9.51,-3.25,;9.51,-1.75,;10.94,-1.29,;11.81,-2.5,;10.94,-3.71,)|",
+                        Right);
+        assertAlignment("C1CC2CCC=C2CC1 |(12.81,-3.25,;14.11,-4,;15.41,-3.25,;16.84,-3.71,;17.72,-2.5,;16.84,-1.29,;15.41,-1.75,;14.11,-1,;12.81,-1.75,)|",
+                        Left);
+        assertAlignment("C1=2C(CCCC1)CCC2 |(21.32,-1.75,;21.32,-3.25,;20.02,-4,;18.72,-3.25,;18.72,-1.75,;20.02,-1,;22.75,-3.71,;23.63,-2.5,;22.75,-1.29,)|",
+                        Right);
+    }
 }

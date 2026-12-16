@@ -112,11 +112,11 @@ final class DoubleBondAligner {
                                           .filter(b -> !atWideEndOfWedge(bond.getEnd(), b))
                                           .collect(Collectors.toList());
             if (unwedged1.size() == 1 && unwedged2.size() != 1) {
-                return winding(unwedged1.get(0), bond) <= 0 ? DoubleBondAlign.Right
+                return winding(bond, unwedged1.get(0)) <= 0 ? DoubleBondAlign.Right
                                                             : DoubleBondAlign.Left;
             } else if (unwedged2.size() == 1) {
-                return winding(unwedged2.get(0), bond) <= 0 ? DoubleBondAlign.Left
-                                                            : DoubleBondAlign.Right;
+                return winding(bond, unwedged2.get(0)) <= 0 ? DoubleBondAlign.Right
+                                                            : DoubleBondAlign.Left;
             } else if (unwedged1.size() > 1 && unwedged2.size() > 1) {
                 return DoubleBondAlign.Center;
             } else {
@@ -150,16 +150,28 @@ final class DoubleBondAligner {
 
         // pick the best adjacent bond based on the ring preferences
         IBond best = null;
-        for (IBond b : bonds1)
-            if (comparator.compare(b, best) < 0)
-                best = b;
-        for (IBond b : bonds2)
-            if (comparator.compare(b, best) < 0)
-                best = b;
+
+        // first we handle the trivial case, where one end only has another
+        // ring bonds
+        bonds1.removeIf(b -> !b.isInRing());
+        bonds2.removeIf(b -> !b.isInRing());
+        if (bonds1.size() == 1) {
+            best = bonds1.get(0);
+        } else if (bonds2.size() == 1) {
+            best = bonds2.get(0);
+        } else {
+            // need to decide
+            for (IBond b : bonds1)
+                if (comparator.compare(b, best) < 0)
+                    best = b;
+            for (IBond b : bonds2)
+                if (comparator.compare(b, best) < 0)
+                    best = b;
+        }
 
         assert best != null;
 
-        return winding(best, bond) <= 0 ? DoubleBondAlign.Right
+        return winding(bond, best) <= 0 ? DoubleBondAlign.Right
                                         : DoubleBondAlign.Left;
     }
 
@@ -389,17 +401,18 @@ final class DoubleBondAligner {
      * Determine the winding of two bonds. The winding is > 0 for
      * anti-clockwise and < 0 for clockwise and is relative to bond 1.
      *
-     * @param bond1 first bond
-     * @param bond2 second bond
+     * @param bond first bond
+     * @param ref second bond
      * @return winding relative to bond
      * @throws IllegalArgumentException bonds share no atoms
      */
-    private static int winding(IBond bond1, IBond bond2) {
-        IAtom b = bond1.getConnectedAtom(bond2);
-        if (b == null)
+    private static int winding(IBond bond, IBond ref) {
+        IAtom common = bond.getConnectedAtom(ref);
+        if (common == null)
             throw new IllegalArgumentException("Bonds do not share any atoms");
-        final IAtom a = bond1.getOther(b);
-        final IAtom c = bond2.getOther(b);
+        final IAtom a = bond.getBegin();
+        final IAtom b = bond.getEnd();
+        final IAtom c = ref.getOther(common);
         return winding(a.getPoint2d(),
                        b.getPoint2d(),
                        c.getPoint2d());
