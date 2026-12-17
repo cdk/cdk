@@ -29,6 +29,7 @@ import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.interfaces.IElement;
 import org.openscience.cdk.interfaces.IPseudoAtom;
 import org.openscience.cdk.interfaces.IStereoElement;
 import org.openscience.cdk.ringsearch.RingSearch;
@@ -124,7 +125,7 @@ import java.util.Set;
  * have an atomic number, otherwise a {@link NullPointerException} is thrown.
  * A pseudo atom with at most one neighbor that is not a hydrogen atom, e.g.
  * an R group or attachment point like in {@code CCCC*}, is terminal and
- * treated like a hydrogen atom, i.e. its bond is never split and it does not
+ * treated like a hydrogen atom, i.e. its bond is never split, and it does not
  * make its neighbor non-terminal. A pseudo atom with more neighbors, e.g. a
  * linker like in {@code CCC*CCC}, is treated like any other atom, i.e. it
  * makes its neighbors non-terminal and its own bonds can be split. Hence,
@@ -150,7 +151,7 @@ import java.util.Set;
  * fragment may be incorrectly assigned as chiral even if it is not
  * anymore because some of its substituents are now equal.
  * <p>
- * <strong>Example:</strong> the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
+ * <strong>Example:</strong> the chiral molecule {@code CC[C@@H](Cl)CCCC} will, i.a.,
  * produce the fragment {@code CC[C@@H](Cl)CC} where the stereo configuration is
  * preserved but the structure is actually not chiral anymore.
  * </p>
@@ -237,7 +238,7 @@ import java.util.Set;
 public class ExhaustiveFragmenter implements IFragmenter {
 
     /**
-     * Specifies whether generated fragments should be saturated (hydrogens added)
+     * Specifies whether generated fragments should be saturated (hydrogens or pseudo atoms added)
      * or unsaturated.
      */
     public enum Saturation {
@@ -276,6 +277,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     private static final int DEFAULT_MIN_FRAG_SIZE = 6;
     private static final Saturation DEFAULT_SATURATION =
             Saturation.UNSATURATED_FRAGMENTS;
+    //excludes stereo information
     private static final SmilesGenerator DEFAULT_SMILES_GENERATOR =
             new SmilesGenerator(
                     SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols
@@ -395,20 +397,26 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *                        Fragments that get the same SMILES string are
      *                        deduplicated, so e.g. isotopes are only
      *                        distinguished if the generator has
-     *                        {@link SmiFlavor#AtomicMass}.
+     *                        {@link SmiFlavor#AtomicMass}. Use
+     *                        <code>new SmilesGenerator(SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols)</code>
+     *                        to match the default behavior.
      * @param minFragSize minimum number of atoms in a valid fragment
      *                    (excluding implicit hydrogen atoms and pseudo
-     *                    atoms).
+     *                    atoms). Must be at least 1. Use <code>6</code> to match the default behavior.
      * @param saturationSetting determines whether fragments should be saturated
-     *                          (with hydrogens or R-atoms) or unsaturated.
+     *                          (with hydrogens or R-atoms) or unsaturated. Use
+     *                          <code>Saturation.UNSATURATED_FRAGMENTS</code>
+     *                          to match the default behavior.
      * @param inclusiveMaxTreeDepth represents the maximum number of bonds that
      *                              will be split for a fragmentation; must be
-     *                              between 1 and {@link #MAX_SPLITTABLE_BONDS}.
+     *                              between 1 and {@link #MAX_SPLITTABLE_BONDS}. Use
+     *                              <code>27</code> to match the default behavior.
      * @param preserveStereo signals whether to attempt to copy stereochemical
      *                       information from the original molecule to the
      *                       generated fragments. <strong>Warning:</strong> This
      *                       process is not reliable and can lead to incorrect
-     *                       stereochemistry in the resulting fragments.
+     *                       stereochemistry in the resulting fragments. Use
+     *                       <code>false</code> to match the default behavior.
      */
     public ExhaustiveFragmenter(
             SmilesGenerator smilesGenerator,
@@ -539,7 +547,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @param atomContainer the input molecule.
      * @throws CDKException if the molecule has more than
      *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds.
-     * @throws NullPointerException if the molecule is null, an atom that is
+     * @throws NullPointerException if the molecule or one of its atoms is null, an atom that is
      *                              not an {@link IPseudoAtom} has no atomic
      *                              number, or an atom that is not a pseudo
      *                              atom has no implicit hydrogen count.
@@ -562,14 +570,21 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @return the unique fragments mapped by their SMILES codes.
      * @throws CDKException if the molecule has more than
      *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds.
-     * @throws NullPointerException if the molecule is null, an atom that is
+     * @throws NullPointerException if the molecule or one of its atoms is null, an atom that is
      *                              not an {@link IPseudoAtom} has no atomic
      *                              number, or an atom that is not a pseudo
      *                              atom has no implicit hydrogen count.
      */
     private Map<String, IAtomContainer> run(IAtomContainer atomContainer) throws CDKException {
         if (atomContainer == null) {
-            throw new NullPointerException("No molecule provided");
+            throw new NullPointerException("Null molecule provided");
+        }
+        for (IAtom atom : atomContainer.atoms()) {
+            if (atom == null) {
+                throw new NullPointerException(
+                        "At least one atom in the provided molecule is null."
+                );
+            }
         }
         checkAtomicNumbers(atomContainer);
         checkImplicitHydrogenCounts(atomContainer);
@@ -708,13 +723,20 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @return the bonds which would be split by the exhaustive fragmentation;
      *         an empty array if the container is empty, like the fragments
      *         of {@link #generateFragments(IAtomContainer)} for it.
-     * @throws NullPointerException if the container is null or an atom that
+     * @throws NullPointerException if the container or on eof its atoms is null or an atom that
      *                              is not an {@link IPseudoAtom} has no atomic
      *                              number.
      */
     public static IBond[] getSplittableBonds(IAtomContainer atomContainer) {
         if (atomContainer == null) {
             throw new NullPointerException("The atom container must not be null");
+        }
+        for (IAtom atom : atomContainer.atoms()) {
+            if (atom == null) {
+                throw new NullPointerException(
+                        "At least one atom in the provided molecule is null."
+                );
+            }
         }
         checkAtomicNumbers(atomContainer);
 
@@ -733,12 +755,12 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 boolean isInRing = false;
                 boolean isTerminal = false;
 
-                // lets see if it's in a ring; this is the same test that
+                // let's see if it's in a ring; this is the same test that
                 // RingSearch.ringFragments() uses, without a linear search
                 if (ringSearch.cyclic(atomContainer.indexOf(bond.getBegin()),
                         atomContainer.indexOf(bond.getEnd()))) isInRing = true;
 
-                // lets see if it is a terminal bond
+                // let's see if it is a terminal bond
                 for (IAtom atom : bond.atoms()) {
                     if (!isSplittableEndpoint(atomContainer, bond, atom)) {
                         isTerminal = true;
@@ -838,7 +860,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @return whether the atom is a hydrogen atom.
      */
     private static boolean isHydrogen(IAtom atom) {
-        return !isPseudoAtom(atom) && atom.getAtomicNumber() == IAtom.H;
+        return !isPseudoAtom(atom) && atom.getAtomicNumber() == IElement.H;
     }
 
     /**
@@ -971,7 +993,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * the atom are copied. Pseudo atoms (see {@link #isPseudoAtom(IAtom)}) are copied as
      * {@link IPseudoAtom} instances with atomic number 0, keeping the label and
      * attachment point number of an {@link IPseudoAtom}. Other atoms with
-     * atomic number 0 become pseudo atoms labelled with their symbol, which
+     * atomic number 0 become pseudo atoms labeled with their symbol, which
      * is "R" for the CDK atom implementations. If the label or symbol is
      * null, the copy keeps the default label of a new pseudo atom, which is
      * "*" for the CDK implementations.
@@ -991,7 +1013,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
         IAtom newAtom;
         if (isPseudoAtom(originalAtom)) {
             // the builder rejects null constructor arguments, so the label is
-            // set afterwards and only if there is one
+            // set afterward and only if there is one
             IPseudoAtom newPseudoAtom = atomContainer.getBuilder().newInstance(IPseudoAtom.class);
             String label;
             if (originalAtom instanceof IPseudoAtom) {
@@ -1064,7 +1086,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <p>
      * This method iterates through the stereochemical elements of the original
      * molecule (e.g., chiral centers, cis/trans bonds) and copies only those
-     * that are fully contained within the new fragment. A stereochemical element
+     * whose focus and carriers are fully contained within the new fragment. A stereochemical element
      * is considered fully contained if all of its defining atoms and bonds
      * are present in the fragment, based on the provided atom and bond maps.
      * </p>
@@ -1089,7 +1111,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @param origToCpyBondMap a mapping of bonds from the original molecule to
      *                         their corresponding bonds in the new fragment.
      */
-    private void attemptCopyStereoInformation(
+    private void copyStereoInformation(
             IAtomContainer origMol,
             IAtomContainer fragmentContainer,
             Map<IAtom, IAtom> origToCpyAtomMap,
@@ -1105,10 +1127,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 if (!origToCpyAtomMap.containsKey(origFocus)) {
                     focusIsPresent = false;
                 }
-            } else if (origFocus instanceof IBond) {
-                if (!origToCpyBondMap.containsKey(origFocus)) {
-                    focusIsPresent = false;
-                }
+            } else if (origFocus instanceof IBond && !origToCpyBondMap.containsKey(origFocus)) {
+                focusIsPresent = false;
             }
 
             for (IChemObject iChemObject : elem.getCarriers()) {
@@ -1117,11 +1137,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
                         carriersArePresent = false;
                         break;
                     }
-                } else if (iChemObject instanceof IBond) {
-                    if (!origToCpyBondMap.containsKey(iChemObject)) {
-                        carriersArePresent = false;
-                        break;
-                    }
+                } else if (iChemObject instanceof IBond && !origToCpyBondMap.containsKey(iChemObject)) {
+                    carriersArePresent = false;
+                    break;
                 }
             }
 
@@ -1244,7 +1262,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                     }
                 }
                 if (this.preserveStereo) {
-                    attemptCopyStereoInformation(
+                    copyStereoInformation(
                             origMol,
                             fragmentContainer,
                             origToCpyAtomMap,
