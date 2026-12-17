@@ -1,5 +1,6 @@
-/* Copyright (C) 2025  Rajarshi Guha <rajarshi.guha@gmail.com>
+/* Copyright (C) 2026  Rajarshi Guha <rajarshi.guha@gmail.com>
  *                     Tom Weiß <tom.weiss@uni-jena.de>
+ *                     Jonas Schaub <jonas.schaub@uni-jena.de>
  *
  * Contact: cdk-devel@lists.sourceforge.net
  *

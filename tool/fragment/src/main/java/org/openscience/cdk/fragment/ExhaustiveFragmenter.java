@@ -1,5 +1,6 @@
-/* Copyright (C) 2025  Rajarshi Guha <rajarshi.guha@gmail.com>
+/* Copyright (C) 2026  Rajarshi Guha <rajarshi.guha@gmail.com>
  *                     Tom Weiß <tom.weiss@uni-jena.de>
+ *                     Jonas Schaub <jonas.schaub@uni-jena.de>
  *
  * Contact: cdk-devel@lists.sourceforge.net
  *
@@ -47,21 +48,76 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Performs exhaustive fragmentation of molecules by breaking single non-ring,
- * non-terminal bonds in all combinations. If it is not possible to generate
+ * Performs exhaustive fragmentation of molecules by breaking all single, non-ring,
+ * non-terminal bonds in all possible combinations.
+ * <p>
+ * <strong>Splittable bonds:</strong> A bond is split only if it is (1) a single
+ * bond, (2) is not part of a ring, and (3) each of its two atoms is not a hydrogen
+ * atom and is bonded to at least one further atom besides the other atom of
+ * that bond that is neither a hydrogen atom nor a terminal pseudo atom (see
+ * {@link #getSplittableBonds(IAtomContainer)}), i.e. the bond is non-terminal
+ * with regard to the heavy atoms (non-pseudo, non-hydrogen atoms) in the molecule.
+ * More details are given below.
+ * <p>
+ * If it is not possible to generate
  * fragments, {@link #getFragments()} and {@link #getFragmentsAsContainers()}
  * return empty arrays.
  * <p>
- * <strong>Splittable bonds:</strong> A bond is split only if it is a single
- * bond, is not part of a ring, and each of its two atoms is not a hydrogen
- * atom and is bonded to at least one further atom besides the other atom of
- * that bond that is neither a hydrogen atom nor a terminal pseudo atom (see
- * {@link #getSplittableBonds(IAtomContainer)}).
- * Hydrogen atoms, i.e. atoms with atomic number 1 including deuterium and
- * tritium, are ignored in this check, so the same bonds are selected whether
+ * <strong>Limit on splittable bonds:</strong> All 2^n - 1 combinations of
+ * the n splittable bonds of a molecule are enumerated. Therefore, molecules
+ * with more than {@link #MAX_SPLITTABLE_BONDS} (30) splittable bonds cannot
+ * be fragmented and {@link #generateFragments(IAtomContainer)} throws a
+ * {@link CDKException} for them. Use {@link #getSplittableBonds(IAtomContainer)}
+ * to check a molecule beforehand. Note that molecules well below this limit
+ * can already take very long to fragment.
+ * <p>
+ * By default:
+ * <ul>
+ * <li>Fragments smaller than 6 atoms (excluding implicit hydrogen atoms and
+ *     pseudo atoms) are not returned.</li>
+ * <li>Fragments are returned with open valences, where a bond has been split.</li>
+ * <li>The fragmentation splits at a maximum tree depth of 27, meaning that
+ *     maximum 27 bonds are split in one run. I.e. a molecule with 28 or more splittable
+ *     bonds will not generate those fragments that require all its bonds being split
+ *     simultaneously.</li>
+ * <li>The SMILES codes of the fragments, which are used for internal deduplication and
+ *     as a possible return value format, are generated with {@link SmiFlavor#Unique}
+ *     and {@link SmiFlavor#UseAromaticSymbols}. These SMILES codes contain <strong>no</strong>
+ *     mass numbers, so fragments that differ only in isotopes are
+ *     deduplicated.Note that this also means that aromaticity detection done prior to
+ *     the fragmentation influences the results.</li>
+ * <li>Stereo information is disregarded.</li>
+ * </ul>
+ * However, users can modify these settings, with the exception that the
+ * maximum tree depth must be between 1 and {@link #MAX_SPLITTABLE_BONDS} (30).
+ * <p>
+ * <strong>Hydrogen atoms:</strong> Hydrogen atoms, i.e. atoms with atomic
+ * number 1 including deuterium and
+ * tritium, are ignored in the check for splittable bonds, so the same bonds are selected whether
  * hydrogen atoms are implicit or explicit. Consequently, bonds to hydrogen
  * atoms are never split, not even bonds to bridging hydrogen atoms like in
  * diborane.
+ * <p>
+ * <strong>Explicit hydrogen atoms:</strong> Apart from the selection of
+ * splittable bonds, <strong>the fragmentation expects implicit hydrogen atoms</strong>.
+ * Explicit hydrogen atoms are kept in the fragments, appear in their SMILES
+ * codes, and count towards the minimum fragment size, so they change the
+ * results. Suppress them beforehand where possible, e.g. with
+ * {@code AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Minimal)}
+ * (see
+ * {@link org.openscience.cdk.tools.manipulator.AtomContainerManipulator#normalizeHydrogens(IAtomContainer, org.openscience.cdk.tools.manipulator.HydrogenState)}),
+ * which keeps only hydrogen atoms that cannot safely be made implicit, e.g.
+ * isotopes or bridging hydrogen atoms.
+ * <p>
+ * <strong>Implicit hydrogen counts:</strong> All atoms except pseudo atoms
+ * must have an implicit hydrogen count, otherwise
+ * {@link #generateFragments(IAtomContainer)} throws a
+ * {@link NullPointerException}. Some readers and constructors, e.g.
+ * {@code new Atom("C")}, leave it unset. Set it beforehand, e.g. with
+ * {@code CDKHydrogenAdder.addImplicitHydrogens(IAtomContainer)} after atom
+ * type perception, or set it to 0 if all hydrogen atoms are explicit.
+ * {@link #getSplittableBonds(IAtomContainer)} does not need implicit
+ * hydrogen counts.
  * <p>
  * <strong>Pseudo atoms:</strong> Pseudo atoms are instances of
  * {@link IPseudoAtom} and atoms with atomic number 0. All other atoms must
@@ -87,51 +143,6 @@ import java.util.Set;
  * pseudo atoms of the input from R atoms added by the saturation or pseudo
  * atoms with different labels. A {@link SmilesGenerator} with
  * {@link SmiFlavor#CxSmiles} also writes labels and attachment points.
- * <p>
- * <strong>Explicit hydrogen atoms:</strong> Apart from the selection of
- * splittable bonds, the fragmentation expects implicit hydrogen atoms.
- * Explicit hydrogen atoms are kept in the fragments, appear in their SMILES
- * codes, and count towards the minimum fragment size, so they change the
- * results. Suppress them beforehand where possible, e.g. with
- * {@code AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Minimal)}
- * (see
- * {@link org.openscience.cdk.tools.manipulator.AtomContainerManipulator#normalizeHydrogens(IAtomContainer, org.openscience.cdk.tools.manipulator.HydrogenState)}),
- * which keeps only hydrogen atoms that cannot safely be made implicit, e.g.
- * isotopes or bridging hydrogen atoms.
- * <p>
- * <strong>Implicit hydrogen counts:</strong> All atoms except pseudo atoms
- * must have an implicit hydrogen count, otherwise
- * {@link #generateFragments(IAtomContainer)} throws a
- * {@link NullPointerException}. Some readers and constructors, e.g.
- * {@code new Atom("C")}, leave it unset. Set it beforehand, e.g. with
- * {@code CDKHydrogenAdder.addImplicitHydrogens(IAtomContainer)} after atom
- * type perception, or set it to 0 if all hydrogen atoms are explicit.
- * {@link #getSplittableBonds(IAtomContainer)} does not need implicit
- * hydrogen counts.
- * <p>
- * <strong>Limit on splittable bonds:</strong> All 2^n - 1 combinations of
- * the n splittable bonds of a molecule are enumerated. Therefore, molecules
- * with more than {@link #MAX_SPLITTABLE_BONDS} (30) splittable bonds cannot
- * be fragmented and {@link #generateFragments(IAtomContainer)} throws a
- * {@link CDKException} for them. Use {@link #getSplittableBonds(IAtomContainer)}
- * to check a molecule beforehand. Note that molecules well below this limit
- * can already take very long to fragment.
- * <p>
- * By default:
- * <ul>
- * <li>Fragments smaller than 6 atoms (excluding implicit hydrogen atoms and
- *     pseudo atoms) are not returned.</li>
- * <li>Fragments are returned with open valences, where a bond has been split.</li>
- * <li>The fragmentation splits at a maximum tree depth of 27, meaning that
- *     maximum 27 bonds are split in one run.</li>
- * <li>The SMILES codes of the fragments are generated with {@link SmiFlavor#Unique}
- *     and {@link SmiFlavor#UseAromaticSymbols}. These SMILES codes contain no
- *     mass numbers, so fragments that differ only in isotopes are
- *     deduplicated.</li>
- * <li>Stereo information is disregarded.</li>
- * </ul>
- * However, users can modify these settings, with the exception that the
- * maximum tree depth must be between 1 and {@link #MAX_SPLITTABLE_BONDS} (30).
  * <p>
  * <strong>Warning on preservation of stereo information:</strong> This process
  * is not reliable and can lead to incorrect stereochemistry in the resulting
@@ -219,6 +230,7 @@ import java.util.Set;
  *
  * @author Rajarshi Guha
  * @author Tom Weiß
+ * @author Jonas Schaub
  * @cdk.module  fragment
  * @cdk.keyword fragment
  */
