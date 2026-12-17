@@ -953,11 +953,8 @@ class ExhaustiveFragmenterTest {
              splittableBonds <= ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 3;
              splittableBonds++) {
             // a linear alkane with n + 3 carbon atoms has n splittable bonds
-            StringBuilder smiles = new StringBuilder();
-            for (int i = 0; i < splittableBonds + 3; i++) {
-                smiles.append('C');
-            }
-            IAtomContainer mol = smilesParser.parseSmiles(smiles.toString());
+            IAtomContainer mol = smilesParser.parseSmiles(
+                    String.join("", Collections.nCopies(splittableBonds + 3, "C")));
             Assertions.assertEquals(splittableBonds, ExhaustiveFragmenter.getSplittableBonds(mol).length);
             ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
             Assertions.assertThrows(CDKException.class, () -> fragmenter.generateFragments(mol));
