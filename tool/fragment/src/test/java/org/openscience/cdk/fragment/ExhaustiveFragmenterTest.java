@@ -130,7 +130,7 @@ class ExhaustiveFragmenterTest {
         unsaturatedFragmenter.generateFragments(mol);
         String[] frags = unsaturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "[CH2]c1ccccc1",
                         "[c]1ccccc1"
@@ -259,7 +259,7 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccccc1"
@@ -340,7 +340,7 @@ class ExhaustiveFragmenterTest {
         rSaturatedFragmenter.generateFragments(mol);
         String[] frags = rSaturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "*c1ccccc1",
                         "*Cc1ccccc1"
@@ -418,8 +418,7 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        Assertions.assertEquals(2, frags.length);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C1CCCCC1",
                         "C1CCCC1"
@@ -476,8 +475,7 @@ class ExhaustiveFragmenterTest {
     @Test
     void testGetSplittableBondsBenzeneWithSideChain() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1CC"); // Ethylbenzene
-        IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
-        Assertions.assertEquals(1, splittableBonds.length);
+        Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
     /**
@@ -487,8 +485,7 @@ class ExhaustiveFragmenterTest {
     @Test
     void testGetSplittableBondsBiphenyl() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1c1ccccc1"); // Biphenyl
-        IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
-        Assertions.assertEquals(1, splittableBonds.length);
+        Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
     @Test
@@ -1002,13 +999,12 @@ class ExhaustiveFragmenterTest {
         String[] frags = customFragmenter.getFragments();
 
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C=1C=CC=CC1",
                         "C=1C=CC(=CC1)C"
                 }, frags
         );
-        Assertions.assertEquals(2, frags.length);
     }
 
     /**
@@ -1084,9 +1080,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(1);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth1 = localFragmenter.getFragments();
-        Assertions.assertEquals(4, fragsDepth1.length,
-                "Expected 4 fragments when inclusiveMaxTreeDepth is 1 (allows 1 cuts) for 1,4-dibutylbenzene");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                     "c1cc(ccc1C)CCCC",
                     "c1ccc(cc1)CCCC",
@@ -1105,9 +1099,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(2);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth2 = localFragmenter.getFragments();
-        Assertions.assertEquals(10, fragsDepth2.length,
-                "Expected 10 fragments when inclusiveMaxTreeDepth is 2 (allows up to 2 cut)");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccc(cc1)CC",
@@ -1132,9 +1124,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(3);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth3 = localFragmenter.getFragments();
-        Assertions.assertEquals(10, fragsDepth3.length,
-                "Expected 10 fragments when inclusiveMaxTreeDepth is 3 (allows up to 3 cuts), same as max 2 cuts");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccc(cc1)CC",
@@ -1257,7 +1247,7 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter localDefaultFragmenter = new ExhaustiveFragmenter();
         localDefaultFragmenter.generateFragments(mol.clone());
         String[] fragsDefault = localDefaultFragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "[C]1=CC=CC=C1"
                 }, fragsDefault
@@ -1271,7 +1261,7 @@ class ExhaustiveFragmenterTest {
         );
         localCustomFragmenter.generateFragments(mol.clone());
         String[] fragsCustom = localCustomFragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C1CCCC1",
                         "C1=CC=CC=C1",
