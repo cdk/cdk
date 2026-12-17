@@ -123,7 +123,7 @@ import java.util.Set;
  *     and {@link SmiFlavor#UseAromaticSymbols}. These SMILES codes contain no
  *     mass numbers, so fragments that differ only in isotopes are
  *     deduplicated.</li>
- * <li>Stereo information is disregarded</li>
+ * <li>Stereo information is disregarded.</li>
  * </ul>
  * However, users can modify these settings, with the exception that the
  * maximum tree depth must be between 1 and {@link #MAX_SPLITTABLE_BONDS} (30).
@@ -453,9 +453,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * Must be within the range
      * {@code 0 < inclusiveMaxTreeDepth <= MAX_SPLITTABLE_BONDS}, because
      * molecules with more than {@link #MAX_SPLITTABLE_BONDS} splittable bonds
-     * are rejected anyway. A lower depth reduces the number of fragmentations and fragments, but all
-     * 2^n - 1 combinations of the n splittable bonds are still enumerated, so
-     * it does not make molecules with many splittable bonds feasible.
+     * are rejected anyway. A lower depth reduces the number of fragmentations
+     * and fragments, but all 2^n - 1 combinations of the n splittable bonds
+     * are still enumerated, so it does not make molecules with many
+     * splittable bonds feasible.
      * </p>
      *
      * @param inclusiveMaxTreeDepth the inclusive maximum number of bonds that
@@ -666,8 +667,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * are ignored, so the result does not depend on whether hydrogen atoms are
      * implicit or explicit. Pseudo atoms are instances of {@link IPseudoAtom}
      * and atoms with atomic number 0; they are terminal if they have at most
-     * one neighbor that is not a hydrogen atom. Terminal pseudo atoms are thereby treated like hydrogen atoms (see
-     * the class documentation).
+     * one neighbor that is not a hydrogen atom. Terminal pseudo atoms are
+     * thereby treated like hydrogen atoms (see the class documentation).
      * <p>
      * An exhaustive fragmentation enumerates all 2^n - 1 combinations of the
      * n splittable bonds, so this method is useful to check beforehand whether
