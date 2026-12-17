@@ -166,15 +166,16 @@ import java.util.Set;
  * This deduplication strategy is particularly important when considering the
  * {@link Saturation} setting:
  * <ul>
- * <li>If fragments are {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS}, the
- * saturation process might lead to a canonical SMILES that is identical to a
- * fragment obtained via a different bond cleavage, or a fragment that appears
- * different due to explicit hydrogen representation but becomes identical when
- * canonicalized.</li>
- * <li>For example, an unsaturated fragment like {@code [CH]1CCCCC1} (cyclohexyl
- * radical) might deduplicate with a saturated {@code C1CCCCC1} (cyclohexane) if
- * {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS} is enabled and both forms canonicalize to the
- * same SMILES depending on the exact SMILES generator and atom properties.</li>
+ * <li>Unsaturated fragments that have the same atoms but were cut at
+ * different bonds have open valences at different atoms, so they get
+ * different SMILES codes and are all returned. With
+ * {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS}, the open valences are
+ * filled with hydrogen atoms, so such fragments can become the same molecule
+ * and are returned only once.</li>
+ * <li>For example, the unsaturated fragments {@code [C]1CCC([CH2])C1} and
+ * {@code [CH2][C]1C[CH]CC1}, cut from different bonds of the same molecule,
+ * both become methylcyclopentane ({@code CC1CCCC1}) when saturated with
+ * hydrogen atoms.</li>
  * <li>It is crucial to understand that the uniqueness is based solely on the
  * canonical SMILES string, not on the exact atom-by-atom identity or origin
  * within the original molecule.</li>
