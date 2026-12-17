@@ -220,7 +220,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Tests fragmentation of methylcyclohexane with hydrogen-saturated fragments.
+     * Tests fragmentation of ethylcyclohexane with hydrogen-saturated fragments.
      * Expects "C1CCCCC1" as a fragment, representing cyclohexane.
      */
     @Test
@@ -329,7 +329,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Tests fragmentation of toluene with R-group saturated fragments.
+     * Tests fragmentation of diphenylmethane with R-group saturated fragments.
      * Expects "*c1ccccc1" (phenyl with R-atom) and "*Cc1ccccc1" (benzyl with R-atom).
      */
     @Test
@@ -1030,8 +1030,9 @@ class ExhaustiveFragmenterTest {
      *
      * Expected fragments for different inclusiveMaxTreeDepth settings:
      *
-     * 1.  inclusiveMaxTreeDepth = 1 (allows 1 simultaneous cuts):
-     * - Expected fragments: 4:
+     * 1.  inclusiveMaxTreeDepth = 1 (allows 1 simultaneous cut):
+     * - Expected fragments: 4: butane, butylbenzene, 1-butyl-4-methylbenzene,
+     *   and 1-butyl-4-ethylbenzene
      *
      * 2.  inclusiveMaxTreeDepth = 2 (allows up to 2 simultaneous cut):
      * - Considers all subsets of splittable bonds of size 1 and 2
@@ -1259,7 +1260,9 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Ensures that stereochemical information (double-bond E/Z markers '/' or
-     * '\') is preserved when generating fragments.
+     * '\') is preserved when generating fragments. The molecule also has a
+     * chiral centre, which is dropped from the fragment {@code C(F)C/C=C/C}
+     * because the bond to its ethyl group was split.
      */
     @Test
     void testStereoChemistryCopied() throws Exception {
