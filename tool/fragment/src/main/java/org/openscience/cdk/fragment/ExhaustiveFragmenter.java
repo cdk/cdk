@@ -1127,7 +1127,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
         for (int i = 0; i < origMol.getAtomCount(); i++) {
             IAtom currPotentialStartAtom = origMol.getAtom(i);
-            if (!visitedOriginalAtoms[origMol.indexOf(currPotentialStartAtom)]) {
+            if (!visitedOriginalAtoms[i]) {
                 IAtomContainer fragmentContainer =
                         origMol.getBuilder().newInstance(IAtomContainer.class);
                 Map<IAtom, IAtom> origToCpyAtomMap = new HashMap<>(
@@ -1141,7 +1141,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 Map<IAtom, Integer> splitCountsCpyAtoms = new HashMap<>();
 
                 dfsStack.push(currPotentialStartAtom);
-                visitedOriginalAtoms[origMol.indexOf(currPotentialStartAtom)] = true;
+                visitedOriginalAtoms[i] = true;
                 IAtom cpyStartAtom = copyAtom(currPotentialStartAtom, origMol, fragmentContainer);
                 origToCpyAtomMap.put(currPotentialStartAtom, cpyStartAtom);
 
