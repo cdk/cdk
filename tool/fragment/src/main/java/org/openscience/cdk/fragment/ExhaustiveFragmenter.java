@@ -130,8 +130,11 @@ import java.util.Set;
  * treated like a hydrogen atom, i.e. its bond is never split, and it does not
  * make its neighbor non-terminal. A pseudo atom with more neighbors, e.g. a
  * linker like in {@code CCC*CCC}, is treated like any other atom, i.e. it
- * makes its neighbors non-terminal and its own bonds can be split. Hence,
- * the R atoms added by {@link Saturation#R_SATURATED_FRAGMENTS} behave like
+ * makes its neighbors non-terminal and its own bonds can be split.
+ * Note that this check is not recursive, so, e.g., in {@code CCCC[L1][R1]},
+ * the bond between carbons 3 and 4 is splittable, while it is not splittable
+ * in {@code CCCC[L1]}.
+ * The R atoms added by {@link Saturation#R_SATURATED_FRAGMENTS} behave like
  * hydrogen atoms if a fragment is fragmented again. If a bond of a
  * non-terminal pseudo atom is split, the pseudo atom is left unsaturated
  * with every {@link Saturation} setting, i.e. it gets neither an implicit
@@ -163,7 +166,7 @@ import java.util.Set;
  * returned by {@link #getFragments()}, the {@link SmilesGenerator} used by this
  * fragmenter must be configured with the {@link SmiFlavor#Stereo} flag.
  * If the flag is not set, the SMILES will not contain stereochemistry,
- * even if this setting is enabled and the underlying {@code IAtomContainer}
+ * even if the preserve stereo setting is enabled and the underlying {@code IAtomContainer}
  * objects have stereo elements.
  * </p>
  * <p>
@@ -203,6 +206,9 @@ import java.util.Set;
  * in isotopes are deduplicated. Use a {@link SmilesGenerator} with
  * {@link SmiFlavor#AtomicMass} to distinguish them.</li>
  * </ul>
+ * <p>
+ * The returned fragments are built from copies of atoms and bonds of the given atom containers.
+ * Many properties are copied, but 2D/3D coordinates, hybridization, and property maps are not copied.
  * <p>
  * <strong>Example Usage:</strong>
  * <pre>{@code

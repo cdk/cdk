@@ -746,7 +746,7 @@ class ExhaustiveFragmenterTest {
                         if (atom instanceof IPseudoAtom && "L1".equals(((IPseudoAtom) atom).getLabel())) {
                             Assertions.assertEquals(linkerHydrogenCount, atom.getImplicitHydrogenCount(),
                                     saturation.name());
-                            Assertions.assertEquals(1, fragment.getConnectedAtomsCount(atom), saturation.name());
+                            Assertions.assertEquals(1, fragment.getConnectedBondsCount(atom), saturation.name());
                             foundLinker = true;
                         }
                     }
