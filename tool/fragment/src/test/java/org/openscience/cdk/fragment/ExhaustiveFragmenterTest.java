@@ -428,7 +428,8 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Verifies that the SMILES representations obtained from fragments match
-     * the SMILES generated directly from their corresponding {@link IAtomContainer} objects.
+     * the SMILES generated directly from their corresponding {@link IAtomContainer} objects,
+     * which are returned at the same indices.
      */
     @Test
     void testEqualityOfSmilesAndContainers() throws Exception {
@@ -438,12 +439,10 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] smilesFrags = saturatedFragmenter.getFragments();
         IAtomContainer[] containerFrags = saturatedFragmenter.getFragmentsAsContainers();
-        for (IAtomContainer frag : containerFrags) {
-            assertFragsContain(
-                    new String[]{
-                            smilesGenerator.create(frag)
-                    }, smilesFrags
-            );
+        Assertions.assertNotEquals(0, smilesFrags.length);
+        Assertions.assertEquals(smilesFrags.length, containerFrags.length);
+        for (int i = 0; i < containerFrags.length; i++) {
+            Assertions.assertEquals(smilesFrags[i], smilesGenerator.create(containerFrags[i]));
         }
     }
 

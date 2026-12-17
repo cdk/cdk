@@ -1234,6 +1234,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * strings if the {@link SmilesGenerator} used by this fragmenter was configured
      * with the {@link SmiFlavor#Stereo} flag.
      * </p>
+     * <p>
+     * The SMILES codes are in the same order as the fragments returned by
+     * {@link #getFragmentsAsContainers()}, i.e. the SMILES code at an index
+     * is the one of the fragment at that index.
      *
      * @return a String[] of the fragments of the molecule given to the last
      *         call of {@link #generateFragments(IAtomContainer)}.
@@ -1246,11 +1250,15 @@ public class ExhaustiveFragmenter implements IFragmenter {
             throw new NullPointerException("It is mandatory to generate " +
                     "fragments before getting them");
         }
-        return (new ArrayList<>(fragMap.keySet())).toArray(new String[0]);
+        // keySet() and values() of the same unmodified HashMap iterate in the
+        // same order, so the two getters return matching arrays
+        return fragMap.keySet().toArray(new String[0]);
     }
 
     /**
-     * Get the fragments generated as {@link IAtomContainer} objects.
+     * Get the fragments generated as {@link IAtomContainer} objects. They
+     * are in the same order as the SMILES codes returned by
+     * {@link #getFragments()}.
      *
      * @return an IAtomContainer[] of the fragments of the molecule given to the
      *         last call of {@link #generateFragments(IAtomContainer)}.
@@ -1263,7 +1271,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
             throw new NullPointerException("It is mandatory to generate " +
                     "fragments before getting them");
         }
-        return (new ArrayList<>(fragMap.values())).toArray(new IAtomContainer[0]);
+        return fragMap.values().toArray(new IAtomContainer[0]);
     }
 
 }
