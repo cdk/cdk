@@ -830,7 +830,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     }
 
     /**
-     * Checks whether the given atom has at most one neighbour that is not a
+     * Checks whether the given atom has at most one neighbor that is not a
      * hydrogen atom.
      *
      * @param atomContainer the molecule.
@@ -1019,7 +1019,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *
      * @param cpyCurrentAtom atom in the new atom container that is connected by
      *                       the bond to be copied.
-     * @param cpyNbor the neighbour of {@code cpyCurrentAtom} that is connected by the
+     * @param cpyNbor the neighbor of {@code cpyCurrentAtom} that is connected by the
      *                bond one wants to copy.
      * @param origBond the bond in the original molecule.
      * @param atomContainer the new atom container to which the bond is to

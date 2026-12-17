@@ -516,7 +516,7 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Terminal pseudo atoms are treated like hydrogen atoms: their bonds are
-     * not split and they do not make their neighbour non-terminal.
+     * not split and they do not make their neighbor non-terminal.
      */
     @Test
     void testGetSplittableBondsWithTerminalPseudoAtoms() throws Exception {
@@ -526,13 +526,13 @@ class ExhaustiveFragmenterTest {
         // an R-saturated fragment behaves like its hydrogen-saturated counterpart (butane)
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("*CCCC*"),
                 "2-3");
-        // a carbon atom whose only other neighbours are terminal pseudo atoms is terminal
+        // a carbon atom whose only other neighbors are terminal pseudo atoms is terminal
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("*C(*)CC"));
     }
 
     /**
      * Non-terminal pseudo atoms are treated like any other atom: they make
-     * their neighbours non-terminal and their own bonds can be split.
+     * their neighbors non-terminal and their own bonds can be split.
      */
     @Test
     void testGetSplittableBondsWithNonTerminalPseudoAtoms() throws Exception {
