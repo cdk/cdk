@@ -886,8 +886,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @param nums the array from which to generate subsets. Duplicate values
      *             in {@code nums} may result in duplicate subset entries.
      * @return An array containing the subset corresponding to {@code index}.
+     * @throws IllegalArgumentException if {@code index} has a {@code 1} bit at
+     *                                  a position {@code j >= nums.length}.
      */
     protected static int[] generateSubset(int index, int[] nums) {
+        // a shift by 32 or more bits would wrap around, but then every bit of
+        // the index is within the bounds of nums anyway
+        if (nums.length < Integer.SIZE && (index >>> nums.length) != 0) {
+            throw new IllegalArgumentException("The index " + index + " selects" +
+                    " elements beyond the " + nums.length + " elements of nums");
+        }
         // allocate subset array based on the number of 1-bits in index.
         int[] subset = new int[Integer.bitCount(index)];
         int subsetIndex = 0;
@@ -897,11 +905,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
             // find position of lowest set bit
             int lowestBitPos = Integer.numberOfTrailingZeros(index);
 
-            // add the corresponding element from nums if within bounds
-            if (lowestBitPos < nums.length) {
-                subset[subsetIndex] = nums[lowestBitPos];
-                subsetIndex++;
-            }
+            // add the corresponding element from nums
+            subset[subsetIndex] = nums[lowestBitPos];
+            subsetIndex++;
 
             // Clear the lowest set bit and continue
             index = index & (index - 1);

@@ -945,6 +945,28 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Tests that {@code generateSubset} rejects indices with bits beyond the
+     * given array instead of filling the subset with zeros, and accepts all
+     * bits, including the sign bit, for arrays of 32 or more elements.
+     */
+    @Test
+    void testGenerateSubsetRejectsBitsBeyondNums() {
+        int[] nums = new int[]{10, 20, 30, 40};
+        for (int index : new int[]{16, 17, 31, Integer.MIN_VALUE, -1}) {
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> ExhaustiveFragmenter.generateSubset(index, nums),
+                    "index " + index);
+        }
+        Assertions.assertArrayEquals(new int[0], ExhaustiveFragmenter.generateSubset(0, new int[0]));
+
+        int[] many = new int[Integer.SIZE];
+        for (int i = 0; i < many.length; i++) {
+            many[i] = i;
+        }
+        Assertions.assertArrayEquals(new int[]{0, 31}, ExhaustiveFragmenter.generateSubset(Integer.MIN_VALUE | 1, many));
+    }
+
+    /**
      * Tests the functionality of providing a custom SmilesGenerator to the ExhaustiveFragmenter.
      * This test uses a SmilesGenerator that does NOT use aromatic symbols, expecting kekulized SMILES.
      */
