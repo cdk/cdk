@@ -1283,14 +1283,14 @@ class ExhaustiveFragmenterTest {
     /**
      * Ensures that stereochemical information (double-bond E/Z markers '/' or
      * '\') is preserved when generating fragments. The molecule also has a
-     * chiral centre, which is dropped from the fragment {@code C(F)C/C=C/C}
+     * chiral centre, which is dropped from the fragment {@code C/C=C/CCF}
      * because the bond to its ethyl group was split.
      */
     @Test
     void testStereoChemistryCopied() throws Exception {
         SmilesGenerator smilesGenerator =
                 new SmilesGenerator(
-                        SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
+                        SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
                 );
         IAtomContainer mol = smilesParser.parseSmiles("CC[C@H](F)C/C=C/C");
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
@@ -1318,13 +1318,13 @@ class ExhaustiveFragmenterTest {
         // the only fragment with at least 6 atoms
         assertFragsEqual(
                 new String[]{
-                    "C(F)C/C=C/C"
+                    "C/C=C/CCF"
                 }, smilesFrags
         );
 
         assertFragsEqual(
                 new String[]{
-                    "C(F)C/C=C/C"
+                    "C/C=C/CCF"
             }, containerSmiles
         );
     }
@@ -1337,7 +1337,7 @@ class ExhaustiveFragmenterTest {
     void testTetrahedralStereoChemistryCopied() throws Exception {
         SmilesGenerator smilesGenerator =
                 new SmilesGenerator(
-                        SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
+                        SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
                 );
         IAtomContainer mol = smilesParser.parseSmiles("[C@@H](Cl)(O)CCCCCC");
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
@@ -1352,9 +1352,9 @@ class ExhaustiveFragmenterTest {
         String[] smilesFrags = fragmenter.getFragments();
         assertFragsEqual(
                 new String[]{
-                        "[C@@H](Cl)(O)CCC",
+                        "CCC[C@H](Cl)O",
                         "CCCCCC",
-                        "[C@@H](Cl)(O)CCCC"
+                        "CCCC[C@H](Cl)O"
                 }, smilesFrags
         );
     }
@@ -1369,7 +1369,7 @@ class ExhaustiveFragmenterTest {
     void testTetrahedralStereoChemistryFalselyCopied() throws Exception {
         SmilesGenerator smilesGenerator =
                 new SmilesGenerator(
-                        SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
+                        SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
                 );
         IAtomContainer mol = smilesParser.parseSmiles("CC[C@@H](Cl)CCCC");
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
@@ -1384,10 +1384,10 @@ class ExhaustiveFragmenterTest {
         String[] smilesFrags = fragmenter.getFragments();
         assertFragsEqual(
                 new String[]{
-                        "C(Cl)CCCC",
-                        // The chemically correct representation would be CCC(Cl)CC
+                        "CCCCCCl",
+                        // The chemically correct representation would be CCC(CC)Cl
                         // instead of:
-                        "CC[C@@H](Cl)CC"
+                        "CC[C@H](CC)Cl"
                 }, smilesFrags
         );
     }
