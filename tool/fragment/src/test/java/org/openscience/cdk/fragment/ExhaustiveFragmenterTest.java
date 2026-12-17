@@ -811,7 +811,7 @@ class ExhaustiveFragmenterTest {
                 }
             }
         }
-        Assertions.assertEquals(new HashSet<>(Arrays.asList("Q")), labels);
+        Assertions.assertEquals(new HashSet<>(Collections.singletonList("Q")), labels);
     }
 
     /**
@@ -1067,7 +1067,7 @@ class ExhaustiveFragmenterTest {
      */
     @Test
     void testGenerateSubset() {
-        int[] nums = new int[]{10, 20, 30, 40};
+        int[] nums = {10, 20, 30, 40};
 
         // index = 1 (0001) -> {nums[0]}
         Assertions.assertArrayEquals(
@@ -1119,7 +1119,7 @@ class ExhaustiveFragmenterTest {
      */
     @Test
     void testGenerateSubsetRejectsBitsBeyondNums() {
-        int[] nums = new int[]{10, 20, 30, 40};
+        int[] nums = {10, 20, 30, 40};
         for (int index : new int[]{16, 17, 31, Integer.MIN_VALUE, -1}) {
             Assertions.assertThrows(IllegalArgumentException.class,
                     () -> ExhaustiveFragmenter.generateSubset(index, nums),
@@ -1213,7 +1213,7 @@ class ExhaustiveFragmenterTest {
     @Test
     void testNullSettingsAreRejected() {
         Assertions.assertThrows(NullPointerException.class,
-                () -> new ExhaustiveFragmenter((ExhaustiveFragmenter.Saturation) null));
+                () -> new ExhaustiveFragmenter(null));
         Assertions.assertThrows(NullPointerException.class,
                 () -> new ExhaustiveFragmenter(6, null));
         Assertions.assertThrows(NullPointerException.class,
@@ -1428,7 +1428,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing a bigger molecule
+     * Testing a bigger molecule (12 splittable bonds).
      *
      * @throws Exception if anything goes wrong
      */
@@ -1437,7 +1437,6 @@ class ExhaustiveFragmenterTest {
         SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CC1=C(C(=CC=C1)NC2=CC=CC=C2C" +
                 "(=O)NC(CCS(=O)C)C(=O)NC(C)C3=CC=C(C=C3)F)C"); //PubChem CID 118705975
-
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS
         );
@@ -1456,8 +1455,8 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Tests the fragmentation of a generic Aripiprazole scaffold given as
-     * CXSMILES, with the substituents of the phenyl ring as labelled R groups
-     * (R1 to R5) and the butoxy linker as a labelled pseudo atom (L1).
+     * CXSMILES, with the substituents of the phenyl ring as labeled R groups
+     * (R1 to R5) and the butoxy linker as a labeled pseudo atom (L1).
      * <p>
      * The R groups are terminal pseudo atoms, so their bonds are not split,
      * but the linker L1 is non-terminal, so both of its bonds are split. With
@@ -1544,7 +1543,7 @@ class ExhaustiveFragmenterTest {
         SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("C[C@]12CC[C@](CC1C3=CC(=O)C4[C@]5(CCC(C(C5CC[C@]4([C@@]3(CC2)C)C)(C)C)" +
                 "OC6C(C(C(C(O6)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)OC7C(C(C(C(O7)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)O)C)(C)C" +
-                "(=O)N[C@H](CCC(=O)OC)C(=O)OC"); // Pubchem CID 16396833
+                "(=O)N[C@H](CCC(=O)OC)C(=O)OC"); // PubChem CID 16396833 - Tanedioate
         Assertions.assertEquals(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1,
                 ExhaustiveFragmenter.getSplittableBonds(mol).length);
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
@@ -1553,7 +1552,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing the test molecule of the Java doc comment for the
+     * Testing the test molecule of the Javadoc comment for the
      * {@link ExhaustiveFragmenter}
      *
      * @throws Exception if anything goes wrong
@@ -1593,7 +1592,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Ensures that stereochemical information (double-bond E/Z markers '/' or
      * '\') is preserved when generating fragments. The molecule also has a
-     * chiral centre, which is dropped from the fragment {@code C/C=C/CCF}
+     * chiral center, which is dropped from the fragment {@code C/C=C/CCF}
      * because the bond to its ethyl group was split.
      */
     @Test
