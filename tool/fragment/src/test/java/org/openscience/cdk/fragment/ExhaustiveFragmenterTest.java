@@ -162,7 +162,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests a complex molecule with unsaturated fragments.
      * Expected fragments include phenyl and various complex radical fragments.
-     * Note: The number of fragments (26) is higher than the saturated version (25)
+     * Note: The number of fragments (26) is higher than the saturated version below (25)
      * because unsaturated fragments explicitly show radical centers, which can lead to
      * unique SMILES for fragments that would be canonicalized identically when saturated
      * due to differences in hydrogen counts or explicit radical representation.
@@ -289,7 +289,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests a complex molecule with hydrogen-saturated fragments.
      * Expected fragments include benzene and various complex saturated fragments.
-     * Compared to the unsaturated version, some fragments might canonicalize to the same SMILES
+     * Compared to the unsaturated version above, some fragments might canonicalize to the same SMILES
      * after saturation, resulting in a slightly lower count (25 vs 26).
      */
     @Test
@@ -366,7 +366,7 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Tests a complex molecule with R-group saturated fragments.
-     * The number of fragments can differ from hydrogen-saturated or unsaturated versions
+     * The number of fragments can differ from hydrogen-saturated or unsaturated versions above
      * due to the R-group affecting the size of the fragments.
      */
     @Test
@@ -527,7 +527,7 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Terminal pseudo atoms are treated like hydrogen atoms: their bonds are
-     * not split and they do not make their neighbor non-terminal.
+     * not split, and they do not make their neighbor non-terminal.
      */
     @Test
     void testGetSplittableBondsWithTerminalPseudoAtoms() throws Exception {
@@ -876,21 +876,32 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Explicit hydrogen atoms are kept in the fragments, appear in their
-     * SMILES codes, and count towards the minimum fragment size, unlike
-     * implicit hydrogen atoms. Pentane is split at the same bonds in both
-     * cases, but only with explicit hydrogen atoms are its ethyl (7 atoms)
-     * and propyl (10 atoms) fragments large enough to be returned.
+     * Explicit hydrogen atoms are kept in the fragments and appear in their
+     * SMILES codes, but, like implicit hydrogen atoms, they do not count
+     * towards the minimum fragment size. Pentane is split at the same bonds
+     * in both cases, so its ethyl (2 heavy atoms, 7 atoms with hydrogen
+     * atoms) and propyl (3 heavy atoms, 10 atoms with hydrogen atoms)
+     * fragments are returned at a minimum size of 2 and not at 6, with
+     * implicit and with explicit hydrogen atoms alike.
      */
     @Test
-    void testExplicitHydrogensCountForFragmentSize() throws Exception {
-        IAtomContainer mol = smilesParser.parseSmiles("CCCCC");
-        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(6);
-        fragmenter.generateFragments(mol);
-        Assertions.assertEquals(0, fragmenter.getFragments().length);
+    void testExplicitHydrogensDoNotCountForFragmentSize() throws Exception {
+        IAtomContainer implicitMol = smilesParser.parseSmiles("CCCCC");
+        IAtomContainer explicitMol = smilesParser.parseSmiles("CCCCC");
+        AtomContainerManipulator.convertImplicitToExplicitHydrogens(explicitMol);
 
-        AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
-        fragmenter.generateFragments(mol);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(6);
+        fragmenter.generateFragments(implicitMol);
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+        fragmenter.generateFragments(explicitMol);
+        Assertions.assertEquals(0, fragmenter.getFragments().length,
+                Arrays.toString(fragmenter.getFragments()));
+
+        fragmenter.setMinimumFragmentSize(2);
+        fragmenter.generateFragments(implicitMol);
+        assertFragsEqual(new String[]{"[CH2]C", "[CH2]CC"}, fragmenter.getFragments());
+
+        fragmenter.generateFragments(explicitMol);
         String[] frags = fragmenter.getFragments();
         Assertions.assertEquals(2, frags.length, Arrays.toString(frags));
         for (String smiles : frags) {

@@ -74,7 +74,7 @@ import java.util.Set;
  * <p>
  * By default:
  * <ul>
- * <li>Fragments smaller than 6 atoms (excluding implicit hydrogen atoms and
+ * <li>Fragments smaller than 6 atoms (excluding hydrogen atoms and
  *     pseudo atoms) are not returned.</li>
  * <li>Fragments are returned with open valences, where a bond has been split.</li>
  * <li>The fragmentation splits at a maximum tree depth of 27, meaning that
@@ -85,7 +85,7 @@ import java.util.Set;
  *     as a possible return value format, are generated with {@link SmiFlavor#Unique}
  *     and {@link SmiFlavor#UseAromaticSymbols}. These SMILES codes contain <strong>no</strong>
  *     mass numbers, so fragments that differ only in isotopes are
- *     deduplicated.Note that this also means that aromaticity detection done prior to
+ *     deduplicated. Note that this also means that aromaticity detection done prior to
  *     the fragmentation influences the results.</li>
  * <li>Stereo information is disregarded.</li>
  * </ul>
@@ -101,9 +101,11 @@ import java.util.Set;
  * <p>
  * <strong>Explicit hydrogen atoms:</strong> Apart from the selection of
  * splittable bonds, <strong>the fragmentation expects implicit hydrogen atoms</strong>.
- * Explicit hydrogen atoms are kept in the fragments, appear in their SMILES
- * codes, and count towards the minimum fragment size, so they change the
- * results. Suppress them beforehand where possible, e.g. with
+ * Explicit hydrogen atoms are kept in the fragments and appear in their SMILES
+ * codes, so they change the results. Like implicit hydrogen atoms, they do
+ * not count towards the minimum fragment size, so the same fragments pass the
+ * size filter either way.
+ * Suppress them beforehand where possible, e.g. with
  * {@code AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Minimal)}
  * (see
  * {@link org.openscience.cdk.tools.manipulator.AtomContainerManipulator#normalizeHydrogens(IAtomContainer, org.openscience.cdk.tools.manipulator.HydrogenState)}),
@@ -277,7 +279,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     private static final int DEFAULT_MIN_FRAG_SIZE = 6;
     private static final Saturation DEFAULT_SATURATION =
             Saturation.UNSATURATED_FRAGMENTS;
-    //excludes stereo information
+    // excludes stereo information
     private static final SmilesGenerator DEFAULT_SMILES_GENERATOR =
             new SmilesGenerator(
                     SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols
@@ -300,7 +302,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     /**
      * Constructs an ExhaustiveFragmenter with the default settings:
      * <ul>
-     * <li>Minimum fragment size: 6 atoms (excluding implicit hydrogen atoms
+     * <li>Minimum fragment size: 6 atoms (excluding hydrogen atoms
      *     and pseudo atoms)</li>
      * <li>{@link Saturation#UNSATURATED_FRAGMENTS}</li>
      * <li>Default {@link SmilesGenerator}
@@ -326,7 +328,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * preserved.
      *
      * @param minFragSize minimum number of atoms in a valid fragment
-     *                    (excluding implicit hydrogen atoms and pseudo
+     *                    (excluding hydrogen atoms and pseudo
      *                    atoms).
      * @param saturationSetting determines whether fragments should be saturated
      *                          (with hydrogens or R-atoms) or unsaturated.
@@ -349,7 +351,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * preserved.
      *
      * @param minFragSize minimum number of atoms in a valid fragment
-     *                    (excluding implicit hydrogen atoms and pseudo
+     *                    (excluding hydrogen atoms and pseudo
      *                    atoms).
      */
     public ExhaustiveFragmenter(int minFragSize) {
@@ -401,7 +403,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *                        <code>new SmilesGenerator(SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols)</code>
      *                        to match the default behavior.
      * @param minFragSize minimum number of atoms in a valid fragment
-     *                    (excluding implicit hydrogen atoms and pseudo
+     *                    (excluding hydrogen atoms and pseudo
      *                    atoms). Must be at least 1. Use <code>6</code> to match the default behavior.
      * @param saturationSetting determines whether fragments should be saturated
      *                          (with hydrogens or R-atoms) or unsaturated. Use
@@ -445,7 +447,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
     /**
      * Sets the minimum allowed fragment size. This has to be greater than zero.
-     * Implicit hydrogen atoms and pseudo atoms are not counted.
+     * Hydrogen atoms, implicit or explicit, and pseudo atoms are not counted.
      *
      * @param minFragSize minimum number of atoms in a valid fragment.
      */
@@ -615,7 +617,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
         // Return early if no fragment can reach the minimum size; this is
         // checked after the limit, so that every molecule with too many
         // splittable bonds is rejected
-        if (countNonPseudoAtoms(atomContainer) < this.minFragSize) {
+        if (countHeavyAtoms(atomContainer) < this.minFragSize) {
             return new HashMap<>(0);
         }
         if (splittableBonds.length > this.inclusiveMaxTreeDepth) {
@@ -668,7 +670,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
                 // Skip fragments below the size requirement before their
                 // SMILES code is generated
-                if (countNonPseudoAtoms(partContainer) < minFragSize) {
+                if (countHeavyAtoms(partContainer) < minFragSize) {
                     continue;
                 }
 
@@ -721,9 +723,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *
      * @param atomContainer the container which contains the molecule in question.
      * @return the bonds which would be split by the exhaustive fragmentation;
-     *         an empty array if the container is empty, like the fragments
-     *         of {@link #generateFragments(IAtomContainer)} for it.
-     * @throws NullPointerException if the container or on eof its atoms is null or an atom that
+     *         an empty array if the container is empty.
+     * @throws NullPointerException if the container or one of its atoms is null or an atom that
      *                              is not an {@link IPseudoAtom} has no atomic
      *                              number.
      */
@@ -887,15 +888,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
     }
 
     /**
-     * Counts the atoms of the given molecule that are not pseudo atoms.
+     * Counts the heavy atoms of the given molecule, i.e. the atoms that are
+     * neither pseudo atoms nor hydrogen atoms (see {@link #isHydrogen(IAtom)}).
      *
      * @param atomContainer the molecule.
-     * @return the number of atoms that are not pseudo atoms.
+     * @return the number of heavy atoms.
      */
-    private static int countNonPseudoAtoms(IAtomContainer atomContainer) {
+    private static int countHeavyAtoms(IAtomContainer atomContainer) {
         int count = 0;
         for (IAtom atom : atomContainer.atoms()) {
-            if (!isPseudoAtom(atom)) count++;
+            if (!isPseudoAtom(atom) && !isHydrogen(atom)) count++;
         }
         return count;
     }
