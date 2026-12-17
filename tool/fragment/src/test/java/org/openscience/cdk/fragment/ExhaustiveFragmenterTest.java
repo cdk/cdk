@@ -515,15 +515,20 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Bonds of non-terminal pseudo atoms are not split, but non-terminal
-     * pseudo atoms make their neighbours non-terminal.
+     * Non-terminal pseudo atoms are treated like any other atom: they make
+     * their neighbours non-terminal and their own bonds can be split.
      */
     @Test
     void testGetSplittableBondsWithNonTerminalPseudoAtoms() throws Exception {
+        // same splittable bonds as the internal bonds of heptane
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCC*CCC"),
-                "1-2", "4-5");
+                "1-2", "2-3", "3-4", "4-5");
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("C*CCC"),
-                "2-3");
+                "1-2", "2-3");
+        // terminal pseudo atoms next to a linker are still treated like
+        // hydrogen atoms, so only the bonds of the linker are split
+        assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("*CC*CC*"),
+                "2-3", "3-4");
     }
 
     /**
@@ -651,24 +656,57 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Since bonds of pseudo atoms are never split, the saturation never adds
-     * hydrogen or R atoms to pseudo atoms.
+     * Terminal pseudo atoms are never saturated because their bonds are not
+     * split, but a non-terminal pseudo atom (the linker L1) whose bond is
+     * split is saturated like any other atom: it gets an implicit hydrogen
+     * atom or an R atom. A missing implicit hydrogen count of the linker is
+     * treated as zero.
      */
     @Test
-    void testSaturationDoesNotTouchPseudoAtoms() throws Exception {
-        for (ExhaustiveFragmenter.Saturation saturation : ExhaustiveFragmenter.Saturation.values()) {
-            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1, saturation);
-            fragmenter.generateFragments(smilesParser.parseSmiles("C*CCCCC"));
-            Assertions.assertNotEquals(0, fragmenter.getFragments().length);
-            for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
-                for (IAtom atom : fragment.atoms()) {
-                    if (!(atom instanceof IPseudoAtom)) continue;
-                    Assertions.assertEquals(0, atom.getImplicitHydrogenCount(), saturation.name());
-                    for (IAtom neighbor : fragment.getConnectedAtomsList(atom)) {
-                        Assertions.assertFalse(neighbor instanceof IPseudoAtom, saturation.name());
-                    }
-                }
+    void testSaturationOfPseudoAtoms() throws Exception {
+        SmilesGenerator cxSmilesGenerator = new SmilesGenerator(
+                SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.CxSmiles);
+        String[] unsaturated = {
+                "C(C*)* |$;;L1;R1$|",
+                "C(C*)* |$;;R2;L1$|",
+                "[CH2]C* |$;;R1$|",
+                "[CH2]C* |$;;R2$|"
+        };
+        String[] hydrogenSaturated = {
+                "C(C*)[*H] |$;;R1;L1$|",
+                "C(C*)[*H] |$;;R2;L1$|",
+                "CC* |$;;R1$|",
+                "CC* |$;;R2$|"
+        };
+        String[] rSaturated = {
+                "C(C*)* |$;;_AP1;R1$|",
+                "C(C*)* |$;;R2;_AP1$|",
+                "C(C**)* |$;;L1;_AP1;R1$|",
+                "C(C**)* |$;;L1;_AP1;R2$|"
+        };
+        for (boolean unsetLinkerHydrogenCount : new boolean[]{false, true}) {
+            IAtomContainer mol = smilesParser.parseSmiles("[R1]CC[L1]CC[R2]");
+            if (unsetLinkerHydrogenCount) {
+                mol.getAtom(3).setImplicitHydrogenCount(null);
             }
+            Assertions.assertArrayEquals(new String[]{"2-3", "3-4"}, splittableBondAtomIndices(mol));
+            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                    cxSmilesGenerator,
+                    1,
+                    ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS,
+                    27,
+                    false
+            );
+            fragmenter.generateFragments(mol);
+            assertFragsEqual(unsaturated, fragmenter.getFragments());
+
+            fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
+            fragmenter.generateFragments(mol);
+            assertFragsEqual(hydrogenSaturated, fragmenter.getFragments());
+
+            fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.R_SATURATED_FRAGMENTS);
+            fragmenter.generateFragments(mol);
+            assertFragsEqual(rSaturated, fragmenter.getFragments());
         }
     }
 
@@ -683,7 +721,7 @@ class ExhaustiveFragmenterTest {
         IAtomContainer mol = smilesParser.parseSmiles("CCCCCCC");
         mol.getAtom(3).setAtomicNumber(0);
         Assertions.assertFalse(mol.getAtom(3) instanceof IPseudoAtom);
-        Assertions.assertArrayEquals(new String[]{"1-2", "4-5"}, splittableBondAtomIndices(mol));
+        Assertions.assertArrayEquals(new String[]{"1-2", "2-3", "3-4", "4-5"}, splittableBondAtomIndices(mol));
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
         fragmenter.generateFragments(mol);
         boolean foundPseudoAtom = false;
@@ -716,7 +754,7 @@ class ExhaustiveFragmenterTest {
             }
         };
         mol.setAtom(3, customAtom);
-        Assertions.assertArrayEquals(new String[]{"1-2", "4-5"}, splittableBondAtomIndices(mol));
+        Assertions.assertArrayEquals(new String[]{"1-2", "2-3", "3-4", "4-5"}, splittableBondAtomIndices(mol));
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
         fragmenter.generateFragments(mol);
         Set<String> labels = new HashSet<>();
@@ -1333,19 +1371,23 @@ class ExhaustiveFragmenterTest {
      * CXSMILES, with the substituents of the phenyl ring as labelled R groups
      * (R1 to R5) and the butoxy linker as a labelled pseudo atom (L1).
      * <p>
-     * The R groups are terminal pseudo atoms, and the bonds of the
-     * non-terminal linker L1 are not split either, so the only splittable
-     * bond is the one between the phenyl ring and the piperazine. The
-     * labels are kept in the fragments and written by a CXSMILES generator;
-     * the R atoms added by the R saturation are written as attachment points
-     * ({@code _AP1}).
+     * The R groups are terminal pseudo atoms, so their bonds are not split,
+     * but the linker L1 is non-terminal, so both of its bonds are split. With
+     * the bond between the phenyl ring and the piperazine, there are three
+     * splittable bonds, which separate the phenyl ring, the piperazine, the
+     * linker, and the dihydroquinolinone. The linker alone has no atoms that
+     * count for the minimum fragment size and is not returned. The labels
+     * are kept in the fragments and written by a CXSMILES generator; the R
+     * atoms added by the R saturation are written as attachment points
+     * ({@code _AP1}), and the hydrogen saturation adds an implicit hydrogen
+     * atom to a split linker.
      */
     @Test
     void testAripiprazoleCxSmiles() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles(
                 "*C1=C(*)C(*)=C(N2CCN(CC2)*C3=CC=C4CCC(=O)NC4=C3)C(=C1*)*" +
                 " |$R3;;;R4;;R5;;;;;;;;L1;;;;;;;;;;;;;;R2;R1$| Aripiprazole");
-        Assertions.assertArrayEquals(new String[]{"6-7"}, splittableBondAtomIndices(mol));
+        Assertions.assertArrayEquals(new String[]{"6-7", "10-13", "13-14"}, splittableBondAtomIndices(mol));
         SmilesGenerator cxSmilesGenerator = new SmilesGenerator(
                 SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.CxSmiles);
 
@@ -1360,6 +1402,12 @@ class ExhaustiveFragmenterTest {
         assertFragsEqual(
                 new String[]{
                         "[C]=1C(=C(C(=C(C1*)*)*)*)* |$;;;;;;R5;R4;R3;R2;R1$|",
+                        "C1C[N]CC[N]1",
+                        "C1=[C]C=C2C(=C1)CCC(N2)=O",
+                        "C1CN(CC[N]1)C=2C(=C(C(=C(C2*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1$|",
+                        "C1CN(CC[N]1)* |$;;;;;;L1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)* |$;;;;;;;;;;;L1$|",
+                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1;L1$|",
                         "C=1C=C(C=C2C1CCC(N2)=O)*N3CC[N]CC3 |$;;;;;;;;;;;L1$|"
                 }, fragmenter.getFragments()
         );
@@ -1369,6 +1417,12 @@ class ExhaustiveFragmenterTest {
         assertFragsEqual(
                 new String[]{
                         "C=1C(=C(C(=C(C1*)*)*)*)* |$;;;;;;R5;R4;R3;R2;R1$|",
+                        "C1CNCCN1",
+                        "C1=CC=C2C(=C1)CCC(N2)=O",
+                        "C1CN(CCN1)C=2C(=C(C(=C(C2*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1$|",
+                        "C1CN(CCN1)[*H] |$;;;;;;L1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)[*H] |$;;;;;;;;;;;L1$|",
+                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)[*H] |$;;;;;;;;;;;;R5;R4;R3;R2;R1;L1$|",
                         "C=1C=C(C=C2C1CCC(N2)=O)*N3CCNCC3 |$;;;;;;;;;;;L1$|"
                 }, fragmenter.getFragments()
         );
@@ -1378,6 +1432,12 @@ class ExhaustiveFragmenterTest {
         assertFragsEqual(
                 new String[]{
                         "C1(=C(C(=C(C(=C1*)*)*)*)*)* |$;;;;;;R2;R1;_AP1;R5;R4;R3$|",
+                        "C1CN(CCN1*)* |$;;;;;;_AP1;_AP1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)* |$;;;;;;;;;;;_AP1$|",
+                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1;_AP1$|",
+                        "C1CN(CCN1*)** |$;;;;;;_AP1;L1;_AP1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)** |$;;;;;;;;;;;L1;_AP1$|",
+                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)** |$;;;;;;;;;;;;R5;R4;R3;R2;R1;L1;_AP1$|",
                         "C=1C=C(C=C2C1CCC(N2)=O)*N3CCN(CC3)* |$;;;;;;;;;;;L1;;;;;;;_AP1$|"
                 }, fragmenter.getFragments()
         );

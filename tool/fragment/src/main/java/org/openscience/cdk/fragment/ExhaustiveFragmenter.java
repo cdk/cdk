@@ -53,10 +53,10 @@ import java.util.Set;
  * return empty arrays.
  * <p>
  * <strong>Splittable bonds:</strong> A bond is split only if it is a single
- * bond, is not part of a ring, and each of its two atoms is neither a
- * hydrogen atom nor a pseudo atom and is bonded to at least one further atom
- * besides the other atom of that bond that is neither a hydrogen atom nor a
- * terminal pseudo atom (see {@link #getSplittableBonds(IAtomContainer)}).
+ * bond, is not part of a ring, and each of its two atoms is not a hydrogen
+ * atom and is bonded to at least one further atom besides the other atom of
+ * that bond that is neither a hydrogen atom nor a terminal pseudo atom (see
+ * {@link #getSplittableBonds(IAtomContainer)}).
  * Hydrogen atoms, i.e. atoms with atomic number 1 including deuterium and
  * tritium, are ignored in this check, so the same bonds are selected whether
  * hydrogen atoms are implicit or explicit. Consequently, bonds to hydrogen
@@ -66,14 +66,20 @@ import java.util.Set;
  * <strong>Pseudo atoms:</strong> Pseudo atoms are instances of
  * {@link IPseudoAtom} and atoms with atomic number 0. All other atoms must
  * have an atomic number, otherwise a {@link NullPointerException} is thrown.
- * The bonds of pseudo atoms are never split. A pseudo atom with at most one
- * neighbor that is not a hydrogen atom, e.g. an R group or attachment point
- * like in {@code CCCC*}, is terminal and treated like a hydrogen atom, i.e. it
- * does not make its neighbor non-terminal. A pseudo atom with more
- * neighbors, e.g. in {@code CCC*CCC}, makes its neighbors non-terminal like
- * any other atom. Hence, the R atoms added by
- * {@link Saturation#R_SATURATED_FRAGMENTS} behave like hydrogen atoms if a
- * fragment is fragmented again. Pseudo atoms are not counted for the minimum
+ * A pseudo atom with at most one neighbor that is not a hydrogen atom, e.g.
+ * an R group or attachment point like in {@code CCCC*}, is terminal and
+ * treated like a hydrogen atom, i.e. its bond is never split and it does not
+ * make its neighbor non-terminal. A pseudo atom with more neighbors, e.g. a
+ * linker like in {@code CCC*CCC}, is treated like any other atom, i.e. it
+ * makes its neighbors non-terminal and its own bonds can be split. Hence,
+ * the R atoms added by {@link Saturation#R_SATURATED_FRAGMENTS} behave like
+ * hydrogen atoms if a fragment is fragmented again. If a bond of a
+ * non-terminal pseudo atom is split, the pseudo atom is saturated like any
+ * other atom, i.e. it gets an implicit hydrogen atom (with
+ * {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS}) or an R atom (with
+ * {@link Saturation#R_SATURATED_FRAGMENTS}) for each split bond. A split
+ * pseudo atom without an implicit hydrogen count is treated as having none.
+ * Pseudo atoms are not counted for the minimum
  * fragment size and are returned as {@link IPseudoAtom} instances with their
  * label and attachment point number; other atoms with atomic number 0 are
  * returned as pseudo atoms labeled with their symbol, which is "R" for the
@@ -660,15 +666,17 @@ public class ExhaustiveFragmenter implements IFragmenter {
     /**
      * Detects and returns the bonds which will be split by an exhaustive
      * fragmentation. A bond is splittable if it is a single bond, is not part
-     * of a ring, and each of its two atoms is neither a hydrogen atom nor a
-     * pseudo atom and is bonded to at least one further atom besides the other
-     * atom of that bond that is neither a hydrogen atom nor a terminal pseudo
-     * atom. Hydrogen atoms (atomic number 1, including deuterium and tritium)
-     * are ignored, so the result does not depend on whether hydrogen atoms are
-     * implicit or explicit. Pseudo atoms are instances of {@link IPseudoAtom}
-     * and atoms with atomic number 0; they are terminal if they have at most
-     * one neighbor that is not a hydrogen atom. Terminal pseudo atoms are
-     * thereby treated like hydrogen atoms (see the class documentation).
+     * of a ring, and each of its two atoms is not a hydrogen atom and is
+     * bonded to at least one further atom besides the other atom of that bond
+     * that is neither a hydrogen atom nor a terminal pseudo atom. Hydrogen
+     * atoms (atomic number 1, including deuterium and tritium) are ignored,
+     * so the result does not depend on whether hydrogen atoms are implicit or
+     * explicit. Pseudo atoms are instances of {@link IPseudoAtom} and atoms
+     * with atomic number 0; they are terminal if they have at most one
+     * neighbor that is not a hydrogen atom. Terminal pseudo atoms are thereby
+     * treated like hydrogen atoms, while the bonds of non-terminal pseudo
+     * atoms can be split like those of any other atom (see the class
+     * documentation).
      * <p>
      * An exhaustive fragmentation enumerates all 2^n - 1 combinations of the
      * n splittable bonds, so this method is useful to check beforehand whether
@@ -720,7 +728,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 if (ringSearch.cyclic(atomContainer.indexOf(bond.getBegin()),
                         atomContainer.indexOf(bond.getEnd()))) isInRing = true;
 
-                // lets see if it is a terminal bond or a bond to a pseudo atom
+                // lets see if it is a terminal bond
                 for (IAtom atom : bond.atoms()) {
                     if (!isSplittableEndpoint(atomContainer, bond, atom)) {
                         isTerminal = true;
@@ -736,9 +744,11 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
     /**
      * Checks whether the given atom of the given bond allows the bond to be
-     * split. This is the case if the atom is neither a hydrogen atom nor a
-     * pseudo atom and has at least one further neighbor outside the bond that
-     * is neither a hydrogen atom nor a terminal pseudo atom.
+     * split. This is the case if the atom is not a hydrogen atom and has at
+     * least one further neighbor outside the bond that is neither a hydrogen
+     * atom nor a terminal pseudo atom. A terminal pseudo atom has no such
+     * neighbor, so only non-terminal pseudo atoms allow their bonds to be
+     * split.
      *
      * @param atomContainer the molecule.
      * @param bond the candidate bond.
@@ -746,7 +756,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @return whether this atom allows the bond to be split.
      */
     private static boolean isSplittableEndpoint(IAtomContainer atomContainer, IBond bond, IAtom atom) {
-        if (isHydrogen(atom) || isPseudoAtom(atom)) return false;
+        if (isHydrogen(atom)) return false;
 
         for (IBond connected : atomContainer.getConnectedBondsList(atom)) {
             for (IAtom neighbor : connected.atoms()) {
@@ -1204,10 +1214,13 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
                         switch (this.saturationSetting) {
                             case HYDROGEN_SATURATED_FRAGMENTS:
-                                // cut atoms are never pseudo atoms, so their
-                                // implicit hydrogen count was checked in run()
-                                atom.setImplicitHydrogenCount(
-                                        atom.getImplicitHydrogenCount() + bondsCutCount);
+                                // only the implicit hydrogen counts of atoms
+                                // that are not pseudo atoms were checked in
+                                // run(); cut pseudo atoms may have none
+                                Integer currImplHCount = atom.getImplicitHydrogenCount();
+                                int newImplHCount =
+                                        (currImplHCount == null ? 0 : currImplHCount) + bondsCutCount;
+                                atom.setImplicitHydrogenCount(newImplHCount);
                                 break;
                             case R_SATURATED_FRAGMENTS:
                                 addRAtoms(atom, bondsCutCount, fragmentContainer);
