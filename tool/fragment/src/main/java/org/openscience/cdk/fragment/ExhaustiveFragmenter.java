@@ -510,6 +510,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <li>{@link #getFragments()} (SMILES representation)</li>
      * <li>{@link #getFragmentsAsContainers()} (IAtomContainer representation)</li>
      * </ul>
+     * The fragments of an earlier call are discarded first, so if this method
+     * throws an exception, the getters return empty arrays.
      *
      * @param atomContainer the input molecule.
      * @throws CDKException if the molecule has more than
@@ -522,10 +524,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      */
     @Override
     public void generateFragments(IAtomContainer atomContainer) throws CDKException {
-        if (this.fragMap != null) {
-            this.fragMap.clear();
-        }
-        run(atomContainer);
+        // discard the fragments of an earlier call before anything can fail;
+        // the new fragments are only stored once the fragmentation succeeded
+        this.fragMap = new HashMap<>(0);
+        this.fragMap = run(atomContainer);
     }
 
     /**
@@ -535,6 +537,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * non-terminal single bonds are considered for splitting.
      *
      * @param atomContainer the molecule to be split.
+     * @return the unique fragments mapped by their SMILES codes.
      * @throws CDKException if the molecule has more than
      *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds or
      *                      the SMILES code of a fragment cannot be generated.
@@ -543,7 +546,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *                              number, or an atom that is not a pseudo
      *                              atom has no implicit hydrogen count.
      */
-    private void run(IAtomContainer atomContainer) throws CDKException {
+    private Map<String, IAtomContainer> run(IAtomContainer atomContainer) throws CDKException {
         if (atomContainer == null) {
             throw new NullPointerException("No molecule provided");
         }
@@ -555,8 +558,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
         if (atomContainer.getBondCount() < 3 ||
                 countNonPseudoAtoms(atomContainer) < this.minFragSize ||
                 atomContainer.isEmpty()) {
-            this.fragMap = new HashMap<>(0);
-            return;
+            return new HashMap<>(0);
         }
 
         // Retrieve bonds that are eligible for splitting
@@ -565,12 +567,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
         // If no splittable bonds are found, return early
         if (splittableBonds.length == 0) {
             logger.debug("no splittable bonds found");
-            this.fragMap = new HashMap<>(0);
-            return;
+            return new HashMap<>(0);
         }
         // Larger numbers of bond combinations overflow the int counter below
         if (splittableBonds.length > MAX_SPLITTABLE_BONDS) {
-            this.fragMap = new HashMap<>(0);
             throw new CDKException(
                     "The molecule has " + splittableBonds.length +
                     " splittable bonds, but at most " + MAX_SPLITTABLE_BONDS +
@@ -600,7 +600,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
         // the number of unique fragments is usually far below the number of
         // bond combinations, so the map is not presized to the latter
-        this.fragMap = new HashMap<>();
+        Map<String, IAtomContainer> fragments = new HashMap<>();
 
         // Iterate over all non-empty subsets of splittable bonds
         for (int i = 1; i <= numberOfIterations; i++) {
@@ -632,10 +632,11 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 // Store the fragment if it meets the size requirement and is
                 // unique
                 if (countNonPseudoAtoms(partContainer) >= minFragSize) {
-                    fragMap.putIfAbsent(tmpSmiles, partContainer);
+                    fragments.putIfAbsent(tmpSmiles, partContainer);
                 }
             }
         }
+        return fragments;
     }
 
     /**
@@ -1219,7 +1220,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *
      * @return a String[] of the fragments of the molecule given to the last
      *         call of {@link #generateFragments(IAtomContainer)}.
-     * @throws NullPointerException if no fragments have been generated yet.
+     * @throws NullPointerException if {@link #generateFragments(IAtomContainer)}
+     *                              has not been called yet.
      */
     @Override
     public String[] getFragments() {
@@ -1235,7 +1237,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *
      * @return an IAtomContainer[] of the fragments of the molecule given to the
      *         last call of {@link #generateFragments(IAtomContainer)}.
-     * @throws NullPointerException if no fragments have been generated yet.
+     * @throws NullPointerException if {@link #generateFragments(IAtomContainer)}
+     *                              has not been called yet.
      */
     @Override
     public IAtomContainer[] getFragmentsAsContainers() {

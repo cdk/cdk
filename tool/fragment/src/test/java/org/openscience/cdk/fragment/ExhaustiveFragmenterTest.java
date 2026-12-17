@@ -746,6 +746,26 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * A failed fragmentation leaves no fragments behind, neither on the first
+     * call nor after an earlier successful call.
+     */
+    @Test
+    void testFailedGenerationLeavesNoFragments() throws Exception {
+        IAtomContainer invalid = smilesParser.parseSmiles("CCCCCCCC");
+        invalid.getAtom(3).setImplicitHydrogenCount(null);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(invalid));
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+        Assertions.assertEquals(0, fragmenter.getFragmentsAsContainers().length);
+
+        fragmenter.generateFragments(smilesParser.parseSmiles("CCCCCCCC"));
+        Assertions.assertNotEquals(0, fragmenter.getFragments().length);
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(invalid));
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+        Assertions.assertEquals(0, fragmenter.getFragmentsAsContainers().length);
+    }
+
+    /**
      * Mass numbers are copied to the fragments, so isotope labels, including
      * those of explicit deuterium atoms, are kept. They appear in the SMILES
      * codes if the SMILES generator has {@link SmiFlavor#AtomicMass}.
