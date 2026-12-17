@@ -1329,6 +1329,61 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Tests the fragmentation of a generic Aripiprazole scaffold given as
+     * CXSMILES, with the substituents of the phenyl ring as labelled R groups
+     * (R1 to R5) and the butoxy linker as a labelled pseudo atom (L1).
+     * <p>
+     * The R groups are terminal pseudo atoms, and the bonds of the
+     * non-terminal linker L1 are not split either, so the only splittable
+     * bond is the one between the phenyl ring and the piperazine. The
+     * labels are kept in the fragments and written by a CXSMILES generator;
+     * the R atoms added by the R saturation are written as attachment points
+     * ({@code _AP1}).
+     */
+    @Test
+    void testAripiprazoleCxSmiles() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles(
+                "*C1=C(*)C(*)=C(N2CCN(CC2)*C3=CC=C4CCC(=O)NC4=C3)C(=C1*)*" +
+                " |$R3;;;R4;;R5;;;;;;;;L1;;;;;;;;;;;;;;R2;R1$| Aripiprazole");
+        Assertions.assertArrayEquals(new String[]{"6-7"}, splittableBondAtomIndices(mol));
+        SmilesGenerator cxSmilesGenerator = new SmilesGenerator(
+                SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.CxSmiles);
+
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                cxSmilesGenerator,
+                6,
+                ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS,
+                27,
+                false
+        );
+        fragmenter.generateFragments(mol);
+        assertFragsEqual(
+                new String[]{
+                        "[C]=1C(=C(C(=C(C1*)*)*)*)* |$;;;;;;R5;R4;R3;R2;R1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)*N3CC[N]CC3 |$;;;;;;;;;;;L1$|"
+                }, fragmenter.getFragments()
+        );
+
+        fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
+        fragmenter.generateFragments(mol);
+        assertFragsEqual(
+                new String[]{
+                        "C=1C(=C(C(=C(C1*)*)*)*)* |$;;;;;;R5;R4;R3;R2;R1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)*N3CCNCC3 |$;;;;;;;;;;;L1$|"
+                }, fragmenter.getFragments()
+        );
+
+        fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.R_SATURATED_FRAGMENTS);
+        fragmenter.generateFragments(mol);
+        assertFragsEqual(
+                new String[]{
+                        "C1(=C(C(=C(C(=C1*)*)*)*)*)* |$;;;;;;R2;R1;_AP1;R5;R4;R3$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)*N3CCN(CC3)* |$;;;;;;;;;;;L1;;;;;;;_AP1$|"
+                }, fragmenter.getFragments()
+        );
+    }
+
+    /**
      * Tests that a natural product with 31 splittable bonds, one more than
      * {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}, is rejected right
      * away instead of enumerating 2^31 - 1 bond combinations.
