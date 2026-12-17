@@ -693,19 +693,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * }</pre>
      *
      * @param atomContainer the container which contains the molecule in question.
-     * @return the bonds which would be split by the exhaustive fragmentation.
+     * @return the bonds which would be split by the exhaustive fragmentation;
+     *         an empty array if the container is empty, like the fragments
+     *         of {@link #generateFragments(IAtomContainer)} for it.
      * @throws NullPointerException if the container is null or an atom that
      *                              is not an {@link IPseudoAtom} has no atomic
      *                              number.
-     * @throws IllegalArgumentException if the container is empty.
      */
     public static IBond[] getSplittableBonds(IAtomContainer atomContainer) {
         if (atomContainer == null) {
             throw new NullPointerException("The atom container must not be null");
-        }
-        if (atomContainer.isEmpty()) {
-            throw new IllegalArgumentException("The atom container must contain " +
-                    "an actual molecule");
         }
         checkAtomicNumbers(atomContainer);
 

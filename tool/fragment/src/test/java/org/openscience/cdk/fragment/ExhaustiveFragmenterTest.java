@@ -468,6 +468,22 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Tests that {@link ExhaustiveFragmenter#getSplittableBonds(IAtomContainer)}
+     * returns no bonds for an empty molecule, which
+     * {@link ExhaustiveFragmenter#generateFragments(IAtomContainer)} accepts
+     * without fragments, so the recommended check of the number of
+     * splittable bonds works for empty molecules as well.
+     */
+    @Test
+    void testGetSplittableBondsEmptyMolecule() throws Exception {
+        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        Assertions.assertEquals(0, ExhaustiveFragmenter.getSplittableBonds(mol).length);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        fragmenter.generateFragments(mol);
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+    }
+
+    /**
      * Tests the {@link ExhaustiveFragmenter#getSplittableBonds(IAtomContainer)} method
      * for ethylbenzene, which should have one splittable bond (the bond between the phenyl and ethyl groups).
      */
