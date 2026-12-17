@@ -1311,7 +1311,7 @@ class ExhaustiveFragmenterTest {
      * copied if the fragmentation yields a fragment with the same chiral center.
      */
     @Test
-    void testTetrahdralStereoChemistryCopied() throws Exception {
+    void testTetrahedralStereoChemistryCopied() throws Exception {
         SmilesGenerator smilesGenerator =
                 new SmilesGenerator(
                         SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
