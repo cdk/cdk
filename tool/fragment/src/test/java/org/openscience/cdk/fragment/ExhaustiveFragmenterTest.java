@@ -1063,6 +1063,95 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Tests that minimum fragment sizes below 1 are rejected, both by the
+     * setter and by the constructors.
+     */
+    @Test
+    void testInvalidMinimumFragmentSizeIsRejected() {
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        fragmenter.setMinimumFragmentSize(1);
+        for (int size : new int[]{Integer.MIN_VALUE, -1, 0}) {
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> fragmenter.setMinimumFragmentSize(size), "size " + size);
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> new ExhaustiveFragmenter(size), "size " + size);
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> new ExhaustiveFragmenter(size, ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS),
+                    "size " + size);
+        }
+    }
+
+    /**
+     * Tests that a null saturation setting or SMILES generator is rejected,
+     * both by the setter and by the constructors.
+     */
+    @Test
+    void testNullSettingsAreRejected() {
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter((ExhaustiveFragmenter.Saturation) null));
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter(6, null));
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter(null, 6,
+                        ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS, 27, false));
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter(new SmilesGenerator(SmiFlavor.Unique), 6, null, 27, false));
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.setSaturationSetting(null));
+    }
+
+    /**
+     * Tests that {@link ExhaustiveFragmenter#setSaturationSetting} changes how
+     * the fragments of the next fragmentation are saturated.
+     */
+    @Test
+    void testSetSaturationSetting() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("C1CCCCC1CC");
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        fragmenter.generateFragments(mol);
+        Assertions.assertArrayEquals(new String[]{"[CH]1CCCCC1"}, fragmenter.getFragments());
+        fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
+        fragmenter.generateFragments(mol);
+        Assertions.assertArrayEquals(new String[]{"C1CCCCC1"}, fragmenter.getFragments());
+        fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.R_SATURATED_FRAGMENTS);
+        fragmenter.generateFragments(mol);
+        Assertions.assertArrayEquals(new String[]{"*C1CCCCC1"}, fragmenter.getFragments());
+    }
+
+    /**
+     * Tests that {@link ExhaustiveFragmenter#setPreserveStereo} switches the
+     * copying of stereo elements to the fragments on and off.
+     */
+    @Test
+    void testSetPreserveStereo() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("[C@@H](Cl)(O)CCCCCC");
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                new SmilesGenerator(SmiFlavor.Unique | SmiFlavor.Stereo),
+                6,
+                ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
+                false
+        );
+        fragmenter.generateFragments(mol);
+        String[] withoutStereo = fragmenter.getFragments();
+        Assertions.assertEquals(3, withoutStereo.length);
+        Assertions.assertTrue(Arrays.stream(withoutStereo).noneMatch(smi -> smi.contains("@")),
+                Arrays.toString(withoutStereo));
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            Assertions.assertFalse(fragment.stereoElements().iterator().hasNext());
+        }
+
+        fragmenter.setPreserveStereo(true);
+        fragmenter.generateFragments(mol);
+        assertFragsEqual(new String[]{"CCCCCC", "CCC[C@H](Cl)O", "CCCC[C@H](Cl)O"},
+                fragmenter.getFragments());
+
+        fragmenter.setPreserveStereo(false);
+        fragmenter.generateFragments(mol);
+        assertFragsEqual(withoutStereo, fragmenter.getFragments());
+    }
+
+    /**
      * Tests the setInclusiveMaxTreeDepth method using 1,4-dibutylbenzene.
      * By varying `inclusiveMaxTreeDepth`, we can observe how the number of generated fragments changes.
      *
