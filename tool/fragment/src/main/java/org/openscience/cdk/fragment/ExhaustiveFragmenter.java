@@ -1025,8 +1025,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 origBond.getOrder());
         cpyBond.setDisplay(origBond.getDisplay());
         cpyBond.setIsAromatic(origBond.isAromatic());
-        // Setting is in ring is possible here because we always detect rings
-        // in the process of detecting the splittable bonds.
+        // the ring search for the splittable bonds does not set ring flags,
+        // so this copies whatever flag the input has; it stays valid because
+        // ring bonds are never split and splitting creates no rings
         cpyBond.setIsInRing(origBond.isInRing());
         return cpyBond;
     }
