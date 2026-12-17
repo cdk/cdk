@@ -36,6 +36,7 @@ import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -877,6 +878,23 @@ class ExhaustiveFragmenterTest {
             Assertions.assertThrows(CDKException.class, () -> fragmenter.generateFragments(mol));
             Assertions.assertEquals(0, fragmenter.getFragments().length);
         }
+    }
+
+    /**
+     * Tests that a molecule with more than {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
+     * splittable bonds is rejected even if it is smaller than the minimum
+     * fragment size.
+     */
+    @Test
+    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    void testTooManySplittableBondsAreRejectedBelowMinimumFragmentSize() throws Exception {
+        // a linear alkane with 34 carbon atoms has 31 splittable bonds
+        IAtomContainer mol = smilesParser.parseSmiles(String.join("", Collections.nCopies(34, "C")));
+        Assertions.assertEquals(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1,
+                ExhaustiveFragmenter.getSplittableBonds(mol).length);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(100);
+        Assertions.assertThrows(CDKException.class, () -> fragmenter.generateFragments(mol));
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
     }
 
     private static void assertSplittableBondsBeforeAndAfterHydrogenExpansion(IAtomContainer mol, String... expected) {

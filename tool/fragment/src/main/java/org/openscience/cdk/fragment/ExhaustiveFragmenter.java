@@ -555,8 +555,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
         // Return early if the molecule has fewer than 3 bonds
         // (no meaningful splits possible); this includes empty molecules
-        if (atomContainer.getBondCount() < 3 ||
-                countNonPseudoAtoms(atomContainer) < this.minFragSize) {
+        if (atomContainer.getBondCount() < 3) {
             return new HashMap<>(0);
         }
 
@@ -576,6 +575,12 @@ public class ExhaustiveFragmenter implements IFragmenter {
                     " are supported because all combinations of them are" +
                     " enumerated"
             );
+        }
+        // Return early if no fragment can reach the minimum size; this is
+        // checked after the limit, so that every molecule with too many
+        // splittable bonds is rejected
+        if (countNonPseudoAtoms(atomContainer) < this.minFragSize) {
+            return new HashMap<>(0);
         }
         if (splittableBonds.length > this.inclusiveMaxTreeDepth) {
             logger.debug(
