@@ -1141,7 +1141,8 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
-        assertFragsContain(
+        // only the bond between the double bond and the ethyl group is split
+        assertFragsEqual(
                 new String[]{
                         "C=C1CCCCC1",
                 }, frags
@@ -1162,6 +1163,8 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
+        // the sodium ions are below the minimum fragment size
+        Assertions.assertEquals(25, frags.length);
         assertFragsContain(
                 new String[]{
                         "O=C([O-])CNCCNCC(=O)[O-]",
@@ -1189,6 +1192,7 @@ class ExhaustiveFragmenterTest {
         );
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
+        Assertions.assertEquals(118, frags.length);
         assertFragsContain(
                 new String[]{
                         "O=C(NCC)CCC",
@@ -1293,13 +1297,14 @@ class ExhaustiveFragmenterTest {
             containerSmiles[i] = smilesGenerator.create(containerFrags[i]);
         }
 
-        assertFragsContain(
+        // the only fragment with at least 6 atoms
+        assertFragsEqual(
                 new String[]{
                     "C(F)C/C=C/C"
                 }, smilesFrags
         );
 
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                     "C(F)C/C=C/C"
             }, containerSmiles
@@ -1327,7 +1332,7 @@ class ExhaustiveFragmenterTest {
         fragmenter.generateFragments(mol);
 
         String[] smilesFrags = fragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "[C@@H](Cl)(O)CCC",
                         "CCCCCC",
@@ -1359,7 +1364,7 @@ class ExhaustiveFragmenterTest {
         fragmenter.generateFragments(mol);
 
         String[] smilesFrags = fragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C(Cl)CCCC",
                         // The chemically correct representation would be CCC(Cl)CC
@@ -1370,6 +1375,24 @@ class ExhaustiveFragmenterTest {
     }
 
     // --utility --
+
+    /**
+     * Asserts that an array of strings contains exactly the expected
+     * elements, in any order.
+     *
+     * @param expected the elements that are expected in {@code actual}.
+     * @param actual the elements to be tested.
+     */
+    private static void assertFragsEqual(
+            String[] expected,
+            String[] actual
+    ) {
+        Assertions.assertEquals(
+                new HashSet<>(Arrays.asList(expected)),
+                new HashSet<>(Arrays.asList(actual)));
+        Assertions.assertEquals(expected.length, actual.length,
+                "Duplicates in " + Arrays.toString(actual));
+    }
 
     /**
      * Asserts that an array of strings contains all the expected elements,
