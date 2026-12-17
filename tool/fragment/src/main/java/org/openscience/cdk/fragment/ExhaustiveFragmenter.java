@@ -931,11 +931,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
             tmpRAtom.setAttachPointNum(1);
             tmpRAtom.setImplicitHydrogenCount(0);
             mol.addAtom(tmpRAtom);
-            mol.addBond(atom.getBuilder().newInstance(
-                    IBond.class,
-                    atom, tmpRAtom,
-                    IBond.Order.SINGLE
-            ));
+            // the container may wrap the added atom, so use the instance it holds
+            IAtom rAtom = mol.getAtom(mol.getAtomCount() - 1);
+            mol.newBond(atom, rAtom, IBond.Order.SINGLE);
         }
     }
 
