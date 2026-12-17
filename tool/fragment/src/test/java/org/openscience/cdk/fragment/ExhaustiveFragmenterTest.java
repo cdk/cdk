@@ -657,10 +657,11 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Terminal pseudo atoms are never saturated because their bonds are not
-     * split, but a non-terminal pseudo atom (the linker L1) whose bond is
-     * split is saturated like any other atom: it gets an implicit hydrogen
-     * atom or an R atom. A missing implicit hydrogen count of the linker is
-     * treated as zero.
+     * split. A non-terminal pseudo atom (the linker L1) whose bond is split
+     * is left unsaturated with every saturation setting: it gets neither an
+     * implicit hydrogen atom nor an R atom and keeps its implicit hydrogen
+     * count, also if it has none. Only the other atom of the split bond is
+     * saturated.
      */
     @Test
     void testSaturationOfPseudoAtoms() throws Exception {
@@ -673,16 +674,16 @@ class ExhaustiveFragmenterTest {
                 "[CH2]C* |$;;R2$|"
         };
         String[] hydrogenSaturated = {
-                "C(C*)[*H] |$;;R1;L1$|",
-                "C(C*)[*H] |$;;R2;L1$|",
+                "C(C*)* |$;;L1;R1$|",
+                "C(C*)* |$;;R2;L1$|",
                 "CC* |$;;R1$|",
                 "CC* |$;;R2$|"
         };
         String[] rSaturated = {
                 "C(C*)* |$;;_AP1;R1$|",
                 "C(C*)* |$;;R2;_AP1$|",
-                "C(C**)* |$;;L1;_AP1;R1$|",
-                "C(C**)* |$;;L1;_AP1;R2$|"
+                "C(C*)* |$;;L1;R1$|",
+                "C(C*)* |$;;R2;L1$|"
         };
         for (boolean unsetLinkerHydrogenCount : new boolean[]{false, true}) {
             IAtomContainer mol = smilesParser.parseSmiles("[R1]CC[L1]CC[R2]");
@@ -707,6 +708,24 @@ class ExhaustiveFragmenterTest {
             fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.R_SATURATED_FRAGMENTS);
             fragmenter.generateFragments(mol);
             assertFragsEqual(rSaturated, fragmenter.getFragments());
+
+            Integer linkerHydrogenCount = mol.getAtom(3).getImplicitHydrogenCount();
+            for (ExhaustiveFragmenter.Saturation saturation : ExhaustiveFragmenter.Saturation.values()) {
+                fragmenter.setSaturationSetting(saturation);
+                fragmenter.generateFragments(mol);
+                boolean foundLinker = false;
+                for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+                    for (IAtom atom : fragment.atoms()) {
+                        if (atom instanceof IPseudoAtom && "L1".equals(((IPseudoAtom) atom).getLabel())) {
+                            Assertions.assertEquals(linkerHydrogenCount, atom.getImplicitHydrogenCount(),
+                                    saturation.name());
+                            Assertions.assertEquals(1, fragment.getConnectedAtomsCount(atom), saturation.name());
+                            foundLinker = true;
+                        }
+                    }
+                }
+                Assertions.assertTrue(foundLinker, saturation.name());
+            }
         }
     }
 
@@ -1379,8 +1398,8 @@ class ExhaustiveFragmenterTest {
      * count for the minimum fragment size and is not returned. The labels
      * are kept in the fragments and written by a CXSMILES generator; the R
      * atoms added by the R saturation are written as attachment points
-     * ({@code _AP1}), and the hydrogen saturation adds an implicit hydrogen
-     * atom to a split linker.
+     * ({@code _AP1}), and a split linker is left unsaturated with every
+     * saturation setting.
      */
     @Test
     void testAripiprazoleCxSmiles() throws Exception {
@@ -1420,9 +1439,9 @@ class ExhaustiveFragmenterTest {
                         "C1CNCCN1",
                         "C1=CC=C2C(=C1)CCC(N2)=O",
                         "C1CN(CCN1)C=2C(=C(C(=C(C2*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1$|",
-                        "C1CN(CCN1)[*H] |$;;;;;;L1$|",
-                        "C=1C=C(C=C2C1CCC(N2)=O)[*H] |$;;;;;;;;;;;L1$|",
-                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)[*H] |$;;;;;;;;;;;;R5;R4;R3;R2;R1;L1$|",
+                        "C1CN(CCN1)* |$;;;;;;L1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)* |$;;;;;;;;;;;L1$|",
+                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1;L1$|",
                         "C=1C=C(C=C2C1CCC(N2)=O)*N3CCNCC3 |$;;;;;;;;;;;L1$|"
                 }, fragmenter.getFragments()
         );
@@ -1435,9 +1454,9 @@ class ExhaustiveFragmenterTest {
                         "C1CN(CCN1*)* |$;;;;;;_AP1;_AP1$|",
                         "C=1C=C(C=C2C1CCC(N2)=O)* |$;;;;;;;;;;;_AP1$|",
                         "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1;_AP1$|",
-                        "C1CN(CCN1*)** |$;;;;;;_AP1;L1;_AP1$|",
-                        "C=1C=C(C=C2C1CCC(N2)=O)** |$;;;;;;;;;;;L1;_AP1$|",
-                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)** |$;;;;;;;;;;;;R5;R4;R3;R2;R1;L1;_AP1$|",
+                        "C1CN(CCN1*)* |$;;;;;;_AP1;L1$|",
+                        "C=1C=C(C=C2C1CCC(N2)=O)* |$;;;;;;;;;;;L1$|",
+                        "C1CN(CCN1C=2C(=C(C(=C(C2*)*)*)*)*)* |$;;;;;;;;;;;;R5;R4;R3;R2;R1;L1$|",
                         "C=1C=C(C=C2C1CCC(N2)=O)*N3CCN(CC3)* |$;;;;;;;;;;;L1;;;;;;;_AP1$|"
                 }, fragmenter.getFragments()
         );

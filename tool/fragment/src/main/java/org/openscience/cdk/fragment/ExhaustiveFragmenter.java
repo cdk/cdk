@@ -74,11 +74,10 @@ import java.util.Set;
  * makes its neighbors non-terminal and its own bonds can be split. Hence,
  * the R atoms added by {@link Saturation#R_SATURATED_FRAGMENTS} behave like
  * hydrogen atoms if a fragment is fragmented again. If a bond of a
- * non-terminal pseudo atom is split, the pseudo atom is saturated like any
- * other atom, i.e. it gets an implicit hydrogen atom (with
- * {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS}) or an R atom (with
- * {@link Saturation#R_SATURATED_FRAGMENTS}) for each split bond. A split
- * pseudo atom without an implicit hydrogen count is treated as having none.
+ * non-terminal pseudo atom is split, the pseudo atom is left unsaturated
+ * with every {@link Saturation} setting, i.e. it gets neither an implicit
+ * hydrogen atom nor an R atom, because a pseudo atom has no defined valence;
+ * only the other atom of the split bond is saturated.
  * Pseudo atoms are not counted for the minimum
  * fragment size and are returned as {@link IPseudoAtom} instances with their
  * label and attachment point number; other atoms with atomic number 0 are
@@ -232,7 +231,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
     public enum Saturation {
         /**
          * Fragments will be returned in their saturated form
-         * (implicit hydrogen atoms added).
+         * (implicit hydrogen atoms added). Pseudo atoms of split bonds are
+         * left unsaturated.
          */
         HYDROGEN_SATURATED_FRAGMENTS,
 
@@ -240,6 +240,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
          * Fragments will be saturated with R atoms, i.e. {@link IPseudoAtom}
          * instances labeled "R" with attachment point number 1. They are
          * terminal pseudo atoms and do not count for the minimum fragment size.
+         * Pseudo atoms of split bonds are left unsaturated.
          */
         R_SATURATED_FRAGMENTS,
 
@@ -1212,15 +1213,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
                         IAtom atom = entry.getKey();
                         int bondsCutCount = entry.getValue();
 
+                        // pseudo atoms have no defined valence, so cut
+                        // pseudo atoms are left unsaturated
+                        if (isPseudoAtom(atom)) continue;
+
                         switch (this.saturationSetting) {
                             case HYDROGEN_SATURATED_FRAGMENTS:
-                                // only the implicit hydrogen counts of atoms
-                                // that are not pseudo atoms were checked in
-                                // run(); cut pseudo atoms may have none
-                                Integer currImplHCount = atom.getImplicitHydrogenCount();
-                                int newImplHCount =
-                                        (currImplHCount == null ? 0 : currImplHCount) + bondsCutCount;
-                                atom.setImplicitHydrogenCount(newImplHCount);
+                                // the implicit hydrogen counts of all atoms
+                                // except pseudo atoms were checked in run()
+                                atom.setImplicitHydrogenCount(
+                                        atom.getImplicitHydrogenCount() + bondsCutCount);
                                 break;
                             case R_SATURATED_FRAGMENTS:
                                 addRAtoms(atom, bondsCutCount, fragmentContainer);
