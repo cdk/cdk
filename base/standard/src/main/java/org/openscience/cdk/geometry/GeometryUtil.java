@@ -1822,8 +1822,12 @@ public final class GeometryUtil {
             if (p1 == null || p2 == null)
                 continue;
             if (p1.x != p2.x || p1.y != p2.y) {
-                if (count == lengths.length)
-                    lengths = Arrays.copyOf(lengths, Math.max(count + 1, 2 * count));
+                if (count == lengths.length) {
+                    // grow the array 1.5x as need, the initial capacity if 
+                    // starting with 0 is 10 (same as ArrayList.DEFAULT_CAPACITY)
+                    lengths = Arrays.copyOf(lengths, 
+                                            Math.max(10, count+(count>>>1))
+                }
                 lengths[count++] = p1.distance(p2);
             }
         }
@@ -1854,8 +1858,12 @@ public final class GeometryUtil {
             if (p1 == null || p2 == null)
                 throw new IllegalArgumentException("An atom has no 2D coordinates.");
             if (p1.x != p2.x || p1.y != p2.y) {
-                if (count == lengths.length)
-                    lengths = Arrays.copyOf(lengths, Math.max(count + 1, 2 * count));
+                if (count == lengths.length) {
+                    // grow the array 1.5x as need, the initial capacity if 
+                    // starting with 0 is 10 (same as ArrayList.DEFAULT_CAPACITY)
+                    lengths = Arrays.copyOf(lengths, 
+                                            Math.max(10, count+(count>>>1))
+                }
                 lengths[count++] = p1.distance(p2);
             }
         }
