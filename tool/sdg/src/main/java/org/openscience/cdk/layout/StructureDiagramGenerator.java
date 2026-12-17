@@ -788,31 +788,6 @@ public class StructureDiagramGenerator {
     }
 
     /**
-     * Sets the templateHandler attribute of the StructureDiagramGenerator object
-     *
-     * @param templateHandler The new templateHandler value
-     * @deprecated substructure templates are no longer used for layout but those provided here
-     * will be converted to identity templates
-     */
-    @Deprecated
-    public void setTemplateHandler(TemplateHandler templateHandler) {
-        IdentityTemplateLibrary lib = templateHandler.toIdentityTemplateLibrary();
-        lib.add(identityLibrary);
-        identityLibrary = lib; // new ones take priority
-    }
-
-    /**
-     * Gets the templateHandler attribute of the StructureDiagramGenerator object
-     *
-     * @return The templateHandler value
-     * @deprecated always null, substructure templates are not used anymore
-     */
-    @Deprecated
-    public TemplateHandler getTemplateHandler() {
-        return null;
-    }
-
-    /**
      * Assings a molecule to be layed out. Call generateCoordinates() to do the
      * actual layout.
      *
