@@ -695,7 +695,6 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
         // do ring detection
         RingSearch ringSearch = new RingSearch(atomContainer);
-        IAtomContainer allRingsContainer = ringSearch.ringFragments();
 
         // find the splittable bonds
         ArrayList<IBond> splittableBondSet = new ArrayList<>(
@@ -709,8 +708,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 boolean isInRing = false;
                 boolean isTerminal = false;
 
-                // lets see if it's in a ring
-                if (allRingsContainer.contains(bond)) isInRing = true;
+                // lets see if it's in a ring; this is the same test that
+                // RingSearch.ringFragments() uses, without a linear search
+                if (ringSearch.cyclic(atomContainer.indexOf(bond.getBegin()),
+                        atomContainer.indexOf(bond.getEnd()))) isInRing = true;
 
                 // lets see if it is a terminal bond or a bond to a pseudo atom
                 for (IAtom atom : bond.atoms()) {
