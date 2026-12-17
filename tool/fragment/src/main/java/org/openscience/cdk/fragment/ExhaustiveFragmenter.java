@@ -554,10 +554,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
         checkImplicitHydrogenCounts(atomContainer);
 
         // Return early if the molecule has fewer than 3 bonds
-        // (no meaningful splits possible)
+        // (no meaningful splits possible); this includes empty molecules
         if (atomContainer.getBondCount() < 3 ||
-                countNonPseudoAtoms(atomContainer) < this.minFragSize ||
-                atomContainer.isEmpty()) {
+                countNonPseudoAtoms(atomContainer) < this.minFragSize) {
             return new HashMap<>(0);
         }
 
