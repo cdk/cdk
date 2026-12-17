@@ -1812,7 +1812,8 @@ public final class GeometryUtil {
         if (!iter.hasNext())
             return defaultBondLength;
         int count = 0;
-        double[] lengths = new double[cap];
+        // ArrayList.DEFAULT_CAPACITY = 10
+        double[] lengths = new double[Math.max(cap, 10)];
         while (iter.hasNext()) {
             final IBond bond  = iter.next();
             final IAtom atom1 = bond.getBegin();
@@ -1822,11 +1823,9 @@ public final class GeometryUtil {
             if (p1 == null || p2 == null)
                 continue;
             if (p1.x != p2.x || p1.y != p2.y) {
-                if (count == lengths.length) {
-                    // grow the array 1.5x as need, the initial capacity if 
-                    // starting with 0 is 10 (same as ArrayList.DEFAULT_CAPACITY)
-                    lengths = Arrays.copyOf(lengths, 
-                                            Math.max(10, count+(count>>>1))
+                // grow the array 1.5x if at capacity
+                if (count == lengths.length) {                    
+                    lengths = Arrays.copyOf(lengths, count+(count>>>1));
                 }
                 lengths[count++] = p1.distance(p2);
             }
@@ -1848,7 +1847,8 @@ public final class GeometryUtil {
         Iterator<IBond> iter = bonds.iterator();
         if (!iter.hasNext()) throw new IllegalArgumentException("No bonds");
         int count = 0;
-        double[] lengths = new double[cap];
+        // ArrayList.DEFAULT_CAPACITY = 10
+        double[] lengths = new double[Math.max(10, cap)];
         while (iter.hasNext()) {
             final IBond bond  = iter.next();
             final IAtom atom1 = bond.getBegin();
@@ -1858,11 +1858,9 @@ public final class GeometryUtil {
             if (p1 == null || p2 == null)
                 throw new IllegalArgumentException("An atom has no 2D coordinates.");
             if (p1.x != p2.x || p1.y != p2.y) {
-                if (count == lengths.length) {
-                    // grow the array 1.5x as need, the initial capacity if 
-                    // starting with 0 is 10 (same as ArrayList.DEFAULT_CAPACITY)
-                    lengths = Arrays.copyOf(lengths, 
-                                            Math.max(10, count+(count>>>1))
+                // grow the array 1.5x if at capacity
+                if (count == lengths.length) {                    
+                    lengths = Arrays.copyOf(lengths, count+(count>>>1));
                 }
                 lengths[count++] = p1.distance(p2);
             }
