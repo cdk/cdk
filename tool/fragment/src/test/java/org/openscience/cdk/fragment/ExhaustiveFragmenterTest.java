@@ -503,12 +503,22 @@ class ExhaustiveFragmenterTest {
         Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
+    /**
+     * Tests that the internal bonds of octane are splittable both with
+     * implicit and with explicit hydrogen atoms, because hydrogen atoms do
+     * not make a bond non-terminal.
+     */
     @Test
     void testGetSplittableBondsOctaneWithExplicitHydrogens() throws Exception {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCCCCCCC"),
                 "1-2", "2-3", "3-4", "4-5", "5-6");
     }
 
+    /**
+     * Tests that ethanol has no splittable bonds both with implicit and with
+     * explicit hydrogen atoms, because both of its bonds are terminal if
+     * hydrogen atoms are ignored.
+     */
     @Test
     void testGetSplittableBondsEthanolWithExplicitHydrogens() throws Exception {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCO"));
@@ -919,6 +929,12 @@ class ExhaustiveFragmenterTest {
         Assertions.assertTrue(foundRadical);
     }
 
+    /**
+     * Tests that bonds to a bridging hydrogen atom, here deuterium between
+     * two boron atoms, are not split, and that the hydrogen atom does not
+     * make the boron atoms non-terminal, so the B-C bonds are not split
+     * either.
+     */
     @Test
     void testGetSplittableBondsWithBridgingDeuterium() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("CB[2H]BC");
