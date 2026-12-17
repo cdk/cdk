@@ -1634,6 +1634,10 @@ class ExhaustiveFragmenterTest {
      * incorrectly copied to fragments where the center is no longer chiral.
      * This occurs when the fragmentation results in two identical substituents,
      * which should, by definition, remove the chirality from the center.
+     * <p>
+     * The expected fragments document the current, incorrect behavior. If
+     * the stereo copying is fixed to drop such centers, this test has to be
+     * updated to expect {@code CCC(CC)Cl}.
      */
     @Test
     void testTetrahedralStereoChemistryFalselyCopied() throws Exception {
