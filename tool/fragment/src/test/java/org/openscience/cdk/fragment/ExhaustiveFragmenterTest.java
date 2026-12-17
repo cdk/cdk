@@ -875,6 +875,34 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Explicit hydrogen atoms are kept in the fragments, appear in their
+     * SMILES codes, and count towards the minimum fragment size, unlike
+     * implicit hydrogen atoms. Pentane is split at the same bonds in both
+     * cases, but only with explicit hydrogen atoms are its ethyl (7 atoms)
+     * and propyl (10 atoms) fragments large enough to be returned.
+     */
+    @Test
+    void testExplicitHydrogensCountForFragmentSize() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CCCCC");
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(6);
+        fragmenter.generateFragments(mol);
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+
+        AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
+        fragmenter.generateFragments(mol);
+        String[] frags = fragmenter.getFragments();
+        Assertions.assertEquals(2, frags.length, Arrays.toString(frags));
+        for (String smiles : frags) {
+            Assertions.assertTrue(smiles.contains("[H]"), smiles);
+        }
+        int[] atomCounts = Arrays.stream(fragmenter.getFragmentsAsContainers())
+                .mapToInt(IAtomContainer::getAtomCount)
+                .sorted()
+                .toArray();
+        Assertions.assertArrayEquals(new int[]{7, 10}, atomCounts);
+    }
+
+    /**
      * Mass numbers are copied to the fragments, so isotope labels, including
      * those of explicit deuterium atoms, are kept. They appear in the SMILES
      * codes if the SMILES generator has {@link SmiFlavor#AtomicMass}.
