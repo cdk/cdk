@@ -69,7 +69,10 @@ import java.util.Set;
  * @cdk.keyword 2D-coordinates
  * @cdk.keyword structure diagram generation
  * @cdk.require java1.4+
+ * @deprecated Replaced with {@link IdentityTemplateLibrary} you can call toIdentityTemplateLibrary
+ *             and pass that in.
  */
+@Deprecated
 public final class TemplateHandler {
 
     private final static ILoggingTool         LOGGER       = LoggingToolFactory.createLoggingTool(TemplateHandler.class);
