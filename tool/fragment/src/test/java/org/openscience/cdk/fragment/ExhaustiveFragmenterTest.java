@@ -250,7 +250,6 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests fragmentation of diphenylmethane with hydrogen-saturated fragments.
      * Expects "c1ccc(cc1)C" (toluene) and "c1ccccc1" (benzene).
-     * Note: "c1ccc(cc1)C" might also be canonicalized as "Cc1ccccc1".
      */
     @Test
     void testEF5Saturated() throws Exception {
