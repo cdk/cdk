@@ -424,7 +424,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     public void setMinimumFragmentSize(int minFragSize) {
         if (minFragSize <= 0) {
             throw new IllegalArgumentException(
-                    "Minimum fragment size must be a positive integer (>= 1)" +
+                    "Minimum fragment size must be a positive integer (>= 1)." +
                     " Provided: " + minFragSize
             );
         }
