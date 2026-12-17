@@ -766,6 +766,36 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * A fragment whose SMILES code cannot be generated is skipped, and the
+     * fragmentation continues with the other fragments.
+     */
+    @Test
+    void testFragmentWithoutSmilesIsSkipped() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1CCC1CCCCC1");
+        // a SMILES generator without aromatic symbols cannot write aromatic
+        // bonds with unset bond orders, so it fails for all fragments that
+        // contain the benzene ring
+        for (IBond bond : mol.bonds()) {
+            if (bond.isAromatic()) {
+                bond.setOrder(IBond.Order.UNSET);
+            }
+        }
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                new SmilesGenerator(SmiFlavor.Unique),
+                6,
+                ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
+                false
+        );
+        fragmenter.generateFragments(mol);
+        // cyclohexane, methylcyclohexane, and ethylcyclohexane
+        Assertions.assertEquals(
+                new HashSet<>(Arrays.asList("C1CCCCC1", "CC1CCCCC1", "CCC1CCCCC1")),
+                new HashSet<>(Arrays.asList(fragmenter.getFragments())));
+        Assertions.assertEquals(3, fragmenter.getFragmentsAsContainers().length);
+    }
+
+    /**
      * Mass numbers are copied to the fragments, so isotope labels, including
      * those of explicit deuterium atoms, are kept. They appear in the SMILES
      * codes if the SMILES generator has {@link SmiFlavor#AtomicMass}.
