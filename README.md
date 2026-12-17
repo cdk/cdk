@@ -27,7 +27,7 @@ Key Features:
 
 The CDK is a class library intended to be used by other programs, it will not run as a stand-alone program. 
 
-The library is built with Apache Maven and currently requires Java 1.7 or later. From the root of the project run to build the JAR files for each module. The ``bundle/target/`` directory contains the main JAR with all dependencies included:
+The library is built with Apache Maven and currently requires Java 8 or later. From the root of the project run to build the JAR files for each module. The ``bundle/target/`` directory contains the main JAR with all dependencies included:
 
 ```bash
 $ mvn install
