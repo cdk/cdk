@@ -1200,30 +1200,24 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing a molecule with 31 splittable bonds (takes extremely long, maybe days)
+     * Tests that a natural product with 31 splittable bonds, one more than
+     * {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}, is rejected right
+     * away instead of enumerating 2^31 - 1 bond combinations.
      *
      * @throws Exception if anything goes wrong
      */
-    // @Test
+    @Test
+    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void testMaxSplittableBonds() throws Exception {
         SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("C[C@]12CC[C@](CC1C3=CC(=O)C4[C@]5(CCC(C(C5CC[C@]4([C@@]3(CC2)C)C)(C)C)" +
                 "OC6C(C(C(C(O6)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)OC7C(C(C(C(O7)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)O)C)(C)C" +
                 "(=O)N[C@H](CCC(=O)OC)C(=O)OC"); // Pubchem CID 16396833
+        Assertions.assertEquals(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1,
+                ExhaustiveFragmenter.getSplittableBonds(mol).length);
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
-        saturatedFragmenter.generateFragments(mol);
-        String[] frags = saturatedFragmenter.getFragments();
-        assertFragsContain(
-                new String[]{
-                        "O=CCNC(=O)c1ccccc1",
-                        "O=C(N)CNC(=O)c1ccccc1N",
-                        "O=C(NC)c1ccccc1N",
-                        "O=C(NCCC)c1ccccc1N",
-                        "O=CCNC(=O)c1ccccc1Nc2cccc(c2C)C",
-                        "O=C(N)CCCS(=O)C",
-                        "O=C(N)C(NC(=O)c1ccccc1)CCS(=O)C"
-                }, frags
-        );
+        Assertions.assertThrows(CDKException.class, () -> saturatedFragmenter.generateFragments(mol));
+        Assertions.assertEquals(0, saturatedFragmenter.getFragments().length);
     }
 
     /**
