@@ -25,6 +25,7 @@ package net.sf.jniinchi;
  * this enum was exposed in the CDK API.
  * @author John Mayfield
  */
+@Deprecated
 public enum INCHI_RET {
     SKIP,
     EOF,

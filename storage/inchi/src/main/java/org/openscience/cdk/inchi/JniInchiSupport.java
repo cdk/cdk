@@ -27,7 +27,10 @@ import net.sf.jniinchi.INCHI_RET;
 /**
  * This class provides conversion from JNI InChI enum options to JNA (input) and
  * from JNA return status to JNI status (output).
+ *
+ * @deprecated Use the JNA based API, this will be removed in future
  */
+@Deprecated
 final class JniInchiSupport {
 
     private JniInchiSupport() {}
