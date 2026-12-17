@@ -928,7 +928,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * {@link IPseudoAtom} instances with atomic number 0, keeping the label and
      * attachment point number of an {@link IPseudoAtom}. Other atoms with
      * atomic number 0 become pseudo atoms labelled with their symbol, which
-     * is "R" for the CDK atom implementations.
+     * is "R" for the CDK atom implementations. If the label or symbol is
+     * null, the copy keeps the default label of a new pseudo atom, which is
+     * "*" for the CDK implementations.
      *
      * @param originalAtom the atom to be copied.
      * @param originalMol the molecule containing {@code originalAtom}.
@@ -944,17 +946,19 @@ public class ExhaustiveFragmenter implements IFragmenter {
     ) {
         IAtom newAtom;
         if (isPseudoAtom(originalAtom)) {
-            IPseudoAtom newPseudoAtom;
+            // the builder rejects null constructor arguments, so the label is
+            // set afterwards and only if there is one
+            IPseudoAtom newPseudoAtom = atomContainer.getBuilder().newInstance(IPseudoAtom.class);
+            String label;
             if (originalAtom instanceof IPseudoAtom) {
                 IPseudoAtom originalPseudoAtom = (IPseudoAtom) originalAtom;
-                newPseudoAtom = atomContainer.getBuilder().newInstance(
-                        IPseudoAtom.class, originalPseudoAtom.getLabel()
-                );
+                label = originalPseudoAtom.getLabel();
                 newPseudoAtom.setAttachPointNum(originalPseudoAtom.getAttachPointNum());
             } else {
-                newPseudoAtom = atomContainer.getBuilder().newInstance(
-                        IPseudoAtom.class, originalAtom.getSymbol()
-                );
+                label = originalAtom.getSymbol();
+            }
+            if (label != null) {
+                newPseudoAtom.setLabel(label);
             }
             newPseudoAtom.setAtomicNumber(0);
             newAtom = newPseudoAtom;

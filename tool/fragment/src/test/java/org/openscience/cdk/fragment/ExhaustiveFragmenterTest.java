@@ -615,6 +615,30 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Pseudo atoms without a label are copied as pseudo atoms with the
+     * default label ("*" for the CDK implementations) instead of failing.
+     */
+    @Test
+    void testPseudoAtomWithoutLabelIsSafe() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("*CCCCCCC");
+        ((IPseudoAtom) mol.getAtom(0)).setLabel(null);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(5);
+        fragmenter.generateFragments(mol);
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("*CCCC[CH2]", "[CH2]CCCC")),
+                new HashSet<>(Arrays.asList(fragmenter.getFragments())));
+        boolean foundPseudoAtom = false;
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            for (IAtom atom : fragment.atoms()) {
+                if (atom instanceof IPseudoAtom) {
+                    Assertions.assertEquals("*", ((IPseudoAtom) atom).getLabel());
+                    foundPseudoAtom = true;
+                }
+            }
+        }
+        Assertions.assertTrue(foundPseudoAtom);
+    }
+
+    /**
      * Pseudo atoms of the input are not counted for the minimum fragment size,
      * like the R atoms added by the R saturation.
      */
