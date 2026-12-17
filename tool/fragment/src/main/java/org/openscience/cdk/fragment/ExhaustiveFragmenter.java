@@ -1176,8 +1176,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
                                 dfsStack.push(origNbor);
                             } else {
                                 IAtom cpyNbor = origToCpyAtomMap.get(origNbor);
-                                // Add bond only if not already present
-                                if (fragmentContainer.getBond(cpyCurrentAtom, cpyNbor) == null) {
+                                // Add bond only if not already copied
+                                if (!origToCpyBondMap.containsKey(origBond)) {
                                     IBond cpyBond = copyBond(
                                             cpyCurrentAtom,
                                             cpyNbor,
