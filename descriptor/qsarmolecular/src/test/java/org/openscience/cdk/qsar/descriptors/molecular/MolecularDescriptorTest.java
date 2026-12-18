@@ -56,12 +56,12 @@ import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
  * Tests for molecular descriptors.
  *
  */
-abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularDescriptor> {
+public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularDescriptor> {
 
     private static final DictionaryDatabase dictDB = new DictionaryDatabase();
     private static final Dictionary         dict   = dictDB.getDictionary("descriptor-algorithms");
 
-    MolecularDescriptorTest() {}
+    protected MolecularDescriptorTest() {}
 
     private Number[] getAtomFlags(IAtomContainer mol) {
         Number[] flags = new Number[mol.getAtomCount()];
