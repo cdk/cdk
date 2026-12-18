@@ -45,33 +45,53 @@ class SMILES2Mol2WriterTest {
 
     @Test
     void testWriterForVinylAmide() throws Exception {
-        assertBondTypes("CC(=O)NC=C", "3 2 4 am", "4 4 5 1");
+        assertMol2Records("CC(=O)NC=C", "3 2 4 am", "4 4 5 1");
     }
 
     @Test
     void testWriterForVinylAmideReversed() throws Exception {
-        assertBondTypes("C=CNC(C)=O", "3 3 4 am", "2 2 3 1");
+        assertMol2Records("C=CNC(C)=O", "3 3 4 am", "2 2 3 1");
     }
 
     @Test
     void testWriterForVinylThioamide() throws Exception {
-        assertBondTypes("CC(=S)NC=C", "3 2 4 am", "4 4 5 1");
+        assertMol2Records("CC(=S)NC=C", "3 2 4 am", "4 4 5 1");
     }
 
     @Test
     void testWriterForImide() throws Exception {
-        assertBondTypes("CC(=O)NC(C)=O", "3 2 4 am", "4 4 5 am");
+        assertMol2Records("CC(=O)NC(C)=O", "3 2 4 am", "4 4 5 am");
     }
 
-    private void assertBondTypes(String smiles, String... bonds) throws Exception {
+    @Test
+    void testWriterForEsterCarbonylOxygen() throws Exception {
+        assertMol2Records("CC(=O)OC", "3 O3 0.000 0.000 0.000 O.2", "4 O4 0.000 0.000 0.000 O.3");
+    }
+
+    @Test
+    void testWriterForLactoneCarbonylOxygen() throws Exception {
+        assertMol2Records("O=C1CCCO1", "1 O1 0.000 0.000 0.000 O.2", "6 O6 0.000 0.000 0.000 O.3");
+    }
+
+    @Test
+    void testWriterForAcetateAnion() throws Exception {
+        assertMol2Records("CC(=O)[O-]", "3 O3 0.000 0.000 0.000 O.co2", "4 O4 0.000 0.000 0.000 O.co2");
+    }
+
+    @Test
+    void testWriterForCarboxylicAcidWithExplicitHydrogen() throws Exception {
+        assertMol2Records("CC(=O)O[H]", "3 O3 0.000 0.000 0.000 O.2", "4 O4 0.000 0.000 0.000 O.3", "4 4 5 1");
+    }
+
+    private void assertMol2Records(String smiles, String... records) throws Exception {
         IAtomContainer molecule = new SmilesParser(builder).parseSmiles(smiles);
         StringWriter output = new StringWriter();
         try (Mol2Writer writer = new Mol2Writer(output)) {
             writer.write(molecule);
         }
         String mol2 = output.toString();
-        for (String bond : bonds)
-            Assertions.assertTrue(mol2.contains("\n" + bond + "\n"), mol2);
+        for (String record : records)
+            Assertions.assertTrue(mol2.contains("\n" + record + "\n"), mol2);
     }
 
     /**
