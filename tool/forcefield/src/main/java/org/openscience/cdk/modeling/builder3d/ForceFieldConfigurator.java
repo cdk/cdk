@@ -374,11 +374,18 @@ public class ForceFieldConfigurator {
         if (color != null) {
             atom.setProperty("org.openscience.cdk.renderer.color", color);
         }
-        if (at.getAtomicNumber() != 0) {
-            atom.setAtomicNumber(at.getAtomicNumber());
-        }
-        if (at.getExactMass() > 0.0) {
-            atom.setExactMass(at.getExactMass());
+        Integer typeAtomicNumber = at.getAtomicNumber();
+        if (typeAtomicNumber != null && typeAtomicNumber != 0) {
+            Integer atomicNumber = atom.getAtomicNumber();
+            if (atomicNumber == null || atomicNumber == 0) {
+                atom.setAtomicNumber(typeAtomicNumber);
+            }
+            // A force-field type can be a proxy for a different element.
+            Double typeExactMass = at.getExactMass();
+            if (typeAtomicNumber.equals(atom.getAtomicNumber()) && atom.getExactMass() == null
+                    && typeExactMass != null && typeExactMass > 0.0) {
+                atom.setExactMass(typeExactMass);
+            }
         }
         return atom;
     }
