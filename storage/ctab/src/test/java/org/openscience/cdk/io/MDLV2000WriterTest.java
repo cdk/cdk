@@ -48,6 +48,10 @@ import org.openscience.cdk.interfaces.IPseudoAtom;
 import org.openscience.cdk.interfaces.ISingleElectron;
 import org.openscience.cdk.interfaces.ITetrahedralChirality;
 import org.openscience.cdk.io.listener.PropertiesListener;
+import org.openscience.cdk.isomorphism.matchers.Expr;
+import org.openscience.cdk.isomorphism.matchers.IQueryBond;
+import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
+import org.openscience.cdk.isomorphism.matchers.QueryBond;
 import org.openscience.cdk.sgroup.Sgroup;
 import org.openscience.cdk.sgroup.SgroupKey;
 import org.openscience.cdk.sgroup.SgroupType;
@@ -1094,6 +1098,36 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         }
         assertThat(sw.toString(), containsString("SPA   1  1"));
 
+    }
+
+    @Test
+    void roundTripDoubleOrAromaticQueryBond() throws Exception {
+        Expr dbl = new Expr(Expr.Type.ALIPHATIC_ORDER, 2);
+        Expr single = new Expr(Expr.Type.ALIPHATIC_ORDER, 1);
+        Expr aromatic = new Expr(Expr.Type.IS_AROMATIC);
+        String molfile = writeOrBond(dbl, aromatic);
+        try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(molfile))) {
+            IQueryBond queryBond = (IQueryBond) mdlr.read(builder.newAtomContainer()).getBond(0);
+            IAtom first = new Atom("C");
+            IAtom second = new Atom("C");
+            IBond aromaticBond = new Bond(first, second, Order.UNSET);
+            aromaticBond.setIsAromatic(true);
+            Assertions.assertAll(
+                    () -> assertThat(molfile, containsString("\n  1  2  7")),
+                    () -> assertThat(writeOrBond(aromatic, dbl), containsString("\n  1  2  7")),
+                    () -> assertThat(writeOrBond(single, aromatic), containsString("\n  1  2  6")),
+                    () -> Assertions.assertTrue(queryBond.matches(new Bond(first, second, Order.DOUBLE)), "double bond"),
+                    () -> Assertions.assertTrue(queryBond.matches(aromaticBond), "aromatic bond"),
+                    () -> Assertions.assertFalse(queryBond.matches(new Bond(first, second, Order.SINGLE)), "single bond"));
+        }
+    }
+
+    private String writeOrBond(Expr left, Expr right) throws CDKException, IOException {
+        IAtomContainer mol = new QueryAtomContainer(builder);
+        IAtom first = mol.newAtom(IElement.C);
+        IAtom second = mol.newAtom(IElement.C);
+        mol.addBond(new QueryBond(first, second, new Expr(Expr.Type.OR, left, right)));
+        return writeToString(mol, new Properties());
     }
 
     @Test
