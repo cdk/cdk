@@ -1,5 +1,6 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.openscience.cdk</groupId>
@@ -31,7 +32,6 @@
         <!--suppress UnresolvedMavenProperty -->
         <sonar.coverage.jacoco.xmlReportPaths>${maven.multiModuleProjectDirectory}/bundle/target/site/jacoco-aggregate/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
-
         <maven-surefire.version>3.5.4</maven-surefire.version>
         <maven-compiler.version>3.14.1</maven-compiler.version>
         <maven-jar.version>3.4.2</maven-jar.version>
@@ -39,10 +39,8 @@
         <maven-shade.version>3.6.1</maven-shade.version>
         <maven-pmd.version>3.28.0</maven-pmd.version>
         <jacoco.version>0.8.14</jacoco.version>
-
         <junit.version>5.14.3</junit.version>
         <mockito.version>4.11.0</mockito.version>
-
         <log4j.version>2.26.1</log4j.version>
         <cmlxom.version>4.21</cmlxom.version>
     </properties>
@@ -720,37 +718,31 @@
                         <tag>
                             <name>cdk.set</name>
                             <placement>a</placement>
-
                             <head>Belongs to the set:</head>
                         </tag>
                         <tag>
                             <name>cdk.keyword</name>
                             <placement>a</placement>
-
                             <head>Keywords:</head>
                         </tag>
                         <tag>
                             <name>cdk.created</name>
                             <placement>a</placement>
-
                             <head>Created on:</head>
                         </tag>
                         <tag>
                             <name>cdk.require</name>
                             <placement>a</placement>
-
                             <head>Requires:</head>
                         </tag>
                         <tag>
                             <name>cdk.todo</name>
                             <placement>a</placement>
-
                             <head>To do:</head>
                         </tag>
                         <tag>
                             <name>cdk.license</name>
                             <placement>a</placement>
-
                             <head>License:</head>
                         </tag>
                     </tags>
@@ -774,8 +766,7 @@
                             <tagletClass>net.sf.cdk.tools.doclets.CDKThreadSafeTaglet</tagletClass>
                         </taglet>
                         <taglet>
-                            <tagletClass>net.sf.cdk.tools.doclets.CDKThreadNonSafeTaglet
-                            </tagletClass>
+                            <tagletClass>net.sf.cdk.tools.doclets.CDKThreadNonSafeTaglet</tagletClass>
                         </taglet>
                     </taglets>
                     <tagletArtifact>
@@ -785,7 +776,7 @@
                     </tagletArtifact>
                     <failOnError>false</failOnError>
                     <doctitle>Chemistry Development Kit ${project.version} API</doctitle>
-<!--                    <stylesheetfile>${basedir}/doc/javadoc/stylesheet.css</stylesheetfile>-->
+                    <!--                    <stylesheetfile>${basedir}/doc/javadoc/stylesheet.css</stylesheetfile>-->
                 </configuration>
                 <executions>
                     <execution>
@@ -794,8 +785,7 @@
                             <goal>aggregate</goal>
                         </goals>
                         <phase>site</phase>
-                        <configuration>
-                        </configuration>
+                        <configuration></configuration>
                     </execution>
                 </executions>
             </plugin>
@@ -805,14 +795,8 @@
                 <version>5.1.9</version>
                 <configuration>
                     <instructions>
-                        <Import-Package>
-                            *;resolution:=optional,
-                            org.slf4j;resolution:=dynamic,
-                            org.apache.logging.log4j;resolution:=dynamic
-                        </Import-Package>
-                        <Export-Package>
-                            *;version="${project.version}";-noimport:=true,
-                        </Export-Package>
+                        <Import-Package>*;resolution:=optional, org.slf4j;resolution:=dynamic, org.apache.logging.log4j;resolution:=dynamic</Import-Package>
+                        <Export-Package>*;version="${project.version}";-noimport:=true,</Export-Package>
                     </instructions>
                     <noWarningProjectTypes>pom</noWarningProjectTypes>
                 </configuration>
