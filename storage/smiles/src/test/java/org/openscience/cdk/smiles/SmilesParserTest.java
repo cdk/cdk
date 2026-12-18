@@ -46,6 +46,8 @@ import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IAtomContainerSet;
 import org.openscience.cdk.interfaces.IAtomType;
 import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
+import org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation;
 import org.openscience.cdk.interfaces.IPseudoAtom;
 import org.openscience.cdk.interfaces.IReaction;
 import org.openscience.cdk.interfaces.IStereoElement;
@@ -2732,6 +2734,49 @@ class SmilesParserTest extends CDKTestCase {
                 count++;
         }
         Assertions.assertEquals(1, count);
+    }
+
+    @Test
+    void exocyclicDoubleBondOnAromaticRingTrans() throws Exception {
+        assertDoubleBondConfiguration("C/N=C1/SC=CN1C", Conformation.OPPOSITE);
+        assertDoubleBondConfiguration("C/N=c1/sccn1C", Conformation.OPPOSITE);
+    }
+
+    @Test
+    void exocyclicDoubleBondOnAromaticRingCis() throws Exception {
+        assertDoubleBondConfiguration("C/N=C1\\SC=CN1C", Conformation.TOGETHER);
+        assertDoubleBondConfiguration("C/N=c1\\sccn1C", Conformation.TOGETHER);
+    }
+
+    @Test
+    void exocyclicDoubleBondOnPyridineTrans() throws Exception {
+        assertDoubleBondConfiguration("C/C=C1/NC=CC=C1", Conformation.OPPOSITE);
+        assertDoubleBondConfiguration("C/C=c1/[nH]cccc1", Conformation.OPPOSITE);
+    }
+
+    @Test
+    void exocyclicDoubleBondOnPyridineCis() throws Exception {
+        assertDoubleBondConfiguration("C/C=C1\\NC=CC=C1", Conformation.TOGETHER);
+        assertDoubleBondConfiguration("C/C=c1\\[nH]cccc1", Conformation.TOGETHER);
+    }
+
+    @Test
+    void exocyclicDoubleBondOnAromaticRingRoundTrip() throws Exception {
+        IAtomContainer mol = load("C/N=c1\\sccn1C");
+        String smiles = SmilesGenerator.isomeric().create(mol);
+        assertDoubleBondConfiguration(smiles, Conformation.TOGETHER);
+    }
+
+    private static void assertDoubleBondConfiguration(String smiles, Conformation expected)
+            throws InvalidSmilesException {
+        int count = 0;
+        for (IStereoElement<?, ?> element : load(smiles).stereoElements()) {
+            if (element instanceof IDoubleBondStereochemistry) {
+                Assertions.assertEquals(expected, ((IDoubleBondStereochemistry) element).getStereo(), smiles);
+                count++;
+            }
+        }
+        Assertions.assertEquals(1, count, smiles);
     }
 
     @Test
