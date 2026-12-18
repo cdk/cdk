@@ -30,7 +30,10 @@ import java.util.Random;
  * This class isn't supposed to be instantiated. You should use it by calling
  * its static methods.
  *
+ * @deprecated Provides little utility over the base Random class and will be
+ *             removed.
  */
+@Deprecated
 public class RandomNumbersTool extends Random {
 
     private static final long serialVersionUID = -8238833473383641882L;
