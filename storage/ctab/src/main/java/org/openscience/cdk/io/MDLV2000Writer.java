@@ -637,7 +637,7 @@ public class MDLV2000Writer extends DefaultChemObjectWriter {
                                 // DOUBLE_OR_AROMATIC
                             else if (e.equals(new Expr(Expr.Type.ALIPHATIC_ORDER, 2).or(new Expr(Expr.Type.IS_AROMATIC))) ||
                                     e.equals(new Expr(Expr.Type.IS_AROMATIC).or(new Expr(Expr.Type.ALIPHATIC_ORDER, 2))))
-                                bondType = 6;
+                                bondType = 7;
                             break;
                         default:
                             throw new IllegalArgumentException("Unsupported bond type!");
