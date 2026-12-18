@@ -216,7 +216,7 @@ public class StereoTool {
 
         // check that CDEF are in a plane
         Vector3d normal = new Vector3d();
-        isSquarePlanar(pointC, pointD, pointE, pointF, normal);
+        if (!isSquarePlanar(pointC, pointD, pointE, pointF, normal)) return false;
 
         // now check rotation in relation to the first atom
         Vector3d vectorAB = new Vector3d(pointA);
