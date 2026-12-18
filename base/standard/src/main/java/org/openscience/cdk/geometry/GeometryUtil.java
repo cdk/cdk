@@ -529,8 +529,8 @@ public final class GeometryUtil {
             if (atom.getPoint2d() != null) {
                 xsum += atom.getPoint2d().x;
                 ysum += atom.getPoint2d().y;
+                ++length;
             }
-            ++length;
         }
         if (length == 0)
             return new Point2d(0,0);
