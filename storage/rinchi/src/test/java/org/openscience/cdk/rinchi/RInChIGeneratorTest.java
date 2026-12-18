@@ -31,6 +31,7 @@ import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLRXNV2000Reader;
 import org.openscience.cdk.io.MDLV2000Writer;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.smiles.SmilesParser;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -244,6 +245,17 @@ class RInChIGeneratorTest {
 
         // assert
         assertThat(actual).isTrue();
+    }
+
+    @ParameterizedTest
+    @CsvSource({"CCO.O>>CCO, /d-", "CCO>>CCO.O, /d+"})
+    void sharedFirstComponent_groupOrder_test(final String smiles, final String directionLayer) throws Exception {
+        IReaction reaction = new SmilesParser(BUILDER).parseReactionSmiles(smiles);
+        RInChIGenerator generator = new RInChIGenerator().generate(reaction);
+
+        assertThat(generator.getStatus()).isEqualTo(SUCCESS);
+        assertThat(generator.getRInChI()).isEqualTo(
+                "RInChI=1.00.1S/C2H6O/c1-2-3/h3H,2H2,1H3<>C2H6O/c1-2-3/h3H,2H2,1H3!H2O/h1H2" + directionLayer);
     }
 
     @Test

@@ -276,12 +276,7 @@ public final class RInChIGenerator extends StatusMessagesOutput {
 
         // add components
         for (int i = 0; i < this.components.size(); i++) {
-            final String componentString = this.components.get(i).stream()
-                    .filter(Objects::nonNull)
-                    .filter(c -> !c.isNoStructure())
-                    .map(c -> c.getInchi().substring(RInChIConstants.INCHI_STD_HEADER.length()))
-                    .collect(Collectors.joining(RInChIConstants.DELIMITER_COMPONENT));
-            sb.append(componentString);
+            sb.append(joinComponentInChIs(this.components.get(i)));
             if (i < NUMBER_OF_COMPONENTS - 1 && !this.components.get(i + 1).isEmpty() && this.components.get(i + 1).stream().anyMatch(c -> !c.isNoStructure()))
                 sb.append(RInChIConstants.DELIMITER_GROUP);
         }
@@ -297,6 +292,16 @@ public final class RInChIGenerator extends StatusMessagesOutput {
         }
 
         return sb.toString();
+    }
+
+    private static String joinComponentInChIs(final List<RInChIComponent> group) {
+        return group.stream()
+                .filter(Objects::nonNull)
+                .filter(c -> !c.isNoStructure())
+                .map(RInChIComponent::getInchi)
+                .filter(Objects::nonNull)
+                .map(inchi -> inchi.substring(RInChIConstants.INCHI_STD_HEADER.length()))
+                .collect(Collectors.joining(RInChIConstants.DELIMITER_COMPONENT));
     }
 
     /**
@@ -593,26 +598,15 @@ public final class RInChIGenerator extends StatusMessagesOutput {
     }
 
     /**
-     * Determines if the first product's InChI string is lexicographically greater than the first reactant's InChI string.
+     * Determines whether the product group sorts before the reactant group.
+     * Each group joins its sorted, headerless InChIs with {@code !}, omitting no-structure components.
      *
-     * <p>This method compares the InChI strings of the first reactant and the first product to determine their ordering.
-     * If the product's InChI string is lexicographically greater than the reactant's, the method returns {@code true},
-     * indicating that products should come first in the ordering. If the reactant comes first or if either list is empty
-     * or null, the method returns {@code false}.</p>
-     *
-     * <p>Comparisons are based on the Unicode value of the characters in the InChI strings.</p>
-     *
-     * @return {@code true} if the first product's InChI is lexicographically greater than the first reactant's InChI, {@code false} otherwise
+     * @param reactants the reactants sorted by InChI
+     * @param products the products sorted by InChI
+     * @return {@code true} if the product group is lexicographically smaller than the reactant group
      */
     boolean isProductsFirst(final List<RInChIComponent> reactants, final List<RInChIComponent> products) {
-        String reactant1 = "";
-        if (!reactants.isEmpty())
-            reactant1 = reactants.stream().filter(x -> !x.isNoStructure()).findFirst().map(RInChIComponent::getInchi).orElse("");
-        String product1 = "";
-        if (!products.isEmpty())
-            product1 = products.stream().filter(x -> !x.isNoStructure()).findFirst().map(RInChIComponent::getInchi).orElse("");
-
-        return reactant1.compareTo(product1) > 0;
+        return joinComponentInChIs(products).compareTo(joinComponentInChIs(reactants)) < 0;
     }
 
     /**
