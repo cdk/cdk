@@ -287,7 +287,7 @@ public class PDBReader extends DefaultChemObjectReader {
                             }
 
                             // search for an existing monomer or create a new one.
-                            oMonomer = oBP.getMonomer(cResidue.toString(), String.valueOf(chain));
+                            oMonomer = oBP.getMonomer(cResidue.toString(), strandName);
                             if (oMonomer == null) {
                                 PDBMonomer monomer = new PDBMonomer();
                                 monomer.setMonomerName(cResidue.toString());

@@ -44,6 +44,7 @@ import org.openscience.cdk.interfaces.IChemModel;
 import org.openscience.cdk.interfaces.IChemSequence;
 import org.openscience.cdk.interfaces.IMonomer;
 import org.openscience.cdk.interfaces.IPDBAtom;
+import org.openscience.cdk.interfaces.IStrand;
 import org.openscience.cdk.protein.data.PDBAtom;
 import org.openscience.cdk.protein.data.PDBMonomer;
 import org.openscience.cdk.protein.data.PDBPolymer;
@@ -257,6 +258,52 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         Assertions.assertEquals(1.0, atom.getOccupancy(), 0.001);
         Assertions.assertEquals(6.84, atom.getTempFactor(), 0.001);
 
+    }
+
+    @Test
+    void monomerContainsAllAtomsOfChainH() throws Exception {
+        String data = "SEQRES   1 H    1  GLY\n"
+                + "ATOM      1  N   GLY H   1       0.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      2  CA  GLY H   1       1.400   0.000   0.000  1.00 10.00           C\n"
+                + "ATOM      3  C   GLY H   1       2.000   0.000   0.000  1.00 10.00           C\n"
+                + "TER\n"
+                + "END\n";
+
+        IChemFile chemFile = getChemFileFromString(data);
+        IBioPolymer polymer = (IBioPolymer) getFirstAtomContainer(chemFile, 1, 1, 1);
+        assertMonomerContainsAllThreeAtoms(polymer, "H");
+    }
+
+    @Test
+    void monomerContainsAllAtomsInSecondModel() throws Exception {
+        String atoms = "ATOM      1  N   GLY A   1       0.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      2  CA  GLY A   1       1.400   0.000   0.000  1.00 10.00           C\n"
+                + "ATOM      3  C   GLY A   1       2.000   0.000   0.000  1.00 10.00           C\n";
+        String data = "SEQRES   1 A    1  GLY\n"
+                + "MODEL        1\n" + atoms + "TER\nENDMDL\n"
+                + "MODEL        2\n" + atoms + "TER\nENDMDL\n"
+                + "END\n";
+
+        IChemFile chemFile = getChemFileFromString(data);
+        IBioPolymer firstModel = (IBioPolymer) getFirstAtomContainer(chemFile, 1, 2, 1);
+        IBioPolymer secondModel = (IBioPolymer) chemFile.getChemSequence(0).getChemModel(1)
+                .getMoleculeSet().getAtomContainer(0);
+        assertMonomerContainsAllThreeAtoms(firstModel, "A");
+        assertMonomerContainsAllThreeAtoms(secondModel, "A");
+    }
+
+    private static void assertMonomerContainsAllThreeAtoms(IBioPolymer polymer, String strandName) {
+        Assertions.assertEquals(3, polymer.getAtomCount());
+        IStrand strand = polymer.getStrand(strandName);
+        Assertions.assertNotNull(strand);
+        Assertions.assertEquals(3, strand.getAtomCount());
+        Assertions.assertEquals(1, strand.getMonomerCount());
+
+        int atomCount = strand.getMonomers().values().stream()
+                .filter(monomer -> !monomer.getMonomerName().isEmpty())
+                .mapToInt(IMonomer::getAtomCount)
+                .sum();
+        Assertions.assertEquals(3, atomCount);
     }
 
     IChemFile getChemFileFromString(String data) throws Exception {
