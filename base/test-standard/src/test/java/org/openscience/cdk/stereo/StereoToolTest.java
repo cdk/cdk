@@ -235,6 +235,21 @@ class StereoToolTest extends CDKTestCase {
     }
 
     @Test
+    void octahedralEquatorialPlanarityTest() {
+        IAtom atomA = new Atom("C", new Point3d(0, 0, 1));
+        IAtom atomB = new Atom("C", new Point3d(0, 0, 0));
+        IAtom atomC = new Atom("C", new Point3d(1, 0, 0));
+        IAtom atomD = new Atom("C", new Point3d(0, -1, 0));
+        IAtom atomE = new Atom("C", new Point3d(-1, 0, 0));
+        IAtom atomF = new Atom("C", new Point3d(0, 1, 0));
+        IAtom atomG = new Atom("C", new Point3d(0, 0, -1));
+
+        Assertions.assertTrue(StereoTool.isOctahedral(atomA, atomB, atomC, atomD, atomE, atomF, atomG));
+        atomF.setPoint3d(new Point3d(0, 1, -3));
+        Assertions.assertFalse(StereoTool.isOctahedral(atomA, atomB, atomC, atomD, atomE, atomF, atomG));
+    }
+
+    @Test
     void squarePlanarTest() {
         IAtom atomA = new Atom("C", new Point3d(1, 2, 0));
         IAtom atomB = new Atom("C", new Point3d(1, 1, 0));
