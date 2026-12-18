@@ -142,12 +142,18 @@ public class SybylAtomTypeMatcher implements IAtomTypeMatcher {
         if (neighbors.size() != 1) return false;
         IBond neighbor = neighbors.get(0);
         IAtom neighborAtom = neighbor.getOther(atom);
-        if (neighborAtom.getAtomicNumber() == IElement.C) {
-            if (neighbor.getOrder() == IBond.Order.SINGLE) {
-                if (countAttachedBonds(atomContainer, neighborAtom, IBond.Order.DOUBLE, "O") == 1) return true;
-            } else if (neighbor.getOrder() == IBond.Order.DOUBLE) {
-                if (countAttachedBonds(atomContainer, neighborAtom, IBond.Order.SINGLE, "O") == 1) return true;
-            }
+        if (neighborAtom.getAtomicNumber() != IElement.C) return false;
+
+        IBond.Order order = neighbor.getOrder();
+        if (order != IBond.Order.SINGLE && order != IBond.Order.DOUBLE) return false;
+        IBond.Order partnerOrder = order == IBond.Order.SINGLE ? IBond.Order.DOUBLE : IBond.Order.SINGLE;
+
+        for (IBond bond : atomContainer.getConnectedBondsList(neighborAtom)) {
+            if (bond.getOrder() != partnerOrder || bond.getAtomCount() != 2) continue;
+            IAtom partner = bond.getOther(neighborAtom);
+            if ("O".equals(partner.getSymbol()))
+                return atomContainer.getConnectedBondsCount(partner) == 1
+                        && countAttachedBonds(atomContainer, neighborAtom, partnerOrder, "O") == 1;
         }
         return false;
     }
