@@ -1211,47 +1211,34 @@ public final class MDLV3000Writer extends DefaultChemObjectWriter {
          * @throws CDKException if the expression of the query bond cannot be written to V3000
          */
         MDLBondType toMDLBondType() throws CDKException {
-            if ((this.bondCode & ALL_MASK) == ALL_MASK)
+            final int topologyMask = RING_MASK | CHAIN_MASK;
+            final int topologyCode = this.bondCode & topologyMask;
+            if (topologyCode == RING_MASK || topologyCode == CHAIN_MASK || topologyCode == topologyMask)
                 return MDLBondType.ANY;
-            if ((this.bondCode & SINGLE_MASK) > 0) {
-                if ((this.bondCode & DOUBLE_MASK) > 0) {
-                    return MDLBondType.SINGLE_OR_DOUBLE;
+
+            // Align both topology masks to the low five order bits, including quadruple.
+            final int ringOrders = (topologyCode >>> 10) & UNSPECIFIED_MASK;
+            final int chainOrders = (topologyCode >>> 5) & UNSPECIFIED_MASK;
+            // One bond type must describe the orders for every allowed topology.
+            if (ringOrders == chainOrders || ringOrders == 0 || chainOrders == 0) {
+                switch (ringOrders | chainOrders) {
+                    case UNSPEC_SING:
+                        return MDLBondType.SINGLE;
+                    case UNSPEC_DOUB:
+                        return MDLBondType.DOUBLE;
+                    case UNSPEC_TRIP:
+                        return MDLBondType.TRIPLE;
+                    case UNSPEC_AROM:
+                        return MDLBondType.AROMATIC;
+                    case UNSPEC_SING | UNSPEC_DOUB:
+                        return MDLBondType.SINGLE_OR_DOUBLE;
+                    case UNSPEC_SING | UNSPEC_AROM:
+                        return MDLBondType.SINGLE_OR_AROMATIC;
+                    case UNSPEC_DOUB | UNSPEC_AROM:
+                        return MDLBondType.DOUBLE_OR_AROMATIC;
+                    default:
+                        break;
                 }
-                if ((this.bondCode & AROMATIC_MASK) > 0) {
-                    return MDLBondType.SINGLE_OR_AROMATIC;
-                }
-                if ((this.bondCode & TRIPLE_MASK) == 0 && (this.bondCode & QUADRUPLE_MASK) == 0) {
-                    return MDLBondType.SINGLE;
-                }
-            }
-            if ((this.bondCode & DOUBLE_MASK) > 0) {
-                if ((this.bondCode & AROMATIC_MASK) > 0) {
-                    return MDLBondType.DOUBLE_OR_AROMATIC;
-                }
-                if (
-                        (this.bondCode & SINGLE_MASK) == 0 &&
-                        (this.bondCode & TRIPLE_MASK) == 0 &&
-                        (this.bondCode & QUADRUPLE_MASK) == 0
-                ) {
-                    return MDLBondType.DOUBLE;
-                }
-            }
-            if (
-                    (this.bondCode & TRIPLE_MASK) > 0 &&
-                    (this.bondCode & SINGLE_MASK) == 0 &&
-                    (this.bondCode & DOUBLE_MASK) == 0 &&
-                    (this.bondCode & QUADRUPLE_MASK) == 0
-            ) {
-                return MDLBondType.TRIPLE;
-            }
-            if (
-                    (this.bondCode & AROMATIC_MASK) > 0 &&
-                    (this.bondCode & SINGLE_MASK) == 0 &&
-                    (this.bondCode & DOUBLE_MASK) == 0 &&
-                    (this.bondCode & TRIPLE_MASK) == 0 &&
-                    (this.bondCode & QUADRUPLE_MASK) == 0
-            ) {
-                return MDLBondType.AROMATIC;
             }
 
             throw new CDKException("Query bond with expression " + this.expression + " cannot be written to V3000");
@@ -1263,15 +1250,11 @@ public final class MDLV3000Writer extends DefaultChemObjectWriter {
          * @return MDLQueryProperty enum representing the bondCode
          */
         MDLQueryProperty toMDLQueryProperty() {
-            if ((this.bondCode & UNSPECIFIED_MASK) > 0)
+            final boolean ring = (this.bondCode & RING_MASK) != 0;
+            final boolean chain = (this.bondCode & CHAIN_MASK) != 0;
+            if (ring == chain)
                 return MDLQueryProperty.NOT_SPECIFIED;
-            if ((this.bondCode & CHAIN_MASK) > 0)
-                return MDLQueryProperty.CHAIN;
-            if ((this.bondCode & RING_MASK) > 0)
-                return MDLQueryProperty.RING;
-
-            // This statement can be reached with e.g. and(IS_IN_RING, IS_IN_CHAIN).
-            return MDLQueryProperty.NOT_SPECIFIED;
+            return ring ? MDLQueryProperty.RING : MDLQueryProperty.CHAIN;
         }
 
         /**

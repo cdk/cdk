@@ -1288,6 +1288,60 @@ class MDLV3000WriterTest {
         }
     }
 
+    @Test
+    void writeAnyRingBond() throws IOException, CDKException {
+        // [#6]@[#6]
+        IAtomContainer mol = queryWithBond(new Expr(Expr.Type.IS_IN_RING));
+        assertThat(writeToStr(mol), containsString("M  V30 1 8 1 2 TOPO=1\n"));
+    }
+
+    @Test
+    void writeAnyChainBond() throws IOException, CDKException {
+        // [#6]!@[#6]
+        IAtomContainer mol = queryWithBond(new Expr(Expr.Type.IS_IN_CHAIN));
+        assertThat(writeToStr(mol), containsString("M  V30 1 8 1 2 TOPO=2\n"));
+    }
+
+    @Test
+    void rejectNegatedSingleBond() {
+        // [#6]!-[#6]
+        IAtomContainer mol = queryWithBond(new Expr(Expr.Type.ALIPHATIC_ORDER, 1).negate());
+        Assertions.assertThrows(CDKException.class, () -> writeToStr(mol));
+    }
+
+    @Test
+    void writeSingleBondInEitherTopology() throws IOException, CDKException {
+        // [#6]-&@,-&!@[#6]
+        Expr ringSingle = new Expr(Expr.Type.ALIPHATIC_ORDER, 1).and(new Expr(Expr.Type.IS_IN_RING));
+        Expr chainSingle = new Expr(Expr.Type.ALIPHATIC_ORDER, 1).and(new Expr(Expr.Type.IS_IN_CHAIN));
+        IAtomContainer mol = queryWithBond(ringSingle.or(chainSingle));
+        assertThat(writeToStr(mol), containsString("M  V30 1 1 1 2\n"));
+    }
+
+    @Test
+    void rejectMixedTopologyAndOrder() {
+        // [#6]-&@,=&!@[#6]
+        Expr ringSingle = new Expr(Expr.Type.ALIPHATIC_ORDER, 1).and(new Expr(Expr.Type.IS_IN_RING));
+        Expr chainDouble = new Expr(Expr.Type.ALIPHATIC_ORDER, 2).and(new Expr(Expr.Type.IS_IN_CHAIN));
+        IAtomContainer mol = queryWithBond(ringSingle.or(chainDouble));
+        Assertions.assertThrows(CDKException.class, () -> writeToStr(mol));
+    }
+
+    @Test
+    void rejectQueryBondExcludingQuadruple() {
+        // [#6]!$[#6]
+        IAtomContainer mol = queryWithBond(new Expr(Expr.Type.ALIPHATIC_ORDER, 4).negate());
+        Assertions.assertThrows(CDKException.class, () -> writeToStr(mol));
+    }
+
+    private static IAtomContainer queryWithBond(Expr expression) {
+        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom begin = mol.newAtom(IElement.C);
+        IAtom end = mol.newAtom(IElement.C);
+        mol.addBond(new QueryBond(begin, end, expression));
+        return mol;
+    }
+
     ///// Below are tests assessing inner class MDLV3000Writer.ExpressionConverter. /////
 
     @Test
