@@ -137,8 +137,12 @@ public class Mol2Writer extends DefaultChemObjectWriter {
         matcher = SybylAtomTypeMatcher.getInstance(mol.getBuilder());
         try {
             logger.debug("Writing header...");
-            if (mol.getTitle() != null) {
-                writer.write("#        Name: " + mol.getTitle());
+            String title = mol.getTitle();
+            if (title != null && (title.indexOf('\n') >= 0 || title.indexOf('\r') >= 0)) {
+                title = null;
+            }
+            if (title != null) {
+                writer.write("#        Name: " + title);
                 writer.write('\n');
             }
             // FIXME: add other types of meta data
@@ -151,11 +155,15 @@ public class Mol2Writer extends DefaultChemObjectWriter {
             logger.debug("Writing molecule block...");
             writer.write("@<TRIPOS>MOLECULE");
             writer.write('\n');
-            if (mol.getID() == null) {
-                writer.write("CDKMolecule");
-            } else {
-                writer.write(mol.getID());
+            String name = mol.getID();
+            if (name == null || name.isEmpty()) {
+                name = title != null ? title.trim() : "";
+                // MOL2 reserves leading '#' and '@' and a trailing backslash on data lines.
+                if (name.isEmpty() || name.startsWith("#") || name.startsWith("@") || name.endsWith("\\")) {
+                    name = "CDKMolecule";
+                }
             }
+            writer.write(name);
             writer.write('\n');
             writer.write(mol.getAtomCount() + " " + mol.getBondCount()); // that's the minimum amount of info required the format
             writer.write('\n');
