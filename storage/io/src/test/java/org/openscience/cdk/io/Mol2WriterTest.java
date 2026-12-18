@@ -31,8 +31,10 @@ import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.interfaces.IElement;
 import org.openscience.cdk.silent.AtomContainer;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -40,7 +42,9 @@ import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringReader;
 import java.io.StringWriter;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.mockito.Mockito.mock;
@@ -65,6 +69,48 @@ class Mol2WriterTest extends ChemObjectIOTest {
     void testAccepts() throws Exception {
         Mol2Writer writer = new Mol2Writer();
         Assertions.assertTrue(writer.accepts(AtomContainer.class));
+    }
+
+    @Test
+    void testMoleculeName() {
+        Assertions.assertAll(
+                () -> assertMoleculeName(null, "ethanol", "ethanol"),
+                () -> assertMoleculeName("id42", null, "id42"),
+                () -> assertMoleculeName("id42", "ethanol", "id42"),
+                () -> assertMoleculeName(null, null, "CDKMolecule"),
+                () -> assertMoleculeName("", "  ethanol sample  ", "ethanol sample"),
+                () -> assertMoleculeName(null, " \t ", "CDKMolecule"),
+                () -> assertMoleculeName(null, "  #42", "CDKMolecule"),
+                () -> assertMoleculeName(null, "@<TRIPOS>ATOM", "CDKMolecule"),
+                () -> assertMoleculeName(null, "sample\\ ", "CDKMolecule"),
+                () -> assertMoleculeName(null, "ethanol\r\nsample", "CDKMolecule"));
+    }
+
+    private void assertMoleculeName(String id, String title, String expectedName) throws Exception {
+        IAtomContainer molecule = builder.newAtomContainer();
+        molecule.newAtom(IElement.C, 3);
+        molecule.newAtom(IElement.C, 2);
+        molecule.newAtom(IElement.O, 1);
+        molecule.addBond(0, 1, IBond.Order.SINGLE);
+        molecule.addBond(1, 2, IBond.Order.SINGLE);
+        molecule.setID(id);
+        molecule.setTitle(title);
+
+        StringWriter output = new StringWriter();
+        try (Mol2Writer writer = new Mol2Writer(output)) {
+            writer.write(molecule);
+        }
+
+        String mol2 = output.toString();
+        String[] lines = mol2.split("\n");
+        int header = Arrays.asList(lines).indexOf("@<TRIPOS>MOLECULE");
+        Assertions.assertTrue(header >= 0, "Missing MOLECULE record");
+        try (Mol2Reader reader = new Mol2Reader(new StringReader(mol2))) {
+            IAtomContainer readBack = reader.read(builder.newAtomContainer());
+            Assertions.assertAll(
+                    () -> Assertions.assertEquals(expectedName, lines[header + 1], "mol_name"),
+                    () -> Assertions.assertEquals(expectedName, readBack.getTitle(), "read-back title"));
+        }
     }
 
     /**
