@@ -1265,7 +1265,7 @@ public class MDLV3000Reader extends DefaultChemObjectReader {
     private void applyMDLValenceModel(IAtom atom, int explicitValence, int unpaired) {
 
         if (atom.getValency() != null) {
-            if (atom.getValency() >= explicitValence)
+            if (atom.getValency() >= explicitValence - unpaired)
                 atom.setImplicitHydrogenCount(atom.getValency() - (explicitValence - unpaired));
             else
                 atom.setImplicitHydrogenCount(0);

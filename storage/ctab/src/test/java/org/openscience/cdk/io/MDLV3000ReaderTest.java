@@ -183,6 +183,29 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     }
 
     @Test
+    void radicalHydrogensWithExplicitValence() throws Exception {
+        String molfile = "\n     RDKit          2D\n\n" +
+                         "  0  0  0  0  0  0  0  0  0  0999 V3000\n" +
+                         "M  V30 BEGIN CTAB\n" +
+                         "M  V30 COUNTS 2 1 0 0 0\n" +
+                         "M  V30 BEGIN ATOM\n" +
+                         "M  V30 1 C 0 0 0 0\n" +
+                         "M  V30 2 C 1.299 0.75 0 0 RAD=3 VAL=2\n" +
+                         "M  V30 END ATOM\n" +
+                         "M  V30 BEGIN BOND\n" +
+                         "M  V30 1 1 1 2\n" +
+                         "M  V30 END BOND\n" +
+                         "M  V30 END CTAB\n" +
+                         "M  END\n";
+        try (MDLV3000Reader reader = new MDLV3000Reader(new StringReader(molfile))) {
+            IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtom radical = mol.getAtom(1);
+            assertThat(mol.getConnectedSingleElectronsCount(radical), is(2));
+            assertThat(radical.getImplicitHydrogenCount(), is(1));
+        }
+    }
+
+    @Test
     void issue602() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("issue602.mol"))) {
             IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
