@@ -389,9 +389,22 @@ class GeometryUtilTest extends CDKTestCase {
         IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         ac.addAtom(atom1);
         ac.addAtom(atom2);
-        Point2d p = GeometryUtil.get2DCenter(ac.atoms());
+        Point2d p = GeometryUtil.get2DCenter(ac.atoms().iterator());
         Assertions.assertEquals(p.x, 1.0, .1);
         Assertions.assertEquals(p.y, 0.5, .1);
+    }
+
+    @Test
+    void testGet2DCenter_IteratorWithMissingCoordinates() {
+        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        ac.addAtom(new Atom("C", new Point2d(1, 1)));
+        ac.addAtom(new Atom("C", new Point2d(2, 3)));
+        ac.addAtom(new Atom("C", new Point2d(3, 2)));
+        ac.addAtom(new Atom("C"));
+
+        Point2d expected = GeometryUtil.get2DCenter(ac.atoms());
+        Assertions.assertEquals(new Point2d(2, 2), expected);
+        Assertions.assertEquals(expected, GeometryUtil.get2DCenter(ac.atoms().iterator()));
     }
 
     @Test
