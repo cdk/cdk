@@ -1058,4 +1058,31 @@ class GeometryUtilTest extends CDKTestCase {
         List<Map.Entry<IBond,IBond>> crossing = GeometryUtil.intersectingBonds(mol);
         Assertions.assertEquals(22, crossing.size());
     }
+
+    @Test
+    void findClosestInSpaceKeepsEquidistantAtoms() throws CDKException {
+        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom center = new Atom("C");
+        center.setPoint3d(new Point3d(0, 0, 0));
+        IAtom east = new Atom("O");
+        east.setPoint3d(new Point3d(1, 0, 0));
+        IAtom west = new Atom("N");
+        west.setPoint3d(new Point3d(-1, 0, 0));
+        IAtom far = new Atom("S");
+        far.setPoint3d(new Point3d(0, 2, 0));
+        mol.addAtom(center);
+        mol.addAtom(east);
+        mol.addAtom(west);
+        mol.addAtom(far);
+
+        // east and west are both exactly 1.0 from center; neither may be dropped
+        List<IAtom> closest = GeometryUtil.findClosestInSpace(mol, center, 3);
+        Assertions.assertEquals(3, closest.size());
+        Assertions.assertTrue(closest.contains(east));
+        Assertions.assertTrue(closest.contains(west));
+        Assertions.assertEquals(far, closest.get(2));
+
+        // the max limit still applies, closest first
+        Assertions.assertEquals(2, GeometryUtil.findClosestInSpace(mol, center, 2).size());
+    }
 }
