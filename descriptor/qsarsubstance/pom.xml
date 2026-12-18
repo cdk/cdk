@@ -1,17 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    
     <parent>
         <artifactId>cdk-descriptor</artifactId>
         <groupId>org.openscience.cdk</groupId>
         <version>2.15-SNAPSHOT</version>
     </parent>
-
     <artifactId>cdk-qsarsubstance</artifactId>
-    
     <name>cdk-qsarsubstance</name>
     <dependencies>
         <dependency>
@@ -40,22 +37,21 @@
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
-        	<groupId>${project.groupId}</groupId>
-        	<artifactId>cdk-formula</artifactId>
-        	<version>${project.parent.version}</version>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>cdk-formula</artifactId>
+            <version>${project.parent.version}</version>
         </dependency>
         <dependency>
-        	<groupId>${project.groupId}</groupId>
-        	<artifactId>cdk-data</artifactId>
-        	<version>${project.parent.version}</version>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>cdk-data</artifactId>
+            <version>${project.parent.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
-        	<groupId>${project.groupId}</groupId>
-        	<artifactId>cdk-test</artifactId>
-        	<version>${project.parent.version}</version>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>cdk-test</artifactId>
+            <version>${project.parent.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
-
 </project>

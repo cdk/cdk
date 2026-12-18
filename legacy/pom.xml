@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -8,10 +8,8 @@
         <version>2.15-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-
     <name>cdk-legacy</name>
     <artifactId>cdk-legacy</artifactId>
-
     <dependencies>
         <dependency>
             <groupId>javax.vecmath</groupId>
@@ -153,7 +151,6 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
     <build>
         <plugins>
             <plugin>
@@ -183,23 +180,16 @@
                             <pluginExecutions>
                                 <pluginExecution>
                                     <pluginExecutionFilter>
-                                        <groupId>
-                                            org.codehaus.mojo
-                                        </groupId>
-                                        <artifactId>
-                                            javacc-maven-plugin
-                                        </artifactId>
-                                        <versionRange>
-                                            [2.6,)
-                                        </versionRange>
+                                        <groupId>org.codehaus.mojo</groupId>
+                                        <artifactId>javacc-maven-plugin</artifactId>
+                                        <versionRange>[2.6,)</versionRange>
                                         <goals>
                                             <goal>javacc</goal>
                                         </goals>
                                     </pluginExecutionFilter>
                                     <action>
                                         <execute>
-                                            <runOnConfiguration>true
-                                            </runOnConfiguration>
+                                            <runOnConfiguration>true</runOnConfiguration>
                                         </execute>
                                     </action>
                                 </pluginExecution>
@@ -210,5 +200,4 @@
             </plugins>
         </pluginManagement>
     </build>
-
 </project>
