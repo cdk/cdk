@@ -55,8 +55,6 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.TreeMap;
 
 /**
  * A set of static utility classes for geometric calculations and operations. This class is
@@ -1349,24 +1347,25 @@ public final class GeometryUtil {
         if (originalPoint == null) {
             throw new CDKException("No point3d, but findClosestInSpace is working on point3ds");
         }
-        Map<Double, IAtom> atomsByDistance = new TreeMap<>();
+        // Keep a list rather than a map keyed by distance: atoms at exactly
+        // the same distance from the start atom must not overwrite each other.
+        List<Map.Entry<Double, IAtom>> atomsByDistance = new ArrayList<>();
         for (IAtom atom : container.atoms()) {
             if (!atom.equals(startAtom)) {
                 if (atom.getPoint3d() == null) {
                     throw new CDKException("No point3d, but findClosestInSpace is working on point3ds");
                 }
                 double distance = atom.getPoint3d().distance(originalPoint);
-                atomsByDistance.put(distance, atom);
+                atomsByDistance.add(new AbstractMap.SimpleEntry<>(distance, atom));
             }
         }
-        // FIXME: should there not be some sort here??
-        Set<Double> keySet = atomsByDistance.keySet();
-        Iterator<Double> keyIter = keySet.iterator();
+        atomsByDistance.sort(Comparator.comparing(Map.Entry::getKey));
         List<IAtom> returnValue = new ArrayList<>();
-        int i = 0;
-        while (keyIter.hasNext() && i < max) {
-            returnValue.add(atomsByDistance.get(keyIter.next()));
-            i++;
+        for (Map.Entry<Double, IAtom> entry : atomsByDistance) {
+            if (returnValue.size() >= max) {
+                break;
+            }
+            returnValue.add(entry.getValue());
         }
         return (returnValue);
     }
