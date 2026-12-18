@@ -43,6 +43,7 @@ import org.openscience.cdk.tools.manipulator.HydrogenState;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
+import javax.vecmath.Vector3d;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
@@ -136,6 +137,34 @@ class ModelBuilder3DTest {
             Assertions.assertNotNull(mol.getAtom(i).getPoint3d());
         }
         checkAverageBondLength(mol);
+    }
+
+    @Test
+    void testModelBuilder3D_sulfonylOxygensDoNotCoincide() throws Exception {
+        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IAtomContainer mol = new SmilesParser(builder).parseSmiles("CS(C)(=O)=O");
+        AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
+        mol = ModelBuilder3D.getInstance(builder).generate3DCoordinates(mol, false);
+        double distance = mol.getAtom(3).getPoint3d().distance(mol.getAtom(4).getPoint3d());
+        Assertions.assertTrue(distance > 1.0, "Oxygen separation was " + distance + " angstroms");
+    }
+
+    @Test
+    void testModelBuilder3D_carbonylStaysTrigonal() throws Exception {
+        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IAtomContainer mol = new SmilesParser(builder).parseSmiles("CC(=O)[H]");
+        AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
+        mol = ModelBuilder3D.getInstance(builder).generate3DCoordinates(mol, false);
+        Point3d center = mol.getAtom(1).getPoint3d();
+        Vector3d methylBond = new Vector3d(mol.getAtom(0).getPoint3d());
+        Vector3d oxygenBond = new Vector3d(mol.getAtom(2).getPoint3d());
+        Vector3d hydrogenBond = new Vector3d(mol.getAtom(3).getPoint3d());
+        methylBond.sub(center);
+        oxygenBond.sub(center);
+        hydrogenBond.sub(center);
+        Assertions.assertEquals(120.0, Math.toDegrees(methylBond.angle(hydrogenBond)), 0.001);
+        Assertions.assertEquals(2 * Math.PI, methylBond.angle(oxygenBond)
+                + oxygenBond.angle(hydrogenBond) + hydrogenBond.angle(methylBond), 0.000001);
     }
 
     @Test
