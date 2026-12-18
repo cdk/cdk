@@ -23,6 +23,8 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 
+import javax.vecmath.Point3d;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -36,6 +38,7 @@ import org.openscience.cdk.io.iterator.IteratingMDLConformerReader;
 import org.openscience.cdk.io.iterator.IteratingSDFReader;
 import org.openscience.cdk.AtomRef;
 import org.openscience.cdk.BondRef;
+import org.openscience.cdk.silent.Atom;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
 
 /**
@@ -397,6 +400,90 @@ class PharmacophoreMatcherTest {
         for (i = 0; i < expected.length; i++) {
             Assertions.assertEquals(expected[i], hits[i], "Hit " + i + " didn't match");
         }
+    }
+
+    @Test
+    void testDistanceAndAngleMatch() throws CDKException {
+        assertDistanceAndAngleMatch(false);
+    }
+
+    @Test
+    void testDistanceAndAngleMatchWithNitrogensReversed() throws CDKException {
+        assertDistanceAndAngleMatch(true);
+    }
+
+    private static void assertDistanceAndAngleMatch(boolean reversed) throws CDKException {
+        PharmacophoreQuery query = threePointQuery(true);
+        addThreePointAngle(query, 85, 95);
+        PharmacophoreMatcher matcher = new PharmacophoreMatcher(query);
+        Assertions.assertTrue(matcher.matches(threePointTarget(reversed)));
+        Assertions.assertEquals(1, matcher.getMatchingPharmacophoreAtoms().size());
+
+        List<IBond> bonds = matcher.getMatchingPharmacophoreBonds().get(0);
+        HashMap<IBond, IBond> bondMap = matcher.getTargetQueryBondMappings().get(0);
+        Assertions.assertEquals(3, bonds.size());
+        Assertions.assertEquals(3, bondMap.size());
+        Assertions.assertTrue(bonds.containsAll(bondMap.keySet()));
+        for (IBond bond : query.bonds())
+            Assertions.assertTrue(bondMap.containsValue(bond));
+    }
+
+    @Test
+    void testRightAngleOnlyMatch() throws CDKException {
+        PharmacophoreQuery query = threePointQuery(false);
+        addThreePointAngle(query, 85, 95);
+        PharmacophoreMatcher matcher = new PharmacophoreMatcher(query);
+        Assertions.assertTrue(matcher.matches(threePointTarget(false)));
+        Assertions.assertEquals(2, matcher.getMatchingPharmacophoreAtoms().size());
+        Assertions.assertEquals(1, matcher.getUniqueMatchingPharmacophoreAtoms().size());
+        IBond bond = matcher.getMatchingPharmacophoreBonds().get(0).get(0);
+        PharmacophoreAngleBond angle = (PharmacophoreAngleBond) BondRef.deref(bond);
+        Assertions.assertEquals(90.0, angle.getBondLength(), 0.01);
+        Assertions.assertSame(query.getBond(0), matcher.getTargetQueryBondMappings().get(0).get(bond));
+    }
+
+    @Test
+    void testExcludedAngleDoesNotMatch() throws CDKException {
+        PharmacophoreQuery query = threePointQuery(true);
+        addThreePointAngle(query, 100, 110);
+        Assertions.assertFalse(new PharmacophoreMatcher(query).matches(threePointTarget(false)));
+    }
+
+    @Test
+    void testExactDistancesMatch() throws CDKException {
+        PharmacophoreMatcher matcher = new PharmacophoreMatcher(threePointQuery(true));
+        Assertions.assertTrue(matcher.matches(threePointTarget(false)));
+        Assertions.assertTrue(matcher.matches(threePointTarget(true)));
+    }
+
+    private static IAtomContainer threePointTarget(boolean reversed) {
+        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        Atom near = new Atom("NH3", new Point3d(3, 0, 0));
+        Atom far = new Atom("NH3", new Point3d(0, 5, 0));
+        mol.addAtom(new Atom("OH2", new Point3d(0, 0, 0)));
+        mol.addAtom(reversed ? far : near);
+        mol.addAtom(reversed ? near : far);
+        return mol;
+    }
+
+    private static PharmacophoreQuery threePointQuery(boolean withDistances) {
+        PharmacophoreQuery query = new PharmacophoreQuery();
+        PharmacophoreQueryAtom o = new PharmacophoreQueryAtom("D", "[#8]");
+        PharmacophoreQueryAtom n1 = new PharmacophoreQueryAtom("A", "[#7]");
+        PharmacophoreQueryAtom n2 = new PharmacophoreQueryAtom("A", "[#7]");
+        query.addAtom(o);
+        query.addAtom(n1);
+        query.addAtom(n2);
+        if (withDistances) {
+            query.addBond(new PharmacophoreQueryBond(o, n1, 3));
+            query.addBond(new PharmacophoreQueryBond(o, n2, 5));
+        }
+        return query;
+    }
+
+    private static void addThreePointAngle(PharmacophoreQuery query, double lower, double upper) {
+        query.addBond(new PharmacophoreQueryAngleBond((PharmacophoreQueryAtom) query.getAtom(1),
+                (PharmacophoreQueryAtom) query.getAtom(0), (PharmacophoreQueryAtom) query.getAtom(2), lower, upper));
     }
 
     @Test

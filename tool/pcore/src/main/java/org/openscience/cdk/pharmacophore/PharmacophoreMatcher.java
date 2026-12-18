@@ -24,23 +24,27 @@ import org.openscience.cdk.geometry.GeometryUtil;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.interfaces.IChemObject;
 import org.openscience.cdk.isomorphism.Mappings;
 import org.openscience.cdk.isomorphism.Pattern;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtom;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
+import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
 import org.openscience.cdk.smarts.SmartsPattern;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
 import javax.vecmath.Point3d;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
 
 /**
  * Identifies atoms whose 3D arrangement matches a specified pharmacophore query.
@@ -140,6 +144,7 @@ public class PharmacophoreMatcher {
     private IAtomContainer                pharmacophoreMolecule = null;
     
     private Mappings mappings = null;
+    private Function<int[], Map<IBond, IBond>> angleMatchBonds;
 
     /**
      * An empty constructor.
@@ -221,11 +226,70 @@ public class PharmacophoreMatcher {
             return false;
         }
 
-        mappings = Pattern.findSubstructure(pharmacophoreQuery)
-                          .matchAll(pharmacophoreMolecule);
+        if (hasAngleConstraints(pharmacophoreQuery)) {
+            mappings = matchWithAngles(pharmacophoreQuery, pharmacophoreMolecule);
+        } else {
+            mappings = Pattern.findSubstructure(pharmacophoreQuery).matchAll(pharmacophoreMolecule);
+            angleMatchBonds = null;
+        }
 
         // XXX: doing one search then discarding
         return mappings.atLeast(1);
+    }
+
+    private Mappings matchWithAngles(PharmacophoreQuery query, IAtomContainer target) {
+        IAtomContainer distances = new QueryAtomContainer(target.getBuilder());
+        for (IAtom atom : query.atoms()) {
+            distances.addAtom(atom);
+            atom.removeListener(distances);
+        }
+        List<PharmacophoreQueryAngleBond> angles = new ArrayList<>();
+        for (IBond bond : query.bonds()) {
+            if (bond instanceof PharmacophoreQueryAngleBond)
+                angles.add((PharmacophoreQueryAngleBond) bond);
+            else
+                distances.addBond(bond);
+        }
+
+        // With no distance bonds, the graph matcher enumerates the disconnected query atoms.
+        Mappings candidates = Pattern.findSubstructure(distances).matchAll(target);
+        // Both bond getters must use the same target angle objects for a given match.
+        Map<List<IChemObject>, PharmacophoreAngleBond> targetAngles = new HashMap<>();
+        angleMatchBonds = mapping -> {
+            Map<IBond, IBond> bonds = new LinkedHashMap<>();
+            for (IBond bond : query.bonds()) {
+                if (bond instanceof PharmacophoreQueryAngleBond) {
+                    PharmacophoreAngleBond angle = mappedAngle(query, target, mapping, bond);
+                    List<IChemObject> key = Arrays.asList(bond, angle.getAtom(0), angle.getAtom(1), angle.getAtom(2));
+                    bonds.put(bond, targetAngles.computeIfAbsent(key, unused -> angle));
+                } else {
+                    IAtom begin = mappedAtom(query, target, mapping, bond.getBegin());
+                    IAtom end = mappedAtom(query, target, mapping, bond.getEnd());
+                    bonds.put(bond, target.getBond(begin, end));
+                }
+            }
+            return bonds;
+        };
+        return candidates.filter(mapping -> {
+            for (PharmacophoreQueryAngleBond angle : angles)
+                if (!angle.matches(mappedAngle(query, target, mapping, angle))) return false;
+            return true;
+        });
+    }
+
+    private static PharmacophoreAngleBond mappedAngle(IAtomContainer query, IAtomContainer target, int[] mapping,
+                                                     IBond bond) {
+        return new PharmacophoreAngleBond(mappedAtom(query, target, mapping, bond.getAtom(0)),
+                                          mappedAtom(query, target, mapping, bond.getAtom(1)),
+                                          mappedAtom(query, target, mapping, bond.getAtom(2)));
+    }
+
+    private static PharmacophoreAtom mappedAtom(IAtomContainer query, IAtomContainer target, int[] mapping, IAtom atom) {
+        return PharmacophoreAtom.get(target.getAtom(mapping[query.indexOf(atom)]));
+    }
+
+    private Iterable<Map<IBond, IBond>> getBondMappings() {
+        return angleMatchBonds == null ? mappings.toBondMap() : mappings.map(angleMatchBonds);
     }
 
     /**
@@ -246,7 +310,7 @@ public class PharmacophoreMatcher {
 
         // XXX: re-subsearching the query
         List<List<IBond>> bonds = new ArrayList<>();
-        for (Map<IBond,IBond> map : mappings.toBondMap()) {
+        for (Map<IBond,IBond> map : getBondMappings()) {
             bonds.add(new ArrayList<>(map.values()));
         }
         
@@ -271,7 +335,7 @@ public class PharmacophoreMatcher {
         
         // query -> target so need to inverse the mapping
         // XXX: re-subsearching the query
-        for (Map<IBond,IBond> map : mappings.toBondMap()) {
+        for (Map<IBond,IBond> map : getBondMappings()) {
             HashMap<IBond, IBond> inv = new HashMap<>();
             for (Map.Entry<IBond, IBond> e : map.entrySet())
                 inv.put(e.getValue(), e.getKey());
@@ -409,70 +473,6 @@ public class PharmacophoreMatcher {
                     pharmacophoreMolecule.addBond(bond);
                 }
             }
-        }
-
-        // if we have angle constraints, generate only the valid
-        // possible angle relationships, rather than all possible
-        if (hasAngleConstraints(pharmacophoreQuery)) {
-            int nangleDefs = 0;
-
-            for (IBond bond : pharmacophoreQuery.bonds()) {
-                if (!(bond instanceof PharmacophoreQueryAngleBond)) continue;
-
-                IAtom startQAtom = bond.getAtom(0);
-                IAtom middleQAtom = bond.getAtom(1);
-                IAtom endQAtom = bond.getAtom(2);
-
-                // make a list of the patoms in the target that match
-                // each type of angle atom
-                List<IAtom> startl = new ArrayList<>();
-                List<IAtom> middlel = new ArrayList<>();
-                List<IAtom> endl = new ArrayList<>();
-
-                for (IAtom tatom : pharmacophoreMolecule.atoms()) {
-                    if (tatom.getSymbol().equals(startQAtom.getSymbol())) startl.add(tatom);
-                    if (tatom.getSymbol().equals(middleQAtom.getSymbol())) middlel.add(tatom);
-                    if (tatom.getSymbol().equals(endQAtom.getSymbol())) endl.add(tatom);
-                }
-
-                // now we form the relevant angles, but we will
-                // have reversed repeats
-                List<IAtom[]> tmpl = new ArrayList<>();
-                for (IAtom middle : middlel) {
-                    for (IAtom start : startl) {
-                        if (middle.equals(start)) continue;
-                        for (IAtom end : endl) {
-                            if (start.equals(end) || middle.equals(end)) continue;
-                            tmpl.add(new IAtom[]{start, middle, end});
-                        }
-                    }
-                }
-
-                // now clean up reversed repeats
-                List<IAtom[]> unique = new ArrayList<>();
-                for (int i = 0; i < tmpl.size(); i++) {
-                    IAtom[] seq1 = tmpl.get(i);
-                    boolean isRepeat = false;
-                    for (int j = 0; j < unique.size(); j++) {
-                        if (i == j) continue;
-                        IAtom[] seq2 = unique.get(j);
-                        if (Objects.equals(seq1[1],seq2[1]) && Objects.equals(seq1[0], seq2[2]) && Objects.equals(seq1[2], seq2[0])) {
-                            isRepeat = true;
-                        }
-                    }
-                    if (!isRepeat) unique.add(seq1);
-                }
-
-                // finally we can add the unique angle to the target
-                for (IAtom[] seq : unique) {
-                    PharmacophoreAngleBond pbond = new PharmacophoreAngleBond(PharmacophoreAtom.get(seq[0]),
-                            PharmacophoreAtom.get(seq[1]), PharmacophoreAtom.get(seq[2]));
-                    pharmacophoreMolecule.addBond(pbond);
-                    nangleDefs++;
-                }
-
-            }
-            logger.debug("Added " + nangleDefs + " defs to the target pcore molecule");
         }
 
         return pharmacophoreMolecule;
