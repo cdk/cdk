@@ -518,19 +518,19 @@ public final class GeometryUtil {
      *
      * @param atoms The Iterator of the given atoms
      * @return The center of the given atoms as Point2d
+     * @throws IllegalArgumentException if an atom has no 2D coordinates
      */
     public static Point2d get2DCenter(Iterator<IAtom> atoms) {
-        IAtom atom;
         double xsum = 0;
         double ysum = 0;
         int length = 0;
         while (atoms.hasNext()) {
-            atom = atoms.next();
-            if (atom.getPoint2d() != null) {
-                xsum += atom.getPoint2d().x;
-                ysum += atom.getPoint2d().y;
-                ++length;
-            }
+            Point2d point = atoms.next().getPoint2d();
+            if (point == null)
+                throw new IllegalArgumentException("Atom has no 2D coordinates");
+            xsum += point.x;
+            ysum += point.y;
+            ++length;
         }
         if (length == 0)
             return new Point2d(0,0);

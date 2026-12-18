@@ -402,9 +402,8 @@ class GeometryUtilTest extends CDKTestCase {
         ac.addAtom(new Atom("C", new Point2d(3, 2)));
         ac.addAtom(new Atom("C"));
 
-        Point2d expected = GeometryUtil.get2DCenter(ac.atoms());
-        Assertions.assertEquals(new Point2d(2, 2), expected);
-        Assertions.assertEquals(expected, GeometryUtil.get2DCenter(ac.atoms().iterator()));
+        Assertions.assertThrows(IllegalArgumentException.class,
+                                () -> GeometryUtil.get2DCenter(ac.atoms().iterator()));
     }
 
     @Test
