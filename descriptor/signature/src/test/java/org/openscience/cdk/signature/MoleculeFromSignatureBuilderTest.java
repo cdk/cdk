@@ -103,6 +103,19 @@ class MoleculeFromSignatureBuilderTest extends AbstractSignatureTest {
     }
 
     @Test
+    void quadrupleCrCrBondTest() {
+        IAtomContainer chromiumPair = builder.newInstance(IAtomContainer.class);
+        chromiumPair.addAtom(builder.newInstance(IAtom.class, "Cr"));
+        chromiumPair.addAtom(builder.newInstance(IAtom.class, "Cr"));
+        chromiumPair.addBond(0, 1, IBond.Order.QUADRUPLE);
+        String signature = canonicalSignature(chromiumPair);
+        IAtomContainer reconstructed = MoleculeSignature.fromSignatureString(signature, builder);
+        Assertions.assertEquals(1, reconstructed.getBondCount());
+        Assertions.assertEquals(IBond.Order.QUADRUPLE, reconstructed.getBond(0).getOrder());
+        Assertions.assertEquals(signature, canonicalSignature(reconstructed));
+    }
+
+    @Test
     void triangleRingTest() {
         ringTest(3);
     }

@@ -66,6 +66,8 @@ public class MoleculeFromSignatureBuilder extends AbstractGraphBuilder {
             container.addBond(vertexIndex1, vertexIndex2, IBond.Order.DOUBLE);
         } else if (edgeLabel.equals("#")) {
             container.addBond(vertexIndex1, vertexIndex2, IBond.Order.TRIPLE);
+        } else if (edgeLabel.equals("$")) {
+            container.addBond(vertexIndex1, vertexIndex2, IBond.Order.QUADRUPLE);
         } else if (edgeLabel.equals("p")) {
             IBond bond = builder.newInstance(IBond.class, container.getAtom(vertexIndex1),
                     container.getAtom(vertexIndex2), IBond.Order.SINGLE);
