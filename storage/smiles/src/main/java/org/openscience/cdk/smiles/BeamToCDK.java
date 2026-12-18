@@ -291,8 +291,8 @@ final class BeamToCDK {
                     // if the directions (relative to the double bond) are the
                     // same then they are on the same side - otherwise they
                     // are opposite
-                    Conformation conformation = first.bond(u) == second.bond(v) ?
-                                                Conformation.TOGETHER : Conformation.OPPOSITE;
+                    Conformation conformation = direction(first.bond(u)) == direction(second.bond(v))
+                                                ? Conformation.TOGETHER : Conformation.OPPOSITE;
 
                     // get the stereo bond and build up the ligands for the
                     // stereo-element - linear search could be improved with
@@ -327,7 +327,7 @@ final class BeamToCDK {
                         continue;
                     second = findDirectionalEdge(g, v);
                     if (second != null) {
-                        int   cfg        = first.bond(u) == second.bond(v)
+                        int   cfg        = direction(first.bond(u)) == direction(second.bond(v))
                                            ? IStereoElement.TOGETHER
                                            : IStereoElement.OPPOSITE;
                         Edge  middleEdge = edges.get(edges.size()/2);
@@ -438,15 +438,30 @@ final class BeamToCDK {
             return null;
         Edge first = null;
         for (Edge e : edges) {
-            Bond b = e.bond();
-            if (b == Bond.UP || b == Bond.DOWN) {
+            if (isDirectional(e.bond())) {
                 if (first == null)
                     first = e;
-                else if (first.bond(u) == e.bond(u))
+                else if (direction(first.bond(u)) == direction(e.bond(u)))
                     return null; // inconsistent e.g. C/C=C(/C)/C
             }
         }
         return first;
+    }
+
+    private static boolean isDirectional(Bond bond) {
+        return bond == Bond.UP || bond == Bond.DOWN
+                || bond == Bond.UP_AROMATIC || bond == Bond.DOWN_AROMATIC;
+    }
+
+    private static Bond direction(Bond bond) {
+        switch (bond) {
+            case UP_AROMATIC:
+                return Bond.UP;
+            case DOWN_AROMATIC:
+                return Bond.DOWN;
+            default:
+                return bond;
+        }
     }
 
     /**
