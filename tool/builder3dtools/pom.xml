@@ -18,7 +18,7 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>cdk-silent</artifactId>
+            <artifactId>cdk-ctab</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
@@ -28,12 +28,12 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>cdk-ctab</artifactId>
+            <artifactId>cdk-isomorphism</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>cdk-standard</artifactId>
+            <artifactId>cdk-silent</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
         <dependency>
@@ -43,7 +43,7 @@
         </dependency>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>cdk-isomorphism</artifactId>
+            <artifactId>cdk-standard</artifactId>
             <version>${project.parent.version}</version>
         </dependency>
     </dependencies>

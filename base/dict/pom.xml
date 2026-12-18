@@ -12,6 +12,11 @@
     <name>cdk-dict</name>
     <dependencies>
         <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>cdk-interfaces</artifactId>
+            <version>${project.parent.version}</version>
+        </dependency>
+        <dependency>
             <groupId>xom</groupId>
             <artifactId>xom</artifactId>
             <exclusions>
@@ -26,9 +31,11 @@
             </exclusions>
         </dependency>
         <dependency>
+            <!-- Only used for CDK logging in tests-->
             <groupId>${project.groupId}</groupId>
-            <artifactId>cdk-interfaces</artifactId>
+            <artifactId>cdk-core</artifactId>
             <version>${project.parent.version}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -38,13 +45,6 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-engine</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <!-- Only used for CDK logging in tests-->
-            <groupId>${project.groupId}</groupId>
-            <artifactId>cdk-core</artifactId>
-            <version>${project.parent.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
