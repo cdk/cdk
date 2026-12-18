@@ -20,13 +20,13 @@ package org.openscience.cdk.structgen.stochastic.operator;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.graph.ConnectivityChecker;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.math.RandomNumbersTool;
 import org.openscience.cdk.structgen.stochastic.PartialFilledStructureMerger;
 import org.openscience.cdk.tools.SaturationChecker;
 
@@ -51,11 +51,25 @@ public class CrossoverMachine {
     /** Indicates that <code>crossover</code> is using SPLIT_MODE_BREADTH_FIRST mode. */
     public static final int      SPLIT_MODE_BREADTH_FIRST = 2;
 
+    private final Random random = new Random(System.currentTimeMillis());
+
     /**
      * Constructs a new CrossoverMachine operator.
      */
     public CrossoverMachine() {
         pfsm = new PartialFilledStructureMerger();
+    }
+
+    /**
+     * Generates a random integer between the specified values.
+     *
+     *
+     * @param lo the lower bound for the generated integer.
+     * @param hi the upper bound for the generated integer.
+     * @return a random integer between <code>lo</code> and <code>hi</code>.
+     */
+    public int randomInt(int lo, int hi) {
+        return lo + random.nextInt(1+hi-lo);
     }
 
     /**
@@ -87,7 +101,7 @@ public class CrossoverMachine {
                 for (int i = 0; i < dim; i++)
                     redAtoms.add(i);
                 for (int i = 0; i < (dim - numatoms); i++) {
-                    int ranInt = RandomNumbersTool.randomInt(0, redAtoms.size() - 1);
+                    int ranInt = randomInt(0, redAtoms.size() - 1);
                     redAtoms.remove(Integer.valueOf(ranInt));
                     blueAtoms.add(ranInt);
                 }

@@ -22,13 +22,13 @@
  */
 package org.openscience.cdk.structgen.stochastic.operator;
 
+import org.openscience.cdk.graph.matrix.ConnectionMatrix;
+import org.openscience.cdk.interfaces.IAtomContainer;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import org.openscience.cdk.graph.matrix.ConnectionMatrix;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.math.RandomNumbersTool;
+import java.util.Random;
 
 /**
  */
@@ -46,11 +46,25 @@ public class ChemGraph {
     /* Depth first traversal of the graph */
     protected List<Integer> subGraph;
 
+    private final Random random = new Random(System.currentTimeMillis());
+
     public ChemGraph(IAtomContainer chrom) {
         acount = chrom.getAtomCount();
         numAtoms = acount / 2;
         contab = new double[acount][acount];
         contab = ConnectionMatrix.getMatrix(chrom);
+    }
+
+    /**
+     * Generates a random integer between the specified values.
+     *
+     *
+     * @param lo the lower bound for the generated integer.
+     * @param hi the upper bound for the generated integer.
+     * @return a random integer between <code>lo</code> and <code>hi</code>.
+     */
+    public int randomInt(int lo, int hi) {
+        return lo + random.nextInt(1+hi-lo);
     }
 
     public List<Integer> pickDFgraph() {
@@ -61,7 +75,7 @@ public class ChemGraph {
         visited = new boolean[acount];
         for (int atom = 0; atom < acount; atom++)
             visited[atom] = false;
-        int seedAtom = RandomNumbersTool.randomInt(0, acount - 1);
+        int seedAtom = randomInt(0, acount - 1);
         recursiveDFT(seedAtom);
 
         return subGraph;
@@ -82,7 +96,7 @@ public class ChemGraph {
                 }
             }
             while (adjSet.size() > 0) {
-                int adjIndex = RandomNumbersTool.randomInt(0, adjSet.size() - 1);
+                int adjIndex = randomInt(0, adjSet.size() - 1);
                 recursiveDFT((Integer) adjSet.get(adjIndex));
                 adjSet.remove(adjIndex);
             }
@@ -99,7 +113,7 @@ public class ChemGraph {
         visited = new boolean[acount];
         for (int atom = 0; atom < acount; atom++)
             visited[atom] = false;
-        int seedAtom = RandomNumbersTool.randomInt(0, acount - 1);
+        int seedAtom = randomInt(0, acount - 1);
 
         List<Integer> atomQueue = new ArrayList<>();
         atomQueue.add(seedAtom);
@@ -118,7 +132,7 @@ public class ChemGraph {
                 }
             }
             while (adjSet.size() > 0) {
-                int adjIndex = RandomNumbersTool.randomInt(0, adjSet.size() - 1);
+                int adjIndex = randomInt(0, adjSet.size() - 1);
                 atomQueue.add(adjSet.get(adjIndex));
                 visited[(Integer) adjSet.get(adjIndex)] = true;
                 adjSet.remove(adjIndex);
