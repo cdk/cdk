@@ -20,7 +20,7 @@
  */
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * Older versions of the MDL/CTfile format would store mass as "difference from

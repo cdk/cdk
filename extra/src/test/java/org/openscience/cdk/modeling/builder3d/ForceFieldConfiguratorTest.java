@@ -26,16 +26,16 @@ import java.util.List;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.HOSECodeGenerator;
 
 import org.junit.jupiter.api.Test;
@@ -66,7 +66,7 @@ class ForceFieldConfiguratorTest {
     @Test
     void testSetForceFieldConfigurator_String() throws CDKException {
         String forceFieldName = "mmff94";
-        forceFieldConfigurator.setForceFieldConfigurator(forceFieldName, DefaultChemObjectBuilder.getInstance());
+        forceFieldConfigurator.setForceFieldConfigurator(forceFieldName, NotifyChemObjectBuilder.getInstance());
         List<IAtomType> mmff94AtomTypes = forceFieldConfigurator.getAtomTypes();
         Assertions.assertNotNull(mmff94AtomTypes);
         IAtomType atomtype0 = mmff94AtomTypes.get(0);
@@ -75,7 +75,7 @@ class ForceFieldConfiguratorTest {
         Assertions.assertEquals("Csp2", atomtype1.getAtomTypeName());
 
         forceFieldName = "mm2";
-        forceFieldConfigurator.setForceFieldConfigurator(forceFieldName, DefaultChemObjectBuilder.getInstance());
+        forceFieldConfigurator.setForceFieldConfigurator(forceFieldName, NotifyChemObjectBuilder.getInstance());
         List<IAtomType> mm2AtomTypes = forceFieldConfigurator.getAtomTypes();
         Assertions.assertNotNull(mm2AtomTypes);
         IAtomType atomtype2 = mm2AtomTypes.get(2);
@@ -87,7 +87,7 @@ class ForceFieldConfiguratorTest {
 
     @Test
     void testSetMM2Parameters() throws CDKException {
-        forceFieldConfigurator.setMM2Parameters(DefaultChemObjectBuilder.getInstance());
+        forceFieldConfigurator.setMM2Parameters(NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(forceFieldConfigurator.getParameterSet());
         List<IAtomType> atomtypeList = forceFieldConfigurator.getAtomTypes();
         IAtomType atomtype1 = atomtypeList.get(1);
@@ -98,7 +98,7 @@ class ForceFieldConfiguratorTest {
 
     @Test
     void testSetMMFF94Parameters() throws Exception {
-        forceFieldConfigurator.setMMFF94Parameters(DefaultChemObjectBuilder.getInstance());
+        forceFieldConfigurator.setMMFF94Parameters(NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(forceFieldConfigurator.getParameterSet());
         List<IAtomType> atomtypeList = forceFieldConfigurator.getAtomTypes();
         IAtomType atomtype4 = atomtypeList.get(4);
@@ -127,7 +127,7 @@ class ForceFieldConfiguratorTest {
     @Disabled("Old atom typing method - see new Mmff class")
     void testConfigureMMFF94BasedAtom_IAtom_String_boolean_hydroxyurea() throws CDKException {
         String husmi = "NC(=O)NO";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer hu = parser.parseSmiles(husmi);
         ForceFieldConfigurator ffc = new ForceFieldConfigurator();
@@ -144,7 +144,7 @@ class ForceFieldConfiguratorTest {
     @Test
     void testConfigureMMFF94BasedAtom_IAtom_String_boolean_propanamide() throws CDKException {
         String pasmi = "NC(=O)CC";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer pa = parser.parseSmiles(pasmi);
         ForceFieldConfigurator ffc = new ForceFieldConfigurator();
@@ -161,7 +161,7 @@ class ForceFieldConfiguratorTest {
     @Test
     void testConfigureMMFF94BasedAtom_IAtom_String_boolean_urea() throws CDKException {
         String usmi = "NC(N)=O";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer urea = parser.parseSmiles(usmi);
         ForceFieldConfigurator ffc = new ForceFieldConfigurator();
@@ -185,7 +185,7 @@ class ForceFieldConfiguratorTest {
         IAtomContainer molecule;
         String[] ffAtomTypes;
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser smilesParser = new SmilesParser(builder);
         molecule = smilesParser.parseSmiles(smiles);
         ffAtomTypes = new String[molecule.getAtomCount()];
@@ -213,7 +213,7 @@ class ForceFieldConfiguratorTest {
     @Disabled("Old atom typing method - see new Mmff class")
     void testAssignAtomTyps_bug() throws Exception {
         String smiles = "CC(C)C1CCC(CC1)C(=O)NC(Cc1ccccc1)C(=O)O";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer bugmol = parser.parseSmiles(smiles);
         forceFieldConfigurator.setForceFieldConfigurator("mmff94", builder);
@@ -231,7 +231,7 @@ class ForceFieldConfiguratorTest {
     @Disabled("Old atom typing method - see new Mmff class")
     void testAssignAtomTyps_bug_no2() throws Exception {
         String smiles = "CC[N+](=O)[O-]";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer bugmol = parser.parseSmiles(smiles);
         forceFieldConfigurator.setForceFieldConfigurator("mmff94", builder);
@@ -250,7 +250,7 @@ class ForceFieldConfiguratorTest {
     @Test
     void testAssignAtomTyps_bug_so2() throws Exception {
         String smiles = "CS(=O)(=O)NC(=O)NN1CC2CCCC2C1";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer bugmol = parser.parseSmiles(smiles);
         forceFieldConfigurator.setForceFieldConfigurator("mmff94", builder);
@@ -267,7 +267,7 @@ class ForceFieldConfiguratorTest {
     @Disabled("Old atom typing method - see new Mmff class")
     void testAssignAtomTyps_bug_nitrogenatomType() throws Exception {
         String smiles = "CNC(=O)N(C)N=O";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer bugmol = parser.parseSmiles(smiles);
         forceFieldConfigurator.setForceFieldConfigurator("mmff94", builder);
@@ -289,7 +289,7 @@ class ForceFieldConfiguratorTest {
     @Test
     void testAssignAtomTyps_bug_amideRingAtomType() throws Exception {
         String smiles = "O=C1N(C(=O)C(C(=O)N1)(CC)CC)C";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser parser = new SmilesParser(builder);
         IAtomContainer bugmol = parser.parseSmiles(smiles);
 

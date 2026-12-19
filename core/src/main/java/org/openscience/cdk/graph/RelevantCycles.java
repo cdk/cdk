@@ -80,7 +80,7 @@ import static org.openscience.cdk.graph.InitialCycles.Cycle;
  * @cdk.keyword cycle
  * @cdk.keyword ring
  * @cdk.keyword ring perception
- * @see org.openscience.cdk.ringsearch.RingSearch
+ * @see RingSearch
  * @see org.openscience.cdk.ringsearch.SSSRFinder#findRelevantRings()
  * @see GreedyBasis
  */
@@ -93,7 +93,7 @@ public final class RelevantCycles {
      * Generate the relevant cycle basis for a graph.
      *
      * @param graph undirected adjacency list
-     * @see org.openscience.cdk.ringsearch.RingSearch#fused()
+     * @see RingSearch#fused()
      * @see GraphUtil#subgraph(int[][], int[])
      */
     public RelevantCycles(final int[][] graph) {

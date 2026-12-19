@@ -7,16 +7,16 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IMapping;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IMapping;
+import org.openscience.cdk.api.IReaction;
 
 import java.util.Iterator;
 
 /**
- * TestCase for {@link org.openscience.cdk.interfaces.IReaction} implementations.
+ * TestCase for {@link org.openscience.cdk.api.IReaction} implementations.
  *
  */
 public abstract class AbstractReactionTest extends AbstractChemObjectTest {

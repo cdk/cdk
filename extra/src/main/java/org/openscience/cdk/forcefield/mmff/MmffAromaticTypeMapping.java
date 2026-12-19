@@ -24,10 +24,10 @@
 
 package org.openscience.cdk.forcefield.mmff;
 
-import org.openscience.cdk.exception.Intractable;
+import org.openscience.cdk.api.Intractable;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 import java.util.ArrayList;
 import java.util.Arrays;

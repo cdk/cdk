@@ -20,13 +20,13 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
+import org.openscience.cdk.notify.Atom;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 class AtomTyperTests {
@@ -458,7 +458,7 @@ class AtomTyperTests {
 	}
 	
 	private static IAtomContainer parseSmiles(String smiles) throws CDKException {
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer molecule = parser.parseSmiles(smiles);
 		AtomContainerManipulator.percieveAtomTypesAndConfigureUnsetProperties(molecule);
 		AtomContainerManipulator.convertImplicitToExplicitHydrogens(molecule);

@@ -27,14 +27,14 @@ package org.openscience.cdk.io;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
@@ -46,7 +46,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 class MDLV2000BondBlockTest {
 
     private final MDLV2000Reader     reader  = new MDLV2000Reader();
-    private final IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
     private final IAtom[]            atoms   = new IAtom[]{Mockito.mock(IAtom.class), Mockito.mock(IAtom.class),
             Mockito.mock(IAtom.class), Mockito.mock(IAtom.class), Mockito.mock(IAtom.class)};
 

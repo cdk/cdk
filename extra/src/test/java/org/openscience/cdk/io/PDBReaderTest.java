@@ -33,21 +33,21 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Tag;
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBioPolymer;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IPDBAtom;
-import org.openscience.cdk.interfaces.IStrand;
-import org.openscience.cdk.protein.data.PDBAtom;
-import org.openscience.cdk.protein.data.PDBMonomer;
-import org.openscience.cdk.protein.data.PDBPolymer;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBioPolymer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IPDBAtom;
+import org.openscience.cdk.api.IStrand;
+import org.openscience.cdk.notify.PDBAtom;
+import org.openscience.cdk.notify.PDBMonomer;
+import org.openscience.cdk.notify.PDBPolymer;
 import org.openscience.cdk.protein.data.PDBStrand;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
@@ -227,7 +227,7 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
 
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
 
@@ -347,7 +347,7 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemSequenceCount, chemFile.getChemSequenceCount());
 
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(chemModelCount, seq.getChemModelCount());
 
@@ -387,7 +387,7 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
 
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
 
@@ -535,7 +535,7 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
 
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
 

@@ -24,13 +24,13 @@ package org.openscience.cdk.layout;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Vector2d;
@@ -50,7 +50,7 @@ class AtomPlacerTest {
     void bridgeheadSubstituentDirectionIgnoresProjectedBondLength() {
         for (double rotation : new double[]{0, Math.PI / 2, Math.PI, 7 * Math.PI / 4}) {
             for (double scale : new double[]{0.5, 1, 2}) {
-                IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+                IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
                 IAtomContainer placed = mol.getBuilder().newAtomContainer();
                 IAtomContainer unplaced = mol.getBuilder().newAtomContainer();
                 double[][] coords = {{0, 0}, {-1.3, 0.75}, {1.3, 0.75}, {0.25 * scale, scale}};
@@ -102,7 +102,7 @@ class AtomPlacerTest {
 
     @Test
     void cumulated_x2() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3));
         m.addAtom(atom("C", 1));
         m.addAtom(atom("C", 0));
@@ -136,7 +136,7 @@ class AtomPlacerTest {
 
     @Test
     void cumulated_x3() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3));
         m.addAtom(atom("C", 1));
         m.addAtom(atom("C", 0));
@@ -190,7 +190,7 @@ class AtomPlacerTest {
 
     @Test
     void testPlaceAtOrigin() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 4));
         AtomPlacer placer = new AtomPlacer(m);
         Assertions.assertTrue(placer.place(m.getAtom(0)));
@@ -200,7 +200,7 @@ class AtomPlacerTest {
 
     @Test
     void testPlaceReject() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 4));
         m.getAtom(0).setPoint2d(new Point2d(5.0, 5.0));
         AtomPlacer placer = new AtomPlacer(m);
@@ -209,7 +209,7 @@ class AtomPlacerTest {
 
     @Test
     void testPlaceReject2() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 4));
         AtomPlacer placer = new AtomPlacer(m);
         // atom 'not in a container'
@@ -219,7 +219,7 @@ class AtomPlacerTest {
 
     @Test
     void testPlaceAtCenter2d() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0));
         m.addAtom(atom("C", 3, 0, 2.5));
         m.addAtom(atom("C", 3, 1.5, 1.5));
@@ -239,7 +239,7 @@ class AtomPlacerTest {
 
     @Test
     void testPlaceSproutFromChain() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, 2.5, 2.5));
         m.addAtom(atom("C", 2, 3.36, 2.0));
         m.addAtom(atom("C", 1, 3.36, 1.0));

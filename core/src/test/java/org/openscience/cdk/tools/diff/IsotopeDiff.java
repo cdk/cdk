@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.tools.diff;
 
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IIsotope;
 import org.openscience.cdk.tools.diff.tree.ChemObjectDifference;
 import org.openscience.cdk.tools.diff.tree.DoubleDifference;
 import org.openscience.cdk.tools.diff.tree.IDifference;

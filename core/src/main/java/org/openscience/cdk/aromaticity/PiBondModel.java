@@ -24,10 +24,10 @@
 
 package org.openscience.cdk.aromaticity;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
-import static org.openscience.cdk.interfaces.IBond.Order.DOUBLE;
+import static org.openscience.cdk.api.IBond.Order.DOUBLE;
 
 /**
  * A simple aromatic model which only allows cyclic pi-bonds to contribute to an

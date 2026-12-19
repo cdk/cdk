@@ -17,9 +17,9 @@
  */
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IReaction;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;

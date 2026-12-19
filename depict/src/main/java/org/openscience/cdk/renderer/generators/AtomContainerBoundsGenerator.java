@@ -22,8 +22,8 @@ import java.awt.Color;
 import java.util.Collections;
 import java.util.List;
 
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 import org.openscience.cdk.renderer.elements.RectangleElement;

@@ -22,12 +22,12 @@
  */
 package org.openscience.cdk.fingerprint;
 
-import org.openscience.cdk.CDK;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.config.CDK;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.ringsearch.RingPartitioner;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.graph.RingPartitioner;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator;
 

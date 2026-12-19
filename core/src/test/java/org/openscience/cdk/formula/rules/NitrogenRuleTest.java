@@ -21,9 +21,11 @@ package org.openscience.cdk.formula.rules;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.formula.IRule;
+import org.openscience.cdk.formula.NitrogenRule;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator;
 
 /**
@@ -37,7 +39,7 @@ class NitrogenRuleTest extends FormulaRuleTest {
     */
     @BeforeAll
     static void setUp() throws Exception {
-        builder = DefaultChemObjectBuilder.getInstance();
+        builder = NotifyChemObjectBuilder.getInstance();
         setRule(NitrogenRule.class);
     }
 

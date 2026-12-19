@@ -21,13 +21,13 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IBond.Order;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * TestSuite that runs a test for the AtomCountDescriptor.
@@ -46,7 +46,7 @@ class WeightDescriptorTest extends MolecularDescriptorTest {
     void testWeightDescriptor() throws Exception {
         Object[] params = {"*"};
         descriptor.setParameters(params);
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = smilesParser.parseSmiles("CCC");
         Assertions.assertEquals(44.095, ((DoubleResult) descriptor.calculate(mol).getValue()).doubleValue(), 0.001);
     }
@@ -58,7 +58,7 @@ class WeightDescriptorTest extends MolecularDescriptorTest {
     void testNoHydrogens() throws Exception {
         Object[] params = {"*"};
         descriptor.setParameters(params);
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         mol.addAtom(builder.newInstance(IAtom.class, "C"));
         Assertions.assertEquals(12.0107, ((DoubleResult) descriptor.calculate(mol).getValue()).doubleValue(), 0.0001);
@@ -71,7 +71,7 @@ class WeightDescriptorTest extends MolecularDescriptorTest {
     void testExplicitHydrogens() throws Exception {
         Object[] params = {"*"};
         descriptor.setParameters(params);
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         mol.addAtom(builder.newInstance(IAtom.class, "C"));
         mol.addAtom(builder.newInstance(IAtom.class, "H"));
@@ -92,7 +92,7 @@ class WeightDescriptorTest extends MolecularDescriptorTest {
     void testImplicitHydrogens() throws Exception {
         Object[] params = {"*"};
         descriptor.setParameters(params);
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         mol.addAtom(builder.newInstance(IAtom.class, "C"));
         mol.getAtom(0).setImplicitHydrogenCount(4);

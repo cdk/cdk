@@ -23,12 +23,12 @@ import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
-import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.api.InvalidSmilesException;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.Collections;
 import java.util.EnumSet;
@@ -40,7 +40,7 @@ class AromaticTypeMatcherTest {
     private final Set<AromaticType> REMAINING = Collections.synchronizedSet(EnumSet.allOf(AromaticType.class));
 
     void assertAtomType(String smi, AromaticType expected) throws InvalidSmilesException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser sp = new SmilesParser(bldr);
         IAtomContainer mol = sp.parseSmiles(smi);
         Cycles.markRingAtomsAndBonds(mol);

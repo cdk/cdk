@@ -24,20 +24,21 @@ package org.openscience.cdk.io.cml;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.dict.DictRef;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 import org.openscience.cdk.io.CMLReader;
+import org.openscience.cdk.notify.ChemFile;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.DoubleResult;
@@ -164,7 +165,7 @@ class CML23FragmentsTest {
 
         Assertions.assertEquals(2, mol.getAtomCount());
         Assertions.assertEquals(1, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(2, bond.getAtomCount());
         IAtom atom1 = bond.getBegin();
         IAtom atom2 = bond.getEnd();
@@ -181,7 +182,7 @@ class CML23FragmentsTest {
 
         Assertions.assertEquals(3, mol.getAtomCount());
         Assertions.assertEquals(2, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(2, bond.getAtomCount());
         IAtom atom1 = bond.getBegin();
         IAtom atom2 = bond.getEnd();
@@ -199,7 +200,7 @@ class CML23FragmentsTest {
 
         Assertions.assertEquals(3, mol.getAtomCount());
         Assertions.assertEquals(2, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(2, bond.getAtomCount());
         Assertions.assertEquals(Order.SINGLE, bond.getOrder());
         bond = mol.getBond(1);
@@ -216,7 +217,7 @@ class CML23FragmentsTest {
 
         Assertions.assertEquals(2, mol.getAtomCount());
         Assertions.assertEquals(1, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals("b1", bond.getID());
     }
 
@@ -241,7 +242,7 @@ class CML23FragmentsTest {
 
         Assertions.assertEquals(2, mol.getAtomCount());
         Assertions.assertEquals(1, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(Order.SINGLE, bond.getOrder());
         Assertions.assertTrue(bond.getFlag(IChemObject.AROMATIC));
     }
@@ -254,7 +255,7 @@ class CML23FragmentsTest {
 
         Assertions.assertEquals(2, mol.getAtomCount());
         Assertions.assertEquals(1, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(Order.DOUBLE, bond.getOrder());
         Assertions.assertTrue(bond.getFlag(IChemObject.AROMATIC));
     }
@@ -510,7 +511,7 @@ class CML23FragmentsTest {
     private IChemFile parseCMLString(String cmlString) throws Exception {
         IChemFile chemFile;
         CMLReader reader = new CMLReader(new ByteArrayInputStream(cmlString.getBytes()));
-        chemFile = reader.read(new org.openscience.cdk.ChemFile());
+        chemFile = reader.read(new ChemFile());
         reader.close();
         return chemFile;
     }
@@ -526,11 +527,11 @@ class CML23FragmentsTest {
         Assertions.assertNotNull(chemFile);
 
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
 
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IAtomContainerSet moleculeSet = model.getMoleculeSet();
@@ -590,11 +591,11 @@ class CML23FragmentsTest {
         Assertions.assertNotNull(chemFile);
 
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
 
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IReactionSet reactionSet = model.getReactionSet();

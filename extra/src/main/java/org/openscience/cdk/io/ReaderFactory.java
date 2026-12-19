@@ -26,7 +26,7 @@ import java.io.Reader;
 import java.util.List;
 import java.util.zip.GZIPInputStream;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.io.formats.IChemFormat;
 import org.openscience.cdk.io.formats.IChemFormatMatcher;
 import org.openscience.cdk.tools.ILoggingTool;

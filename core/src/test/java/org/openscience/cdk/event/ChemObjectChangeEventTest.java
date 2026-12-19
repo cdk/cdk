@@ -21,13 +21,14 @@ package org.openscience.cdk.event;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.ChemObjectChangeEvent;
 
 /**
  * Checks the functionality of the ChemObjectChangeEvent class.
  *
  *
- * @see org.openscience.cdk.event.ChemObjectChangeEvent
+ * @see ChemObjectChangeEvent
  */
 class ChemObjectChangeEventTest {
 

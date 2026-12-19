@@ -24,14 +24,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mockito;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.*;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.*;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLRXNV2000Reader;
 import org.openscience.cdk.io.MDLV2000Writer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -73,7 +73,7 @@ class RInChIGeneratorTest {
         }
     }
 
-    private static final IChemObjectBuilder BUILDER = SilentChemObjectBuilder.getInstance();
+    private static final IChemObjectBuilder BUILDER = ChemObjectBuilder.getInstance();
 
     @Test
     void noStructCountToRInChIKeyChar_countLtZero_test() {
@@ -262,32 +262,32 @@ class RInChIGeneratorTest {
     void benzene_kekulized_test() {
         //Create kekulized benzene
         IAtomContainer molecule = BUILDER.newAtomContainer();
-        IAtom atom0 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom0 = ChemObjectBuilder.getInstance().newAtom();
         atom0.setAtomicNumber(6);
         atom0.setImplicitHydrogenCount(1);
         atom0.setIsAromatic(true);
         molecule.addAtom(atom0);
-        IAtom atom1 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom1 = ChemObjectBuilder.getInstance().newAtom();
         atom1.setAtomicNumber(6);
         atom1.setImplicitHydrogenCount(1);
         atom1.setIsAromatic(true);
         molecule.addAtom(atom1);
-        IAtom atom2 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom2 = ChemObjectBuilder.getInstance().newAtom();
         atom2.setAtomicNumber(6);
         atom2.setImplicitHydrogenCount(1);
         atom2.setIsAromatic(true);
         molecule.addAtom(atom2);
-        IAtom atom3 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom3 = ChemObjectBuilder.getInstance().newAtom();
         atom3.setAtomicNumber(6);
         atom3.setImplicitHydrogenCount(1);
         atom3.setIsAromatic(true);
         molecule.addAtom(atom3);
-        IAtom atom4 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom4 = ChemObjectBuilder.getInstance().newAtom();
         atom4.setAtomicNumber(6);
         atom4.setImplicitHydrogenCount(1);
         atom4.setIsAromatic(true);
         molecule.addAtom(atom4);
-        IAtom atom5 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom5 = ChemObjectBuilder.getInstance().newAtom();
         atom5.setAtomicNumber(6);
         atom5.setImplicitHydrogenCount(1);
         atom5.setIsAromatic(true);
@@ -322,32 +322,32 @@ class RInChIGeneratorTest {
     void benzene_aromatized_test() {
         //Create aromatic benzene for testing conversion of CDK bonds of type UNSET flagged as aromatic
         IAtomContainer molecule = BUILDER.newAtomContainer();
-        IAtom atom0 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom0 = ChemObjectBuilder.getInstance().newAtom();
         atom0.setAtomicNumber(6);
         atom0.setImplicitHydrogenCount(1);
         atom0.setIsAromatic(true);
         molecule.addAtom(atom0);
-        IAtom atom1 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom1 = ChemObjectBuilder.getInstance().newAtom();
         atom1.setAtomicNumber(6);
         atom1.setImplicitHydrogenCount(1);
         atom1.setIsAromatic(true);
         molecule.addAtom(atom1);
-        IAtom atom2 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom2 = ChemObjectBuilder.getInstance().newAtom();
         atom2.setAtomicNumber(6);
         atom2.setImplicitHydrogenCount(1);
         atom2.setIsAromatic(true);
         molecule.addAtom(atom2);
-        IAtom atom3 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom3 = ChemObjectBuilder.getInstance().newAtom();
         atom3.setAtomicNumber(6);
         atom3.setImplicitHydrogenCount(1);
         atom3.setIsAromatic(true);
         molecule.addAtom(atom3);
-        IAtom atom4 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom4 = ChemObjectBuilder.getInstance().newAtom();
         atom4.setAtomicNumber(6);
         atom4.setImplicitHydrogenCount(1);
         atom4.setIsAromatic(true);
         molecule.addAtom(atom4);
-        IAtom atom5 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom5 = ChemObjectBuilder.getInstance().newAtom();
         atom5.setAtomicNumber(6);
         atom5.setImplicitHydrogenCount(1);
         atom5.setIsAromatic(true);
@@ -386,15 +386,15 @@ class RInChIGeneratorTest {
     void radical_doublet_test() {
         //Create propane doublet radical (monovalent)
         IAtomContainer molecule = BUILDER.newAtomContainer();
-        IAtom atom0 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom0 = ChemObjectBuilder.getInstance().newAtom();
         atom0.setAtomicNumber(6);
         atom0.setImplicitHydrogenCount(2);
         molecule.addAtom(atom0);
-        IAtom atom1 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom1 = ChemObjectBuilder.getInstance().newAtom();
         atom1.setAtomicNumber(6);
         atom1.setImplicitHydrogenCount(2);
         molecule.addAtom(atom1);
-        IAtom atom2 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom2 = ChemObjectBuilder.getInstance().newAtom();
         atom2.setAtomicNumber(6);
         atom2.setImplicitHydrogenCount(3);
         molecule.addAtom(atom2);
@@ -422,15 +422,15 @@ class RInChIGeneratorTest {
         //Create propane triple radical (divalent)
         //!!! propane singlet radical produces the same RAuxInfo (bug or feature in RInChI - unknown ??)
         IAtomContainer molecule = BUILDER.newAtomContainer();
-        IAtom atom0 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom0 = ChemObjectBuilder.getInstance().newAtom();
         atom0.setAtomicNumber(6);
         atom0.setImplicitHydrogenCount(1);
         molecule.addAtom(atom0);
-        IAtom atom1 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom1 = ChemObjectBuilder.getInstance().newAtom();
         atom1.setAtomicNumber(6);
         atom1.setImplicitHydrogenCount(2);
         molecule.addAtom(atom1);
-        IAtom atom2 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom atom2 = ChemObjectBuilder.getInstance().newAtom();
         atom2.setAtomicNumber(6);
         atom2.setImplicitHydrogenCount(3);
         molecule.addAtom(atom2);
@@ -444,7 +444,7 @@ class RInChIGeneratorTest {
         molecule.addSingleElectron(0);
 
         //Create reaction and set propane as a reagent
-        IReaction reaction = SilentChemObjectBuilder.getInstance().newReaction();
+        IReaction reaction = ChemObjectBuilder.getInstance().newReaction();
         reaction.addReactant(molecule);
 
         //Generate RInChI
@@ -459,22 +459,22 @@ class RInChIGeneratorTest {
         //Create Diels–Alder Reaction
         //Reactant 1
         IAtomContainer molecule1 = BUILDER.newAtomContainer();
-        IAtom reactantAtom1 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom reactantAtom1 = ChemObjectBuilder.getInstance().newAtom();
         reactantAtom1.setAtomicNumber(6);
-        IAtom reactantAtom2 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom reactantAtom2 = ChemObjectBuilder.getInstance().newAtom();
         reactantAtom2.setAtomicNumber(6);
         molecule1.addAtom(reactantAtom1);
         molecule1.addAtom(reactantAtom2);
         molecule1.addBond(new Bond(reactantAtom1, reactantAtom2, IBond.Order.DOUBLE));
         //Reactant 2
         IAtomContainer molecule2 = BUILDER.newAtomContainer();
-        IAtom reactantAtom3 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom reactantAtom3 = ChemObjectBuilder.getInstance().newAtom();
         reactantAtom3.setAtomicNumber(6);
-        IAtom reactantAtom4 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom reactantAtom4 = ChemObjectBuilder.getInstance().newAtom();
         reactantAtom4.setAtomicNumber(6);
-        IAtom reactantAtom5 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom reactantAtom5 = ChemObjectBuilder.getInstance().newAtom();
         reactantAtom5.setAtomicNumber(6);
-        IAtom reactantAtom6 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom reactantAtom6 = ChemObjectBuilder.getInstance().newAtom();
         reactantAtom6.setAtomicNumber(6);
         molecule2.addAtom(reactantAtom3);
         molecule2.addAtom(reactantAtom4);
@@ -485,17 +485,17 @@ class RInChIGeneratorTest {
         molecule2.addBond(new Bond (reactantAtom5, reactantAtom6, IBond.Order.DOUBLE));
         //Product
         IAtomContainer molecule3 = BUILDER.newAtomContainer();
-        IAtom productAtom1 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom productAtom1 = ChemObjectBuilder.getInstance().newAtom();
         productAtom1.setAtomicNumber(6);
-        IAtom productAtom2 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom productAtom2 = ChemObjectBuilder.getInstance().newAtom();
         productAtom2.setAtomicNumber(6);
-        IAtom productAtom3 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom productAtom3 = ChemObjectBuilder.getInstance().newAtom();
         productAtom3.setAtomicNumber(6);
-        IAtom productAtom4 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom productAtom4 = ChemObjectBuilder.getInstance().newAtom();
         productAtom4.setAtomicNumber(6);
-        IAtom productAtom5 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom productAtom5 = ChemObjectBuilder.getInstance().newAtom();
         productAtom5.setAtomicNumber(6);
-        IAtom productAtom6 = SilentChemObjectBuilder.getInstance().newAtom();
+        IAtom productAtom6 = ChemObjectBuilder.getInstance().newAtom();
         productAtom6.setAtomicNumber(6);
         molecule3.addAtom(productAtom1);
         molecule3.addAtom(productAtom2);
@@ -871,7 +871,7 @@ class RInChIGeneratorTest {
     private IReaction readReactionFromRxnFile(String filename) throws Exception {
         try (InputStream inputStream = this.getClass().getClassLoader().getResourceAsStream(filename)) {
             final MDLRXNV2000Reader reader = new MDLRXNV2000Reader(inputStream, Mode.DEFAULT);
-            return reader.read(SilentChemObjectBuilder.getInstance().newReaction());
+            return reader.read(ChemObjectBuilder.getInstance().newReaction());
         }
     }
 

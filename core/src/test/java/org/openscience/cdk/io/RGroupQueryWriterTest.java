@@ -31,9 +31,9 @@ import java.util.regex.Pattern;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.isomorphism.matchers.RGroupQuery;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 
@@ -51,7 +51,7 @@ class RGroupQueryWriterTest extends ChemObjectIOTest {
 
     @BeforeAll
     static void setup() {
-        builder = DefaultChemObjectBuilder.getInstance();
+        builder = NotifyChemObjectBuilder.getInstance();
         setChemObjectIO(new RGroupQueryWriter());
     }
 
@@ -139,7 +139,7 @@ class RGroupQueryWriterTest extends ChemObjectIOTest {
         RGroupQueryWriter rgw = new RGroupQueryWriter(sw);
         InputStream ins = this.getClass().getResourceAsStream(file);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         rgw.write(rGroupQuery);
         String out = sw.toString();
         return out;

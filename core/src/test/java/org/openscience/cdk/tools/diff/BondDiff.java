@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.tools.diff;
 
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.tools.diff.tree.BondOrderDifference;
 import org.openscience.cdk.tools.diff.tree.ChemObjectDifference;
 import org.openscience.cdk.tools.diff.tree.IDifference;

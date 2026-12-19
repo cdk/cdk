@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractChemModelTest;
-import org.openscience.cdk.interfaces.IChemModel;
+import org.openscience.cdk.api.IChemModel;
 
 /**
  * Checks the functionality of the {@link DebugChemModel}.

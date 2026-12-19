@@ -26,9 +26,9 @@ package org.openscience.cdk.hash;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IPseudoAtom;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;

@@ -27,17 +27,17 @@ package org.openscience.cdk.hash;
 import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.AtomContainerAtomPermutor;
 import org.openscience.cdk.graph.AtomContainerPermutor;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.io.iterator.IteratingSDFReader;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.io.IteratingSDFReader;
 import org.openscience.cdk.stereo.DoubleBondStereochemistry;
 import org.openscience.cdk.stereo.TetrahedralChirality;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -53,8 +53,8 @@ import static org.hamcrest.CoreMatchers.hasItem;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.OPPOSITE;
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.TOGETHER;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.OPPOSITE;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.TOGETHER;
 
 /**
  * This test class provides several scenario tests for the {@literal cdk-hash}
@@ -806,7 +806,7 @@ class HashCodeScenariosTest {
     void butan2ol_UsingStereoElement() {
 
         // C[CH](O)CC
-        IAtomContainer butan2ol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer butan2ol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         butan2ol.addAtom(new Atom("C"));
         butan2ol.addAtom(new Atom("C"));
         butan2ol.addAtom(new Atom("O"));
@@ -874,7 +874,7 @@ class HashCodeScenariosTest {
     void dichloroethenes_stereoElements() {
 
         // CLC=CCL
-        IAtomContainer dichloroethene = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer dichloroethene = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         dichloroethene.addAtom(new Atom("Cl"));
         dichloroethene.addAtom(new Atom("C"));
         dichloroethene.addAtom(new Atom("C"));
@@ -915,7 +915,7 @@ class HashCodeScenariosTest {
     void dichloroethenes_stereoElements_explicitH() {
 
         // CLC=CCL
-        IAtomContainer dichloroethene = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer dichloroethene = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         dichloroethene.addAtom(new Atom("Cl")); // Cl1
         dichloroethene.addAtom(new Atom("C")); // C2
         dichloroethene.addAtom(new Atom("C")); // C3
@@ -1013,7 +1013,7 @@ class HashCodeScenariosTest {
     void dichloroethenes_stereoElements_explicitH_suppressed() {
 
         // CLC=CCL
-        IAtomContainer dichloroethene = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer dichloroethene = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         dichloroethene.addAtom(new Atom("Cl")); // Cl1
         dichloroethene.addAtom(new Atom("C")); // C2
         dichloroethene.addAtom(new Atom("C")); // C3
@@ -1126,7 +1126,7 @@ class HashCodeScenariosTest {
 
         Assertions.assertNotNull(in, path + " could not be found in classpath");
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IteratingSDFReader sdf = new IteratingSDFReader(in, builder, false);
         List<IAtomContainer> structures = new ArrayList<>(exp);
         while (sdf.hasNext()) {

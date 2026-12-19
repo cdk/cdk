@@ -24,26 +24,26 @@
  *  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
 import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElectronContainer;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.ILonePair;
-import org.openscience.cdk.interfaces.ISingleElectron;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.ringsearch.RingSearch;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupKey;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.api.ISingleElectron;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.graph.RingSearch;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupKey;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
@@ -60,7 +60,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-import static org.openscience.cdk.interfaces.IChemObject.SINGLE_OR_DOUBLE;
+import static org.openscience.cdk.api.IChemObject.SINGLE_OR_DOUBLE;
 
 /**
  * Class with convenience methods that provide methods to manipulate
@@ -193,7 +193,7 @@ public class AtomContainerManipulator {
      * @param dest the destination molecule
      * @param source the source molecule
      * @param atomFilter the atom filter indicates which atoms to copy
-     * @see #copy(org.openscience.cdk.interfaces.IAtomContainer, org.openscience.cdk.interfaces.IAtomContainer, java.util.function.Predicate, java.util.function.Predicate)
+     * @see #copy(org.openscience.cdk.api.IAtomContainer, org.openscience.cdk.api.IAtomContainer, java.util.function.Predicate, java.util.function.Predicate)
      */
     public static void copy(IAtomContainer dest,
                             IAtomContainer source,
@@ -208,7 +208,7 @@ public class AtomContainerManipulator {
      * @param dest the destination molecule
      * @param source the source molecule
      * @param atoms the atom collection indicates which atoms to copy
-     * @see #copy(org.openscience.cdk.interfaces.IAtomContainer, org.openscience.cdk.interfaces.IAtomContainer, java.util.function.Predicate, java.util.function.Predicate)
+     * @see #copy(org.openscience.cdk.api.IAtomContainer, org.openscience.cdk.api.IAtomContainer, java.util.function.Predicate, java.util.function.Predicate)
      */
     public static void copy(IAtomContainer dest,
                             IAtomContainer source,
@@ -223,7 +223,7 @@ public class AtomContainerManipulator {
      * @param source the source molecule
      * @param atoms the atom collection indicates which atoms to copy
      * @return the extracted molecule
-     * @see #copy(org.openscience.cdk.interfaces.IAtomContainer, org.openscience.cdk.interfaces.IAtomContainer, java.util.function.Predicate, java.util.function.Predicate)
+     * @see #copy(org.openscience.cdk.api.IAtomContainer, org.openscience.cdk.api.IAtomContainer, java.util.function.Predicate, java.util.function.Predicate)
      */
     public static IAtomContainer extractSubstructure(IAtomContainer source,
                                                      Collection<IAtom> atoms) {
@@ -603,7 +603,7 @@ public class AtomContainerManipulator {
      *
      * @param container the container to count the hydrogens on
      * @return the total number of hydrogens
-     * @see org.openscience.cdk.interfaces.IAtom#getImplicitHydrogenCount()
+     * @see org.openscience.cdk.api.IAtom#getImplicitHydrogenCount()
      * @see #percieveAtomTypesAndConfigureAtoms
      * @throws IllegalArgumentException if the provided container was null
      */
@@ -635,7 +635,7 @@ public class AtomContainerManipulator {
      *
      * @param container the container to count the implicit hydrogens on
      * @return the total number of implicit hydrogens
-     * @see org.openscience.cdk.interfaces.IAtom#getImplicitHydrogenCount()
+     * @see org.openscience.cdk.api.IAtom#getImplicitHydrogenCount()
      * @see #percieveAtomTypesAndConfigureAtoms
      * @throws IllegalArgumentException if the provided container was null
      */
@@ -1018,15 +1018,15 @@ public class AtomContainerManipulator {
     /**
      * This method will reset all atom configuration to UNSET.
      * <br>
-     * This method is the reverse of {@link #percieveAtomTypesAndConfigureAtoms(org.openscience.cdk.interfaces.IAtomContainer)}
+     * This method is the reverse of {@link #percieveAtomTypesAndConfigureAtoms(org.openscience.cdk.api.IAtomContainer)}
      * and after a call to this method all atoms will be "unconfigured".
      * <br>
-     * Note that it is not a complete reversal of {@link #percieveAtomTypesAndConfigureAtoms(org.openscience.cdk.interfaces.IAtomContainer)}
+     * Note that it is not a complete reversal of {@link #percieveAtomTypesAndConfigureAtoms(org.openscience.cdk.api.IAtomContainer)}
      * since the atomic symbol of the atoms remains unchanged. Also, all the flags that were set
      * by the configuration method (such as IS_HYDROGENBOND_ACCEPTOR or ISAROMATIC) will be set to False.
      *
      * @param container The molecule whose atoms are to be unconfigured
-     * @see #percieveAtomTypesAndConfigureAtoms(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #percieveAtomTypesAndConfigureAtoms(org.openscience.cdk.api.IAtomContainer)
      */
     public static void clearAtomConfigurations(IAtomContainer container) {
         for (IAtom atom : container.atoms()) {
@@ -1201,7 +1201,7 @@ public class AtomContainerManipulator {
     }
 
     /**
-     * Assigns {@link org.openscience.cdk.interfaces.IChemObject#SINGLE_OR_DOUBLE} flags to the bonds of
+     * Assigns {@link org.openscience.cdk.api.IChemObject#SINGLE_OR_DOUBLE} flags to the bonds of
      * a container. The single or double flag indicates uncertainty of bond
      * order and in this case is assigned to all aromatic bonds (and atoms)
      * which occur in rings. If any such bonds are found the flag is also set

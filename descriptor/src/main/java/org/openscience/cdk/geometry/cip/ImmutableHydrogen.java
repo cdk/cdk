@@ -27,13 +27,13 @@ import java.util.Map;
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IBond.Order;
 
 /**
  * Helper class to represent a immutable hydrogen. All set methods are void, and only

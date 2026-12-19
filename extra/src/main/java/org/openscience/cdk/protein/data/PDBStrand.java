@@ -26,9 +26,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import org.openscience.cdk.Strand;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IMonomer;
+import org.openscience.cdk.notify.Strand;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IMonomer;
 
 /**
  * An entry in the PDB database. It is not just a regular protein, but the
@@ -71,7 +71,7 @@ public class PDBStrand extends Strand {
     /**
      * Returns the monomer names in the order in which they were added.
      *
-     * @see org.openscience.cdk.interfaces.IPolymer#getMonomerNames()
+     * @see org.openscience.cdk.api.IPolymer#getMonomerNames()
      */
     public Collection<String> getMonomerNamesInSequentialOrder() {
         // don't return the original

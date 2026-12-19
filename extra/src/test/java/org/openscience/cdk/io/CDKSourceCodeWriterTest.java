@@ -28,9 +28,9 @@ import java.io.StringWriter;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -56,7 +56,7 @@ class CDKSourceCodeWriterTest extends ChemObjectIOTest {
     @Test
     void testOutput() throws Exception {
         StringWriter writer = new StringWriter();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setMassNumber(14);
         molecule.addAtom(atom);
@@ -67,7 +67,7 @@ class CDKSourceCodeWriterTest extends ChemObjectIOTest {
         String output = writer.toString();
         String newline = "\n";
         assertThat(output, is("{" + newline +
-                                      "  IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();" + newline +
+                                      "  IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();" + newline +
                                       "  IAtomContainer mol = builder.newInstance(IAtomContainer.class);" + newline +
                                       "  IAtom a1 = builder.newInstance(IAtom.class,\"C\");" + newline +
                                       "  a1.setFormalCharge(0);" + newline +

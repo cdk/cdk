@@ -23,10 +23,11 @@
 package org.openscience.cdk.qsar.descriptors.molecular;
 
 import Jama.Matrix;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.AbstractMolecularDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
@@ -85,7 +86,7 @@ public class LengthOverBreadthDescriptor extends AbstractMolecularDescriptor imp
      * Sets the parameters attribute of the PetitjeanNumberDescriptor object
      *
      * @param params The new parameters value
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      *          Description of the Exception
      */
     @Override
@@ -242,8 +243,7 @@ public class LengthOverBreadthDescriptor extends AbstractMolecularDescriptor imp
             System.arraycopy(coords[i], 0, coord, 0, coords[0].length);
             if (withRadii) {
                 IAtom atom = atomContainer.getAtom(i);
-                double radius = org.openscience.cdk.tools.periodictable.PeriodicTable.getCovalentRadius(atom
-                        .getSymbol());
+                double radius = Elements.ofString(atom.getSymbol()).covalentRadius();
 
                 xmax = Math.max(xmax, coord[0] + radius);
                 ymax = Math.max(ymax, coord[1] + radius);

@@ -22,9 +22,9 @@ import javax.vecmath.Point3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * This class defines regression tests that should ensure that the source code
@@ -50,8 +50,8 @@ class RDFCalculatorTest {
         RDFCalculator calculator = new RDFCalculator(0.0, 5.0, 0.1, 0.0, new IRDFWeightFunction() {
 
             @Override
-            public double calculate(org.openscience.cdk.interfaces.IAtom atom,
-                    org.openscience.cdk.interfaces.IAtom atom2) {
+            public double calculate(org.openscience.cdk.api.IAtom atom,
+                    org.openscience.cdk.api.IAtom atom2) {
                 return 1.0;
             }
         });
@@ -62,7 +62,7 @@ class RDFCalculatorTest {
     @Test
     void testCalculate() {
         RDFCalculator calculator = new RDFCalculator(0.0, 5.0, 0.1, 0.0);
-        IAtomContainer h2mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer h2mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom h1 = new Atom("H");
         h1.setPoint3d(new Point3d(-0.5, 0.0, 0.0));
         Atom h2 = new Atom("H");
@@ -89,12 +89,12 @@ class RDFCalculatorTest {
         RDFCalculator calculator = new RDFCalculator(0.0, 5.0, 0.1, 0.0, new IRDFWeightFunction() {
 
             @Override
-            public double calculate(org.openscience.cdk.interfaces.IAtom atom,
-                    org.openscience.cdk.interfaces.IAtom atom2) {
+            public double calculate(org.openscience.cdk.api.IAtom atom,
+                    org.openscience.cdk.api.IAtom atom2) {
                 return 1.0;
             }
         });
-        IAtomContainer h2mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer h2mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom h1 = new Atom("H");
         h1.setPoint3d(new Point3d(-0.5, 0.0, 0.0));
         Atom h2 = new Atom("H");
@@ -121,12 +121,12 @@ class RDFCalculatorTest {
         RDFCalculator calculator = new RDFCalculator(0.0, 5.0, 0.1, 0.0, new IRDFWeightFunction() {
 
             @Override
-            public double calculate(org.openscience.cdk.interfaces.IAtom atom,
-                    org.openscience.cdk.interfaces.IAtom atom2) {
+            public double calculate(org.openscience.cdk.api.IAtom atom,
+                    org.openscience.cdk.api.IAtom atom2) {
                 return atom.getCharge() * atom2.getCharge();
             }
         });
-        IAtomContainer h2mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer h2mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom h1 = new Atom("H");
         h1.setPoint3d(new Point3d(-0.5, 0.0, 0.0));
         h1.setCharge(+1.0);
@@ -155,12 +155,12 @@ class RDFCalculatorTest {
         RDFCalculator calculator = new RDFCalculator(0.0, 5.0, 0.1, 0.3, new IRDFWeightFunction() {
 
             @Override
-            public double calculate(org.openscience.cdk.interfaces.IAtom atom,
-                    org.openscience.cdk.interfaces.IAtom atom2) {
+            public double calculate(org.openscience.cdk.api.IAtom atom,
+                    org.openscience.cdk.api.IAtom atom2) {
                 return atom.getCharge() * atom2.getCharge();
             }
         });
-        IAtomContainer h2mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer h2mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom h1 = new Atom("H");
         h1.setPoint3d(new Point3d(-0.5, 0.0, 0.0));
         h1.setCharge(+1.0);

@@ -21,18 +21,18 @@ package org.openscience.cdk.atomtype;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.ringsearch.AllRingsFinder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.graph.AllRingsFinder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
@@ -73,7 +73,7 @@ class EStateAtomTypeMatcherTest {
 
     @Test
     void testFindMatchingAtomType_IAtomContainer() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         final IAtomType.Hybridization thisHybridization = IAtomType.Hybridization.SP3;
         atom.setHybridization(thisHybridization);
@@ -90,7 +90,7 @@ class EStateAtomTypeMatcherTest {
     @Test
     void testSP3Atoms() {
         //Testing with CC(C)(C)CC
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "C");
@@ -184,7 +184,7 @@ class EStateAtomTypeMatcherTest {
     @Test
     void testSP2Atoms() {
         //Test with C=CC=N
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "C");
@@ -231,7 +231,7 @@ class EStateAtomTypeMatcherTest {
     @Test
     void testSPAtoms() {
         //Testing with  C#CCC#N
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "C");
@@ -274,7 +274,7 @@ class EStateAtomTypeMatcherTest {
     @Test
     void testAromaticAtoms() {
         //Testing with C1=CN=CC=C1C
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         a1.setFlag(IChemObject.AROMATIC, true);
         mol.addAtom(a1);
@@ -350,7 +350,7 @@ class EStateAtomTypeMatcherTest {
 
     @Test
     void testBenzeneFromSmiles() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         mol = sp.parseSmiles("C1=CC=CC=C1");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         Aromaticity.cdkLegacy().apply(mol);
@@ -367,7 +367,7 @@ class EStateAtomTypeMatcherTest {
     @Test
     void testNaphthalene() {
         //Testing with C1=CC2C=CC=CC=2C=C1
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         a1.setFlag(IChemObject.AROMATIC, true);
         mol.addAtom(a1);
@@ -469,7 +469,7 @@ class EStateAtomTypeMatcherTest {
     @Test
     void testChargedAtoms() {
         //Testing with C[N+]
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "N");
@@ -510,7 +510,7 @@ class EStateAtomTypeMatcherTest {
     @Test
     void testNaCl() {
         //Testing with [Na+].[Cl-]
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "Na");
         a1.setFormalCharge(+1);
         mol.addAtom(a1);
@@ -523,7 +523,7 @@ class EStateAtomTypeMatcherTest {
         Assertions.assertTrue(testAtom("SClm", a2));
 
         //Testing with different presentation - [Na]Cl
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         a1 = mol.getBuilder().newInstance(IAtom.class, "Na");
         mol.addAtom(a1);
         a2 = mol.getBuilder().newInstance(IAtom.class, "Cl");

@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractAminoAcidTest;
-import org.openscience.cdk.interfaces.IAminoAcid;
+import org.openscience.cdk.api.IAminoAcid;
 
 /**
  * Checks the functionality of the {@link DebugAminoAcid}.

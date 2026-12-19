@@ -24,8 +24,8 @@
  */
 package org.openscience.cdk.config;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IElement;
 
 import java.util.HashMap;
 import java.util.Locale;

@@ -19,9 +19,7 @@
  */
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.io.listener.IChemObjectIOListener;
-import org.openscience.cdk.io.listener.IReaderListener;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * Abstract class that ChemObjectReader's can implement to have it

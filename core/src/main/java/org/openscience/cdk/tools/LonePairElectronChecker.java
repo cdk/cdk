@@ -19,14 +19,14 @@
  */
 package org.openscience.cdk.tools;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.ILonePair;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.atomtype.AtomTypeFactory;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.api.IChemObjectBuilder;
 
 /**
  * Provides methods for checking whether an atoms lone pair electrons are saturated

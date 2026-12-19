@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.tools.diff;
 
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.tools.diff.tree.AtomTypeHybridizationDifference;
 import org.openscience.cdk.tools.diff.tree.BondOrderDifference;
 import org.openscience.cdk.tools.diff.tree.ChemObjectDifference;

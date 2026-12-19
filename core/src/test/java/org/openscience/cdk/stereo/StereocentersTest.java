@@ -25,9 +25,9 @@
 package org.openscience.cdk.stereo;
 
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -167,7 +167,7 @@ class StereocentersTest {
 
     @Test
     void unbridgedTertiaryNitrogenDoesNotCreateStereoCenters() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
 
         IAtomContainer amine = parser.parseSmiles("CCN(C)CCC");
         assertThat(Stereocenters.of(amine).isStereocenter(2), is(false));
@@ -808,30 +808,30 @@ class StereocentersTest {
 
     // assert the first atom of the SMILES is accepted as a tetrahedral center
     void tetrahedral(String smi) throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         test(sp.parseSmiles(smi), Stereocenters.Type.Tetracoordinate, smi + " was not accepted", true);
     }
 
     void nonTetrahedral(String smi) throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         testNot(sp.parseSmiles(smi), Stereocenters.Type.Tetracoordinate, smi + " was not accepted", true);
     }
 
     // assert the first atom of the SMILES is accepted as a geometric center
     void geometric(String smi) throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         test(sp.parseSmiles(smi), Stereocenters.Type.Tricoordinate, smi + " was not accepted", true);
     }
 
     // assert the first atom of the SMILES is accepted as a bicoordinate center
     void bicoordinate(String smi) throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         test(sp.parseSmiles(smi), Stereocenters.Type.Bicoordinate, smi + " was not accepted", true);
     }
 
     // assert the first atom of the SMILES is non stereogenic
     void none(String smi) throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         test(sp.parseSmiles(smi), Stereocenters.Type.None, smi + " was not rejected", true);
     }
 
@@ -853,7 +853,7 @@ class StereocentersTest {
     }
 
     void test(String smi, Stereocenters.Type type, boolean hnorm) throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         test(sp.parseSmiles(smi), type, smi + " was not accepted", hnorm);
     }
 }

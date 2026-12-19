@@ -7,14 +7,14 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IRing;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IRing;
 import org.openscience.cdk.tools.manipulator.BondManipulator;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IRing} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IRing} implementations.
  *
  */
 public abstract class AbstractRingTest extends AbstractAtomContainerTest {

@@ -32,29 +32,29 @@ import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.geometry.cip.CIPTool.CIP_CHIRALITY;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 import org.openscience.cdk.io.CMLReader;
-import org.openscience.cdk.silent.ChemFile;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemFile;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.stereo.DoubleBondStereochemistry;
 import org.openscience.cdk.stereo.StereoTool;
 import org.openscience.cdk.stereo.TetrahedralChirality;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 
-import org.openscience.cdk.io.iterator.IteratingSDFReader;
+import org.openscience.cdk.io.IteratingSDFReader;
 import java.io.BufferedReader;
 import java.io.StringReader;
 
@@ -66,7 +66,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  */
 class CIPToolTest {
 
-    private static final SmilesParser   smiles = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    private static final SmilesParser   smiles = new SmilesParser(ChemObjectBuilder.getInstance());
     private static IAtomContainer molecule;
     private static ILigand[]      ligands;
 
@@ -144,7 +144,7 @@ class CIPToolTest {
 
     @Test
     void testGetCIPChirality_DoubleBond_Together() throws Exception {
-        IAtomContainer container = new SmilesParser(SilentChemObjectBuilder.getInstance()).parseSmiles("CCC(C)=C(C)CC");
+        IAtomContainer container = new SmilesParser(ChemObjectBuilder.getInstance()).parseSmiles("CCC(C)=C(C)CC");
         CIP_CHIRALITY label = CIPTool.getCIPChirality(
                 container,
                 new DoubleBondStereochemistry(container.getBond(container.getAtom(2), container.getAtom(4)),
@@ -156,7 +156,7 @@ class CIPToolTest {
 
     @Test
     void testGetCIPChirality_DoubleBond_Opposite() throws Exception {
-        IAtomContainer container = new SmilesParser(SilentChemObjectBuilder.getInstance()).parseSmiles("CCC(C)=C(C)CC");
+        IAtomContainer container = new SmilesParser(ChemObjectBuilder.getInstance()).parseSmiles("CCC(C)=C(C)CC");
         CIP_CHIRALITY label = CIPTool.getCIPChirality(
                 container,
                 new DoubleBondStereochemistry(container.getBond(container.getAtom(2), container.getAtom(4)),
@@ -168,7 +168,7 @@ class CIPToolTest {
 
     @Test
     void label() throws Exception {
-        IAtomContainer container = new SmilesParser(SilentChemObjectBuilder.getInstance())
+        IAtomContainer container = new SmilesParser(ChemObjectBuilder.getInstance())
                 .parseSmiles("C/C=C/[C@@H](C)C(/C)=C(/C)C[C@H](C)O");
         CIPTool.label(container);
         assertThat(container.getAtom(3).getProperty(CDKConstants.CIP_DESCRIPTOR, String.class), CoreMatchers.is("R"));
@@ -274,7 +274,7 @@ class CIPToolTest {
     //(timeout=5000)
     void testTermination() {
         int ringSize = 7;
-        IAtomContainer ring = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ring = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         for (int i = 0; i < ringSize; i++) {
             ring.addAtom(new Atom("C"));
         }
@@ -323,7 +323,7 @@ class CIPToolTest {
      */
     @Test
     void testSteroid() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "F");
         a1.setFormalCharge(0);
@@ -851,7 +851,7 @@ class CIPToolTest {
     		}
     		full.append(read2); 
     		IAtomContainer mol;
-        	try(IteratingSDFReader reader = new IteratingSDFReader(new BufferedReader(new StringReader(full.toString())),SilentChemObjectBuilder.getInstance())){
+        	try(IteratingSDFReader reader = new IteratingSDFReader(new BufferedReader(new StringReader(full.toString())), ChemObjectBuilder.getInstance())){
     			mol = reader.next();			
     		}
 

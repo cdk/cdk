@@ -23,7 +23,7 @@
 
 package org.openscience.cdk.qsar;
 
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectBuilder;
 
 /**
  * A super class for molecular descriptors allowing default implementations for

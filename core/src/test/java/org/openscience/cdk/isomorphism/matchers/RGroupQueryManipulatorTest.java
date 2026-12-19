@@ -24,16 +24,16 @@ package org.openscience.cdk.isomorphism.matchers;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -58,7 +58,7 @@ class RGroupQueryManipulatorTest {
     }
 
     private static RGroup rGroupFromSmiles(String smi) throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         RGroup rgp = new RGroup();
         rgp.setGroup(smipar.parseSmiles(smi));
         return rgp;
@@ -66,7 +66,7 @@ class RGroupQueryManipulatorTest {
 
     @Test
     void testToAtomContainer() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
 
         RGroupQuery query = new RGroupQuery(bldr);
@@ -102,7 +102,7 @@ class RGroupQueryManipulatorTest {
 
     @Test
     void testToRgroupQuery() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
 
         IAtomContainer mol = smipar.parseSmiles("*c1ncccc1 |$R1$|");
@@ -136,7 +136,7 @@ class RGroupQueryManipulatorTest {
     // important, in CXSMILES this is specified by ligand order (LO)
     @Test
     void testToRgroupQueryLigandOrdering() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
 
         IAtomContainer mol = smipar.parseSmiles("N*C(=O)O |$;R1$,LO:1:0.2|");
@@ -164,7 +164,7 @@ class RGroupQueryManipulatorTest {
     // important, in CXSMILES this is specified by ligand order (LO)
     @Test
     void testToRgroupQueryLigandOrdering2() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
 
         IAtomContainer mol = smipar.parseSmiles("N*C(=O)O |$;R1$,LO:1:2.0|");

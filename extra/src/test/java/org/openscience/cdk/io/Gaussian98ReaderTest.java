@@ -3,9 +3,9 @@ package org.openscience.cdk.io;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 

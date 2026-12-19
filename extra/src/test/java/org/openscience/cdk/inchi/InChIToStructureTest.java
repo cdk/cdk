@@ -23,20 +23,20 @@ import net.sf.jniinchi.INCHI_RET;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.io.MDLV2000Writer;
 import org.openscience.cdk.stereo.TetrahedralChirality;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
 import org.openscience.cdk.stereo.ExtendedCisTrans;
 import org.openscience.cdk.stereo.ExtendedTetrahedral;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -60,13 +60,13 @@ class InChIToStructureTest {
 
     @Test
     void testConstructor_String_IChemObjectBuilder() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH4/h1H4", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH4/h1H4", NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(parser);
     }
 
     @Test
     void testGetAtomContainer() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH4/h1H4", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH4/h1H4", NotifyChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         Assertions.assertNotNull(container);
         Assertions.assertEquals(1, container.getAtomCount());
@@ -75,7 +75,7 @@ class InChIToStructureTest {
     /** @cdk.bug 1293 */
     @Test
     void nonNullAtomicNumbers() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH4/h1H4", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH4/h1H4", NotifyChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         for (IAtom atom : container.atoms()) {
             Assertions.assertNotNull(atom.getAtomicNumber());
@@ -87,7 +87,7 @@ class InChIToStructureTest {
     @Test
     void testFixedHydrogens() throws CDKException {
         InChIToStructure parser = InChIToStructure.fromInChI("InChI=1/CH2O2/c2-1-3/h1H,(H,2,3)/f/h2H",
-                DefaultChemObjectBuilder.getInstance());
+                                                             NotifyChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         Assertions.assertNotNull(container);
         Assertions.assertEquals(3, container.getAtomCount());
@@ -97,7 +97,7 @@ class InChIToStructureTest {
 
     @Test
     void testGetReturnStatus_EOF() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S", NotifyChemObjectBuilder.getInstance());
         parser.getAtomContainer();
         INCHI_RET returnStatus = parser.getReturnStatus();
         Assertions.assertNotNull(returnStatus);
@@ -107,7 +107,7 @@ class InChIToStructureTest {
 
     @Test
     void testGetMessage() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", NotifyChemObjectBuilder.getInstance());
         parser.getAtomContainer();
         String message = parser.getMessage();
         Assertions.assertNotNull(message);
@@ -115,7 +115,7 @@ class InChIToStructureTest {
 
     @Test
     void testGetMessageNull() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S", NotifyChemObjectBuilder.getInstance());
         parser.getAtomContainer();
         String message = parser.getMessage();
         Assertions.assertNull(message);
@@ -123,7 +123,7 @@ class InChIToStructureTest {
 
     @Test
     void testGetLog() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", NotifyChemObjectBuilder.getInstance());
         parser.getAtomContainer();
         String log = parser.getLog();
         Assertions.assertNotNull(log);
@@ -131,7 +131,7 @@ class InChIToStructureTest {
 
     @Test
     void testGetWarningFlags() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", NotifyChemObjectBuilder.getInstance());
         parser.getAtomContainer();
         long[][] flags = parser.getWarningFlags();
         Assertions.assertNotNull(flags);
@@ -142,28 +142,28 @@ class InChIToStructureTest {
 
     @Test
     void testGetAtomContainer_IChemObjectBuilder() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/CH5/h1H4", ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         // test if the created IAtomContainer is done with the Silent module...
         // OK, this is not typical use, but maybe the above generate method should be private
-        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(SilentChemObjectBuilder.getInstance().newAtomContainer().getClass())));
+        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(ChemObjectBuilder.getInstance().newAtomContainer().getClass())));
     }
 
     @Test
     void atomicOxygen() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/O", SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/O", ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
-        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(SilentChemObjectBuilder.getInstance().newAtomContainer().getClass())));
+        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(ChemObjectBuilder.getInstance().newAtomContainer().getClass())));
         org.hamcrest.MatcherAssert.assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(notNullValue()));
         org.hamcrest.MatcherAssert.assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(0));
     }
 
     @Test
     void heavyOxygenWater() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/H2O/h1H2/i1+2", SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/H2O/h1H2/i1+2", ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         org.hamcrest.MatcherAssert.assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(notNullValue()));
-        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(SilentChemObjectBuilder.getInstance().newAtomContainer().getClass())));        org.hamcrest.MatcherAssert.assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(notNullValue()));
+        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(ChemObjectBuilder.getInstance().newAtomContainer().getClass())));        org.hamcrest.MatcherAssert.assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(notNullValue()));
         org.hamcrest.MatcherAssert.assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(2));
         org.hamcrest.MatcherAssert.assertThat(container.getAtom(0).getMassNumber(), is(18));
     }
@@ -171,10 +171,10 @@ class InChIToStructureTest {
     @Test
     void e_bute_2_ene() throws Exception {
         InChIToStructure parser = InChIToStructure.fromInChI("InChI=1/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3+",
-                SilentChemObjectBuilder.getInstance());
+                                                             ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         Iterator<IStereoElement> ses = container.stereoElements().iterator();
-        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(SilentChemObjectBuilder.getInstance().newAtomContainer().getClass())));
+        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(ChemObjectBuilder.getInstance().newAtomContainer().getClass())));
         Assertions.assertTrue(ses.hasNext());
         IStereoElement se = ses.next();
         assertThat(se, is(instanceOf(IDoubleBondStereochemistry.class)));
@@ -184,7 +184,7 @@ class InChIToStructureTest {
     @Test
     void inchiRadical() throws Exception {
         InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/C2H5/c1-2/h1H2,2H3",
-                                                       SilentChemObjectBuilder.getInstance());
+                                                             ChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.getAtomContainer();
         StringWriter sw = new StringWriter();
         try (MDLV2000Writer wtr = new MDLV2000Writer(sw)) {
@@ -196,10 +196,10 @@ class InChIToStructureTest {
     @Test
     void z_bute_2_ene() throws Exception {
         InChIToStructure parser = InChIToStructure.fromInChI("InChI=1/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3-",
-                SilentChemObjectBuilder.getInstance());
+                                                             ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         Iterator<IStereoElement> ses = container.stereoElements().iterator();
-        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(SilentChemObjectBuilder.getInstance().newAtomContainer().getClass())));
+        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(ChemObjectBuilder.getInstance().newAtomContainer().getClass())));
         Assertions.assertTrue(ses.hasNext());
         IStereoElement se = ses.next();
         assertThat(se, is(instanceOf(IDoubleBondStereochemistry.class)));
@@ -209,7 +209,7 @@ class InChIToStructureTest {
     @Test
     void unknownButeneDoubleBondStereoIsNotAssigned() throws Exception {
         InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3?",
-                SilentChemObjectBuilder.getInstance());
+                                                             ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
 
         int doubleBonds = 0;
@@ -224,8 +224,8 @@ class InChIToStructureTest {
     @Test
     void unknownDoubleBondStereoPreservesTetrahedralCentre() throws Exception {
         InChIToStructure parser = InChIToStructure.fromInChI(
-                "InChI=1S/C5H10O/c1-3-4-5(2)6/h3-6H,1-2H3/b4-3?/t5-/m1/s1",
-                SilentChemObjectBuilder.getInstance());
+            "InChI=1S/C5H10O/c1-3-4-5(2)6/h3-6H,1-2H3/b4-3?/t5-/m1/s1",
+            ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
 
         Iterator<IStereoElement> ses = container.stereoElements().iterator();
@@ -244,11 +244,11 @@ class InChIToStructureTest {
     @Test
     void r_penta_2_3_diene() throws Exception {
         InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/C5H8/c1-3-5-4-2/h3-4H,1-2H3/t5-/m0/s1",
-                SilentChemObjectBuilder.getInstance());
+                                                             ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
 
         Iterator<IStereoElement> ses = container.stereoElements().iterator();
-        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(SilentChemObjectBuilder.getInstance().newAtomContainer().getClass())));
+        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(ChemObjectBuilder.getInstance().newAtomContainer().getClass())));
         Assertions.assertTrue(ses.hasNext());
         IStereoElement se = ses.next();
         assertThat(se, is(instanceOf(ExtendedTetrahedral.class)));
@@ -265,11 +265,11 @@ class InChIToStructureTest {
     @Test
     void s_penta_2_3_diene() throws Exception {
         InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/C5H8/c1-3-5-4-2/h3-4H,1-2H3/t5-/m1/s1",
-                SilentChemObjectBuilder.getInstance());
+                                                             ChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
 
         Iterator<IStereoElement> ses = container.stereoElements().iterator();
-        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(SilentChemObjectBuilder.getInstance().newAtomContainer().getClass())));
+        org.hamcrest.MatcherAssert.assertThat(container, is(instanceOf(ChemObjectBuilder.getInstance().newAtomContainer().getClass())));
         Assertions.assertTrue(ses.hasNext());
         IStereoElement se = ses.next();
         assertThat(se, is(instanceOf(ExtendedTetrahedral.class)));
@@ -283,7 +283,7 @@ class InChIToStructureTest {
     @Test
     void diazene() throws Exception {
         InChIToStructure parse = InChIToStructure.fromInChI("InChI=1S/H2N2/c1-2/h1-2H/b2-1+",
-                                                      SilentChemObjectBuilder.getInstance());
+                                                            ChemObjectBuilder.getInstance());
         IAtomContainer mol = parse.getAtomContainer();
         assertThat(mol.getAtomCount(), is(4));
         assertThat(mol.stereoElements().iterator().hasNext(), is(true));
@@ -292,7 +292,7 @@ class InChIToStructureTest {
     @Test
     void readImplicitDeuteriums() throws Exception {
         String inchi = "InChI=1S/C22H32O2/c1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22(23)24/h3-4,6-7,9-10,12-13,15-16,18-19H,2,5,8,11,14,17,20-21H2,1H3,(H,23,24)/b4-3-,7-6-,10-9-,13-12-,16-15-,19-18-/i1D3,2D2";
-        InChIToStructure intostruct = InChIGeneratorFactory.getInstance().getInChIToStructure(inchi, DefaultChemObjectBuilder.getInstance());
+        InChIToStructure intostruct = InChIGeneratorFactory.getInstance().getInChIToStructure(inchi, NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = intostruct.getAtomContainer();
         int dCount = 0;
         for (IAtom atom : mol.atoms()) {
@@ -306,7 +306,7 @@ class InChIToStructureTest {
     @Test
     void isotope() throws Exception{
         InChIToStructure parse = InChIToStructure.fromInChI("InChI=1S/HI/h1H/p-1/i1-6",
-                SilentChemObjectBuilder.getInstance());
+                                                            ChemObjectBuilder.getInstance());
         IAtomContainer mol = parse.getAtomContainer();
         assertThat(mol.getAtomCount(), is(1));
         assertThat(mol.getAtom(0).getMassNumber(), is(121));
@@ -315,8 +315,8 @@ class InChIToStructureTest {
     @Test
     void testExtendedCisTrans() throws Exception {
         IAtomContainer mol = InChIGeneratorFactory.getInstance()
-                .getInChIToStructure("InChI=1/C4BrClFI/c5-3(8)1-2-4(6)7/b4-3-",
-                        SilentChemObjectBuilder.getInstance()).getAtomContainer();
+                                                  .getInChIToStructure("InChI=1/C4BrClFI/c5-3(8)1-2-4(6)7/b4-3-",
+                                                                       ChemObjectBuilder.getInstance()).getAtomContainer();
         Assertions.assertNotNull(mol);
         int nExtendedCisTrans = 0;
         for (IStereoElement<?,?> se : mol.stereoElements()) {
@@ -331,8 +331,8 @@ class InChIToStructureTest {
     @Test
     void testExtendedCisTransWithExplicitHydrogens() throws Exception {
         IAtomContainer mol = InChIGeneratorFactory.getInstance()
-                .getInChIToStructure("InChI=1S/C6H8/c1-3-5-6-4-2/h3-4H,1-2H3/b4-3+",
-                        SilentChemObjectBuilder.getInstance()).getAtomContainer();
+                                                  .getInChIToStructure("InChI=1S/C6H8/c1-3-5-6-4-2/h3-4H,1-2H3/b4-3+",
+                                                                       ChemObjectBuilder.getInstance()).getAtomContainer();
         ExtendedCisTrans stereo = Assertions.assertInstanceOf(ExtendedCisTrans.class,
                 mol.stereoElements().iterator().next());
         IAtom[] ends = ExtendedCisTrans.findTerminalAtoms(mol, stereo.getFocus());
@@ -359,7 +359,7 @@ class InChIToStructureTest {
     void ensureBondStorageOrder() throws Exception {
         IAtomContainer mol = InChIGeneratorFactory.getInstance()
                                                   .getInChIToStructure("InChI=1S/C16H25NO/c1-14(2)8-6-9-15(3)10-7-11-16(18)17-12-4-5-13-17/h7-8,10-11H,4-6,9,12-13H2,1-3H3/b11-7+,15-10+",
-                                                          SilentChemObjectBuilder.getInstance()).getAtomContainer();
+                                                                       ChemObjectBuilder.getInstance()).getAtomContainer();
         Assertions.assertNotNull(mol);
         int nCisTrans = 0;
         for (IStereoElement<?,?> se : mol.stereoElements()) {
@@ -378,7 +378,7 @@ class InChIToStructureTest {
 
     @Test
     void testTc99() throws CDKException {
-        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/Tc/i1+1", DefaultChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromInChI("InChI=1S/Tc/i1+1", NotifyChemObjectBuilder.getInstance());
         IAtomContainer container = parser.getAtomContainer();
         Assertions.assertNotNull(container);
         Assertions.assertEquals(1, container.getAtomCount());
@@ -389,14 +389,14 @@ class InChIToStructureTest {
     @Test
     void testAuxInfoConstructor_String_IChemObjectBuilder() throws CDKException {
         String auxInfo = "AuxInfo=1/0/N:1/rA:1nC/rB:/rC:8.775,-3.125,0;";
-        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance());
         Assertions.assertNotNull(parser);
     }
 
     @Test
     void testAuxInfoGetAtomContainer() throws CDKException {
         String auxInfo = "AuxInfo=1/0/N:1/rA:1nC/rB:/rC:8.775,-3.125,0;";
-        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.getAtomContainer();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(1, mol.getAtomCount());
@@ -405,7 +405,7 @@ class InChIToStructureTest {
     @Test
     void testAuxInfoNonNullAtomicNumbers() throws CDKException {
         String auxInfo = "AuxInfo=1/0/N:1/rA:1nC/rB:/rC:8.775,-3.125,0;";
-        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.getAtomContainer();
         for (IAtom atom : mol.atoms()) {
             Assertions.assertNotNull(atom.getAtomicNumber());
@@ -417,14 +417,14 @@ class InChIToStructureTest {
     @Test
     void testNullAuxInfo_throwsIllegalArgumentException() {
         Assertions.assertThrows(IllegalArgumentException.class, ()-> {
-            InChIToStructure.fromAuxInfo(null, SilentChemObjectBuilder.getInstance());
+            InChIToStructure.fromAuxInfo(null, ChemObjectBuilder.getInstance());
         });
     }
 
     @Test
     void testInvalidAuxInfo_EmptyAtomContainer() throws CDKException {
         String auxInfo = "INVALID";
-        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.getAtomContainer();
         Assertions.assertEquals(0, mol.getAtomCount());
         Assertions.assertEquals(0, mol.getBondCount());
@@ -433,7 +433,7 @@ class InChIToStructureTest {
     @Test
     void testAuxInfoAtomStorageOrder() throws CDKException {
         String auxInfo = "AuxInfo=1/0/N:3,2,5,1,4/it:im/rA:5ClC.oCIBr/rB:p1;s2;s2;N2;/rC:0,-1.54,0;;0,1.54,0;1.54,0,0;-1.54,0,0;";
-        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.getAtomContainer();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(5, mol.getAtomCount());
@@ -447,7 +447,7 @@ class InChIToStructureTest {
     @Test
     void testAuxInfoStereoTetrahedral() throws CDKException {
         String auxInfo = "AuxInfo=1/0/N:3,2,5,1,4/it:im/rA:5ClC.oCIBr/rB:p1;s2;s2;N2;/rC:0,-1.54,0;;0,1.54,0;1.54,0,0;-1.54,0,0;";
-        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.getAtomContainer();
         Assertions.assertNotNull(mol);
 
@@ -468,7 +468,7 @@ class InChIToStructureTest {
     @Disabled("InChI API does not return the cis trans stereochemistry.")
     void testAuxInfoExtendedCisTrans() throws CDKException {
         String auxInfo = "AuxInfo=1/0/N:1,2,3,4,5,6,7,8/rA:8nCCCCBrClFI/rB:d1;d1;d2;s3;s4;s4;s3;/rC:8.25,-4.55,0;7.25,-4.55,0;9.25,-4.55,0;6.25,-4.55,0;9.75,-5.416,0;5.75,-3.684,0;5.75,-5.416,0;9.75,-3.684,0;";
-        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance());
+        InChIToStructure parser = InChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.getAtomContainer();
 
         Assertions.assertNotNull(mol);

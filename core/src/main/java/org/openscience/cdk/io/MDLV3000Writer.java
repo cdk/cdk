@@ -23,17 +23,17 @@
 
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.BondRef;
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.api.BondRef;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.MDLV3000Format;
 import org.openscience.cdk.io.setting.BooleanIOSetting;
@@ -42,11 +42,11 @@ import org.openscience.cdk.io.setting.StringIOSetting;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
-import org.openscience.cdk.renderer.selection.IChemObjectSelection;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupBracket;
-import org.openscience.cdk.sgroup.SgroupKey;
-import org.openscience.cdk.sgroup.SgroupType;
+import org.openscience.cdk.api.IChemObjectSelection;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupBracket;
+import org.openscience.cdk.api.SgroupKey;
+import org.openscience.cdk.api.SgroupType;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -76,7 +76,7 @@ import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import java.util.stream.StreamSupport;
 
-import static org.openscience.cdk.CDKConstants.ATOM_ATOM_MAPPING;
+import static org.openscience.cdk.config.CDKConstants.ATOM_ATOM_MAPPING;
 
 /**
  * Ctab V3000 format output. This writer provides output to the more modern (but less widely

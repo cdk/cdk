@@ -21,10 +21,10 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
@@ -44,7 +44,7 @@ class KappaShapeIndicesDescriptorTest extends MolecularDescriptorTest {
     @Test
     void testKappaShapeIndicesDescriptor() throws java.lang.Exception {
         double[] testResult = {5, 2.25, 4};
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C(O)CC");
         AtomContainerManipulator.removeHydrogens(mol);
         DoubleArrayResult retval = (DoubleArrayResult) descriptor.calculate(mol).getValue();

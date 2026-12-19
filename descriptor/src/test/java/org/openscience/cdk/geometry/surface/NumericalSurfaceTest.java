@@ -25,12 +25,12 @@ package org.openscience.cdk.geometry.surface;
 
 import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.io.PDBReader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 
 import javax.vecmath.Point3d;
@@ -44,7 +44,7 @@ class NumericalSurfaceTest {
 
     @Test
     void testCranbinSurface() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IChemFile chemFile;
         String path = "1CRN.pdb";
         try (InputStream in = getClass().getResourceAsStream(path);

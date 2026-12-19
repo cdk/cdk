@@ -20,13 +20,13 @@ package org.openscience.cdk.atomtype;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.SingleElectron;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.SingleElectron;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.CDKTestCase;
 import org.openscience.cdk.tools.StructureResonanceGeneratorTest;
 
@@ -38,7 +38,7 @@ class ResonanceStructuresTest extends CDKTestCase {
     private final static CDKAtomTypeMatcher matcher;
 
     static {
-        builder = SilentChemObjectBuilder.getInstance();
+        builder = ChemObjectBuilder.getInstance();
         matcher = CDKAtomTypeMatcher.getInstance(builder);
     }
 

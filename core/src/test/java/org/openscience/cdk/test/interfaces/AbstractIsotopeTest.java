@@ -7,14 +7,15 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.notify.Isotope;
 import org.openscience.cdk.tools.diff.IsotopeDiff;
 
 /**
  * Checks the functionality of the Isotope class.
  *
  *
- * @see org.openscience.cdk.Isotope
+ * @see Isotope
  */
 public abstract class AbstractIsotopeTest extends AbstractElementTest {
 

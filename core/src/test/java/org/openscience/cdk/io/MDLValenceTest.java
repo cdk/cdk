@@ -25,11 +25,11 @@
 package org.openscience.cdk.io;
 
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -41,7 +41,7 @@ class MDLValenceTest {
 
     @Test
     void sodium_metal() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("Na");
         atom.setValency(0);
         container.addAtom(atom);
@@ -52,7 +52,7 @@ class MDLValenceTest {
 
     @Test
     void sodium_hydride() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("Na");
         atom.setValency(1);
         container.addAtom(atom);
@@ -63,7 +63,7 @@ class MDLValenceTest {
 
     @Test
     void sodium_implicit() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("Na");
         container.addAtom(atom);
         MDLValence.apply(container);
@@ -73,7 +73,7 @@ class MDLValenceTest {
 
     @Test
     void bismuth() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom bi1 = new Atom("Bi");
         IAtom h2 = new Atom("H");
         bi1.setFormalCharge(+2);
@@ -89,7 +89,7 @@ class MDLValenceTest {
 
     @Test
     void tin_ii() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("Sn");
         atom.setValency(2);
         container.addAtom(atom);
@@ -100,7 +100,7 @@ class MDLValenceTest {
 
     @Test
     void tin_iv() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("Sn");
         atom.setValency(4);
         IAtom hydrogen = new Atom("H");
@@ -114,7 +114,7 @@ class MDLValenceTest {
 
     @Test
     void carbon_neutral() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         container.addAtom(atom);
         MDLValence.apply(container);
@@ -124,7 +124,7 @@ class MDLValenceTest {
 
     @Test
     void carbon_cation() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         atom.setFormalCharge(-1);
         container.addAtom(atom);
@@ -135,7 +135,7 @@ class MDLValenceTest {
 
     @Test
     void carbon_cation_doubleBonded() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom c1 = new Atom("C");
         IAtom c2 = new Atom("C");
         c1.setFormalCharge(-1);
@@ -151,7 +151,7 @@ class MDLValenceTest {
 
     @Test
     void carbon_anion() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         atom.setFormalCharge(+1);
         container.addAtom(atom);
@@ -162,7 +162,7 @@ class MDLValenceTest {
 
     @Test
     void bismuth_isImplicit() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom bi1 = new Atom("Bi");
         IAtom h2 = new Atom("H");
         bi1.setFormalCharge(+2);

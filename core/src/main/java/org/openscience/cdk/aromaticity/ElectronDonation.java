@@ -24,7 +24,8 @@
 
 package org.openscience.cdk.aromaticity;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.config.CDKConstants;
 
 import static org.openscience.cdk.aromaticity.Aromaticity.*;
 
@@ -75,10 +76,10 @@ public abstract class ElectronDonation {
      * Use the preset CDK atom types to determine the electron contribution of
      * atoms. If an atom type has not been perceived or hybridisation is unset a
      * runtime exception is thrown.  The model accepts cyclic atoms which
-     * are {@link org.openscience.cdk.interfaces.IAtom.Hybridization#SP2} or
-     * {@link org.openscience.cdk.interfaces.IAtom.Hybridization#PLANAR3}
-     * hybridised. The {@link org.openscience.cdk.CDKConstants#PI_BOND_COUNT} and
-     * {@link org.openscience.cdk.CDKConstants#LONE_PAIR_COUNT} to determine how
+     * are {@link org.openscience.cdk.api.IAtom.Hybridization#SP2} or
+     * {@link org.openscience.cdk.api.IAtom.Hybridization#PLANAR3}
+     * hybridised. The {@link CDKConstants#PI_BOND_COUNT} and
+     * {@link CDKConstants#LONE_PAIR_COUNT} to determine how
      * many electrons an atom type can contribute. Generally these values are
      * not automatically configured and so several atom types are cached
      * for lookup: <ul> <li>N.planar3: 2 electrons </li>
@@ -90,7 +91,7 @@ public abstract class ElectronDonation {
      * Exocyclic pi bonds are not allowed to contribute.
      *
      * @return electron donation model to use for aromaticity perception
-     * @see org.openscience.cdk.interfaces.IAtom#getAtomTypeName()
+     * @see org.openscience.cdk.api.IAtom#getAtomTypeName()
      * @deprecated Use the newer {@link Model#CDK_1x} or {@link Model#CDK_2x}
      */
     @Deprecated
@@ -102,10 +103,10 @@ public abstract class ElectronDonation {
      * Use the preset CDK atom types to determine the electron contribution of
      * atoms. If an atom type has not been perceived or hybridisation is unset a
      * runtime exception is thrown.  The model accepts cyclic atoms which
-     * are {@link org.openscience.cdk.interfaces.IAtom.Hybridization#SP2} or
-     * {@link org.openscience.cdk.interfaces.IAtom.Hybridization#PLANAR3}
-     * hybridised. The {@link org.openscience.cdk.CDKConstants#PI_BOND_COUNT} and
-     * {@link org.openscience.cdk.CDKConstants#LONE_PAIR_COUNT} to determine how
+     * are {@link org.openscience.cdk.api.IAtom.Hybridization#SP2} or
+     * {@link org.openscience.cdk.api.IAtom.Hybridization#PLANAR3}
+     * hybridised. The {@link CDKConstants#PI_BOND_COUNT} and
+     * {@link CDKConstants#LONE_PAIR_COUNT} to determine how
      * many electrons an atom type can contribute. Generally these values are
      * not automatically configured and so several atom types are cached
      * for lookup: <ul> <li>N.planar3: 2 electrons </li>
@@ -117,7 +118,7 @@ public abstract class ElectronDonation {
      * Exocyclic pi bonds are allowed to contribute.
      *
      * @return electron donation model to use for aromaticity perception
-     * @see org.openscience.cdk.interfaces.IAtom#getAtomTypeName()
+     * @see org.openscience.cdk.api.IAtom#getAtomTypeName()
      * @deprecated Use the newer {@link Model#CDK_1x} or {@link Model#CDK_2x}
      */
     @Deprecated

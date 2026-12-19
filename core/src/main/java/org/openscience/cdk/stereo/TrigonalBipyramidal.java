@@ -23,7 +23,7 @@
 
 package org.openscience.cdk.stereo;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 import java.util.ArrayList;
 import java.util.List;

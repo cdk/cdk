@@ -28,14 +28,15 @@ import javax.vecmath.Vector3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.ICrystal;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.ICrystal;
 import org.openscience.cdk.io.CMLReader;
+import org.openscience.cdk.notify.ChemFile;
 
 /**
  * Atomic tests for reading CML documents. All tested CML strings are valid CML 2,
@@ -91,7 +92,7 @@ class Jumbo46CMLFragmentsTest {
 
         Assertions.assertEquals(2, mol.getAtomCount());
         Assertions.assertEquals(1, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(2, bond.getAtomCount());
         IAtom atom1 = bond.getBegin();
         IAtom atom2 = bond.getEnd();
@@ -108,7 +109,7 @@ class Jumbo46CMLFragmentsTest {
 
         Assertions.assertEquals(3, mol.getAtomCount());
         Assertions.assertEquals(2, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(2, bond.getAtomCount());
         IAtom atom1 = bond.getBegin();
         IAtom atom2 = bond.getEnd();
@@ -126,7 +127,7 @@ class Jumbo46CMLFragmentsTest {
 
         Assertions.assertEquals(3, mol.getAtomCount());
         Assertions.assertEquals(2, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(2, bond.getAtomCount());
         Assertions.assertEquals(Order.SINGLE, bond.getOrder());
         bond = mol.getBond(1);
@@ -142,7 +143,7 @@ class Jumbo46CMLFragmentsTest {
 
         Assertions.assertEquals(2, mol.getAtomCount());
         Assertions.assertEquals(1, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals(Order.SINGLE, bond.getOrder());
         Assertions.assertTrue(bond.getFlag(IChemObject.AROMATIC));
     }
@@ -156,7 +157,7 @@ class Jumbo46CMLFragmentsTest {
 
         Assertions.assertEquals(2, mol.getAtomCount());
         Assertions.assertEquals(1, mol.getBondCount());
-        org.openscience.cdk.interfaces.IBond bond = mol.getBond(0);
+        org.openscience.cdk.api.IBond bond = mol.getBond(0);
         Assertions.assertEquals("b1", bond.getID());
     }
 
@@ -271,7 +272,7 @@ class Jumbo46CMLFragmentsTest {
         cmlStringB.append("  </molecule>\n");
 
         IChemFile chemFile = parseCMLString(cmlStringB.toString());
-        org.openscience.cdk.interfaces.ICrystal crystal = checkForCrystalFile(chemFile);
+        org.openscience.cdk.api.ICrystal crystal = checkForCrystalFile(chemFile);
         Assertions.assertEquals(4, crystal.getZ().intValue());
         Assertions.assertEquals("Fm3m", crystal.getSpaceGroup());
         Assertions.assertEquals(2, crystal.getAtomCount());
@@ -302,7 +303,7 @@ class Jumbo46CMLFragmentsTest {
     private IChemFile parseCMLString(String cmlString) throws Exception {
         IChemFile chemFile;
         CMLReader reader = new CMLReader(new ByteArrayInputStream(cmlString.getBytes()));
-        chemFile = reader.read(new org.openscience.cdk.ChemFile());
+        chemFile = reader.read(new ChemFile());
         return chemFile;
     }
 
@@ -317,11 +318,11 @@ class Jumbo46CMLFragmentsTest {
         Assertions.assertNotNull(chemFile);
 
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
 
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IAtomContainerSet moleculeSet = model.getMoleculeSet();
@@ -336,18 +337,18 @@ class Jumbo46CMLFragmentsTest {
         return mol;
     }
 
-    private org.openscience.cdk.interfaces.ICrystal checkForCrystalFile(IChemFile chemFile) {
+    private org.openscience.cdk.api.ICrystal checkForCrystalFile(IChemFile chemFile) {
         Assertions.assertNotNull(chemFile);
 
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
 
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
-        org.openscience.cdk.interfaces.ICrystal crystal = model.getCrystal();
+        org.openscience.cdk.api.ICrystal crystal = model.getCrystal();
         if (crystal != null) return crystal;
 
         // null crystal, try and find it in the set

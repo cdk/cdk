@@ -24,8 +24,8 @@
 
 package org.openscience.cdk.renderer.generators.standard;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Tuple2d;

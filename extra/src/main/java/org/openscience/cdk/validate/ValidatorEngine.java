@@ -18,21 +18,21 @@
  */
 package org.openscience.cdk.validate;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.ICrystal;
-import org.openscience.cdk.interfaces.IElectronContainer;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.ICrystal;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -82,7 +82,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateAtom(IAtom subject) {
-        logger.info("Validating org.openscience.cdk.Atom");
+        logger.info("Validating org.openscience.cdk.notify.Atom");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -96,7 +96,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateAtomContainer(IAtomContainer subject) {
-        logger.info("Validating org.openscience.cdk.AtomContainer");
+        logger.info("Validating org.openscience.cdk.notify.AtomContainer");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -117,7 +117,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateAtomType(IAtomType subject) {
-        logger.info("Validating org.openscience.cdk.AtomType");
+        logger.info("Validating org.openscience.cdk.notify.AtomType");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -131,7 +131,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateBond(IBond subject) {
-        logger.info("Validating org.openscience.cdk.Bond");
+        logger.info("Validating org.openscience.cdk.notify.Bond");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -148,7 +148,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateChemFile(IChemFile subject) {
-        logger.info("Validating org.openscience.cdk.ChemFile");
+        logger.info("Validating org.openscience.cdk.notify.ChemFile");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -165,7 +165,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateChemModel(IChemModel subject) {
-        logger.info("Validating org.openscience.cdk.ChemModel");
+        logger.info("Validating org.openscience.cdk.notify.ChemModel");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -191,7 +191,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateChemObject(IChemObject subject) {
-        logger.info("Validating org.openscience.cdk.ChemObject");
+        logger.info("Validating org.openscience.cdk.notify.ChemObject");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -204,7 +204,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateChemSequence(IChemSequence subject) {
-        logger.info("Validating org.openscience.cdk.ChemSequence");
+        logger.info("Validating org.openscience.cdk.notify.ChemSequence");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -221,7 +221,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateCrystal(ICrystal subject) {
-        logger.info("Validating org.openscience.cdk.Crystal");
+        logger.info("Validating org.openscience.cdk.notify.Crystal");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -235,7 +235,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateElectronContainer(IElectronContainer subject) {
-        logger.info("Validating org.openscience.cdk.ElectronContainer");
+        logger.info("Validating org.openscience.cdk.notify.ElectronContainer");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -249,7 +249,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateElement(IElement subject) {
-        logger.info("Validating org.openscience.cdk.Element");
+        logger.info("Validating org.openscience.cdk.notify.Element");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -263,7 +263,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateIsotope(IIsotope subject) {
-        logger.info("Validating org.openscience.cdk.Isotope");
+        logger.info("Validating org.openscience.cdk.notify.Isotope");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -291,7 +291,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateReaction(IReaction subject) {
-        logger.info("Validating org.openscience.cdk.Reaction");
+        logger.info("Validating org.openscience.cdk.notify.Reaction");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {
@@ -330,7 +330,7 @@ public class ValidatorEngine implements IValidator {
 
     @Override
     public ValidationReport validateReactionSet(IReactionSet subject) {
-        logger.info("Validating org.openscience.cdk.ReactionSet");
+        logger.info("Validating org.openscience.cdk.notify.ReactionSet");
         ValidationReport report = new ValidationReport();
         // apply validators
         for (IValidator test : validators.values()) {

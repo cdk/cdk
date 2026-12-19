@@ -25,11 +25,11 @@ package org.openscience.cdk.tools.manipulator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupType;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupType;
 
 import java.util.ArrayList;
 import java.util.HashMap;

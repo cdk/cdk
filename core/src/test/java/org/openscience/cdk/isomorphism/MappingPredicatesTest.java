@@ -27,10 +27,10 @@ package org.openscience.cdk.isomorphism;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -94,7 +94,7 @@ class MappingPredicatesTest {
         assertThat(mappings.uniqueBonds().count(), is(1)); // re-iteration
     }
 
-    private final IChemObjectBuilder bldr   = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder bldr   = ChemObjectBuilder.getInstance();
     private final SmilesParser       smipar = new SmilesParser(bldr);
 
     IAtomContainer smi(String smi) throws Exception {

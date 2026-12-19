@@ -22,13 +22,13 @@ package org.openscience.cdk.isomorphism;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -48,7 +48,7 @@ class IsomorphismTesterTest {
 
     @BeforeEach
     void setUp() {
-        pinene_1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        pinene_1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         pinene_1.addAtom(new Atom("C")); // 1
         pinene_1.addAtom(new Atom("C")); // 2
         pinene_1.addAtom(new Atom("C")); // 3
@@ -72,7 +72,7 @@ class IsomorphismTesterTest {
         pinene_1.addBond(7, 8, IBond.Order.SINGLE); // 10
         pinene_1.addBond(7, 9, IBond.Order.SINGLE); // 11
 
-        pinene_2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        pinene_2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         pinene_2.addAtom(new Atom("C")); // 1
         pinene_2.addAtom(new Atom("C")); // 2
         pinene_2.addAtom(new Atom("C")); // 3
@@ -96,7 +96,7 @@ class IsomorphismTesterTest {
         pinene_2.addBond(7, 9, IBond.Order.DOUBLE); // 10
         pinene_2.addBond(7, 6, IBond.Order.SINGLE); // 11
 
-        pinene_non = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        pinene_non = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         pinene_non.addAtom(new Atom("C")); // 1
         pinene_non.addAtom(new Atom("C")); // 2
         pinene_non.addAtom(new Atom("C")); // 3
@@ -151,7 +151,7 @@ class IsomorphismTesterTest {
     void testBiphenyl() throws Exception {
 
         //get the biphenyl as aromatic smiles
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer biphenyl_aromaticsmiles = parser.parseSmiles("c1ccccc1-c2ccccc2");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(biphenyl_aromaticsmiles);
         CDKHydrogenAdder hAdder = CDKHydrogenAdder.getInstance(biphenyl_aromaticsmiles.getBuilder());

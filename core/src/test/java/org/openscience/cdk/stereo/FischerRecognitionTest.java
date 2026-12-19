@@ -26,16 +26,16 @@ package org.openscience.cdk.stereo;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.Bond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.Bond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import javax.vecmath.Point2d;
 
@@ -46,8 +46,8 @@ import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.sameInstance;
 import static org.openscience.cdk.graph.GraphUtil.EdgeToBondMap;
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo.ANTI_CLOCKWISE;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo.ANTI_CLOCKWISE;
 
 class FischerRecognitionTest {
 
@@ -56,7 +56,7 @@ class FischerRecognitionTest {
      */
     @Test
     void recogniseRightHandedGlyceraldehyde() throws Exception {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, 0.80d, 1.24d));
         m.addAtom(atom("C", 0, 0.80d, 0.42d));
         m.addAtom(atom("O", 1, 0.09d, 1.66d));
@@ -92,7 +92,7 @@ class FischerRecognitionTest {
      */
     @Test
     void recogniseLeftHandedGlyceraldehyde() throws Exception {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, 0.80d, 1.24d));
         m.addAtom(atom("C", 0, 0.80d, 0.42d));
         m.addAtom(atom("O", 1, 0.09d, 1.66d));
@@ -128,7 +128,7 @@ class FischerRecognitionTest {
      */
     @Test
     void recogniseRightHandedGlyceraldehydeWithImplicitHydrogen() throws Exception {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, 0.80d, 1.24d));
         m.addAtom(atom("C", 1, 0.80d, 0.42d));
         m.addAtom(atom("O", 1, 0.09d, 1.66d));
@@ -162,7 +162,7 @@ class FischerRecognitionTest {
      */
     @Test
     void mannitol() throws CDKException {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 2, -0.53d, 6.25d));
         m.addAtom(atom("C", 1, -0.53d, 5.42d));
         m.addAtom(atom("O", 1, 0.18d, 6.66d));
@@ -526,7 +526,7 @@ class FischerRecognitionTest {
      */
     @Test
     void ignoreCyclicStereocenters() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, 6.87d, -5.59d));
         m.addAtom(atom("C", 0, 6.87d, -6.61d));
         m.addAtom(atom("C", 0, 7.82d, -5.62d));
@@ -590,7 +590,7 @@ class FischerRecognitionTest {
      */
     @Test
     void horizontalBondsMustBeTerminal() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, 12.71d, -16.51d));
         m.addAtom(atom("C", 1, 12.30d, -17.22d));
         m.addAtom(atom("C", 1, 11.47d, -17.22d));

@@ -25,7 +25,8 @@ package org.openscience.cdk;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.BondRef;
+import org.openscience.cdk.api.IBond;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.sameInstance;

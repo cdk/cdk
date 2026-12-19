@@ -22,9 +22,9 @@
  *  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
 
 import java.util.Iterator;
 import java.util.List;
@@ -65,7 +65,7 @@ public class BondManipulator {
      * @param first  The first bond order object
      * @param second The second bond order object
      * @return true if the first bond order is lower than the second one, false otherwise
-     * @see #isHigherOrder(org.openscience.cdk.interfaces.IBond.Order, org.openscience.cdk.interfaces.IBond.Order)
+     * @see #isHigherOrder(org.openscience.cdk.api.IBond.Order, org.openscience.cdk.api.IBond.Order)
      */
     public static boolean isLowerOrder(IBond.Order first, IBond.Order second) {
         if (first == null || second == null ||
@@ -82,7 +82,7 @@ public class BondManipulator {
      * @param first  The first bond order object
      * @param second  The second bond order object
      * @return true if the first bond order is higher than the second one, false otherwise
-     * @see #isLowerOrder(org.openscience.cdk.interfaces.IBond.Order, org.openscience.cdk.interfaces.IBond.Order)
+     * @see #isLowerOrder(org.openscience.cdk.api.IBond.Order, org.openscience.cdk.api.IBond.Order)
      */
     public static boolean isHigherOrder(IBond.Order first, IBond.Order second) {
         if (first == null || second == null ||
@@ -95,9 +95,9 @@ public class BondManipulator {
      * beyond the QUADRUPLE bond order.
      * @param oldOrder the old order
      * @return The incremented bond order
-     * @see #increaseBondOrder(org.openscience.cdk.interfaces.IBond)
-     * @see #decreaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
-     * @see #decreaseBondOrder(org.openscience.cdk.interfaces.IBond)
+     * @see #increaseBondOrder(org.openscience.cdk.api.IBond)
+     * @see #decreaseBondOrder(org.openscience.cdk.api.IBond.Order)
+     * @see #decreaseBondOrder(org.openscience.cdk.api.IBond)
      */
     public static IBond.Order increaseBondOrder(IBond.Order oldOrder) {
     	switch (oldOrder) {
@@ -120,9 +120,9 @@ public class BondManipulator {
      * Increment the bond order of this bond.
      *
      * @param bond  The bond whose order is to be incremented
-     * @see #increaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
-     * @see #decreaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
-     * @see #decreaseBondOrder(org.openscience.cdk.interfaces.IBond)
+     * @see #increaseBondOrder(org.openscience.cdk.api.IBond.Order)
+     * @see #decreaseBondOrder(org.openscience.cdk.api.IBond.Order)
+     * @see #decreaseBondOrder(org.openscience.cdk.api.IBond)
      */
     public static void increaseBondOrder(IBond bond) {
         bond.setOrder(increaseBondOrder(bond.getOrder()));
@@ -133,9 +133,9 @@ public class BondManipulator {
      * lower the QUADRUPLE bond order.
      * @param oldOrder the old order
      * @return the decremented order
-     * @see #decreaseBondOrder(org.openscience.cdk.interfaces.IBond)
-     * @see #increaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
-     * @see #increaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
+     * @see #decreaseBondOrder(org.openscience.cdk.api.IBond)
+     * @see #increaseBondOrder(org.openscience.cdk.api.IBond.Order)
+     * @see #increaseBondOrder(org.openscience.cdk.api.IBond.Order)
      */
     public static IBond.Order decreaseBondOrder(IBond.Order oldOrder) {
     	switch (oldOrder) {
@@ -158,9 +158,9 @@ public class BondManipulator {
      * Decrease the order of a bond.
      *
      * @param bond  The bond in question
-     * @see #decreaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
-     * @see #increaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
-     * @see #increaseBondOrder(org.openscience.cdk.interfaces.IBond.Order)
+     * @see #decreaseBondOrder(org.openscience.cdk.api.IBond.Order)
+     * @see #increaseBondOrder(org.openscience.cdk.api.IBond.Order)
+     * @see #increaseBondOrder(org.openscience.cdk.api.IBond.Order)
      */
     public static void decreaseBondOrder(IBond bond) {
         bond.setOrder(decreaseBondOrder(bond.getOrder()));
@@ -170,8 +170,8 @@ public class BondManipulator {
      * Convenience method to convert a double into an IBond.Order.
      * Returns NULL if the bond order is not 1.0, 2.0, 3.0 and 4.0.
      * @param bondOrder The numerical bond order
-     * @return An instance of {@link org.openscience.cdk.interfaces.IBond.Order}
-     * @see #destroyBondOrder(org.openscience.cdk.interfaces.IBond.Order)
+     * @return An instance of {@link org.openscience.cdk.api.IBond.Order}
+     * @see #destroyBondOrder(org.openscience.cdk.api.IBond.Order)
      */
     public static IBond.Order createBondOrder(double bondOrder) {
     	for (IBond.Order order : IBond.Order.values()) {
@@ -181,7 +181,7 @@ public class BondManipulator {
     }
 
     /**
-     * Convert a {@link org.openscience.cdk.interfaces.IBond.Order} to a numeric value.
+     * Convert a {@link org.openscience.cdk.api.IBond.Order} to a numeric value.
      *
      * Single, double, triple and quadruple bonds are converted to 1.0, 2.0, 3.0
      * and 4.0 respectively.

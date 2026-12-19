@@ -20,17 +20,17 @@ package org.openscience.cdk.io;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.silent.AtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.impl.AtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 
 import java.io.InputStream;
@@ -129,15 +129,15 @@ class CDKAtomTypeMatcherTestFileReposTest {
     }
 
     private TestResults testFile(String dir, String filename, ISimpleChemObjectReader reader) throws Exception {
-        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(NotifyChemObjectBuilder.getInstance());
         InputStream ins = this.getClass().getClassLoader().getResourceAsStream(dir + filename);
         reader.setReader(ins);
         IAtomContainer mol = null;
         if (reader.accepts(AtomContainer.class)) {
-            mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         } else if (reader.accepts(ChemFile.class)) {
             IChemFile cf = reader.read(new ChemFile());
-            mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+            mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
             List<IAtomContainer> containers = ChemFileManipulator.getAllAtomContainers(cf);
             for (IAtomContainer container : containers)
                 mol.add(container);

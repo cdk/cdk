@@ -26,7 +26,7 @@ package org.openscience.cdk.hash;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.Set;
 

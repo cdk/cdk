@@ -22,7 +22,7 @@ import java.util.List;
 
 import javax.vecmath.Point2d;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * {@link IDifference} between two {@link Object}s which contains one or more child

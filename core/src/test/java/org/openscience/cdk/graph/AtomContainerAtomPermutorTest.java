@@ -20,10 +20,10 @@ package org.openscience.cdk.graph;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 /**
  */
@@ -35,7 +35,7 @@ class AtomContainerAtomPermutorTest {
 
     @Test
     void constructorTest() {
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomContainer.addAtom(new Atom("C"));
         atomContainer.addAtom(new Atom("O"));
         atomContainer.addAtom(new Atom("S"));
@@ -47,7 +47,7 @@ class AtomContainerAtomPermutorTest {
 
     @Test
     void testCountAtomPermutation() {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac.addAtom(new Atom("C"));
         ac.addAtom(new Atom("N"));
         ac.addAtom(new Atom("P"));
@@ -70,7 +70,7 @@ class AtomContainerAtomPermutorTest {
 
     @Test
     void containerFromPermutationTest() {
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomContainer.addAtom(new Atom("C"));
         atomContainer.addAtom(new Atom("O"));
         atomContainer.addAtom(new Atom("S"));

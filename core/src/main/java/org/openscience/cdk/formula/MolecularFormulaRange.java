@@ -23,7 +23,7 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
 
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.IIsotope;
 
 /**
  *  Class defining a expanded molecular formula object. The Isotopes don't have

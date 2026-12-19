@@ -27,16 +27,16 @@ package org.openscience.cdk.layout;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.stereo.Atropisomeric;
 import org.openscience.cdk.stereo.DoubleBondStereochemistry;
 import org.openscience.cdk.stereo.ExtendedTetrahedral;
@@ -52,7 +52,7 @@ import java.util.Objects;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.OPPOSITE;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.OPPOSITE;
 
 /**
  * @author John May
@@ -62,7 +62,7 @@ class NonPlanarBondsTest {
     // [C@H](C)(N)O
     @Test
     void clockwise_implH_1() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, 0.00d, 1.50d));
         m.addAtom(atom("C", 3, 0.00d, 0.00d));
         m.addAtom(atom("N", 2, -1.30d, 2.25d));
@@ -82,7 +82,7 @@ class NonPlanarBondsTest {
     // N is favoured over CC
     @Test
     void clockwise_implH_2() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -1.30d, 2.25d));
         m.addAtom(atom("C", 2, 0.00d, 1.50d));
         m.addAtom(atom("C", 3, 0.00d, 0.00d));
@@ -104,7 +104,7 @@ class NonPlanarBondsTest {
     // [C@H](C)(N)O
     @Test
     void anticlockwise_implH_1() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, 0.00d, 1.50d));
         m.addAtom(atom("C", 3, 0.00d, 0.00d));
         m.addAtom(atom("N", 2, -1.30d, 2.25d));
@@ -124,7 +124,7 @@ class NonPlanarBondsTest {
     // N is favoured over CC
     @Test
     void anticlockwise_implH_2() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -1.30d, 2.25d));
         m.addAtom(atom("C", 2, 0.00d, 1.50d));
         m.addAtom(atom("C", 3, 0.00d, 0.00d));
@@ -146,7 +146,7 @@ class NonPlanarBondsTest {
     // [C@@](CCC)(C)(N)O
     @Test
     void clockwise_1() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, -1.47d, 3.62d));
         m.addAtom(atom("C", 2, -1.13d, 2.16d));
         m.addAtom(atom("C", 2, 0.30d, 1.72d));
@@ -172,7 +172,7 @@ class NonPlanarBondsTest {
     // [C@@](CCC)(C1)(C)C1 (favour acyclic)
     @Test
     void clockwise_2() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, -0.96d, -1.04d));
         m.addAtom(atom("C", 2, 0.18d, -0.08d));
         m.addAtom(atom("C", 2, -0.08d, 1.40d));
@@ -201,7 +201,7 @@ class NonPlanarBondsTest {
     // [C@](CCC)(C)(N)O
     @Test
     void anticlockwise_1() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, -1.47d, 3.62d));
         m.addAtom(atom("C", 2, -1.13d, 2.16d));
         m.addAtom(atom("C", 2, 0.30d, 1.72d));
@@ -227,7 +227,7 @@ class NonPlanarBondsTest {
     // [C@](CCC)(C1)(C)C1 (favour acyclic)
     @Test
     void anticlockwise_2() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, -0.96d, -1.04d));
         m.addAtom(atom("C", 2, 0.18d, -0.08d));
         m.addAtom(atom("C", 2, -0.08d, 1.40d));
@@ -255,7 +255,7 @@ class NonPlanarBondsTest {
 
     @Test
     void nonPlanarBondsForAntiClockwsieExtendedTetrahedral() throws CDKException {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, -1.56d, 0.78d));
         m.addAtom(atom("C", 0, -1.13d, 1.49d));
         m.addAtom(atom("C", 0, -0.31d, 1.47d));
@@ -278,7 +278,7 @@ class NonPlanarBondsTest {
 
     @Test
     void nonPlanarBondsForClockwsieExtendedTetrahedral() throws CDKException {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, -1.56d, 0.78d));
         m.addAtom(atom("C", 0, -1.13d, 1.49d));
         m.addAtom(atom("C", 0, -0.31d, 1.47d));
@@ -301,7 +301,7 @@ class NonPlanarBondsTest {
 
     @Test
     void clockwiseSortShouldHandleExactlyOppositeAtoms() throws Exception {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, 4.50d, -14.84d));
         m.addAtom(atom("C", 3, 4.51d, -13.30d));
         m.addAtom(atom("C", 2, 4.93d, -14.13d));
@@ -327,7 +327,7 @@ class NonPlanarBondsTest {
     // ethene is left alone and not marked as crossed
     @Test
     void dontCrossEtheneDoubleBond() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 2, 0.000, 0.000));
         m.addAtom(atom("C", 2, 1.299, -0.750));
         m.addBond(0, 1, IBond.Order.DOUBLE);
@@ -340,7 +340,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void dontMarkTerminalBonds() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, 0.000, 0.000));
         m.addAtom(atom("C", 0, 1.299, -0.750));
         m.addAtom(atom("C", 2, 2.598, -0.000));
@@ -361,7 +361,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void markBut2eneWithWavyBond() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, 0.000, 0.000));
         m.addAtom(atom("C", 1, 1.299, -0.750));
         m.addAtom(atom("C", 1, 2.598, -0.000));
@@ -378,7 +378,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void useCrossedBondIfNeeded() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, 0.000, 0.000));
         m.addAtom(atom("C", 1, 1.299, -0.750));
         m.addAtom(atom("C", 1, 2.598, -0.000));
@@ -415,7 +415,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void dontMarkTetrahedralCentresWithDoubleBondsAsUnspecified() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, 2.598, 1.500));
         m.addAtom(atom("S", 0, 2.598, -0.000));
         m.addAtom(atom("C", 1, 1.299, -0.750));
@@ -439,7 +439,7 @@ class NonPlanarBondsTest {
 
     @Test
     void dontMarkRingBondsInBezeneAsUnspecified() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -1.299, 0.750));
         m.addAtom(atom("C", 1, 0.000, 1.500));
         m.addAtom(atom("C", 1, 1.299, 0.750));
@@ -463,7 +463,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void dontMarkGuanidineAsUnspecified() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("R", 0, 0.00, 0.00));
         m.addAtom(atom("C", 2, 1.30, -0.75));
         m.addAtom(atom("N", 0, 2.60, -0.00));
@@ -485,7 +485,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void dontUnspecifiedDueToHRepresentation() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("R", 0, 0.00, 0.00));
         m.addAtom(atom("C", 2, 1.30, -0.75));
         m.addAtom(atom("N", 0, 2.60, -0.00));
@@ -518,7 +518,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void dontMarkUnspecifiedForLinearEqualChains() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("R", 0, 0.00, -0.00));
         m.addAtom(atom("C", 2, 1.30, -0.75));
         m.addAtom(atom("N", 0, 2.60, -0.00));
@@ -549,7 +549,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void markUnspecifiedForCyclicLigands() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("R", 0, -4.22, 3.05));
         m.addAtom(atom("C", 2, -2.92, 2.30));
         m.addAtom(atom("N", 0, -1.62, 3.05));
@@ -582,7 +582,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void unspecifiedMarkedOnDifferentLigands() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("R", 0, 0.00, -0.00));
         m.addAtom(atom("C", 2, 1.30, -0.75));
         m.addAtom(atom("N", 0, 2.60, -0.00));
@@ -615,7 +615,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void testosterone() throws CDKException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("O=C4C=C2[C@]([C@@]1([H])CC[C@@]3([C@@]([H])(O)CC[C@@]3([H])[C@]1([H])CC2)C)(C)CC4");
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -631,7 +631,7 @@ class NonPlanarBondsTest {
      */
     @Test
     void noWavyBondForCisTransNv5() throws CDKException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("CN(C)(C)=CC");
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -642,7 +642,7 @@ class NonPlanarBondsTest {
 
     @Test
     void atropisomerWedgeBonds() throws CDKException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("OC1=CC=C2C=CC=CC2=C1C1=C(O)C=CC2=C1C=CC=C2");
 
         IBond focus = mol.getBond(mol.getAtom(10),
@@ -673,7 +673,7 @@ class NonPlanarBondsTest {
     void inconsistentStereoState() throws CDKException {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             final String smi = "O[C@]([H])(C)CCC";
-            SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+            SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
             IAtomContainer mol = smipar.parseSmiles(smi);
             // mol.removeBond(1); // updates stereo correctly!
             mol.removeAtomOnly(2); // unsafe-removes
@@ -685,7 +685,7 @@ class NonPlanarBondsTest {
     @Test
     void avoidBondsToOtherStereoCentres() throws CDKException {
         final String smi = "[H][C@@]([C@H](C)N)([C@@H](C)O)[C@@H](C)OC";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -708,7 +708,7 @@ class NonPlanarBondsTest {
     @Test
     void avoidWedgingRingBond() throws CDKException {
         final String smi = "CC(C)[C@@H]1CCCCO1";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -732,7 +732,7 @@ class NonPlanarBondsTest {
     @Disabled
     void wedgeExtendedTetrahedral() throws CDKException {
         final String smi = "C(=C=C=[C@@]=C=C=CC)C";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -757,7 +757,7 @@ class NonPlanarBondsTest {
     @Test
     void minWedges() throws CDKException {
         final String smi = "[C@](([C@@H](C)Cl)([C@H](C)Cl)[C@H](O)[C@](([C@@H](C)Cl)[C@H](C)Cl)[H])[H]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -786,7 +786,7 @@ class NonPlanarBondsTest {
 
     @Test
     void testColinearD3bonds() throws CDKException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("[C@@H]12[C@@H]([C@H]([C@@H]([C@@H](CO1)O2)O)O)O |(1.3,0.1,;1.3,-1.4,;0.01,-2.15,;-1.29,-1.4,;-1.29,0.1,;-1.29,1.95,;1.26,1.93,;0.01,0.85,;-2.59,-2.15,;0.01,-3.65,;2.6,-2.15,)|");
         NonplanarBonds.assign(mol);
         // there are 4
@@ -797,7 +797,7 @@ class NonPlanarBondsTest {
     @Test
     void wavyBondNeeded() throws CDKException {
         final String smi = "C1CC(=C(O)(C))COC1";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -813,7 +813,7 @@ class NonPlanarBondsTest {
     @Test
     void wavyBondNotNeeded() throws CDKException {
         final String smi = "C1CC(=C(O)(C))CCC1";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -829,7 +829,7 @@ class NonPlanarBondsTest {
     @Test
     void wavyBondNeeded2() throws CDKException {
         final String smi = "CC=C(C/C=C/C)C/C=C\\C";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -845,7 +845,7 @@ class NonPlanarBondsTest {
     @Test
     void wavyBondNotNeeded2() throws CDKException {
         final String smi = "CC=C(C/C=C/C)C/C=C/C";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);

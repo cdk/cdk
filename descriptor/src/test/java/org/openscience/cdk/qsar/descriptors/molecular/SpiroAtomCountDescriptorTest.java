@@ -22,11 +22,11 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.IntegerResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * TestSuite that runs a test for the SpiroAtomCountDescriptor.
@@ -41,7 +41,7 @@ class SpiroAtomCountDescriptorTest extends MolecularDescriptorTest {
 
     @BeforeAll
     static void setupBeforeClass() throws Exception {
-        sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     }
 
     @BeforeEach
@@ -83,7 +83,7 @@ class SpiroAtomCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testSpiroNaphthalene() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C1CCC2(CC1)CC=C1C=CC=CC1=C2"); // ethanol
         DescriptorValue value = descriptor.calculate(mol);
         Assertions.assertEquals(1, ((IntegerResult) value.getValue()).intValue());

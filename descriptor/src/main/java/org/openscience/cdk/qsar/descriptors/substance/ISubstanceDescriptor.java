@@ -16,7 +16,7 @@
  */
 package org.openscience.cdk.qsar.descriptors.substance;
 
-import org.openscience.cdk.interfaces.ISubstance;
+import org.openscience.cdk.api.ISubstance;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IDescriptor;
 import org.openscience.cdk.qsar.result.IDescriptorResult;

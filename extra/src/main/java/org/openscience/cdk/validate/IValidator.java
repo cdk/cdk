@@ -19,21 +19,21 @@
  */
 package org.openscience.cdk.validate;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.ICrystal;
-import org.openscience.cdk.interfaces.IElectronContainer;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.ICrystal;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 
 /**
  * Interface that Validators need to implement to be used in validation.

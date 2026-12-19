@@ -25,12 +25,12 @@ package org.openscience.cdk.modeling.builder3d;
 import java.util.List;
 
 import org.junit.jupiter.api.Assertions;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.ringsearch.RingPartitioner;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.graph.RingPartitioner;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.RingSetManipulator;
 
 import org.junit.jupiter.api.Test;
@@ -47,7 +47,7 @@ class FurtherTemplateHandler3DTest {
     void testMapTemplates_cyclicMol1() throws Exception {
         TemplateHandler3D tmphandler3d = TemplateHandler3D.getInstance();
         String cyclicMolSmi = "O(CC(O)CN1CCN(CC1)CC(=O)Nc1c(cccc1C)C)c1c(cccc1)OC";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser smiparser = new SmilesParser(builder);
         IAtomContainer molecule = smiparser.parseSmiles(cyclicMolSmi);
         ForceFieldConfigurator forcefconf = new ForceFieldConfigurator();
@@ -66,7 +66,7 @@ class FurtherTemplateHandler3DTest {
     void testMapTemplates_cyclicMol2() throws Exception {
         TemplateHandler3D tmphandler3d = TemplateHandler3D.getInstance();
         String cyclicMolSmi = "CC(C)(C)NC(=O)C1CN(CCN1CC(CC(Cc1ccccc1)C(=O)NC1c2ccccc2CC1O)O)Cc1cccnc1";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         SmilesParser smiparser = new SmilesParser(builder);
         IAtomContainer molecule = smiparser.parseSmiles(cyclicMolSmi);
         ForceFieldConfigurator forcefconf = new ForceFieldConfigurator();

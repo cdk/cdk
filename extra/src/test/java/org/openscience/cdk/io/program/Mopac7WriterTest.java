@@ -28,12 +28,12 @@ import java.util.Properties;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.test.io.ChemObjectWriterTest;
-import org.openscience.cdk.io.listener.PropertiesListener;
+import org.openscience.cdk.io.PropertiesListener;
 
 /**
  */
@@ -55,7 +55,7 @@ class Mopac7WriterTest extends ChemObjectWriterTest {
         StringWriter strWriter = new StringWriter();
         Mopac7Writer writer = new Mopac7Writer(strWriter);
 
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Cr"));
         writer.write(mol);
         writer.close();
@@ -67,7 +67,7 @@ class Mopac7WriterTest extends ChemObjectWriterTest {
 
     @Test
     void testWriteWithOptimizationTrue() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Cr"));
 
         StringWriter strWriter = new StringWriter();
@@ -82,7 +82,7 @@ class Mopac7WriterTest extends ChemObjectWriterTest {
 
     @Test
     void testWriteWithOptimizationFalse() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Cr"));
 
         StringWriter strWriter = new StringWriter();
@@ -97,7 +97,7 @@ class Mopac7WriterTest extends ChemObjectWriterTest {
 
     @Test
     void testWriteWithCustomCommands() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Cr"));
 
         StringWriter strWriter = new StringWriter();
@@ -112,7 +112,7 @@ class Mopac7WriterTest extends ChemObjectWriterTest {
 
     @Test
     void testChargedCompounds() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom aluminum = new Atom("Al");
         aluminum.setFormalCharge(+3);
         mol.addAtom(aluminum);

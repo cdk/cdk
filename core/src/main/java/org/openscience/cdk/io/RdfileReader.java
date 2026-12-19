@@ -17,9 +17,9 @@
  */
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -54,7 +54,7 @@ import java.util.regex.Pattern;
  * <pre>
  * // read an RDF that is expected to only contain molecules
  * {@code List<IAtomContainer> molecules = new ArrayList<>();}
- * try (RdfileReader rdfileReader = new RdfileReader(new FileReader("molecules.rdf"), SilentChemObjectBuilder.getInstance())) {
+ * try (RdfileReader rdfileReader = new RdfileReader(new FileReader("molecules.rdf"), ChemObjectBuilder.getInstance())) {
  *     while(rdfileReader.hasNext()) {
  *       final RdfileRecord rdfileRecord = rdfileReader.next();
  *       if (rdfileRecord.isMolfile()) {

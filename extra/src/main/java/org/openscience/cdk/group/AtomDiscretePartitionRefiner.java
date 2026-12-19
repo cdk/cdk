@@ -22,7 +22,7 @@
  */
 package org.openscience.cdk.group;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * An {@link AtomContainerDiscretePartitionRefiner} for atoms.

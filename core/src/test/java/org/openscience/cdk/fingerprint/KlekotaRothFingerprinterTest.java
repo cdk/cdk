@@ -27,8 +27,8 @@ import java.util.BitSet;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.test.fingerprint.AbstractFingerprinterTest;
 
 /**
@@ -49,7 +49,7 @@ class KlekotaRothFingerprinterTest extends AbstractFingerprinterTest {
     @Test
     public void testGetCountFingerprint() throws Exception {
         KlekotaRothFingerprinter printer = new KlekotaRothFingerprinter();
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         int carbon = -1;
         for (int i = 0; i < printer.getSize(); i++) {
             if ("C".equals(printer.getSubstructure(i))) {
@@ -74,7 +74,7 @@ class KlekotaRothFingerprinterTest extends AbstractFingerprinterTest {
 
     @Test
     void testFingerprint() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = getBitFingerprinter();
 
         BitSet bs1 = printer.getBitFingerprint(parser.parseSmiles("C=C-C#N")).asBitSet();

@@ -29,8 +29,8 @@ import java.util.Map.Entry;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomType;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomType;
 
 /**
  * This class is for testing the MMFF94 based parameter
@@ -44,7 +44,7 @@ class MMFF94BasedParameterSetReaderTest {
     @Test
     void testreadParameterSets() throws Exception {
         MMFF94BasedParameterSetReader mmff94bpsr = new MMFF94BasedParameterSetReader();
-        mmff94bpsr.readParameterSets(DefaultChemObjectBuilder.getInstance());
+        mmff94bpsr.readParameterSets(NotifyChemObjectBuilder.getInstance());
         Map<String, Object> parameterSet;
         parameterSet = mmff94bpsr.getParamterSet();
 

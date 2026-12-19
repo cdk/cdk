@@ -22,7 +22,7 @@ package org.openscience.cdk.renderer.generators;
 import java.util.Arrays;
 import java.util.List;
 
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.ElementGroup;
 import org.openscience.cdk.renderer.elements.IRenderingElement;

@@ -22,6 +22,9 @@
  *  */
 package org.openscience.cdk;
 
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.AtomContainer;
+
 import javax.vecmath.Point3d;
 
 /**

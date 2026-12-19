@@ -29,19 +29,19 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -94,10 +94,10 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
         reader.close();
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IAtomContainerSet som = model.getMoleculeSet();
@@ -114,7 +114,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
         String mdl = "deuterium.mol\n" + "\n" + "\n" + "  1  0  0  0  0                 1\n"
                 + "    0.0000    0.0000    0.0000 H  +1  0  0  0  0\n";
         try (MDLReader reader = new MDLReader(new StringReader(mdl), Mode.STRICT)) {
-            IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             IAtom atom = mol.getAtom(0);
             Assertions.assertEquals(1, atom.getAtomicNumber().intValue());
             Assertions.assertEquals(2, atom.getMassNumber().intValue());
@@ -144,7 +144,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
         String mdl = "proton.mol\n" + "\n" + "\n" + "  1  0  0  0  0                 1\n"
                 + "   -0.0073   -0.5272    0.9655 H   0  3  0  0  0\n";
         MDLReader reader = new MDLReader(new StringReader(mdl), Mode.STRICT);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(1, mol.getAtomCount());
@@ -196,7 +196,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
     void testEmptyString() throws Exception {
         String emptyString = "";
         MDLReader reader = new MDLReader(new StringReader(emptyString), Mode.STRICT);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         assertNull(mol);
     }
@@ -207,7 +207,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLReader reader = new MDLReader(ins, Mode.DEFAULT);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals(IBond.Display.Crossed, mol.getBond(1).getDisplay());
         Assertions.assertEquals(IBond.Display.Crossed, mol.getBond(6).getDisplay());
@@ -222,7 +222,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
 
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(1, ((Integer) mol.getAtom(0).getProperty(CDKConstants.ATOM_ATOM_MAPPING)).intValue());
@@ -236,7 +236,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
         InputStream ins = this.getClass().getResourceAsStream(filenameMol);
         IAtomContainer molOne;
         MDLReader reader = new MDLReader(ins, Mode.DEFAULT);
-        molOne = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        molOne = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         // 0,0 or null no Coords, MDLV2000 will get this OK if there is 2D/3D
         // in the headerO
@@ -250,7 +250,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
     void testMissingAtomProperties() throws Exception {
         InputStream in = getClass().getResourceAsStream("bug3485634.mol");
         MDLReader reader = new MDLReader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertEquals(9, molecule.getAtomCount());
@@ -263,7 +263,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
     void properties() throws Exception {
         InputStream in = getClass().getResourceAsStream("bug1356.sdf");
         MDLReader reader = new MDLReader(in);
-        IChemFile chemfile = DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class);
+        IChemFile chemfile = NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class);
         chemfile = reader.read(chemfile);
         IAtomContainer container = ChemFileManipulator.getAllAtomContainers(chemfile).iterator().next();
         Assertions.assertNotNull(container.getProperty("first"));
@@ -278,7 +278,7 @@ class MDLReaderTest extends SimpleChemObjectReaderTest {
         MDLReader reader = new MDLReader(in, Mode.STRICT);
         Assertions.assertThrows(CDKException.class,
                                 () -> {
-                                    IChemFile chemfile = DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class);
+                                    IChemFile chemfile = NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class);
                                     chemfile = reader.read(chemfile);
                                 });
     }

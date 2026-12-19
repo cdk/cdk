@@ -18,9 +18,9 @@
 
 package org.openscience.cdk.structgen.maygen;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.group.Permutation;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.io.IOException;
 import java.util.ArrayList;

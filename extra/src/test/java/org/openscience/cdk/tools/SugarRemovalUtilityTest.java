@@ -25,12 +25,12 @@ package org.openscience.cdk.tools;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.ArrayList;
@@ -61,17 +61,17 @@ class SugarRemovalUtilityTest {
     @Test
     void exampleUsage() throws Exception {
         //prepare test molecule
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         //COCONUT DB CNP0220816
         IAtomContainer molecule = smiPar.parseSmiles("CC1=CC(OC2OC(CO)C(O)C(O)C2O)=C2C3=C(CCC3)C(=O)OC2=C1");
         //instantiate sugar removal utility
-        SugarRemovalUtility sugarRemovalUtil = new SugarRemovalUtility(SilentChemObjectBuilder.getInstance());
+        SugarRemovalUtility sugarRemovalUtil = new SugarRemovalUtility(ChemObjectBuilder.getInstance());
         //remove sugar moieties, note that this changes the molecule instance!
         boolean sugarsWereRemoved = sugarRemovalUtil.removeCircularAndLinearSugars(molecule);
         if (sugarsWereRemoved) {
             //saturate open valences where sugars were situated if needed
             AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
-            CDKHydrogenAdder.getInstance(SilentChemObjectBuilder.getInstance()).addImplicitHydrogens(molecule);
+            CDKHydrogenAdder.getInstance(ChemObjectBuilder.getInstance()).addImplicitHydrogens(molecule);
         }
     }
 
@@ -103,7 +103,7 @@ class SugarRemovalUtilityTest {
                 "OC1OC(O)C(O)C1OC1C(OCCCCCCCCCCCCCCCCC)OC(OCCCCCCCCCCC)C(O)C1OC1C(O)C(O)C(O)OC(O)C1O",
                 //the terminal heptose and the terminal furanose are removed, the non-terminal pyranose remains
                 "OC1C(OCCCCCCCCCCC)OC(OCCCCCCCCCCCCCCCCC)C(O)C1O");
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
         SugarRemovalUtility sugarRemovalUtil = this.getSugarRemovalUtilityV1200DefaultSettings();
         sugarRemovalUtil.setDetectCircularSugarsOnlyWithOGlycosidicBondSetting(true);
@@ -127,7 +127,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest1() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -154,7 +154,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest2() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -189,7 +189,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest3() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -254,7 +254,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest4() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -299,7 +299,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest5() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -323,7 +323,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest6() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -368,7 +368,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest7() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -411,7 +411,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest8() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -433,7 +433,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest9() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -461,7 +461,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest10() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -497,7 +497,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest11() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -521,7 +521,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest12() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -545,7 +545,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest13() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -578,7 +578,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest14() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -647,7 +647,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest15() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -675,7 +675,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest16() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -706,7 +706,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest17() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -731,7 +731,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest18() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -788,7 +788,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest19() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -810,7 +810,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest20() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -839,7 +839,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest21() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -869,7 +869,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest22() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -912,7 +912,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest23() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -942,7 +942,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest24() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1026,7 +1026,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest25() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1087,7 +1087,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest26() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1155,7 +1155,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest27() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1197,7 +1197,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest28() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1218,7 +1218,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest29() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1245,7 +1245,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest30() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1278,7 +1278,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest31() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1311,7 +1311,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest32() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1336,7 +1336,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest33() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1362,7 +1362,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest34() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
         IAtomContainer originalMolecule;
         SugarRemovalUtility sugarRemovalUtil = this.getSugarRemovalUtilityV1200DefaultSettings();
@@ -1398,7 +1398,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest35() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SugarRemovalUtility sugarRemovalUtil = this.getSugarRemovalUtilityV1200DefaultSettings();
         sugarRemovalUtil.setDetectLinearSugarsInRingsSetting(true);
         sugarRemovalUtil.setRemoveOnlyTerminalSugarsSetting(false);
@@ -1439,7 +1439,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest36() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1499,7 +1499,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void specificTest37() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1550,7 +1550,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void testEtherEsterPeroxideSplittingExtraction() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         originalMolecule = smiPar.parseSmiles(
@@ -1581,7 +1581,7 @@ class SugarRemovalUtilityTest {
      */
     @Test
     void testDisconnectedStructures() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator((SmiFlavor.Canonical));
         IAtomContainer originalMolecule;
         String smilesCode;
@@ -1645,7 +1645,7 @@ class SugarRemovalUtilityTest {
     protected void saturate(IAtomContainer molecule) throws CDKException {
         if (!molecule.isEmpty()) {
             AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
-            CDKHydrogenAdder.getInstance(SilentChemObjectBuilder.getInstance()).addImplicitHydrogens(molecule);
+            CDKHydrogenAdder.getInstance(ChemObjectBuilder.getInstance()).addImplicitHydrogens(molecule);
         }
     }
 
@@ -1658,7 +1658,7 @@ class SugarRemovalUtilityTest {
      * @return a SugarRemovalUtility object with version 1.2.0.0 default settings
      */
     protected SugarRemovalUtility getSugarRemovalUtilityV1200DefaultSettings() {
-        SugarRemovalUtility sugarRemovalUtil = new SugarRemovalUtility(SilentChemObjectBuilder.getInstance());
+        SugarRemovalUtility sugarRemovalUtil = new SugarRemovalUtility(ChemObjectBuilder.getInstance());
         sugarRemovalUtil.setDetectCircularSugarsOnlyWithOGlycosidicBondSetting(false);
         sugarRemovalUtil.setRemoveOnlyTerminalSugarsSetting(true);
         sugarRemovalUtil.setPreservationModeSetting(SugarRemovalUtility.PreservationMode.HEAVY_ATOM_COUNT);

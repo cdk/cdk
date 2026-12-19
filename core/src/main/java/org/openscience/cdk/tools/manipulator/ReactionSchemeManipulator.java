@@ -22,11 +22,11 @@
  *  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionScheme;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionScheme;
+import org.openscience.cdk.api.IReactionSet;
 
 import java.util.ArrayList;
 import java.util.List;

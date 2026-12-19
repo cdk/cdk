@@ -26,8 +26,8 @@ package org.openscience.cdk.isomorphism;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtom;
 
 import static org.mockito.Mockito.mock;

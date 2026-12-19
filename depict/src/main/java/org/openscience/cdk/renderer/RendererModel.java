@@ -33,15 +33,15 @@ import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 
-import org.openscience.cdk.event.ICDKChangeListener;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.ICDKChangeListener;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.renderer.generators.IGenerator;
 import org.openscience.cdk.renderer.generators.IGeneratorParameter;
 import org.openscience.cdk.renderer.generators.parameter.AbstractGeneratorParameter;
-import org.openscience.cdk.renderer.selection.IChemObjectSelection;
+import org.openscience.cdk.api.IChemObjectSelection;
 
 /**
  * Model for {@link IRenderer} that contains settings for drawing objects.

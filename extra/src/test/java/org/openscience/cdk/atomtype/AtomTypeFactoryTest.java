@@ -20,13 +20,13 @@ package org.openscience.cdk.atomtype;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IAtomType.Hybridization;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IAtomType.Hybridization;
+import org.openscience.cdk.api.IBond.Order;
 import org.w3c.dom.Document;
 import org.xml.sax.ErrorHandler;
 import org.xml.sax.InputSource;
@@ -210,7 +210,7 @@ class AtomTypeFactoryTest {
     @Test
     void testConfigure_IAtom() throws Exception {
         IAtomType atomType;
-        IAtom atom = new org.openscience.cdk.Atom();
+        IAtom atom = new Atom();
         atom.setAtomTypeName("C.ar");
         AtomTypeFactory factory = AtomTypeFactory.getInstance("org/openscience/cdk/config/data/mol2_atomtypes.xml",
                                                               new ChemObject().getBuilder());

@@ -24,14 +24,14 @@
 
 package org.openscience.cdk.stereo;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IStereoElement;
 
 import java.util.List;
 
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 
 /**
  * Extended tetrahedral configuration. Defines the winding configuration in

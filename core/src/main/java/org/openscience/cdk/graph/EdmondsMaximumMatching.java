@@ -24,7 +24,7 @@
 
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.group.DisjointSetForest;
+import org.openscience.cdk.tools.DisjointSetForest;
 
 import java.util.Arrays;
 import java.util.BitSet;

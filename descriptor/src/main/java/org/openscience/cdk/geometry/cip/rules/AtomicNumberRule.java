@@ -22,8 +22,8 @@
  */
 package org.openscience.cdk.geometry.cip.rules;
 
+import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.geometry.cip.ILigand;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
 
 /**
  * Compares to {@link ILigand}s based on atomic numbers.
@@ -40,6 +40,6 @@ class AtomicNumberRule implements ISequenceSubRule<ILigand> {
     private Integer getAtomicNumber(ILigand ligand) {
         Integer atomNumber = ligand.getLigandAtom().getAtomicNumber();
         if (atomNumber != null) return atomNumber;
-        return PeriodicTable.getAtomicNumber(ligand.getLigandAtom().getSymbol());
+        return Elements.ofString(ligand.getLigandAtom().getSymbol()).number();
     }
 }

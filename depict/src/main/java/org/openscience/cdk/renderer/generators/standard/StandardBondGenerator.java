@@ -25,12 +25,12 @@
 
 package org.openscience.cdk.renderer.generators.standard;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.ElementGroup;
 import org.openscience.cdk.renderer.elements.GeneralPath;
@@ -60,7 +60,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static org.openscience.cdk.interfaces.IBond.Order.UNSET;
+import static org.openscience.cdk.api.IBond.Order.UNSET;
 import static org.openscience.cdk.renderer.generators.BasicSceneGenerator.BondLength;
 import static org.openscience.cdk.renderer.generators.standard.StandardGenerator.BondSeparation;
 import static org.openscience.cdk.renderer.generators.standard.StandardGenerator.HashSpacing;
@@ -1250,7 +1250,7 @@ final class StandardBondGenerator {
     }
 
     /**
-     * Bold bond, {@link org.openscience.cdk.interfaces.IBond.Display#Bold}
+     * Bold bond, {@link org.openscience.cdk.api.IBond.Display#Bold}
      * @param from start atom
      * @param to end atom
      * @return the bond glyph
@@ -1361,7 +1361,7 @@ final class StandardBondGenerator {
     }
 
     /**
-     * Hashed bond, {@link org.openscience.cdk.interfaces.IBond.Display#Hash}
+     * Hashed bond, {@link org.openscience.cdk.api.IBond.Display#Hash}
      * @param from start atom
      * @param to end atom
      * @return the bond glyph
@@ -1410,7 +1410,7 @@ final class StandardBondGenerator {
 
 
     /**
-     * Dotted bond, {@link org.openscience.cdk.interfaces.IBond.Display#Dot}
+     * Dotted bond, {@link org.openscience.cdk.api.IBond.Display#Dot}
      * @param from start atom
      * @param to end atom
      * @return the bond glyph

@@ -25,7 +25,7 @@ package org.openscience.cdk.graph;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * The base class for permutors of atom containers, with a single abstract

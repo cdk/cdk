@@ -24,9 +24,9 @@ package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.test.fingerprint.AbstractFingerprinterTest;
 
 import java.util.Map;
@@ -51,7 +51,7 @@ class SignatureFingerprinterTest extends AbstractFingerprinterTest {
     @Override
     public void testGetRawFingerprint() throws Exception {
         SignatureFingerprinter fingerprinter = new SignatureFingerprinter(0);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O(NC)CC");
         Map<String, Integer> map = fingerprinter.getRawFingerprint(mol);
         Assertions.assertEquals(3, map.size());
@@ -64,7 +64,7 @@ class SignatureFingerprinterTest extends AbstractFingerprinterTest {
     @Test
     void testBitFingerprint() throws Exception {
         SignatureFingerprinter fingerprinter = new SignatureFingerprinter(0);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O(NC)CC");
         IBitFingerprint bitFP = fingerprinter.getBitFingerprint(mol);
         Assertions.assertNotNull(bitFP);
@@ -75,7 +75,7 @@ class SignatureFingerprinterTest extends AbstractFingerprinterTest {
     @Override
     public void testGetCountFingerprint() throws Exception {
         SignatureFingerprinter fingerprinter = new SignatureFingerprinter(0);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O(NC)CC");
         ICountFingerprint bitFP = fingerprinter.getCountFingerprint(mol);
         Assertions.assertNotNull(bitFP);

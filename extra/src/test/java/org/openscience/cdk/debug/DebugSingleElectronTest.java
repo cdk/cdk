@@ -23,8 +23,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractSingleElectronTest;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.ISingleElectron;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.ISingleElectron;
 
 /**
  * Checks the functionality of the {@link DebugSingleElectron}.

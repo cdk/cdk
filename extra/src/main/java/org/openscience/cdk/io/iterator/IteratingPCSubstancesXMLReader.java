@@ -28,12 +28,14 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.util.NoSuchElementException;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.io.DefaultIteratingChemObjectReader;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.PubChemSubstancesXMLFormat;
 import org.openscience.cdk.io.pubchemxml.PubChemXMLHelper;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 
 import javax.xml.stream.XMLInputFactory;
 import javax.xml.stream.XMLStreamException;
@@ -90,7 +92,7 @@ public class IteratingPCSubstancesXMLReader extends DefaultIteratingChemObjectRe
      * Constructs a new IteratingPCSubstancesXMLReader that can read Molecule from a given InputStream and IChemObjectBuilder.
      *
      * @param in The input stream
-     * @param builder The builder. In general, use {@link org.openscience.cdk.DefaultChemObjectBuilder}
+     * @param builder The builder. In general, use {@link NotifyChemObjectBuilder}
      * @throws Exception if there is a problem creating an InputStreamReader
      */
     public IteratingPCSubstancesXMLReader(InputStream in, IChemObjectBuilder builder) throws Exception {

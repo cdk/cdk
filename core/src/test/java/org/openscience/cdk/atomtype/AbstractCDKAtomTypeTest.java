@@ -18,9 +18,8 @@
  */
 package org.openscience.cdk.atomtype;
 
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.atomtype.AbstractAtomTypeTest;
 
 /**
@@ -37,7 +36,7 @@ abstract class AbstractCDKAtomTypeTest extends AbstractAtomTypeTest {
     final static AtomTypeFactory factory       = AtomTypeFactory
                                                                  .getInstance("org/openscience/cdk/dict/data/"
                                                                          + ATOMTYPE_LIST,
-                                                                         SilentChemObjectBuilder.getInstance());
+                                                                              ChemObjectBuilder.getInstance());
 
     @Override
     public String getAtomTypeListName() {

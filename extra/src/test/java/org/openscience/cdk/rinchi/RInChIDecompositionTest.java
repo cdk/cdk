@@ -24,8 +24,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.openscience.cdk.ReactionRole;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.ReactionRole;
+import org.openscience.cdk.api.IReaction;
 
 import java.util.ArrayList;
 import java.util.Arrays;

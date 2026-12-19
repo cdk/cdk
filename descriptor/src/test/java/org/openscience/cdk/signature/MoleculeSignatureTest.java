@@ -30,15 +30,15 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Tag;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.InvalidSmilesException;
 import org.openscience.cdk.graph.AtomContainerAtomPermutor;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 import signature.AbstractVertexSignature;
@@ -59,8 +59,8 @@ class MoleculeSignatureTest {
 
     @BeforeEach
     void setUp() {
-        this.parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
-        this.builder = DefaultChemObjectBuilder.getInstance();
+        this.parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
+        this.builder = NotifyChemObjectBuilder.getInstance();
         mol = builder.newInstance(IAtomContainer.class);
         mol.addAtom(builder.newInstance(IAtom.class, "C"));
         mol.addAtom(builder.newInstance(IAtom.class, "C"));
@@ -149,7 +149,7 @@ class MoleculeSignatureTest {
 
     @Test
     void testEmpty() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         MoleculeSignature signature = new MoleculeSignature(mol);
         String signatureString = signature.toCanonicalString();
         String expected = "";

@@ -28,12 +28,12 @@ import static org.hamcrest.CoreMatchers.sameInstance;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import org.junit.jupiter.api.Assertions;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 import org.junit.jupiter.api.Test;
 
@@ -157,7 +157,7 @@ class GraphUtilTest {
     @Test
     void testToAdjList_resize() throws Exception {
 
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom a = new Atom("C");
         container.addAtom(a);
@@ -200,7 +200,7 @@ class GraphUtilTest {
 
     @Test
     void testToAdjList_Empty() throws Exception {
-        int[][] adjacent = GraphUtil.toAdjList(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        int[][] adjacent = GraphUtil.toAdjList(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         assertThat(adjacent.length, is(0));
     }
 
@@ -218,7 +218,7 @@ class GraphUtilTest {
      */
     private static IAtomContainer simple() {
 
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom a = new Atom("C");
         IAtom b = new Atom("C");

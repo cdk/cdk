@@ -24,7 +24,7 @@
 
 package org.openscience.cdk.hash;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.Set;
 

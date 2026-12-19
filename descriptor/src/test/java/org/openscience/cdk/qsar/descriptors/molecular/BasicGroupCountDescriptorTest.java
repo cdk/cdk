@@ -21,14 +21,14 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.qsar.result.IntegerResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
@@ -38,7 +38,7 @@ class BasicGroupCountDescriptorTest extends MolecularDescriptorTest {
     @BeforeEach
     void setUp() throws Exception {
         setDescriptor(BasicGroupCountDescriptor.class,
-                      DefaultChemObjectBuilder.getInstance());
+                      NotifyChemObjectBuilder.getInstance());
     }
 
     @Test
@@ -48,7 +48,7 @@ class BasicGroupCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testAmine() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NC");
         IntegerResult result = (IntegerResult) descriptor.calculate(mol).getValue();
         Assertions.assertEquals(1, result.intValue());
@@ -57,7 +57,7 @@ class BasicGroupCountDescriptorTest extends MolecularDescriptorTest {
     @Test
     void uninitalisedError() {
         Assertions.assertThrows(IllegalStateException.class, () -> {
-            new BasicGroupCountDescriptor().calculate(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+            new BasicGroupCountDescriptor().calculate(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         });
     }
 
@@ -66,7 +66,7 @@ class BasicGroupCountDescriptorTest extends MolecularDescriptorTest {
      */
     @Test
     void test() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "N");
         mol.addAtom(a1);

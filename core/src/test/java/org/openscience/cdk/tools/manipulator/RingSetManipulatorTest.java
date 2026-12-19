@@ -28,16 +28,16 @@ import java.util.Vector;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IRing;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.ringsearch.AllRingsFinder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IRing;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.graph.AllRingsFinder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 /**
@@ -56,7 +56,7 @@ class RingSetManipulatorTest {
 
     @BeforeEach
     void setUp() {
-        builder = DefaultChemObjectBuilder.getInstance();
+        builder = NotifyChemObjectBuilder.getInstance();
         ringset = builder.newInstance(IRingSet.class);
         ring1Atom1 = builder.newInstance(IAtom.class, "C"); // rather artificial molecule
         IAtom ring1Atom2 = builder.newInstance(IAtom.class, "C");

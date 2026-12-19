@@ -20,16 +20,16 @@ package org.openscience.cdk.tools;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
 
 /**
@@ -43,14 +43,14 @@ class CDKValencyCheckerTest {
 
     @Test
     void testInstance() {
-        CDKValencyChecker checker = CDKValencyChecker.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKValencyChecker checker = CDKValencyChecker.getInstance(NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(checker);
     }
 
     @Test
     void testIsSaturated_IAtomContainer() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom c = new Atom("C");
         Atom h1 = new Atom("H");
@@ -70,7 +70,7 @@ class CDKValencyCheckerTest {
         Assertions.assertTrue(checker.isSaturated(mol));
 
         // test methane with implicit hydrogen
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         c = new Atom("C");
         c.setImplicitHydrogenCount(4);
         mol.addAtom(c);
@@ -81,7 +81,7 @@ class CDKValencyCheckerTest {
     @Test
     void testIsSaturatedPerAtom() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom c = new Atom("C");
         Atom h1 = new Atom("H");
@@ -101,7 +101,7 @@ class CDKValencyCheckerTest {
         Assertions.assertTrue(checker.isSaturated(mol));
 
         // test methane with implicit hydrogen
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         c = new Atom("C");
         c.setImplicitHydrogenCount(4);
         mol.addAtom(c);
@@ -114,7 +114,7 @@ class CDKValencyCheckerTest {
     @Test
     void testIsSaturated_MissingHydrogens_Methane() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom c = new Atom("C");
         mol.addAtom(c);
@@ -129,7 +129,7 @@ class CDKValencyCheckerTest {
     @Test
     void testIsSaturated_NegativelyChargedOxygen() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom c = new Atom("C");
         Atom h1 = new Atom("H");
@@ -157,7 +157,7 @@ class CDKValencyCheckerTest {
     @Test
     void testIsSaturated_PositivelyChargedNitrogen() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom n = new Atom("N");
         Atom h1 = new Atom("H");
@@ -184,7 +184,7 @@ class CDKValencyCheckerTest {
     @Test
     void testBug772316() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom sulphur = new Atom("S");
         Atom o1 = new Atom("O");
@@ -212,7 +212,7 @@ class CDKValencyCheckerTest {
 
     @Test
     void testIsSaturated_ChargeSeparatedSulfone() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("C[S+2](C)([O-])[O-]");
         findAndConfigureAtomTypesForAllAtoms(mol);
         Assertions.assertEquals("S.onyl.charged", mol.getAtom(1).getAtomTypeName());
@@ -222,7 +222,7 @@ class CDKValencyCheckerTest {
 
     @Test
     void testIsSaturated_Sulfone() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("CS(=O)(=O)C");
         findAndConfigureAtomTypesForAllAtoms(mol);
         Assertions.assertEquals("S.onyl", mol.getAtom(1).getAtomTypeName());
@@ -236,7 +236,7 @@ class CDKValencyCheckerTest {
     @Test
     void testIsSaturated_Proton() throws Exception {
         // test H+
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom hydrogen = new Atom("H");
         hydrogen.setFormalCharge(+1);
@@ -250,7 +250,7 @@ class CDKValencyCheckerTest {
      */
     @Test
     void test1() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom f1 = new Atom("F");
         Atom c2 = new Atom("C");
         Atom c3 = new Atom("C");
@@ -269,7 +269,7 @@ class CDKValencyCheckerTest {
     @Test
     void testIsSaturated_MissingBondOrders_Ethane() throws Exception {
         // test ethane with explicit hydrogen
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKValencyChecker checker = CDKValencyChecker.getInstance(mol.getBuilder());
         Atom c1 = new Atom("C");
         c1.setImplicitHydrogenCount(2);

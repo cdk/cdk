@@ -22,11 +22,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -44,7 +44,7 @@ class RInChIToReactionTest {
     @Test
     void rinchiToReaction_rinchiIsNull_test() {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         // act
         RInChIToReaction rInChIToReaction = new RInChIToReaction(null, builder);
         // assert
@@ -100,7 +100,7 @@ class RInChIToReactionTest {
     @MethodSource("rinchiToReaction_argumentProvider")
     void rinchiToReaction_test(String rinchi, String rAuxInfo, String expectedReaction, StatusMessagesOutput.Status expectedStatus, List<String> expectedMessages) throws CDKException {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         // act
         RInChIToReaction rInChIToReaction = new RInChIToReaction(rinchi, builder);
         // assert

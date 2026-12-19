@@ -19,19 +19,19 @@
  */
 package org.openscience.cdk.tools;
 
-import org.openscience.cdk.Bond;
+import org.openscience.cdk.notify.Bond;
 import org.openscience.cdk.graph.ConnectivityChecker;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.ILonePair;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.ISingleElectron;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.ISingleElectron;
+import org.openscience.cdk.api.IStereoElement;
 import org.openscience.cdk.isomorphism.Mappings;
-import org.openscience.cdk.smarts.SmartsPattern;
+import org.openscience.cdk.io.SmartsPattern;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
@@ -72,7 +72,7 @@ import java.util.Objects;
  *
  * <p><strong>Usage Example:</strong>
  * <pre>{@code
- * SugarDetectionUtility utility = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+ * SugarDetectionUtility utility = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
  * //check the overloaded variants of this method for more options
  * List<IAtomContainer> fragments = utility.copyAndExtractAglyconeAndSugars(molecule);
  * IAtomContainer aglycone = fragments.get(0);  // First element is always the aglycone

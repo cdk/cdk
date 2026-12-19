@@ -26,10 +26,9 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Writer;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.io.formats.IResourceFormat;
-import org.openscience.cdk.io.listener.IChemObjectIOListener;
 import org.openscience.cdk.io.setting.IOSetting;
 
 /**

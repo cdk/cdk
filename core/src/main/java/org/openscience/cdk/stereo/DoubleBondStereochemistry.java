@@ -22,11 +22,11 @@
  */
 package org.openscience.cdk.stereo;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
 
 import java.util.List;
 import java.util.Map;
@@ -36,7 +36,7 @@ import java.util.Map;
  * further details.
  *
  *
- * @see org.openscience.cdk.interfaces.IDoubleBondStereochemistry
+ * @see org.openscience.cdk.api.IDoubleBondStereochemistry
  */
 public class DoubleBondStereochemistry
     extends AbstractStereo<IBond,IBond>

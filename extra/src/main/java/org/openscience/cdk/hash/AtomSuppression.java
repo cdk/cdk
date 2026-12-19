@@ -24,10 +24,10 @@
 
 package org.openscience.cdk.hash;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IPseudoAtom;
 
 import java.util.BitSet;
 

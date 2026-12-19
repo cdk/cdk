@@ -20,7 +20,7 @@ package org.openscience.cdk.io.setting;
 
 import java.util.List;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * An class for a reader setting which must be found in the list

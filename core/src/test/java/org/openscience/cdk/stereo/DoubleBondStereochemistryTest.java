@@ -25,14 +25,14 @@ package org.openscience.cdk.stereo;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.*;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.*;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -50,7 +50,7 @@ class DoubleBondStereochemistryTest {
      */
     @BeforeAll
     static void setup() {
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.addAtom(new Atom("C"));
         molecule.addAtom(new Atom("C"));
@@ -73,7 +73,7 @@ class DoubleBondStereochemistryTest {
     void testConstructor_TooManyBonds() {
         Assertions.assertThrows(IllegalArgumentException.class,
                                 () -> {
-                                    IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+                                    IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
                                     IBond b1 = builder.newBond();
                                     IBond b2 = builder.newBond();
                                     IBond b3 = builder.newBond();
@@ -92,8 +92,8 @@ class DoubleBondStereochemistryTest {
     void testBuilder() {
         DoubleBondStereochemistry stereo = new DoubleBondStereochemistry(molecule.getBond(1), ligands,
                 Conformation.OPPOSITE);
-        stereo.setBuilder(DefaultChemObjectBuilder.getInstance());
-        Assertions.assertEquals(DefaultChemObjectBuilder.getInstance(), stereo.getBuilder());
+        stereo.setBuilder(NotifyChemObjectBuilder.getInstance());
+        Assertions.assertEquals(NotifyChemObjectBuilder.getInstance(), stereo.getBuilder());
     }
 
     @Test
@@ -124,7 +124,7 @@ class DoubleBondStereochemistryTest {
 
     @Test
     void contains() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom c2 = builder.newInstance(IAtom.class, "C");
@@ -151,7 +151,7 @@ class DoubleBondStereochemistryTest {
     @Test
     void testMap_Map_Map() throws CloneNotSupportedException {
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom c2 = builder.newInstance(IAtom.class, "C");
@@ -200,7 +200,7 @@ class DoubleBondStereochemistryTest {
     void testMap_Null_Map() {
         Assertions.assertThrows(IllegalArgumentException.class,
                                 () -> {
-                                    IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+                                    IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
                                     IAtom c1 = builder.newInstance(IAtom.class, "C");
                                     IAtom c2 = builder.newInstance(IAtom.class, "C");
@@ -223,7 +223,7 @@ class DoubleBondStereochemistryTest {
     @Test
     void testMap_Map_Map_EmptyMapping() {
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom c2 = builder.newInstance(IAtom.class, "C");
@@ -256,7 +256,7 @@ class DoubleBondStereochemistryTest {
     @Test
     void testMapStrictCarrierSwapNecessary() throws CDKException {
         // arrange
-        SmilesParser smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         final IAtomContainer molecule1 = smilesParser.parseSmiles("CCC\\C(Cl)=C(/C)Cl");
         final IAtomContainer molecule2 = smilesParser.parseSmiles("ClC(C)=C(Cl)CCC");
 
@@ -284,7 +284,7 @@ class DoubleBondStereochemistryTest {
     @Test
     void testMapStrictCarrierSwapNotNecessary() throws CDKException {
         // arrange
-        SmilesParser smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         final IAtomContainer molecule1 = smilesParser.parseSmiles("CCC\\C(Cl)=C(/C)Cl");
         final IAtomContainer molecule2 = smilesParser.parseSmiles("CCCC(Cl)=C(/C)Cl");
 

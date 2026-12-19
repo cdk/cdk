@@ -9,11 +9,11 @@ import javax.vecmath.Point3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IPDBAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IPDBAtom;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IPDBAtom} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IPDBAtom} implementations.
  *
  */
 public abstract class AbstractPDBAtomTest extends AbstractAtomTest {

@@ -24,14 +24,14 @@
  */
 package org.openscience.cdk.tools;
 
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAminoAcid;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBioPolymer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IStrand;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAminoAcid;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBioPolymer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IStrand;
 import org.openscience.cdk.templates.AminoAcids;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -95,7 +95,7 @@ public class ProteinBuilderTool {
 
     /**
      * Creates a BioPolymer from a sequence of amino acid as identified by a
-     * the sequence of their one letter codes. It uses the {@link DefaultChemObjectBuilder}
+     * the sequence of their one letter codes. It uses the {@link NotifyChemObjectBuilder}
      * to create a data model.
      *
      * <p>For example:
@@ -106,7 +106,7 @@ public class ProteinBuilderTool {
      * @see #createProtein(String)
      */
     public static IBioPolymer createProtein(String sequence) throws CDKException {
-        return createProtein(sequence, DefaultChemObjectBuilder.getInstance());
+        return createProtein(sequence, NotifyChemObjectBuilder.getInstance());
     }
 
     /**
@@ -117,7 +117,7 @@ public class ProteinBuilderTool {
      * <p>For example:
      * <pre>
      * BioPolymer protein = ProteinBuilderTool.createProtein(
-     *     "GAGA", SilentChemObjectBuilder.getInstance()
+     *     "GAGA", ChemObjectBuilder.getInstance()
      * );
      * </pre>
      *

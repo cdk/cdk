@@ -23,8 +23,7 @@
  */
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.io.listener.IChemObjectIOListener;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.io.setting.IOSetting;
 import org.openscience.cdk.io.setting.SettingManager;
 

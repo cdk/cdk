@@ -24,9 +24,11 @@ package org.openscience.cdk.io.random;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.io.RandomAccessReader;
+import org.openscience.cdk.io.RandomAccessSDFReader;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -64,7 +66,7 @@ class RandomAccessTest {
             }
 
             //System.out.println(System.getProperty("user.dir"));
-            RandomAccessReader rf = new RandomAccessSDFReader(f, DefaultChemObjectBuilder.getInstance());
+            RandomAccessReader rf = new RandomAccessSDFReader(f, NotifyChemObjectBuilder.getInstance());
             try {
                 Assertions.assertEquals(6, rf.size());
 

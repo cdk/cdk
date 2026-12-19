@@ -22,8 +22,8 @@
  */
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemObject;
 
 /**
  * This class is the interface that all IO readers should implement.

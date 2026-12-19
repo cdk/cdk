@@ -20,10 +20,10 @@ package org.openscience.cdk.debug;
 
 import java.util.Map;
 
-import org.openscience.cdk.formula.MolecularFormula;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.notify.MolecularFormula;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IMolecularFormula;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

@@ -27,12 +27,12 @@ package org.openscience.cdk.io;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -48,7 +48,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 class MDLV2000PropertiesBlockTest {
 
     private final MDLV2000Reader     reader  = new MDLV2000Reader();
-    private final IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     @Test
     void m_end() throws Exception {
@@ -163,7 +163,7 @@ class MDLV2000PropertiesBlockTest {
     }
     
     static IAtomContainer mock(int n) {
-        IAtomContainer mock = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mock = ChemObjectBuilder.getInstance().newAtomContainer();
         for (int i = 0; i < n; i++)
             mock.newAtom();
         return mock;

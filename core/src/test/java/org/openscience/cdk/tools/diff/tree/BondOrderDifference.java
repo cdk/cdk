@@ -18,10 +18,10 @@
  */
 package org.openscience.cdk.tools.diff.tree;
 
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IBond;
 
 /**
- * {@link org.openscience.cdk.tools.diff.tree.IDifference} between two {@link org.openscience.cdk.interfaces.IBond.Order}s.
+ * {@link org.openscience.cdk.tools.diff.tree.IDifference} between two {@link org.openscience.cdk.api.IBond.Order}s.
  *
  * @author     egonw
  */

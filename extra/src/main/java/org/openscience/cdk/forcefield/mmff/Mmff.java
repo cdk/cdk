@@ -24,10 +24,10 @@ package org.openscience.cdk.forcefield.mmff;
 
 import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
 
 import java.math.BigDecimal;
 import java.util.ArrayDeque;

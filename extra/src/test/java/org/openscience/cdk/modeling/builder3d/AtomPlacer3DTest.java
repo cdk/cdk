@@ -26,15 +26,15 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 import org.openscience.cdk.tools.manipulator.HydrogenState;
@@ -79,7 +79,7 @@ class AtomPlacer3DTest {
      * @return the created test molecule
      */
     private IAtomContainer makeAlphaPinene() {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
@@ -106,7 +106,7 @@ class AtomPlacer3DTest {
     }
 
     private IAtomContainer makeMethaneWithExplicitHydrogens() {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("H"));
@@ -140,7 +140,7 @@ class AtomPlacer3DTest {
         ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
         reader.close();
         List<IAtomContainer> containersList = ChemFileManipulator.getAllAtomContainers(chemFile);
-        IAtomContainer ac = SilentChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
+        IAtomContainer ac = ChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
         AtomContainerManipulator.normalizeHydrogens(ac, HydrogenState.Explicit);
         IAtomContainer chain = ac.getBuilder().newInstance(IAtomContainer.class);
         for (int i = 16; i < 25; i++) {

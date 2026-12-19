@@ -23,8 +23,8 @@
  */
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.Arrays;
 
@@ -288,9 +288,9 @@ public final class ShortestPaths {
      *
      * @param end the <i>end</i> vertex to find a path to
      * @return path from the <i>start</i> to the <i>end</i> vertex
-     * @see #pathTo(org.openscience.cdk.interfaces.IAtom)
+     * @see #pathTo(org.openscience.cdk.api.IAtom)
      * @see #atomsTo(int)
-     * @see #atomsTo(org.openscience.cdk.interfaces.IAtom)
+     * @see #atomsTo(org.openscience.cdk.api.IAtom)
      */
     public int[] pathTo(int end) {
 
@@ -323,7 +323,7 @@ public final class ShortestPaths {
      *
      * @param end the <i>end</i> vertex to find a path to
      * @return path from the <i>start</i> to the <i>end</i> vertex
-     * @see #atomsTo(org.openscience.cdk.interfaces.IAtom)
+     * @see #atomsTo(org.openscience.cdk.api.IAtom)
      * @see #atomsTo(int)
      * @see #pathTo(int)
      */
@@ -440,10 +440,10 @@ public final class ShortestPaths {
      *
      * @param end the <i>end</i> vertex to find a path to
      * @return path from the <i>start</i> to the <i>end</i> atoms as fixed size
-     *         array of {@link org.openscience.cdk.interfaces.IAtom}s
+     *         array of {@link org.openscience.cdk.api.IAtom}s
      * @see #atomsTo(int)
      * @see #pathTo(int)
-     * @see #pathTo(org.openscience.cdk.interfaces.IAtom)
+     * @see #pathTo(org.openscience.cdk.api.IAtom)
      */
     public IAtom[] atomsTo(int end) {
 
@@ -483,10 +483,10 @@ public final class ShortestPaths {
      *
      * @param end the <i>end</i> atom to find a path to
      * @return path from the <i>start</i> to the <i>end</i> atoms as fixed size
-     *         array of {@link org.openscience.cdk.interfaces.IAtom}s.
+     *         array of {@link org.openscience.cdk.api.IAtom}s.
      * @see #atomsTo(int)
      * @see #pathTo(int)
-     * @see #pathTo(org.openscience.cdk.interfaces.IAtom)
+     * @see #pathTo(org.openscience.cdk.api.IAtom)
      */
     public IAtom[] atomsTo(IAtom end) {
         return atomsTo(container.indexOf(end));
@@ -571,7 +571,7 @@ public final class ShortestPaths {
      *
      * @param end vertex to measure the distance to
      * @return distance to this vertex
-     * @see #distanceTo(org.openscience.cdk.interfaces.IAtom)
+     * @see #distanceTo(org.openscience.cdk.api.IAtom)
      */
     public int distanceTo(int end) {
         return (end < 0 || end >= nPathsTo.length) ? Integer.MAX_VALUE : distTo[end];

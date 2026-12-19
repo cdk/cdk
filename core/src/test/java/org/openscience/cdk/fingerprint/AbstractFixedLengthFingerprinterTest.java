@@ -24,18 +24,18 @@ package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.aromaticity.Kekulization;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.fingerprint.AbstractFingerprinterTest;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -84,7 +84,7 @@ abstract class AbstractFixedLengthFingerprinterTest extends AbstractFingerprinte
      */
     @Test
     void testBug853254() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         String filename = "bug853254-2.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
@@ -141,7 +141,7 @@ abstract class AbstractFixedLengthFingerprinterTest extends AbstractFingerprinte
      */
     @Test
     void testBug771485() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         String filename = "bug771485-1.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
@@ -186,7 +186,7 @@ abstract class AbstractFixedLengthFingerprinterTest extends AbstractFingerprinte
      */
     @Test
     void testBug931608() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         String filename = "bug931608-1.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
@@ -219,7 +219,7 @@ abstract class AbstractFixedLengthFingerprinterTest extends AbstractFingerprinte
      * @cdk.inchi InChI=1/C13H16O4/c1-7(14)8-4-5-10-9(6-8)11(15)12(16)13(2,3)17-10/h4-6,11-12,15-16H,1-3H3/t11-,12+/s2
      */
     static IAtomContainer bug706786_1() throws CDKException {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         mol.addAtom(a1);
@@ -320,7 +320,7 @@ abstract class AbstractFixedLengthFingerprinterTest extends AbstractFingerprinte
      * @cdk.inchi InChI=1/C9H10O/c1-2-6-9-8(4-1)5-3-7-10-9/h1-2,4,6H,3,5,7H2
      */
     static IAtomContainer bug706786_2() throws CDKException {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         mol.addAtom(a1);
@@ -385,7 +385,7 @@ abstract class AbstractFixedLengthFingerprinterTest extends AbstractFingerprinte
      * @cdk.inchi InChI=1/C4H3NO2S/c6-5(7)4-2-1-3-8-4/h1-3H
      */
     static IAtomContainer bug934819_1() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "O");
         a1.setFormalCharge(-1);
@@ -440,7 +440,7 @@ abstract class AbstractFixedLengthFingerprinterTest extends AbstractFingerprinte
      * @cdk.inchi InChI=1/C14H13NO2S3/c1-2-3-10-18-14-9-7-12(20-14)5-4-11-6-8-13(19-11)15(16)17/h6-9H,2-3,10H2,1H3
      */
     static IAtomContainer bug934819_2() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         mol.addAtom(a1);

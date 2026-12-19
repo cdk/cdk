@@ -7,21 +7,21 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.ICrystal;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
-import org.openscience.cdk.interfaces.IRing;
-import org.openscience.cdk.interfaces.IRingSet;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.ICrystal;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
+import org.openscience.cdk.api.IRing;
+import org.openscience.cdk.api.IRingSet;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IChemModel} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IChemModel} implementations.
  *
  */
 public abstract class AbstractChemModelTest extends AbstractChemObjectTest {

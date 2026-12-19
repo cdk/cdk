@@ -24,8 +24,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.IOException;
 import java.util.stream.Stream;
@@ -98,7 +98,7 @@ class MaygenExpectedCountTest {
     @ParameterizedTest
     @MethodSource("data")
     void testExpectedCountMultithreaded(String formula, int expectedCount) throws CDKException, IOException, CloneNotSupportedException {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         if (formula.contains("val="))
             maygen.setSetElement(true);
         boolean fuzzy = formula.contains("[");
@@ -118,7 +118,7 @@ class MaygenExpectedCountTest {
     @MethodSource("data")
     @Tag("SlowTest")
     void testExpectedCount(String formula, int expectedCount) throws CDKException, IOException, CloneNotSupportedException {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         if (formula.contains("val="))
             maygen.setSetElement(true);
         boolean fuzzy = formula.contains("[");

@@ -20,9 +20,9 @@ package org.openscience.cdk.layout;
 
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import javax.vecmath.Point2d;
 
@@ -33,7 +33,7 @@ class CongestionTest {
 
     @Test
     void updatedScoreMatchesRecomputedScore() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("CCCCCC |(0,0,;1.3,0.75,;2.6,0,;3.9,0.75,;5.2,0,;6.5,0.75,)|");
         int[][] adjList = GraphUtil.toAdjList(mol);
         Congestion congestion = new Congestion(mol, adjList);

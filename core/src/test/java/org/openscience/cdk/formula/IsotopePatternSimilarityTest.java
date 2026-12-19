@@ -2,9 +2,9 @@ package org.openscience.cdk.formula;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator;
 
 /**
@@ -13,7 +13,7 @@ import org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator;
  */
 class IsotopePatternSimilarityTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     IsotopePatternSimilarityTest() {
         super();
@@ -127,7 +127,7 @@ class IsotopePatternSimilarityTest {
         spExp.setCharge(1.0);
 
         IMolecularFormula formula = MolecularFormulaManipulator.getMajorIsotopeMolecularFormula("C42H85NO8P",
-                SilentChemObjectBuilder.getInstance());
+                                                                                                ChemObjectBuilder.getInstance());
 
         IsotopePatternGenerator isotopeGe = new IsotopePatternGenerator(0.01);
         IsotopePattern patternIsoPredicted = isotopeGe.getIsotopes(formula);

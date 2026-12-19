@@ -23,7 +23,7 @@
 
 package org.openscience.cdk.depict;
 
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.renderer.elements.Bounds;
 import org.openscience.cdk.renderer.elements.GeneralPath;
 import org.openscience.cdk.renderer.elements.LineElement;

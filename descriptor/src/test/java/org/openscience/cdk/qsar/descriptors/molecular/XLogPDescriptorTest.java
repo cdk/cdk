@@ -22,13 +22,13 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.aromaticity.ElectronDonation;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 
 import static org.hamcrest.Matchers.closeTo;
 
@@ -50,7 +50,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno688() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C(O)c1[nH0]cccc1"); // xlogp training set molecule no688
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -63,7 +63,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
         // the xlogp program value is 0.44 because of paralleled donor pair correction factor
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("Nc2ccc(S(=O)(=O)c1ccc(N)cc1)cc2"); // xlogp training set molecule no1596
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -75,7 +75,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno367() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C(O)C(N)CCCN"); // xlogp training set molecule no367
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -87,7 +87,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno1837() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=P(N1CC1)(N2CC2)N3CC3"); // xlogp training set molecule no1837
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -99,7 +99,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno87() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("c1cc2ccc3ccc4ccc5cccc6c(c1)c2c3c4c56"); // xlogp training set molecule no87
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -111,7 +111,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno1782() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("S1C2N(C(=O)C2NC(=O)C(c2ccccc2)C(=O)O)C(C(=O)O)C1(C)C"); // xlogp training set molecule no30
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -123,7 +123,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno30() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(#Cc1ccccc1)c1ccccc1"); // xlogp training set molecule no30
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -136,7 +136,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno937() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("ClCC(O)C[nH0]1c([nH0]cc1[N+](=O)[O-])C"); // xlogp training set molecule no937
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -148,7 +148,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno990() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("FC(F)(F)c1ccc(cc1)C(=O)N"); // xlogp training set molecule no990
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -160,7 +160,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno1000() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("Clc1cccc(c1)/C=C/[N+](=O)[O-]"); // xlogp training set molecule no1000
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -172,7 +172,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testApirinBug1296383() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CC(=O)OC1=CC=CC=C1C(=O)O"); // aspirin
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -184,7 +184,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno1429() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C(OC)CNC(=O)c1ccc(N)cc1"); // xlogp training set molecule no1429
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -196,7 +196,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testno1274() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=[N+]([O-])c1ccc(cc1)CC(N)C(=O)O"); // xlogp training set molecule no1274
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -211,7 +211,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
         //sometimes amid is O=C-N-C=O sometimes not...
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C1NC(=O)C=CN1C1OC(CO)C(O)C1O"); // xlogp training set molecule no454
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -224,7 +224,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
         //even here the amid assignment is very strange
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C1N(C)C=CC(=O)N1C"); // xlogp training set molecule no498
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -237,7 +237,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
         //even here the amid assignment is very strange
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCN(CC)CCCN(C2Cc1ccccc1C2)c3ccccc3"); // xlogp training set molecule Aprindine
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -249,7 +249,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void test1844() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         // SMILES is in octet-rule version, PubChem has normalized one
         IAtomContainer mol = sp.parseSmiles("Brc1cc(Cl)c(O[P+]([S-])(OC)OC)cc1Cl"); // xlogp training set molecule 1844
         assertAtomTypesPerceived(mol);
@@ -262,7 +262,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void test1810() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("Clc1ccc2Sc3ccccc3N(CCCN3CCN(C)CC3)c2c1"); // xlogp training set molecule 1810
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -277,7 +277,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void test1822() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE, Boolean.FALSE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[S+]([O-])(CCC1C(=O)N(N(c2ccccc2)C1=O)c1ccccc1)c1ccccc1"); // xlogp training set molecule 1822
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -289,7 +289,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testAromaticBenzene() throws java.lang.Exception {
         Object[] params = {false, true};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C1=CC=CC=C1"); // benzene
         Aromaticity aromaticity = new Aromaticity(ElectronDonation.daylight(), Cycles.all());
         aromaticity.apply(mol);
@@ -302,7 +302,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testNonAromaticBenzene() throws java.lang.Exception {
         Object[] params = {false, true};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C1=CC=CC=C1"); // benzene
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);
@@ -313,7 +313,7 @@ class XLogPDescriptorTest extends MolecularDescriptorTest {
     void testPerceivedAromaticBenzene() throws java.lang.Exception {
         Object[] params = {true, true};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C1=CC=CC=C1"); // benzene
         assertAtomTypesPerceived(mol);
         addExplicitHydrogens(mol);

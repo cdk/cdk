@@ -26,8 +26,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IIsotope;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.xml.sax.Attributes;
@@ -53,7 +53,7 @@ import javax.xml.parsers.ParserConfigurationException;
  * <p>The use of this class is exemplified as follows. To get information
  * about the major isotope of hydrogen, one can use this code:
  * <pre>
- *   IsotopeFactory factory = XMLIsotopeFactory.getInstance(DefaultChemObjectBuilder.getInstance());
+ *   IsotopeFactory factory = XMLIsotopeFactory.getInstance(NotifyChemObjectBuilder.getInstance());
  *   Isotope major = factory.getMajorIsotope("H");
  * </pre>
  *

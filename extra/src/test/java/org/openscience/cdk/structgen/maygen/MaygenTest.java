@@ -20,8 +20,8 @@ package org.openscience.cdk.structgen.maygen;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.IOException;
 import java.io.StringWriter;
@@ -43,7 +43,7 @@ class MaygenTest {
 
     @Test
     void test_gettersAndSetters() {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         maygen.setTsvoutput(true);
         Assertions.assertTrue(maygen.isTsvoutput());
         maygen.isMultiThread();
@@ -63,7 +63,7 @@ class MaygenTest {
     @Test
     void test_C3Cl2H4_writeSmiles()
             throws IOException, CDKException, CloneNotSupportedException {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         maygen.setFormula("C3Cl2H4");
         StringWriter sw = new StringWriter();
         maygen.setConsumer(new SmiOutputConsumer(sw));
@@ -81,7 +81,7 @@ class MaygenTest {
     @Test
     void test_C3Cl2H4_writeSdf()
             throws IOException, CDKException, CloneNotSupportedException {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         maygen.setFormula("C3Cl2H4");
         StringWriter sw = new StringWriter();
         maygen.setConsumer(new SdfOutputConsumer(sw));
@@ -119,7 +119,7 @@ class MaygenTest {
     @Test
     void test_C3Cl2H4_sdfCoordinates()
             throws IOException, CDKException, CloneNotSupportedException {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         maygen.setFormula("C3Cl2H4");
         StringWriter sw = new StringWriter();
         SdfOutputConsumer consumer = new SdfOutputConsumer(sw);
@@ -157,7 +157,7 @@ class MaygenTest {
     @Test
     void test_C_1_6_Cl2_H_4_8_writeSmiles()
             throws IOException, CDKException, CloneNotSupportedException {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         maygen.setFuzzyFormula("C[1-6]Cl2H[4-8]");
         StringWriter sw = new StringWriter();
         maygen.setConsumer(new SmiOutputConsumer(sw));
@@ -179,7 +179,7 @@ class MaygenTest {
     @Test
     void test_C_1_2_O_H_3_8_falseFormat()
             throws IOException, CDKException, CloneNotSupportedException {
-        Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+        Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
         maygen.setFuzzyFormula("C(1-2}OH[3-8]");
         maygen.run();
         Assertions.assertEquals(0, maygen.getFuzzyCount());

@@ -5,7 +5,7 @@
  */
 package org.openscience.cdk.test.interfaces;
 
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 
 /**
  * Interfaces for objects that create new, clean test objects to be used by

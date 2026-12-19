@@ -25,7 +25,7 @@ package org.openscience.cdk.tools;
 
 import java.util.Hashtable;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * @cdk.keyword HOSE code

@@ -27,13 +27,13 @@ package org.openscience.cdk.libio.cml;
 import nu.xom.Attribute;
 import nu.xom.Element;
 
-import org.openscience.cdk.interfaces.IPDBAtom;
+import org.openscience.cdk.api.IPDBAtom;
 import org.xmlcml.cml.element.CMLScalar;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 /**
  * {@link ICMLCustomizer} for the libio-cml {@link Convertor} to be able to export details for

@@ -20,11 +20,11 @@ package org.openscience.cdk.rinchi;
 
 import io.github.dan2097.jnainchi.InchiOptions;
 import io.github.dan2097.jnainchi.InchiStatus;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.inchi.InChIGenerator;
 import org.openscience.cdk.inchi.InChIGeneratorFactory;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IReaction;
 
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;

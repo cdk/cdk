@@ -27,10 +27,13 @@ package org.openscience.cdk.smiles;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -90,7 +93,7 @@ class AbsoluteSMILESTest {
 
     @Test
     void testLargeMoleculeCanon() throws CDKException {
-        SmilesParser smipar = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(NotifyChemObjectBuilder.getInstance());
 
         StringBuilder smi1 = new StringBuilder();
         StringBuilder smi2 = new StringBuilder();
@@ -128,7 +131,7 @@ class AbsoluteSMILESTest {
     @Disabled("Random failure: to be resolved https://github.com/cdk/cdk/issues/336")
     void dbStereoCanonGeneration() throws Exception {
         String in = "Oc1ccc(cc1O)C(\\C([O-])=O)=c1/cc(O)\\c(cc1O)=C(/C([O-])=O)c1ccccc1";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         final IAtomContainer mol = smipar.parseSmiles(in);
         final SmilesGenerator cansmi = SmilesGenerator.absolute();
         Assertions.assertEquals(cansmi.create(mol), cansmi.create(smipar.parseSmiles(cansmi.create(mol))));
@@ -153,7 +156,7 @@ class AbsoluteSMILESTest {
 
     static void test(String... inputs) throws Exception {
 
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator sg = SmilesGenerator.absolute();
 
         Set<String> output = new HashSet<>();

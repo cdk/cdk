@@ -20,16 +20,16 @@ package org.openscience.cdk.tools.manipulator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAminoAcid;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAminoAcid;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  */
 class AminoAcidManipulatorTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     AminoAcidManipulatorTest() {
         super();

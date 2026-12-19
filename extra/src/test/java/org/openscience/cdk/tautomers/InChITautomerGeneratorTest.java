@@ -25,17 +25,17 @@ package org.openscience.cdk.tautomers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -56,7 +56,7 @@ class InChITautomerGeneratorTest {
 
     InChITautomerGeneratorTest() throws CDKException {
         super();
-        smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         tautomerGenerator = new InChITautomerGenerator();
     }
 
@@ -207,7 +207,7 @@ class InChITautomerGeneratorTest {
                 + "  7  9  2  0  0  0  0\n" + "  2  9  1  0  0  0  0\n" + "M  END\n";
 
         MDLV2000Reader reader = new MDLV2000Reader(new StringReader(mdlInput));
-        IAtomContainer molecule = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         CDKHydrogenAdder hAdder = CDKHydrogenAdder.getInstance(molecule.getBuilder());
         hAdder.addImplicitHydrogens(molecule);
@@ -218,7 +218,7 @@ class InChITautomerGeneratorTest {
 
     @Test
     void testAdenine() throws CDKException, CloneNotSupportedException {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "N");
         mol.addAtom(a1);
@@ -298,7 +298,7 @@ class InChITautomerGeneratorTest {
     @Test
     void testStereochemistry() throws Exception {
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer molecule = smipar.parseSmiles("CCCCCN1C2=CC=CC=C2C(C(N[C@](C(C)C)([H])C(=N)O)=O)=N1");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
 

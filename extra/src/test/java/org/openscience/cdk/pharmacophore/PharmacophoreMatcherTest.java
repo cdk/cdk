@@ -28,15 +28,15 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ConformerContainer;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.impl.ConformerContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.io.iterator.IteratingMDLConformerReader;
-import org.openscience.cdk.io.iterator.IteratingSDFReader;
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.BondRef;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.io.IteratingSDFReader;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.api.BondRef;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  */
@@ -55,7 +55,7 @@ class PharmacophoreMatcherTest {
         String filename = "pcoretest1.sdf";
         InputStream ins = PharmacophoreMatcherTest.class.getResourceAsStream(filename);
         IteratingMDLConformerReader reader = new IteratingMDLConformerReader(ins,
-                SilentChemObjectBuilder.getInstance());
+                                                                             ChemObjectBuilder.getInstance());
         if (reader.hasNext()) conformers = (ConformerContainer) reader.next();
     }
 
@@ -219,7 +219,7 @@ class PharmacophoreMatcherTest {
     void testCNSPcore() throws CDKException, IOException {
         String filename = "cnssmarts.sdf";
         InputStream ins = PharmacophoreMatcherTest.class.getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, SilentChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, ChemObjectBuilder.getInstance());
 
         PharmacophoreQuery query = new PharmacophoreQuery();
         PharmacophoreQueryAtom arom = new PharmacophoreQueryAtom("A", "c1ccccc1");
@@ -248,7 +248,7 @@ class PharmacophoreMatcherTest {
     void testMatchingBonds() throws CDKException, IOException {
         String filename = "cnssmarts.sdf";
         InputStream ins = PharmacophoreMatcherTest.class.getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, SilentChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, ChemObjectBuilder.getInstance());
 
         PharmacophoreQuery query = new PharmacophoreQuery();
         PharmacophoreQueryAtom arom = new PharmacophoreQueryAtom("A", "c1ccccc1");
@@ -284,7 +284,7 @@ class PharmacophoreMatcherTest {
     void testAngleMatch1() throws Exception {
         String filename = "cnssmarts.sdf";
         InputStream ins = PharmacophoreMatcherTest.class.getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, SilentChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, ChemObjectBuilder.getInstance());
 
         PharmacophoreQuery query = new PharmacophoreQuery();
         PharmacophoreQueryAtom n1 = new PharmacophoreQueryAtom("BasicAmine", "[NX3;h2,h1,H1,H2;!$(NC=O)]");
@@ -309,7 +309,7 @@ class PharmacophoreMatcherTest {
     void testAngleMatch2() throws Exception {
         String filename = "cnssmarts.sdf";
         InputStream ins = PharmacophoreMatcherTest.class.getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, SilentChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, ChemObjectBuilder.getInstance());
 
         PharmacophoreQuery query = new PharmacophoreQuery();
         PharmacophoreQueryAtom n1 = new PharmacophoreQueryAtom("BasicAmine", "[NX3;h2,h1,H1,H2;!$(NC=O)]");
@@ -334,7 +334,7 @@ class PharmacophoreMatcherTest {
     void testAngleMatch2False() throws Exception {
         String filename = "cnssmarts.sdf";
         InputStream ins = PharmacophoreMatcherTest.class.getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, SilentChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, ChemObjectBuilder.getInstance());
 
         PharmacophoreQuery query = new PharmacophoreQuery();
         PharmacophoreQueryAtom n1 = new PharmacophoreQueryAtom("BasicAmine", "[NX3;h2,h1,H1,H2;!$(NC=O)]");
@@ -432,7 +432,7 @@ class PharmacophoreMatcherTest {
 
         String filename = "multismartpcore.sdf";
         InputStream ins = PharmacophoreMatcherTest.class.getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, SilentChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, ChemObjectBuilder.getInstance());
 
         IAtomContainer mol = reader.next();
         Assertions.assertTrue(matcher.matches(mol));

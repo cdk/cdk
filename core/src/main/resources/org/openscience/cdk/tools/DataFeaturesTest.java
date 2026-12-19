@@ -21,13 +21,14 @@ package org.openscience.cdk.tools;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.config.CDKConstants;
 
 /**
  * Included so that CoreCoverageTest won't complain. The class does not have
  * methods, only constants, so there is nothing to test.
  *
  *
- * @see org.openscience.cdk.CDKConstants
+ * @see CDKConstants
  */
 class DataFeaturesTest {
 

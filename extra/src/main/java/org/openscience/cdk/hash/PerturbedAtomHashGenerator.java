@@ -26,7 +26,7 @@ package org.openscience.cdk.hash;
 
 import org.openscience.cdk.hash.stereo.StereoEncoder;
 import org.openscience.cdk.hash.stereo.StereoEncoderFactory;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.Arrays;
 import java.util.Set;

@@ -22,6 +22,8 @@
  */
 package org.openscience.cdk.group;
 
+import org.openscience.cdk.tools.DisjointSetForest;
+
 import java.util.Set;
 
 

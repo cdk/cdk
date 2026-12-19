@@ -26,9 +26,9 @@ package org.openscience.cdk.isomorphism;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
@@ -204,7 +204,7 @@ class AbstractVFStateTest {
     }
 
     IAtomContainer toMol(int[][] g) {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newAtomContainer();
         for (int i = 0; i < g.length; i++) {
             mol.newAtom();

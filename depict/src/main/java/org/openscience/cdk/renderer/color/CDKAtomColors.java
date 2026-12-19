@@ -20,7 +20,7 @@ package org.openscience.cdk.renderer.color;
 
 import java.awt.Color;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * Gives a short table of atom colors for 3D display.

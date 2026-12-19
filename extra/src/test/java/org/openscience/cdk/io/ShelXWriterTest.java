@@ -30,10 +30,10 @@ import javax.vecmath.Vector3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Crystal;
-import org.openscience.cdk.geometry.CrystalGeometryTools;
-import org.openscience.cdk.interfaces.ICrystal;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Crystal;
+import org.openscience.cdk.tools.CrystalGeometryTools;
+import org.openscience.cdk.api.ICrystal;
 
 /**
  */

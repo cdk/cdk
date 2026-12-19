@@ -23,13 +23,13 @@
  */
 package org.openscience.cdk.modeling.builder3d;
 
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IIsotope;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
 
 import java.awt.Color;
 import java.io.BufferedReader;
@@ -566,7 +566,7 @@ public class MMFF94BasedParameterSetReader {
      * @throws IOException isotope configuration could not be loaded
      */
     private Integer massNumber(int atomicNumber, double exactMass) throws IOException {
-        String symbol = PeriodicTable.getSymbol(atomicNumber);
+        String symbol = Elements.ofNumber(atomicNumber).symbol();
         IIsotope isotope = Isotopes.getInstance().getIsotope(symbol, exactMass, 0.001);
         return isotope != null ? isotope.getMassNumber() : null;
     }

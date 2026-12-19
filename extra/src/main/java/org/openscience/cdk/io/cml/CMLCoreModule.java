@@ -23,6 +23,37 @@
  */
 package org.openscience.cdk.io.cml;
 
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.ICrystal;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
+import org.openscience.cdk.api.ISingleElectron;
+import org.openscience.cdk.api.IStrand;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.dict.DictRef;
+import org.openscience.cdk.stereo.TetrahedralChirality;
+import org.openscience.cdk.tools.CrystalGeometryTools;
+import org.openscience.cdk.tools.ILoggingTool;
+import org.openscience.cdk.tools.LoggingToolFactory;
+import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
+import org.openscience.cdk.tools.manipulator.BondManipulator;
+import org.xml.sax.Attributes;
+
+import javax.vecmath.Point2d;
+import javax.vecmath.Point3d;
+import javax.vecmath.Vector3d;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Hashtable;
@@ -30,38 +61,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
-
-import javax.vecmath.Point2d;
-import javax.vecmath.Point3d;
-import javax.vecmath.Vector3d;
-
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.dict.DictRef;
-import org.openscience.cdk.geometry.CrystalGeometryTools;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.ICrystal;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
-import org.openscience.cdk.interfaces.ISingleElectron;
-import org.openscience.cdk.interfaces.IStrand;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
-import org.openscience.cdk.stereo.TetrahedralChirality;
-import org.openscience.cdk.tools.ILoggingTool;
-import org.openscience.cdk.tools.LoggingToolFactory;
-import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
-import org.openscience.cdk.tools.manipulator.BondManipulator;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
-import org.xml.sax.Attributes;
 
 /**
  * Core CML 1.x and 2.x elements are parsed by this class (see {@cdk.cite WIL01}).
@@ -1408,7 +1407,7 @@ public class CMLCoreModule implements ICMLModule {
                 }
                 currentAtom.setSymbol(symbol);
                 if (!hasAtomicNumbers || atomicNumbers.get(i) == null)
-                    currentAtom.setAtomicNumber(PeriodicTable.getAtomicNumber(symbol));
+                    currentAtom.setAtomicNumber(Elements.ofString(symbol).number());
             }
 
             if (has3D) {

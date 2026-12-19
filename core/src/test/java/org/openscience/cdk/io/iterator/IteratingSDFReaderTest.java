@@ -29,14 +29,15 @@ import java.util.Properties;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.io.IteratingSDFReader;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.io.formats.MDLV2000Format;
-import org.openscience.cdk.io.listener.IChemObjectIOListener;
-import org.openscience.cdk.io.listener.PropertiesListener;
+import org.openscience.cdk.io.IChemObjectIOListener;
+import org.openscience.cdk.io.PropertiesListener;
 import org.openscience.cdk.io.setting.IOSetting;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -57,7 +58,7 @@ class IteratingSDFReaderTest {
         String filename = "test2.sdf";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {
@@ -85,7 +86,7 @@ class IteratingSDFReaderTest {
             }
         };
 
-        IteratingSDFReader reader = new IteratingSDFReader(streamReader, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(streamReader, NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {
@@ -105,7 +106,7 @@ class IteratingSDFReaderTest {
         String filename = "test.sdf";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
 
         //int molCount = 0;
         assertTrue(reader.hasNext());
@@ -122,7 +123,7 @@ class IteratingSDFReaderTest {
         String filename = "test.sdf";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
 
         //int molCount = 0;
         assertTrue(reader.hasNext());
@@ -139,7 +140,7 @@ class IteratingSDFReaderTest {
     void testMultipleEntryFields() throws Exception {
         String filename = "test.sdf";
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
 
         IAtomContainer m = reader.next();
         Assertions.assertEquals("553-97-9", m.getProperty("E_CAS"));
@@ -153,7 +154,7 @@ class IteratingSDFReaderTest {
         String filename = "bug682233.mol";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {
@@ -172,7 +173,7 @@ class IteratingSDFReaderTest {
         String filename = "singleMol.sdf";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {
@@ -191,7 +192,7 @@ class IteratingSDFReaderTest {
         String filename = "emptyStructures.sdf";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
         int molCount = 0;
         while (reader.hasNext()) {
             Object object = reader.next();
@@ -221,7 +222,7 @@ class IteratingSDFReaderTest {
         Properties prop = new Properties();
         prop.setProperty("ForceReadAs3DCoordinates", "true");
         PropertiesListener listener = new PropertiesListener(prop);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
         reader.addChemObjectIOListener(listener);
         reader.customizeJob();
         int molCount = 0;
@@ -243,7 +244,7 @@ class IteratingSDFReaderTest {
         String filename = "no3dStructures.sdf";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSDFReader reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSDFReader reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
         int molCount = 0;
         IAtomContainer mol = null;
         while (reader.hasNext()) {
@@ -262,7 +263,7 @@ class IteratingSDFReaderTest {
         // Now test forced 3D coordinates
         logger.info("Testing: " + filename);
         ins = this.getClass().getResourceAsStream(filename);
-        reader = new IteratingSDFReader(ins, DefaultChemObjectBuilder.getInstance());
+        reader = new IteratingSDFReader(ins, NotifyChemObjectBuilder.getInstance());
         reader.addChemObjectIOListener(new MyListener());
         reader.customizeJob();
         molCount = 0;
@@ -305,7 +306,7 @@ class IteratingSDFReaderTest {
 
         String path = "bug3488307.sdf";
         InputStream in = getClass().getResourceAsStream(path);
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IteratingSDFReader reader = new IteratingSDFReader(in, builder);
 
         reader.setSkip(true); // skip over null entries and keep reading until EOF
@@ -328,7 +329,7 @@ class IteratingSDFReaderTest {
 
         String path = "molV3000.mol";
         InputStream in = getClass().getResourceAsStream(path);
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IteratingSDFReader reader = new IteratingSDFReader(in, builder);
 
         reader.setSkip(true); // skip over null entries and keep reading until EOF
@@ -350,7 +351,7 @@ class IteratingSDFReaderTest {
     @Test
     void testExtraSpaces() throws IOException {
         try (InputStream in = getClass().getResourceAsStream("chemblApiExamples.sdf")) {
-            IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+            IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
             IteratingSDFReader reader = new IteratingSDFReader(in, builder);
             reader.setSkip(true); // skip over null entries and keep reading until EOF
             assertTrue(reader.hasNext());

@@ -21,11 +21,11 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IBioPolymer;
+import org.openscience.cdk.api.IBioPolymer;
 import org.openscience.cdk.qsar.IMolecularDescriptor;
 import org.openscience.cdk.qsar.result.IDescriptorResult;
 import org.openscience.cdk.qsar.result.IntegerArrayResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.ProteinBuilderTool;
 
 /**
@@ -45,7 +45,7 @@ class AminoAcidCountDescriptorTest extends MolecularDescriptorTest {
     @Test
     void testAACount() throws Exception {
         IBioPolymer protein = ProteinBuilderTool.createProtein("ARNDCFQEGHIPLKMSTYVW",
-                SilentChemObjectBuilder.getInstance());
+                                                               ChemObjectBuilder.getInstance());
         IDescriptorResult result = descriptor.calculate(protein).getValue();
         Assertions.assertTrue(result instanceof IntegerArrayResult);
         IntegerArrayResult iaResult = (IntegerArrayResult) result;
@@ -57,7 +57,7 @@ class AminoAcidCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testFCount() throws Exception {
-        IBioPolymer protein = ProteinBuilderTool.createProtein("FF", SilentChemObjectBuilder.getInstance());
+        IBioPolymer protein = ProteinBuilderTool.createProtein("FF", ChemObjectBuilder.getInstance());
         IDescriptorResult result = descriptor.calculate(protein).getValue();
         Assertions.assertTrue(result instanceof IntegerArrayResult);
         IntegerArrayResult iaResult = (IntegerArrayResult) result;
@@ -67,7 +67,7 @@ class AminoAcidCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testTCount() throws Exception {
-        IBioPolymer protein = ProteinBuilderTool.createProtein("TT", SilentChemObjectBuilder.getInstance());
+        IBioPolymer protein = ProteinBuilderTool.createProtein("TT", ChemObjectBuilder.getInstance());
         IDescriptorResult result = descriptor.calculate(protein).getValue();
         Assertions.assertTrue(result instanceof IntegerArrayResult);
         IntegerArrayResult iaResult = (IntegerArrayResult) result;

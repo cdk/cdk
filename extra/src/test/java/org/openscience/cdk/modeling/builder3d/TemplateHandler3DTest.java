@@ -21,13 +21,13 @@ package org.openscience.cdk.modeling.builder3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.fingerprint.IBitFingerprint;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IRingSet;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IRingSet;
 import org.openscience.cdk.isomorphism.matchers.QueryChemObject;
-import org.openscience.cdk.ringsearch.RingPartitioner;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.graph.RingPartitioner;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.RingSetManipulator;
 
@@ -51,7 +51,7 @@ class TemplateHandler3DTest {
     void testGetInstance() throws Exception {
         TemplateHandler3D th3d = TemplateHandler3D.getInstance();
         // need to trigger a load of the templates
-        th3d.mapTemplates(SilentChemObjectBuilder.getInstance().newAtomContainer(), 0);
+        th3d.mapTemplates(ChemObjectBuilder.getInstance().newAtomContainer(), 0);
         Assertions.assertEquals(10751, th3d.getTemplateCount());
     }
 
@@ -77,7 +77,7 @@ class TemplateHandler3DTest {
         InputStream ins = this.getClass().getResourceAsStream(filename);
         List<IBitFingerprint> data = new TemplateExtractor().makeFingerprintsFromSdf(true, false,
                 new HashMap<>(), new BufferedReader(new InputStreamReader(ins)), 10);
-        QueryChemObject obj = new QueryChemObject(DefaultChemObjectBuilder.getInstance());
+        QueryChemObject obj = new QueryChemObject(NotifyChemObjectBuilder.getInstance());
         obj.getBuilder();
         for (int i = 0; i < data.size(); i++) {
             IBitFingerprint bs = data.get(i);
@@ -103,7 +103,7 @@ class TemplateHandler3DTest {
         InputStream ins = this.getClass().getResourceAsStream(filename);
         List<IBitFingerprint> data = new TemplateExtractor().makeFingerprintsFromSdf(true, true,
                 new HashMap<>(), new BufferedReader(new InputStreamReader(ins)), 10);
-        QueryChemObject obj = new QueryChemObject(DefaultChemObjectBuilder.getInstance());
+        QueryChemObject obj = new QueryChemObject(NotifyChemObjectBuilder.getInstance());
         obj.getBuilder();
         for (int i = 0; i < data.size(); i++) {
             IBitFingerprint bs = data.get(i);

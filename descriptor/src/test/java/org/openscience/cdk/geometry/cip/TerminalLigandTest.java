@@ -24,9 +24,9 @@ package org.openscience.cdk.geometry.cip;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  */
@@ -34,7 +34,7 @@ class TerminalLigandTest {
 
     @Test
     void testConstructorAndGetMethods() throws Exception {
-        SmilesParser smiles = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiles = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer molecule = smiles.parseSmiles("ClC(Br)(I)[H]");
 
         ILigand ligand = new TerminalLigand(molecule, new VisitedAtoms(), molecule.getAtom(1), molecule.getAtom(0));

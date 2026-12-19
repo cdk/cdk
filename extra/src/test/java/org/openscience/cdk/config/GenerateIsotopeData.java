@@ -20,11 +20,11 @@
  */
 package org.openscience.cdk.config;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -153,7 +153,7 @@ public class GenerateIsotopeData {
         }
 
         String path = "base/core/src/main/resources/org/openscience/cdk/config/data/isotopes.dat";
-        IsotopeFactory fac = XMLIsotopeFactory.getInstance(SilentChemObjectBuilder.getInstance());
+        IsotopeFactory fac = XMLIsotopeFactory.getInstance(ChemObjectBuilder.getInstance());
         List<IIsotope> allIsotopes = new ArrayList<>(fac.isotopes());
         ByteBuffer bout = ByteBuffer.allocate(50000); // presumes file is < 50kB
         allIsotopes.sort(Comparator.comparingInt((IIsotope o) -> o.getAtomicNumber())

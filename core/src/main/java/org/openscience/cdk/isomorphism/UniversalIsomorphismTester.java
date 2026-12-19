@@ -26,18 +26,15 @@
  */
 package org.openscience.cdk.isomorphism;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtom;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
-import org.openscience.cdk.isomorphism.mcss.RGraph;
-import org.openscience.cdk.isomorphism.mcss.RMap;
-import org.openscience.cdk.isomorphism.mcss.RNode;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.BondManipulator;
 
@@ -69,7 +66,7 @@ import java.util.Map;
  *  which allows one to do SMARTS or MQL like queries.
  *  The first {@link IAtomContainer} must never be an {@link IQueryAtomContainer}.
  *  An example:<pre>
- *  SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+ *  SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
  *  IAtomContainer atomContainer = sp.parseSmiles("CC(=O)OC(=O)C"); // acetic acid anhydride
  *  IAtomContainer SMILESquery = sp.parseSmiles("CC"); // ethane
  *  IQueryAtomContainer query = IQueryAtomContainerCreator.createBasicQueryContainer(SMILESquery);

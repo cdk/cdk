@@ -23,17 +23,17 @@ import java.io.InputStream;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.NoSuchAtomException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.IRingSet;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.NoSuchAtomException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.IRingSet;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.templates.TestMoleculeFactory;
@@ -62,7 +62,7 @@ class SpanningTreeTest {
         }
         if (ethane == null) {
             // create ethane
-            IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+            IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
             IAtomContainer ethaneMolecule = builder.newInstance(IAtomContainer.class);
             ethaneMolecule.addAtom(builder.newInstance(IAtom.class, "C"));
             ethaneMolecule.addAtom(builder.newInstance(IAtom.class, "C"));
@@ -73,7 +73,7 @@ class SpanningTreeTest {
 
     @Test
     void testSpanningTree_IAtomContainer() {
-        SpanningTree sTree = new SpanningTree(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        SpanningTree sTree = new SpanningTree(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         Assertions.assertNotNull(sTree);
     }
 
@@ -103,7 +103,7 @@ class SpanningTreeTest {
         Assertions.assertEquals(2, path.getAtomCount());
         Assertions.assertEquals(1, path.getBondCount());
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer disconnectedStructure = builder.newInstance(IAtomContainer.class);
         disconnectedStructure.addAtom(builder.newInstance(IAtom.class, "Na"));
         disconnectedStructure.getAtom(0).setFormalCharge(+1);

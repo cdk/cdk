@@ -25,8 +25,8 @@ import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Option;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.File;
 import java.io.IOException;
@@ -39,7 +39,7 @@ public class MaygenCLI {
     private static final String OUTPUT_FILE = "outputFile";
     private static final String SDF_COORD = "sdfCoord";
 
-    private final Maygen maygen = new Maygen(SilentChemObjectBuilder.getInstance());
+    private final Maygen maygen = new Maygen(ChemObjectBuilder.getInstance());
 
     private final File getFileDir(CommandLine cmd) {
         if (cmd.hasOption(OUTPUT_FILE)) {

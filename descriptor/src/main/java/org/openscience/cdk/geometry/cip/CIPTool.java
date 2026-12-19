@@ -26,19 +26,19 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.geometry.cip.rules.CIPLigandRule;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 import org.openscience.cdk.stereo.StereoTool;
 
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation;
 
 /**
  * Tool to help determine the R,S and stereochemistry definitions of a subset of the
@@ -55,7 +55,7 @@ import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conforma
  * );
  * CIP_CHIRALITY cipChirality = CIPTool.getCIPChirality(mol, tetraStereo);
  * </pre>
- * The {@link org.openscience.cdk.interfaces.IBond.Stereo} value can be
+ * The {@link org.openscience.cdk.api.IBond.Stereo} value can be
  * reconstructed from 3D coordinates with the {@link StereoTool}.
  *
  */

@@ -26,14 +26,14 @@ import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
 import javax.vecmath.Vector3d;
 
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -583,7 +583,7 @@ public class AtomPlacer3D {
      * @return    The allPlacedAtoms value
      */
     private IAtomContainer getAllPlacedAtoms(IAtomContainer molecule) {
-        IAtomContainer placedAtoms = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer placedAtoms = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         for (int i = 0; i < molecule.getAtomCount(); i++) {
             if (molecule.getAtom(i).getFlag(IChemObject.PLACED)) {
                 placedAtoms.addAtom(molecule.getAtom(i));

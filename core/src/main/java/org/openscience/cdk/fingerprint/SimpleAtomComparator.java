@@ -23,7 +23,7 @@
  */
 package org.openscience.cdk.fingerprint;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 import java.io.Serializable;
 import java.util.Comparator;

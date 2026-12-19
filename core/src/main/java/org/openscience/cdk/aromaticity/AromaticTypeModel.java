@@ -19,8 +19,8 @@
 
 package org.openscience.cdk.aromaticity;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.AbstractMap;
 import java.util.ArrayList;

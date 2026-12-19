@@ -20,13 +20,13 @@ package org.openscience.cdk.charges;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.graph.PathTools;
-import org.openscience.cdk.graph.matrix.AdjacencyMatrix;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.graph.AdjacencyMatrix;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.Collections;
@@ -46,7 +46,7 @@ class PolarizabilityTest {
     @Test
     void testGetPolarizabilitiyFactorForAtom_IAtomContainer_IAtom() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NCCN(C)(C)");
         double result = pol.getPolarizabilitiyFactorForAtom(mol, mol.getAtom(0));
         Assertions.assertFalse(Double.isNaN(result));
@@ -61,7 +61,7 @@ class PolarizabilityTest {
     void testCalculateGHEffectiveAtomPolarizability_IAtomContainer_IAtom_Int_Boolean() throws Exception {
         double[] testResult = {4.73, 6.92};
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NCCN(C)(C)");
         double result = pol.calculateGHEffectiveAtomPolarizability(mol, mol.getAtom(0), 100, true);
         Assertions.assertEquals(testResult[0], result, 0.01);
@@ -75,7 +75,7 @@ class PolarizabilityTest {
     @Test
     void testCalculateGHEffectiveAtomPolarizability_IAtomContainer_IAtom_Boolean_IntInt() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCO");
         IAtomContainer before = mol.clone();
         IAtomContainer explicit = mol.clone();
@@ -93,7 +93,7 @@ class PolarizabilityTest {
     @Test
     void testGetPolarizabilityFactorDoesNotModifyInput() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCO");
         IAtomContainer before = mol.clone();
         IAtomContainer explicit = mol.clone();
@@ -108,7 +108,7 @@ class PolarizabilityTest {
     @Test
     void testCalculateMeanPolarizabilityDoesNotModifyInput() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCO");
         IAtomContainer before = mol.clone();
         IAtomContainer explicit = mol.clone();
@@ -123,7 +123,7 @@ class PolarizabilityTest {
     @Test
     void testCalculateEffectivePolarizabilityDoesNotModifyInput() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCO");
         IAtomContainer before = mol.clone();
         IAtomContainer explicit = mol.clone();
@@ -139,7 +139,7 @@ class PolarizabilityTest {
     @Test
     void testCalculateBondPolarizabilityDoesNotModifyInput() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCO");
         IAtomContainer before = mol.clone();
         IAtomContainer explicit = mol.clone();
@@ -153,7 +153,7 @@ class PolarizabilityTest {
 
     @Test
     void testAromaticAndChargedAtomsMatchExplicitHydrogens() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("c1ccccc1[O-]");
         // The factors use partial charge, rather than the SMILES formal charge.
         mol.getAtom(6).setCharge(-1.0);
@@ -164,14 +164,14 @@ class PolarizabilityTest {
 
     @Test
     void testDoubleBondsWithMixedHydrogensMatchExplicitHydrogens() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[2H]C=C");
         assertMatchesExplicitHydrogens(mol);
     }
 
     @Test
     void testPhosphorusWithImplicitHydrogenMatchesExplicitHydrogens() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CP(=O)O");
         Assertions.assertEquals(1, mol.getAtom(1).getImplicitHydrogenCount().intValue());
         Assertions.assertEquals(3, mol.getConnectedBondsCount(mol.getAtom(1)));
@@ -180,7 +180,7 @@ class PolarizabilityTest {
 
     @Test
     void testUnsetImplicitHydrogenCountsAreTreatedAsZero() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCO");
         for (IAtom atom : mol.atoms()) {
             atom.setImplicitHydrogenCount(null);
@@ -191,7 +191,7 @@ class PolarizabilityTest {
     @Test
     void testImplicitHydrogensAreIgnoredWhenNotRequested() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=C");
         IAtomContainer before = mol.clone();
         int[][] distanceMatrix = PathTools.computeFloydAPSP(AdjacencyMatrix.getMatrix(mol));
@@ -207,7 +207,7 @@ class PolarizabilityTest {
     @Test
     void testDisconnectedHydrogensPreserveNegativeMatrixDistance() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C.C");
         assertMatchesExplicitHydrogens(mol);
         IAtomContainer before = mol.clone();
@@ -309,7 +309,7 @@ class PolarizabilityTest {
     @Test
     void testCalculateBondPolarizability_IAtomContainer_IBond() throws Exception {
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NCCN(C)(C)");
         double result = pol.calculateBondPolarizability(mol, mol.getBond(0));
         Assertions.assertFalse(Double.isNaN(result));
@@ -322,7 +322,7 @@ class PolarizabilityTest {
     void testCalculateKJMeanMolecularPolarizability() throws Exception {
         double testResult = 2.61;
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C");
         double result = pol.calculateKJMeanMolecularPolarizability(mol);
         Assertions.assertEquals(testResult, result, 0.01);
@@ -335,7 +335,7 @@ class PolarizabilityTest {
     void testcalculateGHEffectiveAtomPolarizability_Ethyl_chloride() throws Exception {
         double testResult = 4.62; /* from thesis Wolfgang Hanebeck, TUM */
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCCl");
         double result = pol.calculateGHEffectiveAtomPolarizability(mol, mol.getAtom(2), 100, true);
         Assertions.assertEquals(testResult, result, 0.01);
@@ -348,7 +348,7 @@ class PolarizabilityTest {
     void testcalculateGHEffectiveAtomPolarizability_Allyl_bromide() throws Exception {
         double testResult = 6.17; /* from thesis Wolfgang Hanebeck, TUM */
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=CCBr");
         double result = pol.calculateGHEffectiveAtomPolarizability(mol, mol.getAtom(3), 100, true);
         Assertions.assertEquals(testResult, result, 0.01);
@@ -361,7 +361,7 @@ class PolarizabilityTest {
     void testcalculateGHEffectiveAtomPolarizability_Isopentyl_iodide() throws Exception {
         double testResult = 8.69; /* from thesis Wolfgang Hanebeck, TUM */
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(C)(C)CCI");
         double result = pol.calculateGHEffectiveAtomPolarizability(mol, mol.getAtom(5), 100, true);
         Assertions.assertEquals(testResult, result, 0.01);
@@ -374,7 +374,7 @@ class PolarizabilityTest {
     void testcalculateGHEffectiveAtomPolarizability_Ethoxy_ethane() throws Exception {
         double testResult = 5.21; /* from thesis Wolfgang Hanebeck, TUM */
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCOCC");
         double result = pol.calculateGHEffectiveAtomPolarizability(mol, mol.getAtom(2), 100, true);
         Assertions.assertEquals(testResult, result, 0.01);
@@ -390,7 +390,7 @@ class PolarizabilityTest {
                                              * TUM
                                              */
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NCCO");
         double result = pol.calculateGHEffectiveAtomPolarizability(mol, mol.getAtom(3), 100, true);
         Assertions.assertEquals(testResult[1], result, 0.01);
@@ -405,7 +405,7 @@ class PolarizabilityTest {
     void testcalculateGHEffectiveAtomPolarizability_Allyl_mercaptan() throws Exception {
         double testResult = 6.25; /* from thesis Wolfgang Hanebeck, TUM */
         Polarizability pol = new Polarizability();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=CCS");
         double result = pol.calculateGHEffectiveAtomPolarizability(mol, mol.getAtom(3), 100, true);
         Assertions.assertEquals(testResult, result, 0.01);

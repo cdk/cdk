@@ -24,16 +24,16 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.ChemFile;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemFile;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 
 /**
@@ -48,7 +48,7 @@ class CDKAtomTypeMatcherFilesTest extends AbstractCDKAtomTypeTest {
     @Test
     void testFile3() throws Exception {
         // 3.cml
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer m = builder.newAtomContainer();
         IAtom a1 = m.newAtom(IElement.C, 0);
         IAtom a2 = m.newAtom(IElement.N, 1);
@@ -111,7 +111,7 @@ class CDKAtomTypeMatcherFilesTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testOla28() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer m = builder.newAtomContainer();
         IAtom a1 = m.newAtom(IElement.C, 1);
         IAtom a2 = m.newAtom(IElement.C, 0);
@@ -176,10 +176,10 @@ class CDKAtomTypeMatcherFilesTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSmilesFiles() throws Exception {
-        CDKAtomTypeMatcher atomTypeMatcher = CDKAtomTypeMatcher.getInstance(SilentChemObjectBuilder.getInstance());
+        CDKAtomTypeMatcher atomTypeMatcher = CDKAtomTypeMatcher.getInstance(ChemObjectBuilder.getInstance());
 
         // smiles1.cml
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer mol1 = builder.newAtomContainer();
         {
             IAtom a1 = mol1.newAtom(IElement.C, 3);

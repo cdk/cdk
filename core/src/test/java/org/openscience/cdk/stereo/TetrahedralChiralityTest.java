@@ -25,14 +25,14 @@ package org.openscience.cdk.stereo;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -51,7 +51,7 @@ class TetrahedralChiralityTest {
 
     @BeforeAll
     static void setup() throws Exception {
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("Cl"));
         molecule.addAtom(new Atom("C"));
         molecule.addAtom(new Atom("Br"));
@@ -73,8 +73,8 @@ class TetrahedralChiralityTest {
     @Test
     void testBuilder() {
         TetrahedralChirality chirality = new TetrahedralChirality(molecule.getAtom(1), ligands, Stereo.CLOCKWISE);
-        chirality.setBuilder(DefaultChemObjectBuilder.getInstance());
-        Assertions.assertEquals(DefaultChemObjectBuilder.getInstance(), chirality.getBuilder());
+        chirality.setBuilder(NotifyChemObjectBuilder.getInstance());
+        Assertions.assertEquals(NotifyChemObjectBuilder.getInstance(), chirality.getBuilder());
     }
 
     @Test
@@ -107,7 +107,7 @@ class TetrahedralChiralityTest {
     @Test
     void testMap_Map_Map() throws CloneNotSupportedException {
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom o2 = builder.newInstance(IAtom.class, "O");
@@ -162,7 +162,7 @@ class TetrahedralChiralityTest {
     void testMap_Null_Map() throws CloneNotSupportedException {
         Assertions.assertThrows(IllegalArgumentException.class,
                                 () -> {
-                                    IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+                                    IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
                                     IAtom c1 = builder.newInstance(IAtom.class, "C");
                                     IAtom o2 = builder.newInstance(IAtom.class, "O");
@@ -181,7 +181,7 @@ class TetrahedralChiralityTest {
     @Test
     void testMap_Map_Map_EmptyMapping() throws CloneNotSupportedException {
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom o2 = builder.newInstance(IAtom.class, "O");
@@ -200,7 +200,7 @@ class TetrahedralChiralityTest {
 
     @Test
     void contains() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom o2 = builder.newInstance(IAtom.class, "O");

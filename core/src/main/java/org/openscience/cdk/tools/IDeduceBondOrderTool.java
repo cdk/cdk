@@ -22,8 +22,8 @@
  */
 package org.openscience.cdk.tools;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * A common interface for tools that deduce bond orders from connectivity

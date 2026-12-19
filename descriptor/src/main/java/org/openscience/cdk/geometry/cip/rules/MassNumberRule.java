@@ -25,7 +25,7 @@ package org.openscience.cdk.geometry.cip.rules;
 
 import org.openscience.cdk.config.Isotopes;
 import org.openscience.cdk.geometry.cip.ILigand;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.IIsotope;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

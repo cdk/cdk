@@ -26,13 +26,13 @@ package org.openscience.cdk.forcefield.mmff;
 
 import org.openscience.cdk.graph.Cycles;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.isomorphism.Pattern;
-import org.openscience.cdk.smarts.SmartsPattern;
+import org.openscience.cdk.io.SmartsPattern;
 
 import java.io.BufferedReader;
 import java.io.IOException;

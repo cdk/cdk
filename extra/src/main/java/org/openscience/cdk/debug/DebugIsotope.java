@@ -20,12 +20,12 @@ package org.openscience.cdk.debug;
 
 import java.util.Map;
 
-import org.openscience.cdk.Isotope;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.Isotope;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

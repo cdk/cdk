@@ -19,16 +19,16 @@
 
 package org.openscience.cdk.renderer.generators.standard;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.graph.ConnectivityChecker;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.graph.invariant.Canon;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupType;
+import org.openscience.cdk.graph.Canon;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupType;
 
 import javax.vecmath.Point2d;
 import java.util.Set;

@@ -9,14 +9,14 @@ import java.util.Iterator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IMolecularFormula;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IMolecularFormula} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IMolecularFormula} implementations.
  *
  */
 public abstract class AbstractMolecularFormulaTest {

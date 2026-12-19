@@ -33,22 +33,22 @@ import java.util.function.Supplier;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.Intractable;
+import org.openscience.cdk.api.Intractable;
 import org.openscience.cdk.graph.ConnectedComponents;
 import org.openscience.cdk.graph.Cycles;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.IStereoElement;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
-import static org.openscience.cdk.interfaces.IStereoElement.GRP_NUM_SHIFT;
-import static org.openscience.cdk.interfaces.IStereoElement.GRP_RAC;
+import static org.openscience.cdk.api.IStereoElement.GRP_NUM_SHIFT;
+import static org.openscience.cdk.api.IStereoElement.GRP_RAC;
 import static org.openscience.cdk.isomorphism.MCSTesting.atoms;
 import static org.openscience.cdk.isomorphism.MCSTesting.bruteForceEdges;
 import static org.openscience.cdk.isomorphism.MCSTesting.commonBonds;
@@ -108,7 +108,7 @@ final class MCSPropertyTest {
 
     /** The most mappings matchAll returns. */
     private static final int                         CAP       = 1000;
-    private static final IChemObjectBuilder          BUILDER   = SilentChemObjectBuilder.getInstance();
+    private static final IChemObjectBuilder          BUILDER   = ChemObjectBuilder.getInstance();
     private static final String[]                    CARBON    = {"C"};
     private static final String[]                    CNO       = {"C", "N", "O"};
     /** Probability of each bond besides a random spanning tree; 0 makes a tree. */

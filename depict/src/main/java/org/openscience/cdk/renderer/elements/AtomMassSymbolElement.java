@@ -20,7 +20,7 @@ package org.openscience.cdk.renderer.elements;
 
 import java.awt.Color;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * Rendering element that shows the {@link IAtom} mass number information.

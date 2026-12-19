@@ -29,7 +29,8 @@ import java.util.Map;
 
 import javax.xml.parsers.ParserConfigurationException;
 
-import org.openscience.cdk.config.OWLBasedAtomTypeConfigurator;
+import org.openscience.cdk.atomtype.OWLAtomTypeReader;
+import org.openscience.cdk.atomtype.OWLBasedAtomTypeConfigurator;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

@@ -25,15 +25,14 @@
 
 package org.openscience.cdk.isomorphism;
 
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 import org.openscience.cdk.isomorphism.matchers.Expr;
-import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtom;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
 import org.openscience.cdk.stereo.Octahedral;
@@ -49,10 +48,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation;
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.TOGETHER;
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo.CLOCKWISE;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.TOGETHER;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo.CLOCKWISE;
 
 /**
  * Filters SMARTS matches for those that have valid stereochemistry

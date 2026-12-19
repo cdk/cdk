@@ -22,17 +22,18 @@
  */
 package org.openscience.cdk.fingerprint;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.graph.AllRingsFinder;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.smarts.SmartsPattern;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
+import org.openscience.cdk.io.SmartsPattern;
 
 import java.util.AbstractMap;
 import java.util.BitSet;
@@ -56,7 +57,7 @@ import java.util.Map;
  * 
  * A fingerprint is generated for an AtomContainer with this code:
  * <pre>
- *   IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+ *   IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
  *   IAtomContainer molecule = ...; // e.g. from SMILES
  *
  *   // note likely now optional:
@@ -76,7 +77,7 @@ import java.util.Map;
  * SDfiles) are obtained.
  * 
  * Note that this fingerprint is not particularly fast, as it will perform
- * ring detection using {@link org.openscience.cdk.ringsearch.AllRingsFinder}
+ * ring detection using {@link AllRingsFinder}
  * as well as multiple SMARTS queries.
  * 
  * Some SMARTS patterns have been modified from the original code, since they
@@ -186,7 +187,7 @@ public class PubchemFingerprinter extends AbstractFingerprinter implements IFing
         }
 
         public int getCount(String symb) {
-            return counts[PeriodicTable.getAtomicNumber(symb)];
+            return counts[Elements.ofString(symb).number()];
         }
     }
 
@@ -366,10 +367,10 @@ public class PubchemFingerprinter extends AbstractFingerprinter implements IFing
      * Returns the fingerprint generated for a molecule as a byte[].
      * 
      * Note that this should be immediately called after calling
-     * {@link #getBitFingerprint(org.openscience.cdk.interfaces.IAtomContainer)}
+     * {@link #getBitFingerprint(org.openscience.cdk.api.IAtomContainer)}
      *
      * @return The fingerprint as a byte array
-     * @see #getBitFingerprint(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #getBitFingerprint(org.openscience.cdk.api.IAtomContainer)
      */
     public byte[] getFingerprintAsBytes() {
         return m_bits;

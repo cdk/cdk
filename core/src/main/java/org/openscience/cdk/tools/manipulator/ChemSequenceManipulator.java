@@ -25,16 +25,17 @@ package org.openscience.cdk.tools.manipulator;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.notify.AtomContainer;
 
 /**
  * Class with convenience methods that provide methods from
  * methods from ChemObjects within the ChemSequence.
  *
- * @see org.openscience.cdk.AtomContainer#removeAtomAndConnectedElectronContainers(IAtom)
+ * @see AtomContainer#removeAtomAndConnectedElectronContainers(IAtom)
  *
  */
 public class ChemSequenceManipulator {

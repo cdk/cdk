@@ -24,9 +24,9 @@ package org.openscience.cdk.io.iterator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -45,10 +45,10 @@ class IteratingPCCompoundXMLReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getClassLoader().getResourceAsStream(filename);
         IteratingPCCompoundXMLReader reader = new IteratingPCCompoundXMLReader(new InputStreamReader(ins),
-                DefaultChemObjectBuilder.getInstance());
+                                                                               NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
-        IAtomContainerSet set = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet set = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         while (reader.hasNext()) {
             //        	System.out.println("next molecule found");
             Object object = reader.next();

@@ -29,12 +29,12 @@ import javax.vecmath.Point3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IAtomType.Hybridization;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IAtomType.Hybridization;
+import org.openscience.cdk.api.IBond.Order;
 
 /**
  */

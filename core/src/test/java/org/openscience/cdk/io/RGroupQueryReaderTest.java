@@ -28,20 +28,20 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.PseudoAtom;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.PseudoAtom;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.io.formats.IChemFormat;
 import org.openscience.cdk.io.formats.RGroupQueryFormat;
 import org.openscience.cdk.isomorphism.matchers.IRGroup;
 import org.openscience.cdk.isomorphism.matchers.IRGroupList;
 import org.openscience.cdk.isomorphism.matchers.RGroupQuery;
-import org.openscience.cdk.silent.AtomContainer;
+import org.openscience.cdk.impl.AtomContainer;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -99,7 +99,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         reader.close();
         Assertions.assertNotNull(rGroupQuery);
         Assertions.assertEquals(rGroupQuery.getRGroupDefinitions().size(), 1);
@@ -167,7 +167,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         reader.close();
         Assertions.assertNotNull(rGroupQuery);
         Assertions.assertEquals(rGroupQuery.getRGroupDefinitions().size(), 3);
@@ -255,7 +255,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         reader.close();
         Assertions.assertNotNull(rGroupQuery);
         Assertions.assertEquals(2, rGroupQuery.getRGroupDefinitions().size(), 2);
@@ -297,7 +297,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         reader.close();
         Assertions.assertNotNull(rGroupQuery);
         Assertions.assertEquals(rGroupQuery.getRGroupDefinitions().size(), 1);
@@ -334,7 +334,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         reader.close();
         Assertions.assertNotNull(rGroupQuery);
         Assertions.assertEquals(rGroupQuery.getRGroupDefinitions().size(), 4);
@@ -354,7 +354,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         reader.close();
         Assertions.assertNotNull(rGroupQuery);
         Assertions.assertEquals(rGroupQuery.getRGroupDefinitions().size(), 3);
@@ -383,7 +383,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         RGroupQueryReader reader = new RGroupQueryReader(ins);
-        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance()));
+        RGroupQuery rGroupQuery = reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance()));
         reader.close();
         Assertions.assertNotNull(rGroupQuery);
         Assertions.assertEquals(rGroupQuery.getRGroupDefinitions().size(), 1);
@@ -397,7 +397,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         try (RGroupQueryReader reader = new RGroupQueryReader(this.getClass().getResourceAsStream(filename))) {
             reader.setReaderMode(IChemObjectReader.Mode.STRICT);
             Assertions.assertThrows(CDKException.class,
-                                    () -> reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance())));
+                                    () -> reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance())));
         }
     }
 
@@ -407,7 +407,7 @@ class RGroupQueryReaderTest extends SimpleChemObjectReaderTest {
         try (RGroupQueryReader reader = new RGroupQueryReader(this.getClass().getResourceAsStream(filename))) {
             reader.setReaderMode(IChemObjectReader.Mode.STRICT);
             Assertions.assertThrows(CDKException.class,
-                                    () -> reader.read(new RGroupQuery(DefaultChemObjectBuilder.getInstance())));
+                                    () -> reader.read(new RGroupQuery(NotifyChemObjectBuilder.getInstance())));
         }
     }
 

@@ -23,9 +23,11 @@
 package org.openscience.cdk.smiles;
 
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -37,21 +39,21 @@ class EmptyReactionSmilesGenerationTest {
     @Test
     void emptyReactionInstance_smilesFlavorCanonical_test() throws CDKException {
         SmilesGenerator smilesGenerator = new SmilesGenerator(SmiFlavor.Canonical);
-        IReaction reaction = SilentChemObjectBuilder.getInstance().newReaction();
+        IReaction reaction = ChemObjectBuilder.getInstance().newReaction();
         assertThat(smilesGenerator.create(reaction)).isEqualTo(">>");
     }
 
     @Test
     void emptyReactionInstance_smilesFlavorStereo_test() throws CDKException {
         SmilesGenerator smilesGenerator = new SmilesGenerator(SmiFlavor.Stereo);
-        IReaction reaction = SilentChemObjectBuilder.getInstance().newReaction();
+        IReaction reaction = ChemObjectBuilder.getInstance().newReaction();
         assertThat(smilesGenerator.create(reaction)).isEqualTo(">>");
     }
 
     @Test
     void emptyReactionInstance_smilesFlavorCanonicalStereo_test() throws CDKException {
         SmilesGenerator smilesGenerator = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.Stereo);
-        IReaction reaction = SilentChemObjectBuilder.getInstance().newReaction();
+        IReaction reaction = ChemObjectBuilder.getInstance().newReaction();
         assertThat(smilesGenerator.create(reaction)).isEqualTo(">>");
     }
 

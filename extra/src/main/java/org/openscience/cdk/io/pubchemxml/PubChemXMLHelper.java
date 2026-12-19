@@ -31,16 +31,16 @@ import javax.vecmath.Point3d;
 import javax.xml.stream.XMLStreamReader;
 import javax.xml.stream.events.XMLEvent;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IPseudoAtom;
 
 /**
  * Helper class to parse PubChem XML documents.

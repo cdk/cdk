@@ -24,15 +24,15 @@ import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.qsar.result.IntegerResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * TestSuite that runs all QSAR tests.
@@ -52,7 +52,7 @@ class HBondAcceptorCountDescriptorTest extends MolecularDescriptorTest {
     void testHBondAcceptorCountDescriptor() throws java.lang.Exception {
         Object[] params = {Boolean.TRUE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         // original molecule O=N(=O)c1cccc2cn[nH]c12 - correct kekulisation will give
         // the same result. this test though should depend on kekulisation working
         IAtomContainer mol = sp.parseSmiles("O=N(=O)C1=C2NN=CC2=CC=C1");
@@ -65,7 +65,7 @@ class HBondAcceptorCountDescriptorTest extends MolecularDescriptorTest {
      */
     @Test
     void testCID9257() throws CDKException {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "N");
         a1.setFormalCharge(0);
@@ -126,7 +126,7 @@ class HBondAcceptorCountDescriptorTest extends MolecularDescriptorTest {
      */
     @Test
     void exocyclicOxygenInAromaticRing() throws InvalidSmilesException {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer m = sp.parseSmiles("Cn1c2nc([nH]c2c(=O)n(c1=O)C)C1CCCC1");
 
         HBondAcceptorCountDescriptor hbond_acceptor_desc = new HBondAcceptorCountDescriptor();
@@ -138,7 +138,7 @@ class HBondAcceptorCountDescriptorTest extends MolecularDescriptorTest {
     void testPhenol() throws CDKException {
         Object[] params = {Boolean.TRUE};
         descriptor.setParameters(params);
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         // original molecule O=N(=O)c1cccc2cn[nH]c12 - correct kekulisation will give
         // the same result. this test though should depend on kekulisation working
         IAtomContainer mol = sp.parseSmiles("Oc1ccccc1");

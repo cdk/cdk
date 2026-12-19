@@ -24,7 +24,7 @@ package org.openscience.cdk.io;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.test.io.ChemObjectReaderTest;
 
 import java.io.InputStream;

@@ -22,9 +22,9 @@
  */
 package org.openscience.cdk.geometry.cip;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 /**
  * Concept of a ligand in CIP terms, reflecting a side chain of a central atom that can

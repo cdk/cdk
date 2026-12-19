@@ -21,11 +21,11 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  */
@@ -43,7 +43,7 @@ class ProtonTotalPartialChargeDescriptorTest extends AtomicDescriptorTest {
         double[] testResult = {0.07915, 0.05783, 0.05783, 0.05783};
         IAtomicDescriptor descriptor = new ProtonTotalPartialChargeDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CF");
         addExplicitHydrogens(mol);
         DoubleArrayResult retval = (DoubleArrayResult) descriptor.calculate(mol.getAtom(0), mol).getValue();
@@ -58,7 +58,7 @@ class ProtonTotalPartialChargeDescriptorTest extends AtomicDescriptorTest {
     @Test
     void testNaNs() throws java.lang.Exception {
         IAtomicDescriptor descriptor = new ProtonTotalPartialChargeDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(F)(F)");
         addExplicitHydrogens(mol);
         DoubleArrayResult retval = (DoubleArrayResult) descriptor.calculate(mol.getAtom(0), mol).getValue();

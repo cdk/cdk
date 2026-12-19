@@ -22,8 +22,8 @@ package org.openscience.cdk.charges;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.tools.HOSECodeGenerator;
 
 /**

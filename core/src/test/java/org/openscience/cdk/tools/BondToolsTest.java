@@ -1,0 +1,252 @@
+/* Copyright (C) 2007  Egon Willighagen <egonw@users.sf.net>
+ *
+ * Contact: cdk-devel@lists.sourceforge.net
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 2.1
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
+ */
+package org.openscience.cdk.tools;
+
+import java.io.InputStream;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.io.MDLV2000Reader;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+
+import javax.vecmath.Point3d;
+
+/**
+ */
+class BondToolsTest {
+
+    BondToolsTest() {
+        super();
+    }
+
+    @Test
+    void testIsValidDoubleBondConfiguration_IAtomContainer_IBond() throws Exception {
+        String filename = "testdoublebondconfig.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertTrue(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(0)));
+        Assertions.assertFalse(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(1)));
+        Assertions.assertFalse(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(2)));
+        Assertions.assertFalse(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(3)));
+        Assertions.assertFalse(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(4)));
+        Assertions.assertFalse(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(5)));
+        Assertions.assertFalse(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(6)));
+        Assertions.assertFalse(BondTools.isValidDoubleBondConfiguration(mol, mol.getBond(7)));
+    }
+
+    @Test
+    void testIsCisTrans_IAtom_IAtom_IAtom_IAtom_IAtomContainer() throws Exception {
+        String filename = "testdoublebondconfig.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertFalse(BondTools.isCisTrans(mol.getAtom(2), mol.getAtom(0), mol.getAtom(1), mol.getAtom(4), mol));
+    }
+
+    @Test
+    void testIsLeft_IAtom_IAtom_IAtom() throws Exception {
+        String filename = "testdoublebondconfig.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertFalse(BondTools.isLeft(mol.getAtom(1), mol.getAtom(0), mol.getAtom(2)));
+    }
+
+    @Test
+    void testGiveAngleBothMethods_IAtom_IAtom_IAtom_boolean() throws Exception {
+        String filename = "testdoublebondconfig.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertEquals(2.0943946986086157, BondTools.giveAngleBothMethods(mol.getAtom(0), mol.getAtom(2), mol.getAtom(3), true), 0.2);
+        Assertions.assertEquals(2.0943946986086157, BondTools.giveAngleBothMethods(mol.getAtom(0), mol.getAtom(2), mol.getAtom(3), false), 0.2);
+    }
+
+    /**
+     * Make sure the rebonding is working.
+     */
+    @Test
+    void testCloseEnoughToBond_IAtom_IAtom_double() throws Exception {
+        // file: viagra.xyz atom (0,1,2,8)
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
+
+        IAtom a = builder.newAtom(); // atom 0
+        IAtom b = builder.newAtom(); // atom 1
+        IAtom c = builder.newAtom(); // atom 8
+        a.setCovalentRadius(0.75);
+        a.setPoint3d(new Point3d(-3.4932, -1.895, 0.1795));
+        b.setCovalentRadius(0.77);
+        b.setPoint3d(new Point3d(-4.9343, -1.8728, 0.3721));
+        c.setCovalentRadius(0.78);
+        c.setPoint3d(new Point3d(-3.0459, -1.5296, 2.7325));
+
+
+        Assertions.assertTrue(BondTools.closeEnoughToBond(a, b, 1));
+        Assertions.assertFalse(BondTools.closeEnoughToBond(a, c, 1));
+    }
+
+    @Test
+    void testGiveAngleBothMethods_Point2d_Point2d_Point2d_boolean() throws Exception {
+        String filename = "testdoublebondconfig.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertEquals(2.0943946986086157, BondTools.giveAngleBothMethods(mol.getAtom(0).getPoint2d(), mol
+                .getAtom(2).getPoint2d(), mol.getAtom(3).getPoint2d(), true), 0.2);
+        Assertions.assertEquals(2.0943946986086157, BondTools.giveAngleBothMethods(mol.getAtom(0).getPoint2d(), mol
+                .getAtom(2).getPoint2d(), mol.getAtom(3).getPoint2d(), false), 0.2);
+    }
+
+    @Test
+    void testIsTetrahedral_IAtomContainer_IAtom_boolean() throws Exception {
+        String filename = "tetrahedral_1.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertEquals(BondTools.isTetrahedral(mol, mol.getAtom(0), true), 1);
+        Assertions.assertEquals(BondTools.isTetrahedral(mol, mol.getAtom(1), true), 0);
+        filename = "tetrahedral_1_lazy.mol";
+        ins = this.getClass().getResourceAsStream(filename);
+        reader = new MDLV2000Reader(ins);
+        chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertEquals(BondTools.isTetrahedral(mol, mol.getAtom(0), true), 0);
+        Assertions.assertEquals(BondTools.isTetrahedral(mol, mol.getAtom(0), false), 3);
+    }
+
+    @Test
+    void testIsTrigonalBipyramidalOrOctahedral_IAtomContainer_IAtom() throws Exception {
+        String filename = "trigonal_bipyramidal.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertEquals(BondTools.isTrigonalBipyramidalOrOctahedral(mol, mol.getAtom(0)), 1);
+        Assertions.assertEquals(BondTools.isTrigonalBipyramidalOrOctahedral(mol, mol.getAtom(1)), 0);
+    }
+
+    @Test
+    void testIsStereo_IAtomContainer_IAtom() throws Exception {
+        String filename = "trigonal_bipyramidal.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertTrue(BondTools.isStereo(mol, mol.getAtom(0)));
+        Assertions.assertFalse(BondTools.isStereo(mol, mol.getAtom(1)));
+    }
+
+    @Test
+    void testIsStereo_IAtomContainer_IAtom_forinvalid() throws Exception {
+        String filename = "trigonal_bipyramidal.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        for (int i = 1; i < 6; i++) {
+            mol.getAtom(i).setSymbol("C");
+        }
+        Assertions.assertFalse(BondTools.isStereo(mol, mol.getAtom(0)));
+        Assertions.assertFalse(BondTools.isStereo(mol, mol.getAtom(1)));
+    }
+
+    @Test
+    void testIsSquarePlanar_IAtomContainer_IAtom() throws Exception {
+        String filename = "squareplanar.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertTrue(BondTools.isSquarePlanar(mol, mol.getAtom(0)));
+        Assertions.assertFalse(BondTools.isSquarePlanar(mol, mol.getAtom(1)));
+    }
+
+    @Test
+    void testStereosAreOpposite_IAtomContainer_IAtom() throws Exception {
+        String filename = "squareplanar.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertFalse(BondTools.stereosAreOpposite(mol, mol.getAtom(0)));
+        filename = "tetrahedral_with_four_wedges.mol";
+        ins = this.getClass().getResourceAsStream(filename);
+        reader = new MDLV2000Reader(ins);
+        chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertTrue(BondTools.stereosAreOpposite(mol, mol.getAtom(0)));
+    }
+
+    @Test
+    void testMakeUpDownBonds_IAtomContainer() throws Exception {
+        String filename = "tetrahedral_2_lazy.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        BondTools.makeUpDownBonds(mol);
+        Assertions.assertEquals(IBond.Display.Down, mol.getBond(3).getDisplay());
+    }
+
+    @Test
+    void testGiveAngle_IAtom_IAtom_IAtom() throws Exception {
+        String filename = "testdoublebondconfig.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertEquals(2.0943946986086157, BondTools.giveAngle(mol.getAtom(0), mol.getAtom(2), mol.getAtom(3)), 0.2);
+    }
+
+    @Test
+    void testGiveAngleFromMiddle_IAtom_IAtom_IAtom() throws Exception {
+        String filename = "testdoublebondconfig.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertEquals(2.0943946986086157, BondTools.giveAngleFromMiddle(mol.getAtom(0), mol.getAtom(2), mol.getAtom(3)), 0.2);
+    }
+
+    /**
+     * @cdk.bug 2831420
+     */
+    @Test
+    void testBug2831420() throws Exception {
+        String filename = "bug2831420.mol";
+        InputStream ins = this.getClass().getResourceAsStream(filename);
+        MDLV2000Reader reader = new MDLV2000Reader(ins);
+        ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
+        IAtomContainer mol = chemFile.getChemSequence(0).getChemModel(0).getMoleculeSet().getAtomContainer(0);
+        Assertions.assertTrue(BondTools.isStereo(mol, mol.getAtom(5)));
+    }
+}

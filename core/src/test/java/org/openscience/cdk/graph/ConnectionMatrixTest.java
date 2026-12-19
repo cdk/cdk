@@ -1,0 +1,61 @@
+/* Copyright (C) 2007  Egon Willighagen <egonw@users.sf.net>
+ *
+ * Contact: cdk-devel@lists.sourceforge.net
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public License
+ * as published by the Free Software Foundation; either version 2.1
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA.
+ */
+package org.openscience.cdk.graph;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
+
+/**
+ */
+class ConnectionMatrixTest {
+
+    private final static SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
+
+    ConnectionMatrixTest() {
+        super();
+    }
+
+    @Test
+    void testGetMatrix_IAtomContainer() throws Exception {
+        IAtomContainer container = sp.parseSmiles("C1CC1");
+        double[][] matrix = ConnectionMatrix.getMatrix(container);
+        Assertions.assertEquals(3, matrix.length);
+        Assertions.assertEquals(3, matrix[0].length);
+    }
+
+    @Test
+    void testLonePairs() throws Exception {
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
+        container.addAtom(container.getBuilder().newInstance(IAtom.class, "I"));
+        container.addLonePair(container.getBuilder().newInstance(ILonePair.class, container.getAtom(0)));
+        container.addAtom(container.getBuilder().newInstance(IAtom.class, "H"));
+        container.getBuilder().newInstance(IBond.class, container.getAtom(0), container.getAtom(1), IBond.Order.SINGLE);
+
+        double[][] matrix = ConnectionMatrix.getMatrix(container);
+        Assertions.assertEquals(2, matrix.length);
+        Assertions.assertEquals(2, matrix[0].length);
+    }
+
+}

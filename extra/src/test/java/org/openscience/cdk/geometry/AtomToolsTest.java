@@ -9,11 +9,11 @@ package org.openscience.cdk.geometry;
 import org.hamcrest.number.IsCloseTo;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import javax.vecmath.Point3d;
 import java.io.StringReader;
@@ -37,7 +37,7 @@ class AtomToolsTest {
                 "  2  4  1  0  0  0  0\n" +
                 "M  END\n";
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(molfile))) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             Point3d newP = AtomTools.calculate3DCoordinates3(
                     mol.getAtom(1).getPoint3d(),
                     mol.getAtom(0).getPoint3d(),
@@ -52,7 +52,7 @@ class AtomToolsTest {
 
     @Test
     void add3DCoordinates1_secondaryAmine() {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom c1 = mol.getBuilder().newInstance(IAtom.class, "C");
         c1.setPoint3d(new Point3d(0.0, 0.0, 0.0));
@@ -91,7 +91,7 @@ class AtomToolsTest {
 
     @Test
     void add3DCoordinates1_primaryAmine() {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom c = mol.getBuilder().newInstance(IAtom.class, "C");
         c.setPoint3d(new Point3d(0.0, 0.0, 0.0));
@@ -130,7 +130,7 @@ class AtomToolsTest {
 
     @Test
     void add3DCoordinates1_alcohol() {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom c = mol.getBuilder().newInstance(IAtom.class, "C");
         c.setPoint3d(new Point3d(0.0, 0.0, 0.0));

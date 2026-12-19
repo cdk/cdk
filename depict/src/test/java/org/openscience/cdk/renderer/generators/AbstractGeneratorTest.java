@@ -29,11 +29,11 @@ import javax.vecmath.Point2d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.renderer.ElementUtility;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
@@ -47,7 +47,7 @@ import org.openscience.cdk.renderer.elements.OvalElement;
  */
 abstract class AbstractGeneratorTest {
 
-    final IChemObjectBuilder  builder = SilentChemObjectBuilder.getInstance();
+    final IChemObjectBuilder  builder = ChemObjectBuilder.getInstance();
 
     RendererModel       model;
 

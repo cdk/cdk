@@ -26,14 +26,15 @@ package org.openscience.cdk.similarity;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.fingerprint.IBitFingerprint;
 import org.openscience.cdk.fingerprint.ICountFingerprint;
 import org.openscience.cdk.fingerprint.IntArrayCountFingerprint;
 import org.openscience.cdk.fingerprint.SignatureFingerprinter;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.fingerprint.Tanimoto;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 import java.util.HashMap;
@@ -49,7 +50,7 @@ class SignatureFingerprintTanimotoTest {
      */
     @Test
     void testRawTanimotoBetween0and1() throws Exception {
-        SmilesParser smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smilesParser.parseSmiles("Cc1nc(C(=O)NC23CC4CC(CC(C4)C2)C3)c(C)n1C5CCCCC5");
         IAtomContainer mol2 = smilesParser
                 .parseSmiles("CS(=O)(=O)Nc1ccc(Cc2onc(n2)c3ccc(cc3)S(=O)(=O)Nc4ccc(CCNC[C@H](O)c5cccnc5)cc4)cc1");

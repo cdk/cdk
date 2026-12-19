@@ -10,16 +10,16 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IBioPolymer;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IPDBAtom;
-import org.openscience.cdk.interfaces.IPDBMonomer;
-import org.openscience.cdk.interfaces.IPDBPolymer;
-import org.openscience.cdk.interfaces.IPDBStructure;
-import org.openscience.cdk.interfaces.IStrand;
+import org.openscience.cdk.api.IBioPolymer;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IPDBAtom;
+import org.openscience.cdk.api.IPDBMonomer;
+import org.openscience.cdk.api.IPDBPolymer;
+import org.openscience.cdk.api.IPDBStructure;
+import org.openscience.cdk.api.IStrand;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IPDBPolymer} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IPDBPolymer} implementations.
  *
  */
 public abstract class AbstractPDBPolymerTest extends AbstractBioPolymerTest {

@@ -24,10 +24,10 @@ package org.openscience.cdk.group;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * @author maclean
@@ -35,7 +35,7 @@ import org.openscience.cdk.smiles.SmilesParser;
 class AtomGroupTests {
 
     IAtomContainer getMol(String smiles) throws InvalidSmilesException {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         return parser.parseSmiles(smiles);
     }
 

@@ -23,15 +23,15 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.AtomContainerSet;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.AtomContainerSet;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
 
 /**
  *
@@ -53,7 +53,7 @@ class MoleculeSetManipulatorTest {
 
     @BeforeEach
     void setUp() {
-        mol1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomInMol1 = new Atom("Cl");
         atomInMol1.setCharge(-1.0);
         atomInMol1.setFormalCharge(-1);
@@ -62,7 +62,7 @@ class MoleculeSetManipulatorTest {
         mol1.addAtom(new Atom("Cl"));
         bondInMol1 = new Bond(atomInMol1, mol1.getAtom(1));
         mol1.addBond(bondInMol1);
-        mol2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomInMol2 = new Atom("O");
         atomInMol2.setImplicitHydrogenCount(2);
         mol2.addAtom(atomInMol2);
@@ -85,7 +85,7 @@ class MoleculeSetManipulatorTest {
     @Test
     void testRemoveElectronContainer_IAtomContainerSet_IElectronContainer() {
         IAtomContainerSet ms = new AtomContainerSet();
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.DOUBLE);
@@ -101,7 +101,7 @@ class MoleculeSetManipulatorTest {
     @Test
     void testRemoveAtomAndConnectedElectronContainers_IAtomContainerSet_IAtom() {
         IAtomContainerSet ms = new AtomContainerSet();
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.DOUBLE);

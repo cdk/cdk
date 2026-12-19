@@ -21,17 +21,17 @@ package org.openscience.cdk.reaction.type;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReactionSet;
 import org.openscience.cdk.isomorphism.UniversalIsomorphismTester;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainerCreator;
@@ -39,7 +39,7 @@ import org.openscience.cdk.reaction.IReactionProcess;
 import org.openscience.cdk.reaction.ReactionProcessTest;
 import org.openscience.cdk.reaction.type.parameters.IParameterReact;
 import org.openscience.cdk.reaction.type.parameters.SetReactionCenter;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.LonePairElectronChecker;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -58,7 +58,7 @@ import java.util.List;
 class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
 
     private final LonePairElectronChecker lpcheck = new LonePairElectronChecker();
-    private final IChemObjectBuilder            builder = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder            builder = ChemObjectBuilder.getInstance();
     private UniversalIsomorphismTester    uiTester;
 
     @BeforeEach
@@ -116,7 +116,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
         molecule.getAtom(2).setFlag(IChemObject.REACTIVE_CENTER, true);
         molecule.getBond(1).setFlag(IChemObject.REACTIVE_CENTER, true);
 
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         setOfReactants.addAtomContainer(molecule);
 
         IReactionProcess type = new HeterolyticCleavagePBReaction();
@@ -215,7 +215,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
         molecule.getAtom(2).setFlag(IChemObject.REACTIVE_CENTER, true);
         molecule.getBond(1).setFlag(IChemObject.REACTIVE_CENTER, true);
 
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         setOfReactants.addAtomContainer(molecule);
 
         IReactionProcess type = new HeterolyticCleavagePBReaction();
@@ -297,7 +297,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
         molecule.getAtom(2).setFlag(IChemObject.REACTIVE_CENTER, true);
         molecule.getBond(1).setFlag(IChemObject.REACTIVE_CENTER, true);
 
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         setOfReactants.addAtomContainer(molecule);
 
         IReactionProcess type = new HeterolyticCleavagePBReaction();
@@ -380,7 +380,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
         molecule.getAtom(2).setFlag(IChemObject.REACTIVE_CENTER, true);
         molecule.getBond(1).setFlag(IChemObject.REACTIVE_CENTER, true);
 
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         setOfReactants.addAtomContainer(molecule);
 
         IReactionProcess type = new HeterolyticCleavagePBReaction();
@@ -447,7 +447,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
         molecule.getAtom(1).setFlag(IChemObject.REACTIVE_CENTER, true);
         molecule.getBond(0).setFlag(IChemObject.REACTIVE_CENTER, true);
 
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         setOfReactants.addAtomContainer(molecule);
 
         IReactionProcess type = new HeterolyticCleavagePBReaction();
@@ -506,7 +506,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
         molecule.getAtom(1).setFlag(IChemObject.REACTIVE_CENTER, true);
         molecule.getBond(0).setFlag(IChemObject.REACTIVE_CENTER, true);
 
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         setOfReactants.addAtomContainer(molecule);
 
         IReactionProcess type = new HeterolyticCleavagePBReaction();
@@ -552,7 +552,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
     @Test
     void testCDKConstants_REACTIVE_CENTER() throws Exception {
         IReactionProcess type = new HeterolyticCleavagePBReaction();
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
 
         /* C=O */
         IAtomContainer molecule = builder.newInstance(IAtomContainer.class);//Smiles("C=O")
@@ -687,7 +687,7 @@ class HeterolyticCleavagePBReactionTest extends ReactionProcessTest {
      * @return The IAtomContainerSet
      */
     private IAtomContainerSet getExampleReactants() {
-        IAtomContainerSet setOfReactants = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet setOfReactants = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
 
         IAtomContainer molecule = builder.newInstance(IAtomContainer.class);
         molecule.addAtom(builder.newInstance(IAtom.class, "C"));

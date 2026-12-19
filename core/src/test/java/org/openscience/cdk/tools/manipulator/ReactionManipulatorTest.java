@@ -21,15 +21,21 @@ package org.openscience.cdk.tools.manipulator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.*;
-import org.openscience.cdk.interfaces.*;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.api.*;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IBond.Order;
 import org.openscience.cdk.io.MDLRXNReader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.AtomContainerSet;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.notify.ReactionSet;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.io.InputStream;
 import java.util.List;
@@ -45,7 +51,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 class ReactionManipulatorTest {
 
     private IReaction reaction;
-    private final IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
     ReactionManipulatorTest() {
         super();
@@ -65,10 +71,10 @@ class ReactionManipulatorTest {
     void testReverse_IReaction() {
         Reaction reaction = new Reaction();
         reaction.setDirection(IReaction.Direction.BACKWARD);
-        IAtomContainer water = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer water = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reaction.addReactant(water, 3.0);
-        reaction.addReactant(DefaultChemObjectBuilder.getInstance().newAtomContainer());
-        reaction.addProduct(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        reaction.addReactant(NotifyChemObjectBuilder.getInstance().newAtomContainer());
+        reaction.addProduct(NotifyChemObjectBuilder.getInstance().newAtomContainer());
 
         Reaction reversedReaction = (Reaction) ReactionManipulator.reverse(reaction);
         Assertions.assertEquals(IReaction.Direction.FORWARD, reversedReaction.getDirection());
@@ -81,7 +87,7 @@ class ReactionManipulatorTest {
     void testGetAllIDs_IReaction() {
         Reaction reaction = new Reaction();
         reaction.setID("r1");
-        IAtomContainer water = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer water = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         water.setID("m1");
         Atom oxygen = new Atom("O");
         oxygen.setID("a1");
@@ -274,7 +280,7 @@ class ReactionManipulatorTest {
 
     @Test
     void inliningReactions() throws CDKException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
         IReaction reaction = smipar.parseReactionSmiles("CCO.CC(=O)O>[H+]>CCOC(=O)C.O ethyl esterification");
         SmilesGenerator smigen = SmilesGenerator.isomeric();
@@ -288,7 +294,7 @@ class ReactionManipulatorTest {
 
     @Test
     void inliningReactionsWithRadicals() throws CDKException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
         IReaction reaction = smipar.parseReactionSmiles("[CH2]CO.CC(=O)O>[H+]>CCOC(=O)C.O |^1:0| ethyl esterification");
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.CxSmiles);
@@ -308,9 +314,9 @@ class ReactionManipulatorTest {
     @Test
     void perceiveAtomTypesAndConfigureAtomsUnknownAtomTypeTest() throws CDKException {
         // arrange
-        IAtomContainer reactant = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer reactant = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactant.addAtom(new Atom("R"));
-        IAtomContainer product = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer product = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactant.addAtom(new Atom("C"));
         IReaction reaction = new Reaction();
         reaction.addReactant(reactant);
@@ -332,7 +338,7 @@ class ReactionManipulatorTest {
         IAtom reactantOneAtomThree = new Atom("C");
         IBond reactantOneBondOne = new Bond(reactantOneAtomOne, reactantOneAtomTwo, Order.SINGLE);
         IBond reactantOneBondTwo = new Bond(reactantOneAtomTwo, reactantOneAtomThree, Order.DOUBLE);
-        IAtomContainer reactantOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer reactantOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactantOne.addAtom(reactantOneAtomOne);
         reactantOne.addAtom(reactantOneAtomTwo);
         reactantOne.addAtom(reactantOneAtomThree);
@@ -341,12 +347,12 @@ class ReactionManipulatorTest {
 
         // reactant two: Br
         IAtom reactantTwoAtom1 = new Atom("Br");
-        IAtomContainer reactantTwo = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer reactantTwo = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactantTwo.addAtom(reactantTwoAtom1);
 
         // agent one: O
         IAtom agentOneAtomOne = new Atom("O");
-        IAtomContainer agentOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer agentOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         agentOne.addAtom(agentOneAtomOne);
 
         // product one: CC(Br)C
@@ -357,7 +363,7 @@ class ReactionManipulatorTest {
         IBond productOneBondOne = new Bond(productOneAtomOne, productOneAtomTwo, Order.SINGLE);
         IBond productOneBondTwo = new Bond(productOneAtomTwo, productOneAtomThree, Order.SINGLE);
         IBond productOneBondThree = new Bond(productOneAtomTwo, productOneAtomFour, Order.SINGLE);
-        IAtomContainer productOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer productOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         productOne.addAtom(productOneAtomOne);
         productOne.addAtom(productOneAtomTwo);
         productOne.addAtom(productOneAtomThree);
@@ -429,7 +435,7 @@ class ReactionManipulatorTest {
         reactantOneAtomThree.setFormalNeighbourCount(2);
         IBond reactantOneBondOne = new Bond(reactantOneAtomOne, reactantOneAtomTwo, Order.SINGLE);
         IBond reactantOneBondTwo = new Bond(reactantOneAtomTwo, reactantOneAtomThree, Order.DOUBLE);
-        IAtomContainer reactantOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer reactantOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactantOne.addAtom(reactantOneAtomOne);
         reactantOne.addAtom(reactantOneAtomTwo);
         reactantOne.addAtom(reactantOneAtomThree);
@@ -438,12 +444,12 @@ class ReactionManipulatorTest {
 
         // reactant two: Br
         IAtom reactantTwoAtom1 = new Atom("Br");
-        IAtomContainer reactantTwo = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer reactantTwo = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactantTwo.addAtom(reactantTwoAtom1);
 
         // agent one: O
         IAtom agentOneAtomOne = new Atom("O");
-        IAtomContainer agentOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer agentOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         agentOne.addAtom(agentOneAtomOne);
 
         // product one: CC(Br)C
@@ -456,7 +462,7 @@ class ReactionManipulatorTest {
         IBond productOneBondOne = new Bond(productOneAtomOne, productOneAtomTwo, Order.SINGLE);
         IBond productOneBondTwo = new Bond(productOneAtomTwo, productOneAtomThree, Order.SINGLE);
         IBond productOneBondThree = new Bond(productOneAtomTwo, productOneAtomFour, Order.SINGLE);
-        IAtomContainer productOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer productOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         productOne.addAtom(productOneAtomOne);
         productOne.addAtom(productOneAtomTwo);
         productOne.addAtom(productOneAtomThree);
@@ -545,7 +551,7 @@ class ReactionManipulatorTest {
         IAtom reactantOneAtomThree = new Atom("C");
         IBond reactantOneBondOne = new Bond(reactantOneAtomOne, reactantOneAtomTwo, Order.SINGLE);
         IBond reactantOneBondTwo = new Bond(reactantOneAtomTwo, reactantOneAtomThree, Order.DOUBLE);
-        IAtomContainer reactantOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer reactantOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactantOne.addAtom(reactantOneAtomOne);
         reactantOne.addAtom(reactantOneAtomTwo);
         reactantOne.addAtom(reactantOneAtomThree);
@@ -554,12 +560,12 @@ class ReactionManipulatorTest {
 
         // reactant two: Br
         IAtom reactantTwoAtom1 = new Atom("Br");
-        IAtomContainer reactantTwo = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer reactantTwo = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reactantTwo.addAtom(reactantTwoAtom1);
 
         // agent one: O
         IAtom agentOneAtomOne = new Atom("O");
-        IAtomContainer agentOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer agentOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         agentOne.addAtom(agentOneAtomOne);
 
         // product one: CC(Br)C
@@ -570,7 +576,7 @@ class ReactionManipulatorTest {
         IBond productOneBondOne = new Bond(productOneAtomOne, productOneAtomTwo, Order.SINGLE);
         IBond productOneBondTwo = new Bond(productOneAtomTwo, productOneAtomThree, Order.SINGLE);
         IBond productOneBondThree = new Bond(productOneAtomTwo, productOneAtomFour, Order.SINGLE);
-        IAtomContainer productOne = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer productOne = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         productOne.addAtom(productOneAtomOne);
         productOne.addAtom(productOneAtomTwo);
         productOne.addAtom(productOneAtomThree);

@@ -22,10 +22,10 @@ package org.openscience.cdk.qsar.descriptors.bond;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * TestSuite that runs all QSAR tests.
@@ -56,7 +56,7 @@ class BondPartialSigmaChargeDescriptorTest extends BondDescriptorTest {
                                                 * /petra/smiles.phtml
                                                 */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CF");
         addExplicitHydrogens(mol);
 
@@ -81,7 +81,7 @@ class BondPartialSigmaChargeDescriptorTest extends BondDescriptorTest {
                                                 * /petra/smiles.phtml
                                                 */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCl");
         addExplicitHydrogens(mol);
         for (int i = 0; i < 2; i++) {
@@ -124,7 +124,7 @@ class BondPartialSigmaChargeDescriptorTest extends BondDescriptorTest {
                                                                                                  * phtml
                                                                                                  */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=CCBr");
         addExplicitHydrogens(mol);
 
@@ -146,7 +146,7 @@ class BondPartialSigmaChargeDescriptorTest extends BondDescriptorTest {
                                      * erlangen.de/services/petra/smiles.phtml
                                      */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(C)(C)CCI");
         addExplicitHydrogens(mol);
 
@@ -188,7 +188,7 @@ class BondPartialSigmaChargeDescriptorTest extends BondDescriptorTest {
                                                                                                          * phtml
                                                                                                          */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCOCC");
         addExplicitHydrogens(mol);
 
@@ -220,7 +220,7 @@ class BondPartialSigmaChargeDescriptorTest extends BondDescriptorTest {
                                                                       * .phtml
                                                                       */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NCCO");
         addExplicitHydrogens(mol);
 
@@ -264,7 +264,7 @@ class BondPartialSigmaChargeDescriptorTest extends BondDescriptorTest {
                                                                                  * phtml
                                                                                  */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=CCS");
         addExplicitHydrogens(mol);
 

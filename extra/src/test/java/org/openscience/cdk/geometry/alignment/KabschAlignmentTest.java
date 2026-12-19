@@ -2,10 +2,10 @@ package org.openscience.cdk.geometry.alignment;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.HINReader;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;

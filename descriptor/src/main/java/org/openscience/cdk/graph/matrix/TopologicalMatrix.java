@@ -1,7 +1,9 @@
 package org.openscience.cdk.graph.matrix;
 
+import org.openscience.cdk.graph.AdjacencyMatrix;
+import org.openscience.cdk.graph.IGraphMatrix;
 import org.openscience.cdk.graph.PathTools;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Calculator for a topological matrix representation of this AtomContainer. An

@@ -24,11 +24,11 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 class FractionalCSP3DescriptorTest extends MolecularDescriptorTest {
     FractionalCSP3DescriptorTest() {}
@@ -59,7 +59,7 @@ class FractionalCSP3DescriptorTest extends MolecularDescriptorTest {
     
     @Test
     void testFractionalCSP3Descriptor() throws CDKException {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         for (SmilesValue e: table) {
             IAtomContainer mol = sp.parseSmiles(e.smiles);
             DoubleResult result = (DoubleResult)descriptor.calculate(mol).getValue();

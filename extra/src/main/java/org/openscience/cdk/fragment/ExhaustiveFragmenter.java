@@ -23,16 +23,16 @@
  */
 package org.openscience.cdk.fragment;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.ringsearch.RingSearch;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.graph.RingSearch;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -120,7 +120,7 @@ import java.util.Set;
  * <pre>{@code
  * // By default, returns unsaturated fragments with a minimum size of 6 atoms
  * ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
- * SmilesParser smiParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+ * SmilesParser smiParser = new SmilesParser(ChemObjectBuilder.getInstance());
  * // Cyclopentylbenzene
  * IAtomContainer mol = smiParser.parseSmiles("C1CCCC1C1=CC=CC=C1");
  * fragmenter.generateFragments(mol);

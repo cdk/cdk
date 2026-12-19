@@ -22,7 +22,7 @@ import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * Colors atoms using CPK color scheme {@cdk.cite BER2001}.

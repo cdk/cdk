@@ -25,12 +25,13 @@ package org.openscience.cdk.io.iterator;
 import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.io.IteratingSMILESReader;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.SMILESFormat;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -55,7 +56,7 @@ class IteratingSMILESReaderTest {
         String filename = "test.smi";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSMILESReader reader = new IteratingSMILESReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSMILESReader reader = new IteratingSMILESReader(ins, NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {
@@ -75,7 +76,7 @@ class IteratingSMILESReaderTest {
         String filename = "tabs.smi";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSMILESReader reader = new IteratingSMILESReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSMILESReader reader = new IteratingSMILESReader(ins, NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {
@@ -95,7 +96,7 @@ class IteratingSMILESReaderTest {
         String filename = "tabs.smi";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSMILESReader reader = new IteratingSMILESReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSMILESReader reader = new IteratingSMILESReader(ins, NotifyChemObjectBuilder.getInstance());
 
         while (reader.hasNext()) {
 
@@ -111,7 +112,7 @@ class IteratingSMILESReaderTest {
         String filename = "test2.smi";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSMILESReader reader = new IteratingSMILESReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSMILESReader reader = new IteratingSMILESReader(ins, NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {
@@ -129,7 +130,7 @@ class IteratingSMILESReaderTest {
         String filename = "test2.smi";
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
-        IteratingSMILESReader reader = new IteratingSMILESReader(ins, DefaultChemObjectBuilder.getInstance());
+        IteratingSMILESReader reader = new IteratingSMILESReader(ins, NotifyChemObjectBuilder.getInstance());
         IResourceFormat format = reader.getFormat();
         Assertions.assertTrue(format instanceof SMILESFormat);
     }
@@ -138,7 +139,7 @@ class IteratingSMILESReaderTest {
     void testSetReader1() {
         String filename = "test2.smi";
         InputStream ins1 = this.getClass().getResourceAsStream(filename);
-        IteratingSMILESReader reader = new IteratingSMILESReader(ins1, DefaultChemObjectBuilder.getInstance());
+        IteratingSMILESReader reader = new IteratingSMILESReader(ins1, NotifyChemObjectBuilder.getInstance());
         int molCount = 0;
         while (reader.hasNext()) {
             reader.next();
@@ -159,7 +160,7 @@ class IteratingSMILESReaderTest {
     void testRemove() {
         String filename = "test2.smi";
         InputStream ins1 = this.getClass().getResourceAsStream(filename);
-        IteratingSMILESReader reader = new IteratingSMILESReader(ins1, DefaultChemObjectBuilder.getInstance());
+        IteratingSMILESReader reader = new IteratingSMILESReader(ins1, NotifyChemObjectBuilder.getInstance());
         int molCount = 0;
         while (reader.hasNext()) {
             reader.next();
@@ -173,7 +174,7 @@ class IteratingSMILESReaderTest {
     @Test
     void empty() {
         Reader reader = new StringReader(" empty1\n empty2");
-        IteratingSMILESReader smis = new IteratingSMILESReader(reader, SilentChemObjectBuilder.getInstance());
+        IteratingSMILESReader smis = new IteratingSMILESReader(reader, ChemObjectBuilder.getInstance());
         Assertions.assertTrue(smis.hasNext());
         IAtomContainer m1 = smis.next();
         assertThat(m1.getAtomCount(), is(0));
@@ -189,7 +190,7 @@ class IteratingSMILESReaderTest {
     void problemSmiles() {
 
         Reader reader = new StringReader(" okay\nn1cccc1 bad\n okay");
-        IteratingSMILESReader smis = new IteratingSMILESReader(reader, SilentChemObjectBuilder.getInstance());
+        IteratingSMILESReader smis = new IteratingSMILESReader(reader, ChemObjectBuilder.getInstance());
         Assertions.assertTrue(smis.hasNext());
         IAtomContainer m1 = smis.next();
         assertThat(m1.getAtomCount(), is(0));

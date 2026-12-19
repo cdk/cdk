@@ -21,11 +21,11 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.IntegerResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * TestSuite that runs all QSAR tests.
@@ -44,7 +44,7 @@ class AtomValenceDescriptorTest extends AtomicDescriptorTest {
     @Test
     void testAtomValenceDescriptor() throws java.lang.Exception {
         IAtomicDescriptor descriptor = new AtomValenceDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCCl"); //
         Assertions.assertEquals(7, ((IntegerResult) descriptor.calculate(mol.getAtom(2), mol).getValue()).intValue());
     }
@@ -52,7 +52,7 @@ class AtomValenceDescriptorTest extends AtomicDescriptorTest {
     @Test
     void testUnsupportedElement() throws Exception {
         IAtomicDescriptor descriptor = new AtomValenceDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("Cl[Pt]Cl");
         Exception exception = descriptor.calculate(mol.getAtom(1), mol).getException();
         Assertions.assertNotNull(exception);
@@ -62,7 +62,7 @@ class AtomValenceDescriptorTest extends AtomicDescriptorTest {
     @Test
     void testPseudoAtom() throws Exception {
         IAtomicDescriptor descriptor = new AtomValenceDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("*CCO");
         Exception exception = descriptor.calculate(mol.getAtom(0), mol).getException();
         Assertions.assertNotNull(exception);

@@ -29,9 +29,9 @@ import java.util.BitSet;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -52,13 +52,13 @@ public class MACCSFingerprinterTest extends AbstractFixedLengthFingerprinterTest
 
     @Test
     void getsize() throws Exception {
-        IFingerprinter printer = new MACCSFingerprinter(SilentChemObjectBuilder.getInstance());
+        IFingerprinter printer = new MACCSFingerprinter(ChemObjectBuilder.getInstance());
         Assertions.assertEquals(166, printer.getSize());
     }
 
     @Test
     void testFingerprint() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new MACCSFingerprinter();
 
         IAtomContainer mol1 = parser.parseSmiles("c1ccccc1CCc1ccccc1");
@@ -90,7 +90,7 @@ public class MACCSFingerprinterTest extends AbstractFixedLengthFingerprinterTest
 
     @Test
     void testfp2() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new MACCSFingerprinter();
 
         IAtomContainer mol1 = parser.parseSmiles("CC(N)CCCN");

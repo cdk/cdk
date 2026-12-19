@@ -24,17 +24,17 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.ReactionSet;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.ReactionSet;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 import org.openscience.cdk.io.MDLRXNReader;
 
 /**
@@ -50,7 +50,7 @@ class ReactionSetManipulatorTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        builder = DefaultChemObjectBuilder.getInstance();
+        builder = NotifyChemObjectBuilder.getInstance();
         String filename1 = "reaction-1.rxn";
         InputStream ins1 = this.getClass().getResourceAsStream(filename1);
         MDLRXNReader reader1 = new MDLRXNReader(ins1);
@@ -204,7 +204,7 @@ class ReactionSetManipulatorTest {
         IReaction reaction1 = builder.newInstance(IReaction.class);
         set.addReaction(reaction1);
         reaction1.setID("r1");
-        IAtomContainer water = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer water = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         water.setID("m1");
         Atom oxygen = new Atom("O");
         oxygen.setID("a1");

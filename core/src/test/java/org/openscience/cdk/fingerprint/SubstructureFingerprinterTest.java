@@ -26,12 +26,11 @@ package org.openscience.cdk.fingerprint;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.similarity.Tanimoto;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.BitSet;
@@ -91,7 +90,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
         IFingerprinter printer = new SubstructureFingerprinter(smarts);
         Assertions.assertEquals(3, printer.getSize());
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = sp.parseSmiles("c1ccccc1CCC");
         IBitFingerprint fp = printer.getBitFingerprint(mol1);
         Assertions.assertNotNull(fp);
@@ -113,7 +112,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
         IFingerprinter printer = new SubstructureFingerprinter();
         Assertions.assertEquals(307, printer.getSize());
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = sp.parseSmiles("c1ccccc1CCC");
         IBitFingerprint fp = printer.getBitFingerprint(mol1);
         Assertions.assertNotNull(fp);
@@ -126,7 +125,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
     @Test
     void testCountFingerprintBinaryView() throws Exception {
         SubstructureFingerprinter printer = new SubstructureFingerprinter(new String[]{"C", "O"});
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         ICountFingerprint methane = printer.getCountFingerprint(parser.parseSmiles("C"));
         ICountFingerprint ethane = printer.getCountFingerprint(parser.parseSmiles("CC"));
 
@@ -148,7 +147,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
     @Test
     void testMergeCountFingerprints() throws Exception {
         SubstructureFingerprinter printer = new SubstructureFingerprinter(new String[]{"C", "O", "N"});
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer molecule = parser.parseSmiles("CCN");
         BitSet bits = printer.getBitFingerprint(molecule).asBitSet();
         ICountFingerprint first = printer.getCountFingerprint(molecule);
@@ -177,7 +176,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
     @Test
     void testMergeCountFingerprintsWithBinaryViews() throws Exception {
         SubstructureFingerprinter printer = new SubstructureFingerprinter(new String[]{"C"});
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         ICountFingerprint first = printer.getCountFingerprint(parser.parseSmiles("CC"));
         ICountFingerprint second = printer.getCountFingerprint(parser.parseSmiles("CCC"));
         first.setBehaveAsBitFingerprint(true);
@@ -196,7 +195,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
     @Test
     void testMergeCountFingerprintWithItself() throws Exception {
         SubstructureFingerprinter printer = new SubstructureFingerprinter(new String[]{"C", "O"});
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         ICountFingerprint fingerprint = printer.getCountFingerprint(parser.parseSmiles("CC"));
 
         fingerprint.merge(fingerprint);
@@ -210,7 +209,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
     void testCountableMACCSBinary() throws Exception {
         // Tests are modified copy of the test included in the MACCS-FPs class
 
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new SubstructureFingerprinter(StandardSubstructureSets.getCountableMACCSSMARTS());
         Assertions.assertEquals(142, printer.getSize());
 
@@ -253,7 +252,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
 
     @Test
     void testCountableMACCSBinary2() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new SubstructureFingerprinter(StandardSubstructureSets.getCountableMACCSSMARTS());
         IAtomContainer mol;
         BitSet bs;
@@ -301,7 +300,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
 
     @Test
     void testCountableMACCSCount2() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new SubstructureFingerprinter(StandardSubstructureSets.getCountableMACCSSMARTS());
         IAtomContainer mol;
         ICountFingerprint cfp;
@@ -343,7 +342,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
 
     @Test
     void testCountableMACCSCount_Rings() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new SubstructureFingerprinter(StandardSubstructureSets.getCountableMACCSSMARTS());
         IAtomContainer mol;
         ICountFingerprint cfp;
@@ -403,7 +402,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
 
     @Test
     void testCountableMACCSBinary_Rings() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new SubstructureFingerprinter(StandardSubstructureSets.getCountableMACCSSMARTS());
         IAtomContainer mol;
         BitSet bs;
@@ -473,7 +472,7 @@ public class SubstructureFingerprinterTest extends AbstractFixedLengthFingerprin
     void testVinylogousEster() throws Exception {
         String benzaldehyde = "c1ccccc1C=O";
         IFingerprinter fprinter = new SubstructureFingerprinter();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IBitFingerprint fp = fprinter.getBitFingerprint(sp.parseSmiles(benzaldehyde));
         Assertions.assertFalse(fp.get(136), "Bit 136 (vinylogous ester) is set to true");
     }

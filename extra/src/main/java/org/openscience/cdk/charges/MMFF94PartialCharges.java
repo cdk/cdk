@@ -18,10 +18,10 @@
  */
 package org.openscience.cdk.charges;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.forcefield.mmff.Mmff;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.modeling.builder3d.MMFF94BasedParameterSetReader;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -31,7 +31,7 @@ import org.openscience.cdk.tools.LoggingToolFactory;
  * properties ("MMFF94charge") for an AtomContainer ac, values are calculated with:
  * <pre>
  *  HydrogenAdder hAdder = new HydrogenAdder();
- *  SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+ *  SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
  *  IAtomContainer ac = sp.parseSmiles("CC");
  *  hAdder.addExplicitHydrogensToSatisfyValency((Molecule)ac);
  *  MMFF94PartialCharges mmff = new MMFF94PartialCharges();

@@ -24,10 +24,10 @@ package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.fingerprint.CircularFingerprinter.FP;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smarts.SmartsFragmentExtractor;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmartsFragmentExtractor;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -47,7 +47,7 @@ class CircularFingerprintSmartsTest {
 			.createLoggingTool(CircularFingerprintSmartsTest.class);
 
 	private static final SmilesParser parser = new SmilesParser(
-			SilentChemObjectBuilder.getInstance());
+			ChemObjectBuilder.getInstance());
 
 	@Test
     void testMol1() throws Exception {

@@ -9,13 +9,13 @@ import java.util.Iterator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IReactionSet} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IReactionSet} implementations.
  *
  */
 public abstract class AbstractReactionSetTest extends AbstractChemObjectTest {

@@ -26,10 +26,10 @@ package org.openscience.cdk.layout;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import javax.vecmath.Point2d;
 import java.io.ByteArrayOutputStream;
@@ -80,7 +80,7 @@ class IdentityTemplateLibraryTest {
 
     @Test
     void assignEthanolNoEntry() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("O"));
         container.addAtom(new Atom("C"));
         container.addAtom(new Atom("C"));
@@ -95,7 +95,7 @@ class IdentityTemplateLibraryTest {
 
     @Test
     void assignEthanol() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("O"));
         container.addAtom(new Atom("C"));
         container.addAtom(new Atom("C"));

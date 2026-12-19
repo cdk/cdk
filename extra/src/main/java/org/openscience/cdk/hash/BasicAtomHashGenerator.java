@@ -26,7 +26,7 @@ package org.openscience.cdk.hash;
 
 import org.openscience.cdk.hash.stereo.StereoEncoder;
 import org.openscience.cdk.hash.stereo.StereoEncoderFactory;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * A generator for basic atom hash codes. This implementation is based on the

@@ -28,30 +28,29 @@ import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.PseudoAtom;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.ISingleElectron;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.io.listener.PropertiesListener;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupKey;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.PseudoAtom;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.ISingleElectron;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupKey;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 
@@ -71,7 +70,7 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
+import static org.openscience.cdk.api.IChemObject.AROMATIC;
 
 /**
  * TestCase for the writer MDL mol files using one test file.
@@ -84,7 +83,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
     @BeforeAll
     static void setup() {
-        builder = DefaultChemObjectBuilder.getInstance();
+        builder = NotifyChemObjectBuilder.getInstance();
         setChemObjectIO(new MDLV2000Writer());
     }
 
@@ -103,7 +102,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testBug890456() throws Exception {
         StringWriter   writer   = new StringWriter();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new PseudoAtom("*"));
         molecule.addAtom(new Atom("C"));
         molecule.addAtom(new Atom("C"));
@@ -120,7 +119,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testBug1212219() throws Exception {
         StringWriter   writer   = new StringWriter();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom           atom     = new Atom("C");
         atom.setMassNumber(14);
         molecule.addAtom(atom);
@@ -135,7 +134,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
     @Test
     void testMassDelta_R() throws CDKException, IOException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.newAtom(IElement.Wildcard, 0).setMassNumber(3);
         String molfile = writeToString(mol, new Properties());
         MatcherAssert.assertThat(molfile, containsString("R   3"));
@@ -143,7 +142,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
     @Test
     void testMassDelta_Sg() throws CDKException, IOException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.newAtom(IElement.Sg, 0).setMassNumber(265);
         mol.newAtom(IElement.Sg, 0).setMassNumber(266);
         mol.newAtom(IElement.Sg, 0).setMassNumber(267);
@@ -155,7 +154,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
     @Test
     void testMassDeltaTooBig_Sg() throws CDKException, IOException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.newAtom(IElement.Sg, 0).setMassNumber(200);
         String molfile = writeToString(mol, new Properties());
         MatcherAssert.assertThat(molfile, containsString("Sg  0"));
@@ -181,7 +180,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
     @Test
     void nonDefaultValence_fe_iii() throws Exception {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom          fe1       = new Atom("Fe");
         fe1.setImplicitHydrogenCount(3);
         container.addAtom(fe1);
@@ -206,7 +205,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testWriteValenceAlways() throws CDKException, IOException {
 
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = molecule.newAtom(IElement.C);
         atom.setImplicitHydrogenCount(4);
         atom.setValency(4);
@@ -234,7 +233,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testWriteValenceOnlySpecified() throws CDKException, IOException {
 
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = molecule.newAtom(IElement.C);
         atom.setImplicitHydrogenCount(4);
 
@@ -420,7 +419,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
     @Test
     void testUnsupportedBondOrder() throws Exception {
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.addAtom(new Atom("C"));
         molecule.addBond(new Bond(molecule.getAtom(0), molecule.getAtom(1), Order.QUADRUPLE));
@@ -492,7 +491,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         oxygen.setProperty(CDKConstants.COMMENT, "Oxygen comment");
         IBond bond = builder.newInstance(IBond.class, carbon, oxygen, Order.DOUBLE);
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(oxygen);
         molecule.addAtom(carbon);
         molecule.addBond(bond);
@@ -547,7 +546,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
         InputStream    in       = getClass().getResourceAsStream("mol_testAtomParity.mol");
         MDLV2000Reader reader   = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -565,7 +564,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     void testWritePseudoAtoms() throws Exception {
         InputStream    in       = getClass().getResourceAsStream("pseudoatoms.sdf");
         MDLV2000Reader reader   = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -586,7 +585,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testWritePseudoAtoms_LongLabel() throws Exception {
 
-        IChemObjectBuilder builder   = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder   = NotifyChemObjectBuilder.getInstance();
         IAtomContainer     container = builder.newInstance(IAtomContainer.class);
 
         IAtom c1   = builder.newInstance(IAtom.class, "C");
@@ -613,7 +612,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testWritePseudoAtoms_nullLabel() throws Exception {
 
-        IChemObjectBuilder builder   = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder   = NotifyChemObjectBuilder.getInstance();
         IAtomContainer     container = builder.newInstance(IAtomContainer.class);
 
         IAtom       c1       = builder.newInstance(IAtom.class, "C");
@@ -641,7 +640,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testRGPLine_Multiline() throws Exception {
 
-        IChemObjectBuilder builder   = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder   = NotifyChemObjectBuilder.getInstance();
         IAtomContainer     container = builder.newInstance(IAtomContainer.class);
 
         for (int i = 1; i < 20; i++)
@@ -662,7 +661,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void testAlias_TruncatedLabel() throws Exception {
 
-        IChemObjectBuilder builder   = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder   = NotifyChemObjectBuilder.getInstance();
         IAtomContainer     container = builder.newInstance(IAtomContainer.class);
 
         String label = "This is a very long label - almost too long. it should be cut here -> and the rest is truncated";
@@ -687,7 +686,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
         InputStream    in       = getClass().getResourceAsStream("singleSingletRadical.mol");
         MDLV2000Reader reader   = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -707,7 +706,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
         InputStream    in       = getClass().getResourceAsStream("singleDoubletRadical.mol");
         MDLV2000Reader reader   = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -728,7 +727,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
         InputStream    in       = getClass().getResourceAsStream("singleTripletRadical.mol");
         MDLV2000Reader reader   = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -748,7 +747,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
 
         InputStream    in       = getClass().getResourceAsStream("multipleRadicals.mol");
         MDLV2000Reader reader   = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -789,7 +788,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-sru.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("M  STY  1   1 SRU"));
             assertThat(output, containsString("M  SMT   1 n"));
@@ -802,7 +801,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-sru-bracketstyles.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("M  STY  2   1 SRU   2 SRU"));
             assertThat(output, containsString("M  SBT  1   1   1"));
@@ -814,7 +813,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-unord-mixture.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("M  STY  3   1 COM   2 COM   3 MIX"));
             assertThat(output, containsString("M  SPL  2   1   3   2   3"));
@@ -826,7 +825,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-ran-copolymer.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("M  SST  1   1 RAN"));
             assertThat(output, containsString("M  STY  3   1 COP   2 SRU   3 SRU"));
@@ -838,7 +837,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("triphenyl-phosphate-expanded.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("M  STY  3   1 SUP   2 SUP   3 SUP\n"));
             assertThat(output, containsString("M  SDS EXP  1   1"));
@@ -850,7 +849,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("ChEBI_81539.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("M  STY  5   1 MUL   2 SRU"));
             assertThat(output, containsString("M  SPA   1 12"));
@@ -862,7 +861,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-ord-mixture.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("M  STY  3   1 COM   2 COM   3 FOR"));
             assertThat(output, containsString("M  SNC  1   1   1"));
@@ -875,7 +874,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("tetrahedral-parity-withExpH.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("    0.0000    0.0000    0.0000 C   0  0  1  0  0  0  0  0  0  0  0  0\n"));
         }
@@ -886,7 +885,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("tetrahedral-parity-withImplH.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("    0.0000    0.0000    0.0000 C   0  0  1  0  0  0  0  0  0  0  0  0\n"));
         }
@@ -897,7 +896,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("tetrahedral-parity-withImplH.mol"));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            IAtomContainer mol = mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
             ITetrahedralChirality tc  = (ITetrahedralChirality) mol.stereoElements().iterator().next();
             tc.setStereo(tc.getStereo().invert());
             mdlw.write(mol);
@@ -1055,7 +1054,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
             mdlw.getSetting(MDLV2000Writer.OptWriteDefaultProperties)
                 .setSetting("false");
-            mdlw.write(mdlr.read(DefaultChemObjectBuilder.getInstance().newAtomContainer()));
+            mdlw.write(mdlr.read(NotifyChemObjectBuilder.getInstance().newAtomContainer()));
             String output = sw.toString();
             assertThat(output, containsString("\n"
                                               + "  5  4  0  0  0  0  0  0  0  0999 V2000\n"
@@ -1101,7 +1100,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         try (InputStream in = getClass().getResourceAsStream("query_notatomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
 
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             StringWriter sw = new StringWriter();
             try (MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
@@ -1118,7 +1117,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         try (InputStream in = getClass().getResourceAsStream("query_atomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
 
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             StringWriter sw = new StringWriter();
             try (MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
@@ -1136,7 +1135,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
         try (InputStream in = getClass().getResourceAsStream("query_manylegacyatomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
 
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             StringWriter sw = new StringWriter();
             try (MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
@@ -1159,7 +1158,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
       String path = "hbr_acoh_mix.mol";
       try (InputStream in = getClass().getResourceAsStream(path)) {
         MDLV2000Reader     mdlr    = new MDLV2000Reader(in);
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer     mol     = mdlr.read(builder.newAtomContainer());
         try (StringWriter sw = new StringWriter();
              MDLV2000Writer writer = new MDLV2000Writer(sw)) {
@@ -1196,7 +1195,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
                 "  1  6  1  0  0  0  0\n" +
                 "  1  7  1  1  0  0  0\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(input));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
@@ -1226,7 +1225,7 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
                 "  1  6  1  0  0  0  0\n" +
                 "  1  7  1  1  0  0  0\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(input));
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
@@ -1238,14 +1237,14 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void reactingCenterStatus_validValueMinusOne_test() throws CDKException {
         // arrange
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtom atomOne = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom atomOne = NotifyChemObjectBuilder.getInstance().newAtom();
         atomOne.setSymbol("C");
-        IAtom atomTwo = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtom atomTwo = NotifyChemObjectBuilder.getInstance().newAtom();
         atomTwo.setSymbol("C");
         molecule.addAtom(atomOne);
         molecule.addAtom(atomTwo);
-        IBond bond = DefaultChemObjectBuilder.getInstance().newBond();
+        IBond bond = NotifyChemObjectBuilder.getInstance().newBond();
         bond.setAtoms(new IAtom[] {atomOne, atomTwo});
         bond.setOrder(IBond.Order.SINGLE);
         bond.setProperty(CDKConstants.REACTING_CENTER_STATUS, MDLReactingCenterStatus.NOT_REACTING_CENTER);
@@ -1272,14 +1271,14 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void reactingCenterStatus_validValueOne_test() throws CDKException {
         // arrange
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtom atomOne = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom atomOne = NotifyChemObjectBuilder.getInstance().newAtom();
         atomOne.setSymbol("C");
-        IAtom atomTwo = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtom atomTwo = NotifyChemObjectBuilder.getInstance().newAtom();
         atomTwo.setSymbol("C");
         molecule.addAtom(atomOne);
         molecule.addAtom(atomTwo);
-        IBond bond = DefaultChemObjectBuilder.getInstance().newBond();
+        IBond bond = NotifyChemObjectBuilder.getInstance().newBond();
         bond.setAtoms(new IAtom[] {atomOne, atomTwo});
         bond.setOrder(IBond.Order.SINGLE);
         bond.setProperty(CDKConstants.REACTING_CENTER_STATUS, MDLReactingCenterStatus.GENERIC_REACTING_CENTER);
@@ -1306,14 +1305,14 @@ class MDLV2000WriterTest extends ChemObjectIOTest {
     @Test
     void reactingCenterStatus_validValueThirteen_test() throws CDKException {
         // arrange
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtom atomOne = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom atomOne = NotifyChemObjectBuilder.getInstance().newAtom();
         atomOne.setSymbol("C");
-        IAtom atomTwo = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtom atomTwo = NotifyChemObjectBuilder.getInstance().newAtom();
         atomTwo.setSymbol("C");
         molecule.addAtom(atomOne);
         molecule.addAtom(atomTwo);
-        IBond bond = DefaultChemObjectBuilder.getInstance().newBond();
+        IBond bond = NotifyChemObjectBuilder.getInstance().newBond();
         bond.setAtoms(new IAtom[] {atomOne, atomTwo});
         bond.setOrder(IBond.Order.SINGLE);
         bond.setProperty(CDKConstants.REACTING_CENTER_STATUS, MDLReactingCenterStatus.GENERIC_REACTING_CENTER_AND_BOND_MADE_OR_BROKEN_AND_BOND_ORDER_CHANGES);

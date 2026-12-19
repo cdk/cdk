@@ -28,9 +28,9 @@ import nu.xom.Serializer;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.xmlcml.cml.element.CMLBond;
 
 import java.io.ByteArrayOutputStream;
@@ -49,7 +49,7 @@ class ConvertorTest {
     @Test
     void testCdkBondToCMLBond_Wedge() throws IOException {
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IBond bond = builder.newInstance(IBond.class);
         bond.setOrder(IBond.Order.SINGLE);
         bond.setDisplay(IBond.Display.WedgeBegin);
@@ -75,7 +75,7 @@ class ConvertorTest {
     @Test
     void testCdkBondToCMLBond_Hatch() throws IOException {
 
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IBond bond = builder.newInstance(IBond.class);
         bond.setOrder(IBond.Order.SINGLE);
         bond.setDisplay(IBond.Display.WedgedHashBegin);

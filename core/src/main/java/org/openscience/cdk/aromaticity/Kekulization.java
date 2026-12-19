@@ -25,24 +25,24 @@
 package org.openscience.cdk.aromaticity;
 
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.GraphUtil;
 import org.openscience.cdk.graph.Matching;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.BitSet;
 import java.util.HashSet;
 import java.util.Set;
 
-import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
-import static org.openscience.cdk.interfaces.IChemObject.SINGLE_OR_DOUBLE;
+import static org.openscience.cdk.api.IChemObject.AROMATIC;
+import static org.openscience.cdk.api.IChemObject.SINGLE_OR_DOUBLE;
 import static org.openscience.cdk.graph.GraphUtil.EdgeToBondMap;
-import static org.openscience.cdk.interfaces.IBond.Order.DOUBLE;
-import static org.openscience.cdk.interfaces.IBond.Order.SINGLE;
-import static org.openscience.cdk.interfaces.IBond.Order.UNSET;
+import static org.openscience.cdk.api.IBond.Order.DOUBLE;
+import static org.openscience.cdk.api.IBond.Order.SINGLE;
+import static org.openscience.cdk.api.IBond.Order.UNSET;
 
 /**
  * Assign a Kekulé representation to the aromatic systems of a compound. Input

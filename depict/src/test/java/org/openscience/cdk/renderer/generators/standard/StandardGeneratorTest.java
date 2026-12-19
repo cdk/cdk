@@ -23,15 +23,15 @@ package org.openscience.cdk.renderer.generators.standard;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.layout.StructureDiagramGenerator;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator;
-import org.openscience.cdk.renderer.selection.ChemObjSelection;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.ChemObjSelection;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -40,7 +40,7 @@ class StandardGeneratorTest {
 
   @Test
   void annotationsAreNotModified() throws CDKException {
-    SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
     IAtomContainer mol = sp.parseSmiles("C[C@H](O)C[C@H](N)O |&1:1|");
     StructureDiagramGenerator.generate(mol);
     StandardGenerator sg = new StandardGenerator(new Font(Font.SANS_SERIF, Font.PLAIN, 12));
@@ -55,7 +55,7 @@ class StandardGeneratorTest {
 
   @Test
   void testRingHighlight_Property() throws CDKException {
-    SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
     IAtomContainer mol = sp.parseSmiles("c1ccccc1");
     StructureDiagramGenerator.generate(mol);
     RendererModel model = new RendererModel();
@@ -76,7 +76,7 @@ class StandardGeneratorTest {
 
   @Test
   void testRingHighlight_Selection() throws CDKException {
-    SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
     IAtomContainer mol = sp.parseSmiles("c1ccccc1");
     StructureDiagramGenerator.generate(mol);
     RendererModel model = new RendererModel();
@@ -99,7 +99,7 @@ class StandardGeneratorTest {
 
   @Test
   void testRingHighlightDiffColors() throws CDKException {
-    SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
     IAtomContainer mol = sp.parseSmiles("c1ccccc1");
     StructureDiagramGenerator.generate(mol);
     RendererModel model = new RendererModel();

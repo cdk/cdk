@@ -10,8 +10,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 
 /**
@@ -144,7 +144,7 @@ class GamessReaderTest extends SimpleChemObjectReaderTest {
      *
      * @throws	Exception	may be thrown by the "IChemObject" object.
      *
-     * @see org.openscience.cdk.ChemObject
+     * @see ChemObject
      */
     @Test
     void testRead() throws Exception {

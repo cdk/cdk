@@ -27,24 +27,24 @@ package org.openscience.cdk.fragment;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.AtomContainer;
-import org.openscience.cdk.PseudoAtom;
+import org.openscience.cdk.notify.AtomContainer;
+import org.openscience.cdk.notify.PseudoAtom;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.api.InvalidSmilesException;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.isomorphism.Mappings;
 import org.openscience.cdk.isomorphism.Pattern;
 import org.openscience.cdk.isomorphism.VentoFoggia;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.LinkedList;
@@ -75,7 +75,7 @@ class FunctionalGroupsFinderTest {
     @Test
     void exampleUsage() throws Exception {
         //Prepare input
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer inputMol = smiPar.parseSmiles("C[C@@H]1CN(C[C@H](C)N1)" +
                 "C2=C(C(=C3C(=C2F)N(C=C(C3=O)C(=O)O)C4CC4)N)F"); //PubChem CID 5257
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(inputMol);
@@ -109,7 +109,7 @@ class FunctionalGroupsFinderTest {
      */
     @Test
     void testInputRestrictions() throws Exception {
-        SmilesParser tmpSmiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser tmpSmiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         String tmpMoleculeSmiles = "CC(=O)OC1=CC=CC=C1C(=O)[O+]"; //charged ASA
         IAtomContainer tmpChargedASA = tmpSmiPar.parseSmiles(tmpMoleculeSmiles);
         Assertions.assertFalse(FunctionalGroupsFinder.checkConstraints(tmpChargedASA));
@@ -665,7 +665,7 @@ class FunctionalGroupsFinderTest {
      */
     @Test
     void testIndexBasedFind() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CC1=C(C(=CC=C1)NC2=CC=CC=C2C" +
                 "(=O)NC(CCS(=O)C)C(=O)NC(C)C3=CC=C(C=C3)F)C"); //PubChem CID 118705975
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -730,7 +730,7 @@ class FunctionalGroupsFinderTest {
                           FunctionalGroupsFinder.Environment aFunctionalGroupEnvironmentEnvironment)
             throws Exception {
         // prepare input
-        SmilesParser tmpSmilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser tmpSmilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = tmpSmilesParser.parseSmiles(aMoleculeSmiles);
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         anAromaticityModel.apply(mol);
@@ -832,7 +832,7 @@ class FunctionalGroupsFinderTest {
     private IAtomContainer buildFunctionalGroup(String aFunctionalGroupPseudoSmiles) {
         IAtom a1, a2, a3, a4, a5, a6, a7, a8, a9;
         IBond b1, b2, b3, b4, b5, b6, b7, b8, b9;
-        IChemObjectBuilder tmpBuilder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder tmpBuilder = ChemObjectBuilder.getInstance();
         IAtomContainer tmpFunctionalGroup;
         // custom templates:
         switch (aFunctionalGroupPseudoSmiles) {
@@ -892,7 +892,7 @@ class FunctionalGroupsFinderTest {
         default:
             // treat as normal SMILES code
             try {
-                SmilesParser tmpSmilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+                SmilesParser tmpSmilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
                 try {
                     if (aFunctionalGroupPseudoSmiles.equals("[c]=O")) {
                         tmpSmilesParser.kekulise(false);

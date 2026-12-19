@@ -23,17 +23,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Tag;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.LonePairElectronChecker;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -43,7 +43,7 @@ import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
  */
 class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
     private final LonePairElectronChecker                 lpcheck = new LonePairElectronChecker();
 
     /**
@@ -401,7 +401,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                                             * phtml
                                                                                                             */
         IAtomicDescriptor descriptor = new PartialPiChargeDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("F[C+]([H])[C-]([H])[H]");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
 
@@ -509,7 +509,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                        * phtml
                                                                                        */
         IAtomicDescriptor descriptor = new PartialPiChargeDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C([H])[C+]([H])[C-]([H])[H]");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         lpcheck.saturate(mol);
@@ -535,7 +535,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
                                      */
         IAtomicDescriptor descriptor = new PartialPiChargeDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCOCCCO");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -584,7 +584,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                              * .
                                                                                              * phtml
                                                                                              */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CC(=O)N");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -710,7 +710,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                                       * .
                                                                                                       * phtml
                                                                                                       */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[H]C([H])=C([H])C([H])([H])C([H])=O");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         Object[] object = {6, true};
@@ -732,7 +732,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
     @Test
     @Tag("SlowTest")
     void testDifferentStarts() throws  Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = sp.parseSmiles("C=CCC=O");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol1);
         addExplicitHydrogens(mol1);
@@ -792,7 +792,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                                     * .
                                                                                                     * phtml
                                                                                                     */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[H]C([H])=C([H])C([H])([H])[H]");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         Object[] object = {6, true};
@@ -840,7 +840,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                                 * .
                                                                                                 * phtml
                                                                                                 */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[H]C([H])=C([H])[C+]([H])[H]");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         Object[] object = {6, true};
@@ -863,7 +863,7 @@ class PartialPiChargeDescriptorTest extends AtomicDescriptorTest {
     @Tag("SlowTest")
     void testLangCalculation() throws Exception {
         IAtomicDescriptor descriptor = new PartialPiChargeDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("c1ccc(cc1)n3c4ccccc4(c2ccccc23)");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);

@@ -23,9 +23,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractStrandTest;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IStrand;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IStrand;
 
 /**
  * Checks the functionality of the {@link DebugStrand}.

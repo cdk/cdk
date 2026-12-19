@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.qsar;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Classes that implement this interface are QSAR descriptor calculators.

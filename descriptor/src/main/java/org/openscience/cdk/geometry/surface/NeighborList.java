@@ -20,7 +20,7 @@
 
 package org.openscience.cdk.geometry.surface;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 import javax.vecmath.Point3d;
 import java.util.ArrayList;

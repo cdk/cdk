@@ -25,9 +25,9 @@
 package org.openscience.cdk.renderer.generators.standard;
 
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.renderer.RendererModel;
 
 import java.awt.Font;

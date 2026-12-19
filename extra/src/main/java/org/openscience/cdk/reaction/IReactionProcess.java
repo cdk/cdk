@@ -18,9 +18,9 @@
  */
 package org.openscience.cdk.reaction;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IReactionSet;
 import org.openscience.cdk.reaction.type.parameters.IParameterReact;
 
 import java.util.List;

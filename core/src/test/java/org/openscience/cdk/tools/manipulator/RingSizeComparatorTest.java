@@ -20,9 +20,9 @@ package org.openscience.cdk.tools.manipulator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IRing;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IRing;
 
 /**
  */
@@ -40,7 +40,7 @@ class RingSizeComparatorTest {
 
     @Test
     void testCompare() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IRing cycloPentane = builder.newInstance(IRing.class, 5, "C");
         IRing cycloHexane = builder.newInstance(IRing.class, 6, "C");
         IRing cycloHexane2 = builder.newInstance(IRing.class, 6, "C");

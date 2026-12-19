@@ -19,7 +19,8 @@
  */
 package org.openscience.cdk.validate;
 
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.notify.ChemObject;
 
 /**
  * Error found during sematical validation of a IChemObject.
@@ -27,7 +28,7 @@ import org.openscience.cdk.interfaces.IChemObject;
  * @author   Egon Willighagen
  * @cdk.created  2003-03-28
  *
- * @see      org.openscience.cdk.ChemObject
+ * @see      ChemObject
  * @cdk.keyword atom, chemical validation
  */
 public class ValidationTest {

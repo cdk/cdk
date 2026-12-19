@@ -21,41 +21,9 @@ package org.openscience.cdk.renderer.color;
 import java.awt.Color;
 
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
-import static org.openscience.cdk.config.Elements.Aluminium;
-import static org.openscience.cdk.config.Elements.Argon;
-import static org.openscience.cdk.config.Elements.Barium;
-import static org.openscience.cdk.config.Elements.Beryllium;
-import static org.openscience.cdk.config.Elements.Boron;
-import static org.openscience.cdk.config.Elements.Bromine;
-import static org.openscience.cdk.config.Elements.Caesium;
-import static org.openscience.cdk.config.Elements.Calcium;
-import static org.openscience.cdk.config.Elements.Carbon;
-import static org.openscience.cdk.config.Elements.Chlorine;
-import static org.openscience.cdk.config.Elements.Fluorine;
-import static org.openscience.cdk.config.Elements.Francium;
-import static org.openscience.cdk.config.Elements.Helium;
-import static org.openscience.cdk.config.Elements.Hydrogen;
-import static org.openscience.cdk.config.Elements.Iodine;
-import static org.openscience.cdk.config.Elements.Iron;
-import static org.openscience.cdk.config.Elements.Krypton;
-import static org.openscience.cdk.config.Elements.Lithium;
-import static org.openscience.cdk.config.Elements.Magnesium;
-import static org.openscience.cdk.config.Elements.Neon;
-import static org.openscience.cdk.config.Elements.Nitrogen;
-import static org.openscience.cdk.config.Elements.Oxygen;
-import static org.openscience.cdk.config.Elements.Phosphorus;
-import static org.openscience.cdk.config.Elements.Potassium;
-import static org.openscience.cdk.config.Elements.Radium;
-import static org.openscience.cdk.config.Elements.Rubidium;
-import static org.openscience.cdk.config.Elements.Silver;
-import static org.openscience.cdk.config.Elements.Sodium;
-import static org.openscience.cdk.config.Elements.Strontium;
-import static org.openscience.cdk.config.Elements.Sulfur;
-import static org.openscience.cdk.config.Elements.Titanium;
 import static org.openscience.cdk.config.Elements.Unknown;
-import static org.openscience.cdk.config.Elements.Xenon;
 
 /**
  * Gives a short table of atom colors for 2D display. The coloring is loosely

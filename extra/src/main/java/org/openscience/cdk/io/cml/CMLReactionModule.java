@@ -23,11 +23,11 @@
  */
 package org.openscience.cdk.io.cml;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 import org.xml.sax.Attributes;
 
 /**

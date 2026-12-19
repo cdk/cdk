@@ -22,7 +22,7 @@
  */
 package org.openscience.cdk.geometry;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * Weight function used in the <code>RDFCalculator</code>.

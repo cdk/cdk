@@ -24,8 +24,8 @@
 
 package org.openscience.cdk.hash;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.ringsearch.RingSearch;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.graph.RingSearch;
 
 import java.util.HashSet;
 import java.util.Map;

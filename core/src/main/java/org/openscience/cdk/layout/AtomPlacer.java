@@ -23,19 +23,20 @@
  */
 package org.openscience.cdk.layout;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.api.NoSuchAtomException;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.BondTools;
-import org.openscience.cdk.geometry.GeometryUtil;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.BondTools;
+import org.openscience.cdk.tools.GeometryUtil;
 import org.openscience.cdk.graph.GraphUtil;
 import org.openscience.cdk.graph.PathTools;
-import org.openscience.cdk.graph.matrix.ConnectionMatrix;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IRing;
+import org.openscience.cdk.graph.ConnectionMatrix;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IRing;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -712,7 +713,7 @@ public class AtomPlacer {
      *      to be search for the longest unplaced chain
      *@return                                                        An
      *      AtomContainer holding the longest chain.
-     *@exception  org.openscience.cdk.exception.NoSuchAtomException  Description of
+     *@exception NoSuchAtomException  Description of
      *      the Exception
      */
     static public IAtomContainer getInitialLongestChain(IAtomContainer molecule) throws CDKException {
@@ -763,7 +764,7 @@ public class AtomPlacer {
      *      which the chain search starts
      *@return                                                 An AtomContainer
      *      holding the longest unplaced chain.
-     *@exception  org.openscience.cdk.exception.CDKException  Description of the
+     *@exception CDKException  Description of the
      *      Exception
      */
     static public IAtomContainer getLongestUnplacedChain(IAtomContainer molecule, IAtom startAtom) throws CDKException {
@@ -812,7 +813,7 @@ public class AtomPlacer {
      *      start the search with
      *@param  pathes                                          A vector of N pathes
      *      (N = no of heavy atoms).
-     *@exception  org.openscience.cdk.exception.CDKException  Description of the
+     *@exception CDKException  Description of the
      *      Exception
      */
     static public void breadthFirstSearch(IAtomContainer ac, List<IAtom> sphere, IAtomContainer[] pathes)
@@ -888,7 +889,7 @@ public class AtomPlacer {
      *      Parameter
      *@return                                                 A string with the
      *      numbers of all placed atoms in an AtomContainer
-     *@exception  org.openscience.cdk.exception.CDKException  Description of the
+     *@exception CDKException  Description of the
      *      Exception
      */
     static public String listNumbers(IAtomContainer mol, IAtomContainer ac) throws CDKException {

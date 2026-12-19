@@ -20,6 +20,25 @@
  */
 package org.openscience.cdk.io;
 
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.io.formats.Gaussian98Format;
+import org.openscience.cdk.io.formats.IResourceFormat;
+import org.openscience.cdk.io.setting.BooleanIOSetting;
+import org.openscience.cdk.io.setting.IOSetting;
+import org.openscience.cdk.tools.ILoggingTool;
+import org.openscience.cdk.tools.LoggingToolFactory;
+import org.openscience.cdk.tools.manipulator.ChemModelManipulator;
+
+import javax.vecmath.Point3d;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,26 +48,6 @@ import java.io.StreamTokenizer;
 import java.io.StringReader;
 import java.util.List;
 import java.util.StringTokenizer;
-
-import javax.vecmath.Point3d;
-
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.io.formats.Gaussian98Format;
-import org.openscience.cdk.io.formats.IResourceFormat;
-import org.openscience.cdk.io.setting.BooleanIOSetting;
-import org.openscience.cdk.io.setting.IOSetting;
-import org.openscience.cdk.tools.ILoggingTool;
-import org.openscience.cdk.tools.LoggingToolFactory;
-import org.openscience.cdk.tools.manipulator.ChemModelManipulator;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
 
 /**
  * A reader for Gaussian98 output. Gaussian 98 is a quantum chemistry program
@@ -313,7 +312,7 @@ public class Gaussian98Reader extends DefaultChemObjectReader {
                 throw new IOException("Error reading z coordinate");
             }
             String symbol;
-            symbol = PeriodicTable.getSymbol(atomicNumber);
+            symbol = Elements.ofNumber(atomicNumber).symbol();
             IAtom atom = model.getBuilder().newInstance(IAtom.class, symbol);
             atom.setPoint3d(new Point3d(x, y, z));
             molecule.addAtom(atom);

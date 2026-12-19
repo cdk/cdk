@@ -27,9 +27,9 @@ import java.io.InputStreamReader;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.ChemModelManipulator;
@@ -46,10 +46,10 @@ class IteratingPCSubstancesXMLReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getClassLoader().getResourceAsStream(filename);
         IteratingPCSubstancesXMLReader reader = new IteratingPCSubstancesXMLReader(new InputStreamReader(ins),
-                DefaultChemObjectBuilder.getInstance());
+                                                                                   NotifyChemObjectBuilder.getInstance());
 
         int modelCount = 0;
-        IChemSequence set = DefaultChemObjectBuilder.getInstance().newInstance(IChemSequence.class);
+        IChemSequence set = NotifyChemObjectBuilder.getInstance().newInstance(IChemSequence.class);
         while (reader.hasNext()) {
             Object object = reader.next();
             Assertions.assertNotNull(object);

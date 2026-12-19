@@ -27,9 +27,10 @@ import java.io.InputStream;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLV2000Reader;
 
@@ -93,7 +94,7 @@ class BremserPredictorTest {
         String filename = "BremserPredictionTest.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        molecule = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        molecule = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         double prediction;
         BremserOneSphereHOSECodePredictor bp = new BremserOneSphereHOSECodePredictor();
         HOSECodeGenerator hcg = new HOSECodeGenerator(HOSECodeGenerator.LEGACY_MODE);
@@ -116,7 +117,7 @@ class BremserPredictorTest {
         try {
             bp.predict("dumb code");
         } catch (Exception exc) {
-            if (exc instanceof org.openscience.cdk.exception.CDKException) {
+            if (exc instanceof CDKException) {
                 correct = true;
             }
         }
@@ -130,7 +131,7 @@ class BremserPredictorTest {
         try {
             bp.getConfidenceLimit("dumb code");
         } catch (Exception exc) {
-            if (exc instanceof org.openscience.cdk.exception.CDKException) {
+            if (exc instanceof CDKException) {
                 correct = true;
             }
         }
@@ -145,7 +146,7 @@ class BremserPredictorTest {
         try {
             bp.predict(test);
         } catch (Exception exc) {
-            if (exc instanceof org.openscience.cdk.exception.CDKException) {
+            if (exc instanceof CDKException) {
                 correct = true;
             }
         }
@@ -153,7 +154,7 @@ class BremserPredictorTest {
     }
 
     private void removeHydrogens(IAtomContainer ac) {
-        org.openscience.cdk.interfaces.IAtom atom;
+        org.openscience.cdk.api.IAtom atom;
         int f = ac.getAtomCount() - 1;
 
         do {

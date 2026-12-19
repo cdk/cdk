@@ -22,14 +22,14 @@ import io.github.dan2097.jnainchi.InchiFlag;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.Arrays;
 import java.util.stream.LongStream;
@@ -42,7 +42,7 @@ class InChINumbersToolsTest {
 
     @Test
     void testSimpleNumbering() throws CDKException {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("O"));
         container.addAtom(new Atom("C"));
         container.addBond(0, 1, IBond.Order.SINGLE);
@@ -54,7 +54,7 @@ class InChINumbersToolsTest {
 
     @Test
     void testHydrogens() throws CDKException {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("H"));
         container.addAtom(new Atom("C"));
         container.addBond(0, 1, IBond.Order.SINGLE);
@@ -75,7 +75,7 @@ class InChINumbersToolsTest {
 
     @Test
     void testGlycine() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer atomContainer = parser.parseSmiles("C(C(=O)O)N");
         long[] numbers = InChINumbersTools.getNumbers(atomContainer);
         Assertions.assertEquals(5, numbers.length);
@@ -88,7 +88,7 @@ class InChINumbersToolsTest {
 
     @Test
     void testGlycine_uSmiles() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer atomContainer = parser.parseSmiles("C(C(=O)O)N");
         long[] numbers = InChINumbersTools.getNumbers(atomContainer);
         Assertions.assertEquals(5, numbers.length);
@@ -101,7 +101,7 @@ class InChINumbersToolsTest {
 
     @Test
     void fixedH() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer atomContainer = parser.parseSmiles("N1C=NC2=CC=CC=C12");
         String auxInfo = InChINumbersTools.auxInfo(atomContainer, InchiFlag.FixedH);
         String expected = "AuxInfo=1/1/" + "N:6,7,5,8,2,4,9,3,1/" + "E:(1,2)(3,4)(6,7)(8,9)/" + "F:7,6,8,5,2,9,4,1,3/"
@@ -153,34 +153,34 @@ class InChINumbersToolsTest {
     // if '[O-]' is first start at '=O' instead
     @Test
     void favorCarbonyl() throws Exception {
-        IAtomContainer container = new SmilesParser(SilentChemObjectBuilder.getInstance()).parseSmiles("P([O-])=O");
+        IAtomContainer container = new SmilesParser(ChemObjectBuilder.getInstance()).parseSmiles("P([O-])=O");
         assertThat(InChINumbersTools.getUSmilesNumbers(container), is(new long[]{3, 2, 1}));
     }
 
     @Test
     void unlabelledHydrogens() throws Exception {
-        IAtomContainer container = new SmilesParser(SilentChemObjectBuilder.getInstance())
+        IAtomContainer container = new SmilesParser(ChemObjectBuilder.getInstance())
                 .parseSmiles("[H]C([H])([H])[H]");
         assertThat(InChINumbersTools.getUSmilesNumbers(container), is(new long[]{2, 1, 3, 4, 5}));
     }
 
     @Test
     void bug1370() throws Exception {
-        IAtomContainer container = new SmilesParser(SilentChemObjectBuilder.getInstance())
+        IAtomContainer container = new SmilesParser(ChemObjectBuilder.getInstance())
                 .parseSmiles("O=[Bi]Cl");
         assertThat(InChINumbersTools.getUSmilesNumbers(container), is(new long[]{3, 1, 2}));
     }
 
     @Test
     void protons() throws Exception {
-        IAtomContainer container = new SmilesParser(SilentChemObjectBuilder.getInstance())
+        IAtomContainer container = new SmilesParser(ChemObjectBuilder.getInstance())
             .parseSmiles("[H+].[H+].F[Si-2](F)(F)(F)(F)F");
         assertThat(InChINumbersTools.getUSmilesNumbers(container), is(new long[]{8, 9, 1, 7, 2, 3, 4, 5, 6}));
     }
 
     @Test
     void emptyAtomContainer_test() throws Exception {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         assertThat(InChINumbersTools.getUSmilesNumbers(container), is(new long[0]));
     }
 

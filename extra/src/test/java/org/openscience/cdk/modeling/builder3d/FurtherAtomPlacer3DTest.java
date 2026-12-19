@@ -26,13 +26,13 @@ import javax.vecmath.Point3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 
@@ -289,12 +289,12 @@ class FurtherAtomPlacer3DTest extends AtomPlacer3DTest {
      */
     @Test
     void testGetAngleValue_String_String_String() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         String smiles = "CCCCCC";
         IAtomContainer molecule = parser.parseSmiles(smiles);
         Assertions.assertNotNull(molecule);
         ForceFieldConfigurator ffc = new ForceFieldConfigurator();
-        ffc.setForceFieldConfigurator("mmff94", DefaultChemObjectBuilder.getInstance());
+        ffc.setForceFieldConfigurator("mmff94", NotifyChemObjectBuilder.getInstance());
         AtomPlacer3D atomPlacer3d = new AtomPlacer3D();
         atomPlacer3d.initilize(ffc.getParameterSet());
         ffc.assignAtomTyps(molecule);
@@ -313,12 +313,12 @@ class FurtherAtomPlacer3DTest extends AtomPlacer3DTest {
      */
     @Test
     void testGetBondLengthValue_String_String() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         String smiles = "CCCCCC";
         IAtomContainer molecule = parser.parseSmiles(smiles);
         Assertions.assertNotNull(molecule);
         ForceFieldConfigurator ffc = new ForceFieldConfigurator();
-        ffc.setForceFieldConfigurator("mmff94", DefaultChemObjectBuilder.getInstance());
+        ffc.setForceFieldConfigurator("mmff94", NotifyChemObjectBuilder.getInstance());
         AtomPlacer3D atomPlacer3d = new AtomPlacer3D();
         atomPlacer3d.initilize(ffc.getParameterSet());
         ffc.assignAtomTyps(molecule);
@@ -339,12 +339,12 @@ class FurtherAtomPlacer3DTest extends AtomPlacer3DTest {
      */
     @Test
     void testGetBondLengthValue_bug_CNBond() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         String smiles = "CCCN";
         IAtomContainer molecule = parser.parseSmiles(smiles);
         Assertions.assertNotNull(molecule);
         ForceFieldConfigurator ffc = new ForceFieldConfigurator();
-        ffc.setForceFieldConfigurator("mmff94", DefaultChemObjectBuilder.getInstance());
+        ffc.setForceFieldConfigurator("mmff94", NotifyChemObjectBuilder.getInstance());
         AtomPlacer3D atomPlacer3d = new AtomPlacer3D();
         atomPlacer3d.initilize(ffc.getParameterSet());
         ffc.assignAtomTyps(molecule);
@@ -375,11 +375,11 @@ class FurtherAtomPlacer3DTest extends AtomPlacer3DTest {
     void invalidChain() throws CDKException {
 
         String input = "CCCCCC(CCCC)CCCC";
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer m = sp.parseSmiles(input);
 
         ForceFieldConfigurator ffc = new ForceFieldConfigurator();
-        ffc.setForceFieldConfigurator("mmff92", DefaultChemObjectBuilder.getInstance());
+        ffc.setForceFieldConfigurator("mmff92", NotifyChemObjectBuilder.getInstance());
         ffc.assignAtomTyps(m);
 
         AtomPlacer3D ap3d = new AtomPlacer3D();

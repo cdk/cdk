@@ -28,10 +28,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.graph.ConnectedComponents;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  * @author John May
@@ -75,7 +75,7 @@ class ComponentGroupingTest {
 
     /** @cdk.inchi InChI=1/O2/c1-2 */
     static IAtomContainer oxidanone() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(new Atom("O"));
         m.addAtom(new Atom("O"));
         m.addBond(0, 1, IBond.Order.DOUBLE);
@@ -84,7 +84,7 @@ class ComponentGroupingTest {
 
     /** @cdk.inchi InChI=1/C2H6O2/c3-1-2-4/h3-4H,1-2H2 */
     static IAtomContainer ethyleneGlycol() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(new Atom("O"));
         m.addAtom(new Atom("C"));
         m.addAtom(new Atom("C"));
@@ -97,7 +97,7 @@ class ComponentGroupingTest {
 
     /** InChI=1/C2H6O.H2O/c1-2-3;/h3H,2H2,1H3;1H2 */
     static IAtomContainer ethylAlcoholHydrate() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(new Atom("O"));
         m.addAtom(new Atom("C"));
         m.addAtom(new Atom("C"));

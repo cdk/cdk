@@ -9,10 +9,9 @@ package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
-import org.openscience.cdk.similarity.Tanimoto;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.test.fingerprint.AbstractFingerprinterTest;
 
 import java.util.Map;
@@ -21,7 +20,7 @@ import java.util.Map;
  */
 class AtomPairs2DFingerprintTest extends AbstractFingerprinterTest {
 
-    private final SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    private final SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
 
     @Test
     void testFingerprint() throws Exception {

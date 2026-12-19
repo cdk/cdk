@@ -38,13 +38,13 @@ import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.RGroupQueryFormat;
 import org.openscience.cdk.isomorphism.matchers.IRGroup;
@@ -179,7 +179,7 @@ public class RGroupQueryReader extends DefaultChemObjectReader {
      * @throws CDKException
      */
     private RGroupQuery parseRGFile(RGroupQuery rGroupQuery) throws CDKException {
-        IChemObjectBuilder defaultChemObjectBuilder = rGroupQuery.getBuilder();
+        IChemObjectBuilder NotifyChemObjectBuilder = rGroupQuery.getBuilder();
         String line = "";
         int lineCount = 0;
         String eol = "\n";
@@ -252,7 +252,7 @@ public class RGroupQueryReader extends DefaultChemObjectReader {
 
             //Let MDL reader process $CTAB block of the root structure.
             MDLV2000Reader reader = new MDLV2000Reader(new StringReader(rootStr), ISimpleChemObjectReader.Mode.STRICT);
-            IAtomContainer root = reader.read(defaultChemObjectBuilder.newInstance(IAtomContainer.class));
+            IAtomContainer root = reader.read(NotifyChemObjectBuilder.newInstance(IAtomContainer.class));
             rGroupQuery.setRootStructure(root);
 
             //Atom attachment order: parse AAL lines first
@@ -370,7 +370,7 @@ public class RGroupQueryReader extends DefaultChemObjectReader {
                     }
                     String groupStr = sb.toString();
                     reader = new MDLV2000Reader(new StringReader(groupStr), ISimpleChemObjectReader.Mode.STRICT);
-                    IAtomContainer group = reader.read(defaultChemObjectBuilder.newInstance(IAtomContainer.class));
+                    IAtomContainer group = reader.read(NotifyChemObjectBuilder.newInstance(IAtomContainer.class));
                     RGroup rGroup = new RGroup();
                     rGroup.setGroup(group);
 

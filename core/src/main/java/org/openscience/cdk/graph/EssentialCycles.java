@@ -66,11 +66,11 @@ public final class EssentialCycles {
      * Determine the essential cycles given a graph. Adjacency list
      * representation. For maximum performance the graph should be preprocessed
      * and run on separate biconnected components or fused cycles (see. {@link
-     * org.openscience.cdk.ringsearch.RingSearch}.
+     * RingSearch}.
      *
      * @param graph a molecule graph
-     * @see GraphUtil#toAdjList(org.openscience.cdk.interfaces.IAtomContainer)
-     * @see org.openscience.cdk.ringsearch.RingSearch
+     * @see GraphUtil#toAdjList(org.openscience.cdk.api.IAtomContainer)
+     * @see RingSearch
      */
     public EssentialCycles(final int[][] graph) {
         this(new InitialCycles(graph));

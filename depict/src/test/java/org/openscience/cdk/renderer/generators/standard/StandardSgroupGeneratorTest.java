@@ -22,16 +22,16 @@ package org.openscience.cdk.renderer.generators.standard;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupKey;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupKey;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.awt.Color;
 import java.util.HashMap;
@@ -61,7 +61,7 @@ class StandardSgroupGeneratorTest {
 
     @Test
     void testBasicAbbreviation() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
 
         Map<IAtom,String> remap = new HashMap<>();
@@ -86,7 +86,7 @@ class StandardSgroupGeneratorTest {
 
     @Test
     void testBasicAbbreviationManuallyHidden() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
 
         Map<IAtom,String> remap = new HashMap<>();
@@ -122,7 +122,7 @@ class StandardSgroupGeneratorTest {
 
     @Test
     void testBasicAbbreviationPartialHighlight() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
 
         Map<IAtom,String> remap = new HashMap<>();
@@ -149,7 +149,7 @@ class StandardSgroupGeneratorTest {
 
     @Test
     void testBasicAbbreviationFullHighlight() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
 
         Map<IAtom,String> remap = new HashMap<>();
@@ -180,7 +180,7 @@ class StandardSgroupGeneratorTest {
 
     @Test
     void testNestedAbbreviation() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
 
         Map<IAtom,String> remap = new HashMap<>();
@@ -225,7 +225,7 @@ class StandardSgroupGeneratorTest {
 
     @Test
     void testNestedAbbreviationExpanded() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
 
         Map<IAtom,String> remap = new HashMap<>();
@@ -273,7 +273,7 @@ class StandardSgroupGeneratorTest {
 
     @Test
     void testNestedAbbreviationExpandedReset() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("c1ccccc1OP(=O)(Oc1ccccc1)Oc1ccccc1");
 
         Map<IAtom,String> remap = new HashMap<>();
@@ -332,7 +332,7 @@ class StandardSgroupGeneratorTest {
      */
     @Test
     void testFullyAbbreviated() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("NN");
 
         Map<IAtom,String> remap = new HashMap<>();

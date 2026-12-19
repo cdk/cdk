@@ -27,10 +27,10 @@ import javax.vecmath.Vector3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
+import org.openscience.cdk.notify.Atom;
 import org.openscience.cdk.test.CDKTestCase;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 import org.openscience.cdk.stereo.StereoTool.SquarePlanarShape;
 import org.openscience.cdk.stereo.StereoTool.TetrahedralSign;
 

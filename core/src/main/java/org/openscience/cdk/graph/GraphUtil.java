@@ -23,8 +23,8 @@
  */
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -39,7 +39,7 @@ import static java.util.Arrays.copyOf;
  *
  * @author John May
  * @see ShortestPaths
- * @see org.openscience.cdk.ringsearch.RingSearch
+ * @see RingSearch
  */
 public class GraphUtil {
 
@@ -250,7 +250,7 @@ public class GraphUtil {
      *         same)
      * @throws IllegalArgumentException thrown if the vertices do not form a
      *                                  cycle
-     * @see org.openscience.cdk.ringsearch.RingSearch#isolated()
+     * @see RingSearch#isolated()
      */
     public static int[] cycle(int[][] graph, int[] vertices) {
 

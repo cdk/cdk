@@ -11,12 +11,12 @@ import java.util.Iterator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
 import org.openscience.cdk.tools.manipulator.AtomContainerComparator;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -25,7 +25,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IAtomContainerSet} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IAtomContainerSet} implementations.
  *
  */
 public abstract class AbstractAtomContainerSetTest extends AbstractChemObjectTest {

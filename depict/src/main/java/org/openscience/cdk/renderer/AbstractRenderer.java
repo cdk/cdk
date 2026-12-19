@@ -28,7 +28,7 @@ import java.util.List;
 
 import javax.vecmath.Point2d;
 
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.renderer.elements.Bounds;
 import org.openscience.cdk.renderer.elements.ElementGroup;
 import org.openscience.cdk.renderer.elements.IRenderingElement;

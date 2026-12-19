@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractAtomContainerSetTest;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
+import org.openscience.cdk.api.IAtomContainerSet;
 
 /**
  * Checks the functionality of the {@link DebugAtomContainerSet}.

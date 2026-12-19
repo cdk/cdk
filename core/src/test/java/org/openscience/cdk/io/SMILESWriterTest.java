@@ -30,13 +30,10 @@ import java.util.Properties;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.AtomContainerSet;
+import org.openscience.cdk.notify.AtomContainerSet;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.io.listener.PropertiesListener;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -95,7 +92,7 @@ class SMILESWriterTest extends ChemObjectIOTest {
 
     @Test
     void testWriteNonCanon() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smipar.parseSmiles("CCO");
         IAtomContainer mol2 = smipar.parseSmiles("OCC");
         StringWriter wtr = new StringWriter();
@@ -110,7 +107,7 @@ class SMILESWriterTest extends ChemObjectIOTest {
 
     @Test
     void testWriteCanon() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smipar.parseSmiles("CCO");
         IAtomContainer mol2 = smipar.parseSmiles("OCC");
         StringWriter wtr = new StringWriter();
@@ -126,7 +123,7 @@ class SMILESWriterTest extends ChemObjectIOTest {
 
     @Test
     void testWriteWithTitle() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smipar.parseSmiles("CCO mol 1");
         IAtomContainer mol2 = smipar.parseSmiles("OCC mol 2");
         StringWriter wtr = new StringWriter();
@@ -142,7 +139,7 @@ class SMILESWriterTest extends ChemObjectIOTest {
 
     @Test
     void testWriteWithoutTitle() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smipar.parseSmiles("CCO mol 1");
         IAtomContainer mol2 = smipar.parseSmiles("OCC mol 2");
         StringWriter wtr = new StringWriter();
@@ -158,7 +155,7 @@ class SMILESWriterTest extends ChemObjectIOTest {
     
     @Test
     void testWriteSmiFlavor() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smipar.parseSmiles("c1ccccc1");
         StringWriter wtr = new StringWriter();
         try (SMILESWriter smigen = new SMILESWriter(wtr)) {

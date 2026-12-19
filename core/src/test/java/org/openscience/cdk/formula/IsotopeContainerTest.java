@@ -2,9 +2,9 @@ package org.openscience.cdk.formula;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  * Class testing the IsotopeContainer class.
@@ -12,7 +12,7 @@ import org.openscience.cdk.silent.SilentChemObjectBuilder;
  */
 class IsotopeContainerTest {
 
-    private static final IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private static final IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     /**
      *  Constructor for the IsotopeContainerTest object.

@@ -22,12 +22,12 @@
  */
 package org.openscience.cdk.stereo;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 
 import java.util.List;
 import java.util.Map;
@@ -36,7 +36,7 @@ import java.util.Map;
  * Stereochemistry specification for tetravalent atoms. See {@link ITetrahedralChirality} for
  * further details.
  *
- * @see org.openscience.cdk.interfaces.ITetrahedralChirality
+ * @see org.openscience.cdk.api.ITetrahedralChirality
  */
 public class TetrahedralChirality
     extends AbstractStereo<IAtom, IAtom>

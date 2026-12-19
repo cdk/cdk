@@ -25,7 +25,7 @@ package org.openscience.cdk.io.cml;
 
 import java.util.StringTokenizer;
 
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.api.IChemFile;
 import org.openscience.cdk.tools.manipulator.BondManipulator;
 import org.xml.sax.Attributes;
 

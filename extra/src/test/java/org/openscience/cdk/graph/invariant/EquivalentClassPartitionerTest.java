@@ -22,15 +22,15 @@ package org.openscience.cdk.graph.invariant;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -47,7 +47,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testEquivalent() throws Exception {
-        IAtomContainer C40C3V = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer C40C3V = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         C40C3V.addAtom(new Atom("C")); // 1
         C40C3V.addAtom(new Atom("C")); // 2
         C40C3V.addAtom(new Atom("C")); // 3
@@ -163,7 +163,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testFullereneC24D6D() throws Exception {
-        IAtomContainer C24D6D = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer C24D6D = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         C24D6D.addAtom(new Atom("C")); // 1
         C24D6D.addAtom(new Atom("C")); // 2
         C24D6D.addAtom(new Atom("C")); // 3
@@ -246,7 +246,7 @@ class EquivalentClassPartitionerTest {
         String filename = "pseudoatoms.sdf";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol = reader.read(mol);
         Assertions.assertNotNull(mol);
 
@@ -265,7 +265,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testHex3Yne() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("CCC#CCC");
         EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
 
@@ -281,7 +281,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testCyanogen() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("N#CC#N");
         EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
         Assertions.assertArrayEquals(new int[]{2, 1, 2, 2, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
@@ -289,7 +289,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testHexane() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("CCCCCC");
         EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
         Assertions.assertArrayEquals(new int[]{3, 1, 2, 3, 3, 2, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
@@ -306,7 +306,7 @@ class EquivalentClassPartitionerTest {
     }
 
     private static void assertDisconnectedPartition(String smiles, int... expected) throws Exception {
-        IAtomContainer mol = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles(smiles);
+        IAtomContainer mol = new SmilesParser(NotifyChemObjectBuilder.getInstance()).parseSmiles(smiles);
         EquivalentClassPartitioner partitioner;
         try {
             partitioner = new EquivalentClassPartitioner(mol);
@@ -319,7 +319,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testSingleAtom() throws Exception {
-        IAtomContainer mol = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles("C");
+        IAtomContainer mol = new SmilesParser(NotifyChemObjectBuilder.getInstance()).parseSmiles("C");
         EquivalentClassPartitioner partitioner = new EquivalentClassPartitioner(mol);
         Assertions.assertArrayEquals(new int[]{1, 1}, partitioner.getTopoEquivClassbyHuXu(mol));
         Assertions.assertArrayEquals(new double[]{1, 0}, partitioner.buildNodeMatrix(new double[]{1})[0]);
@@ -452,7 +452,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testImineWithoutPartialCharge() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("CC(=N)C");
         EquivalentClassPartitioner it = new EquivalentClassPartitioner(mol);
 
@@ -464,7 +464,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testIminideWithoutPartialCharge() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("CC(=[N-])C");
         EquivalentClassPartitioner it = new EquivalentClassPartitioner();
 
@@ -475,7 +475,7 @@ class EquivalentClassPartitionerTest {
 
     @Test
     void testDiiminePartitionIgnoresPartialCharge() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("N=CC=N");
         mol.getAtom(0).setCharge(0.0);
         mol.getAtom(3).setCharge(-1.0);

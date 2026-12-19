@@ -19,10 +19,10 @@
  */
 package org.openscience.cdk.qsar.descriptors.molecular;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
 import org.openscience.cdk.graph.PathTools;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.AbstractMolecularDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
@@ -83,7 +83,7 @@ public class PetitjeanShapeIndexDescriptor extends AbstractMolecularDescriptor i
      * Sets the parameters attribute of the PetitjeanShapeIndexDescriptor object.
      *
      * @param params The new parameters value
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      *          Description of the Exception
      */
     @Override

@@ -18,17 +18,17 @@
  */
 package org.openscience.cdk.depict;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 import org.openscience.cdk.layout.StructureDiagramGenerator;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.SymbolVisibility;
@@ -46,7 +46,7 @@ import org.openscience.cdk.renderer.generators.standard.SelectionVisibility;
 import org.openscience.cdk.renderer.generators.standard.StandardGenerator;
 import org.openscience.cdk.renderer.generators.standard.StandardGenerator.DelocalisedDonutsBondDisplay;
 import org.openscience.cdk.renderer.generators.standard.StandardGenerator.ForceDelocalisedBondDisplay;
-import org.openscience.cdk.renderer.selection.IChemObjectSelection;
+import org.openscience.cdk.api.IChemObjectSelection;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.ReactionManipulator;
 
@@ -1051,7 +1051,7 @@ public final class DepictionGenerator {
 
     /**
      * Display a molecule title with each depiction. The title
-     * is specified by setting the {@link org.openscience.cdk.CDKConstants#TITLE}
+     * is specified by setting the {@link CDKConstants#TITLE}
      * property. For reactions only the main components have their
      * title displayed.
      *
@@ -1065,7 +1065,7 @@ public final class DepictionGenerator {
 
     /**
      * Display a reaction title with the depiction. The title
-     * is specified by setting the {@link org.openscience.cdk.CDKConstants#TITLE}
+     * is specified by setting the {@link CDKConstants#TITLE}
      * property on the {@link IReaction} instance.
      *
      * @return new generator for method chaining

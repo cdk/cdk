@@ -25,8 +25,7 @@ package org.openscience.cdk.io;
 import java.io.InputStream;
 import java.io.Reader;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.io.iterator.IIteratingChemObjectReader;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * This interface specifies the common functionality all IO readers should provide.

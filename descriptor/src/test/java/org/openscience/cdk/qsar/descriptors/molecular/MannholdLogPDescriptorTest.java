@@ -21,11 +21,11 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.qsar.result.DoubleResult;
 import org.openscience.cdk.qsar.result.IDescriptorResult;
 
@@ -43,7 +43,7 @@ class MannholdLogPDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testMethanol() {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer methanol = builder.newInstance(IAtomContainer.class);
         methanol.addAtom(builder.newInstance(IAtom.class, "C"));
         methanol.addAtom(builder.newInstance(IAtom.class, "O"));
@@ -55,7 +55,7 @@ class MannholdLogPDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testMethane() {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer methane = builder.newInstance(IAtomContainer.class);
         methane.addAtom(builder.newInstance(IAtom.class, "C"));
         IDescriptorResult result = descriptor.calculate(methane).getValue();
@@ -65,7 +65,7 @@ class MannholdLogPDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testChloroform() {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer chloroform = builder.newInstance(IAtomContainer.class);
         chloroform.addAtom(builder.newInstance(IAtom.class, "C"));
         for (int i = 0; i < 3; i++) {

@@ -7,8 +7,8 @@ package org.openscience.cdk.test.io;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.io.IChemObjectWriter;
 
 import java.io.ByteArrayOutputStream;

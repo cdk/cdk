@@ -7,14 +7,14 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IFragmentAtom;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IFragmentAtom;
+import org.openscience.cdk.api.IPseudoAtom;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IFragmentAtom} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IFragmentAtom} implementations.
  *
  */
 public abstract class AbstractFragmentAtomTest extends AbstractPseudoAtomTest {

@@ -23,22 +23,22 @@
 
 package org.openscience.cdk.tools;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
 import org.openscience.cdk.graph.ConnectivityChecker;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.isomorphism.DfPattern;
 import org.openscience.cdk.isomorphism.Mappings;
 import org.openscience.cdk.isomorphism.UniversalIsomorphismTester;
-import org.openscience.cdk.ringsearch.RingSearch;
-import org.openscience.cdk.smarts.SmartsPattern;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.graph.RingSearch;
+import org.openscience.cdk.io.SmartsPattern;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerComparator;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.BondManipulator;
@@ -60,17 +60,17 @@ import java.util.Set;
  * options. Example usage:
  * <pre>{@code
  * //prepare test molecule
- * SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+ * SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
  * //COCONUT DB CNP0220816
  * IAtomContainer molecule = smiPar.parseSmiles("CC1=CC(OC2OC(CO)C(O)C(O)C2O)=C2C3=C(CCC3)C(=O)OC2=C1");
  * //instantiate sugar removal utility
- * SugarRemovalUtility sugarRemovalUtil = new SugarRemovalUtility(SilentChemObjectBuilder.getInstance());
+ * SugarRemovalUtility sugarRemovalUtil = new SugarRemovalUtility(ChemObjectBuilder.getInstance());
  * //remove sugar moieties, note that this changes the molecule instance!
  * boolean sugarsWereRemoved = sugarRemovalUtil.removeCircularAndLinearSugars(molecule);
  * if (sugarsWereRemoved) {
  *     //saturate open valences where sugars were situated if needed
  *     AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
- *     CDKHydrogenAdder.getInstance(SilentChemObjectBuilder.getInstance()).addImplicitHydrogens(molecule);
+ *     CDKHydrogenAdder.getInstance(ChemObjectBuilder.getInstance()).addImplicitHydrogens(molecule);
  * }
  * }</pre>
  *

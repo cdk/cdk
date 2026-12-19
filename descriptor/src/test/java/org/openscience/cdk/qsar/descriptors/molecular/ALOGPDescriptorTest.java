@@ -21,15 +21,15 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -50,11 +50,11 @@ class ALOGPDescriptorTest extends MolecularDescriptorTest {
      */
     @Test
     void testChloroButane() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom c1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom c2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom c3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom cl = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom c1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom c2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom c3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom cl = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
         mol.addAtom(c1);
         mol.addAtom(c2);
         mol.addAtom(c3);
@@ -63,7 +63,7 @@ class ALOGPDescriptorTest extends MolecularDescriptorTest {
         mol.addBond(new Bond(c2, c3));
         mol.addBond(new Bond(c3, cl));
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
-        CDKHydrogenAdder.getInstance(SilentChemObjectBuilder.getInstance())
+        CDKHydrogenAdder.getInstance(ChemObjectBuilder.getInstance())
                 //TODO: doesn't the descriptor need explicit hydrogens?
                         .addImplicitHydrogens(mol);
 
@@ -77,7 +77,7 @@ class ALOGPDescriptorTest extends MolecularDescriptorTest {
      */
     @Test
     void testMoleculeNotChanged() throws Exception {
-        IAtomContainer mol = new SmilesParser(SilentChemObjectBuilder.getInstance()).parseSmiles("Cc1ccccc1"); // toluene
+        IAtomContainer mol = new SmilesParser(ChemObjectBuilder.getInstance()).parseSmiles("Cc1ccccc1"); // toluene
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
         for (IAtom atom : mol.atoms())

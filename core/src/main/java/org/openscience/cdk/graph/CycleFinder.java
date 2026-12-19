@@ -24,14 +24,14 @@
 
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.exception.Intractable;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.Intractable;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Defines a method to find the cycles of a molecule. The distinction between a
  * cycle and a ring is that cycles are stored as indices (int[]) while rings are
- * stored as atoms ({@link org.openscience.cdk.interfaces.IAtom}[]) in a {@link
- * org.openscience.cdk.interfaces.IRing}.
+ * stored as atoms ({@link org.openscience.cdk.api.IAtom}[]) in a {@link
+ * org.openscience.cdk.api.IRing}.
  *
  * @author John May
  */

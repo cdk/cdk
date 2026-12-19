@@ -26,15 +26,15 @@ package org.openscience.cdk.stereo;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.geometry.GeometryUtil;
+import org.openscience.cdk.tools.GeometryUtil;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import javax.vecmath.Point2d;
 import java.util.Collections;
@@ -129,7 +129,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void betaDGlucose_Haworth() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, 4.16d, 1.66d));
         m.addAtom(atom("C", 1, 3.75d, 0.94d));
         m.addAtom(atom("C", 1, 4.16d, 0.23d));
@@ -190,7 +190,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void betaDGlucose_Chair() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -0.77d, 10.34d));
         m.addAtom(atom("C", 1, 0.03d, 10.13d));
         m.addAtom(atom("O", 0, 0.83d, 10.34d));
@@ -253,7 +253,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void betaDGlucose_Chair_horizontalNeighbours() throws Exception {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -0.77d, 10.34d));
         m.addAtom(atom("C", 1, 0.03d, 10.13d));
         m.addAtom(atom("O", 0, 0.83d, 10.34d));
@@ -317,7 +317,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void betaDGlucose_Chair_horizontalNeighboursTiltedNeg() throws Exception {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -0.77d, 10.34d));
         m.addAtom(atom("C", 1, 0.03d, 10.13d));
         m.addAtom(atom("O", 0, 0.83d, 10.34d));
@@ -382,7 +382,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void betaDGlucose_Chair_horizontalNeighboursTiltedPos() throws Exception {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -0.77d, 10.34d));
         m.addAtom(atom("C", 1, 0.03d, 10.13d));
         m.addAtom(atom("O", 0, 0.83d, 10.34d));
@@ -446,7 +446,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void betaDGlucoseWithExplicitHydrogens_Haworth() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 0, 4.16d, 1.66d));
         m.addAtom(atom("C", 0, 3.75d, 0.94d));
         m.addAtom(atom("C", 0, 4.16d, 0.23d));
@@ -520,7 +520,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void oxpene() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, 1.39d, 3.65d));
         m.addAtom(atom("C", 2, 2.22d, 3.65d));
         m.addAtom(atom("C", 1, 2.93d, 4.07d));
@@ -593,7 +593,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void atp_Haworth() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("O", 0, 2.56d, -6.46d));
         m.addAtom(atom("C", 1, 1.90d, -6.83d));
         m.addAtom(atom("C", 1, 2.15d, -7.46d));
@@ -692,7 +692,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void hexopyranose() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("O", 1, 0.00d, 2.48d));
         m.addAtom(atom("C", 2, 0.71d, 2.06d));
         m.addAtom(atom("C", 1, 0.71d, 1.24d));
@@ -737,7 +737,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void betaDGlucose_Chair_Rotated() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 1, -0.77d, 10.34d));
         m.addAtom(atom("C", 1, 0.03d, 10.13d));
         m.addAtom(atom("O", 0, 0.83d, 10.34d));
@@ -809,7 +809,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void haworthFalsePositive() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 2, -0.71d, 0.41d));
         m.addAtom(atom("C", 2, 0.71d, -0.41d));
         m.addAtom(atom("C", 2, 0.71d, 0.41d));
@@ -849,7 +849,7 @@ class CyclicCarbohydrateRecognitionTest {
      */
     @Test
     void requireAtLeastTwoProjectedSubstituents() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("O", 0, -0.71d, 1.24d));
         m.addAtom(atom("C", 0, 0.00d, 0.83d));
         m.addAtom(atom("O", 0, 0.71d, 1.24d));

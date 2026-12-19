@@ -24,7 +24,7 @@
 
 package org.openscience.cdk.hash;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Generate a seed value for each atom of a molecule. The provided {@link

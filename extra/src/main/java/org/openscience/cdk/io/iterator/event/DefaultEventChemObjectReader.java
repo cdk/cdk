@@ -18,11 +18,12 @@
  */
 package org.openscience.cdk.io.iterator.event;
 
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.io.ChemObjectIO;
 import org.openscience.cdk.io.ReaderEvent;
-import org.openscience.cdk.io.listener.IChemObjectIOListener;
-import org.openscience.cdk.io.listener.IReaderListener;
+import org.openscience.cdk.io.IEventChemObjectReader;
+import org.openscience.cdk.io.IChemObjectIOListener;
+import org.openscience.cdk.io.IReaderListener;
 
 /**
  * Abstract class that IteratingChemObjectReader's can implement to have it

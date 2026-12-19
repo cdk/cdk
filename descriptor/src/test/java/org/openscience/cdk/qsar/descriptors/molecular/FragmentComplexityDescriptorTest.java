@@ -5,9 +5,9 @@ import java.io.InputStream;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.fragment.MurckoFragmenter;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.qsar.IMolecularDescriptor;
@@ -34,7 +34,7 @@ class FragmentComplexityDescriptorTest extends MolecularDescriptorTest {
         MurckoFragmenter gf = new MurckoFragmenter();
         double Complexity = 0;
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         gf.generateFragments(mol);
         IAtomContainer[] setOfFragments = gf.getFrameworksAsContainers();
         for (IAtomContainer setOfFragment : setOfFragments) {
@@ -53,7 +53,7 @@ class FragmentComplexityDescriptorTest extends MolecularDescriptorTest {
         MurckoFragmenter gf = new MurckoFragmenter();
         double Complexity = 0;
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         gf.generateFragments(mol);
         IAtomContainer[] setOfFragments = gf.getFrameworksAsContainers();
         for (IAtomContainer setOfFragment : setOfFragments) {

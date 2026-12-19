@@ -28,29 +28,27 @@ import org.hamcrest.MatcherAssert;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.io.listener.PropertiesListener;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
-import org.openscience.cdk.renderer.selection.AtomBondSelection;
-import org.openscience.cdk.renderer.selection.ChemObjSelection;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupKey;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.Bond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.ChemObjSelection;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupKey;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.Bond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.stereo.TetrahedralChirality;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
@@ -73,7 +71,7 @@ class MDLV3000WriterTest {
 
     @Test
     void outputValencyWhenNeeded() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Na"));
         mol.addAtom(new Atom("Na"));
         mol.getAtom(0).setImplicitHydrogenCount(0); // Na metal
@@ -85,7 +83,7 @@ class MDLV3000WriterTest {
 
     @Test
     void outputDefaultValencyWhenRequested() throws CDKException, IOException {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = molecule.newAtom(IElement.C);
         atom.setImplicitHydrogenCount(4);
         atom.setValency(4);
@@ -109,7 +107,7 @@ class MDLV3000WriterTest {
 
     @Test
     void outputFormalCharge() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("C"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -123,7 +121,7 @@ class MDLV3000WriterTest {
 
     @Test
     void outputMassNumber() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("C"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -138,7 +136,7 @@ class MDLV3000WriterTest {
 
     @Test
     void outputRadical() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.addSingleElectron(0);
@@ -148,7 +146,7 @@ class MDLV3000WriterTest {
 
     @Test
     void nullBondOrder() {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("C"));
         mol.addBond(new Bond(mol.getAtom(0), mol.getAtom(1), null));
@@ -160,7 +158,7 @@ class MDLV3000WriterTest {
 
     @Test
     void unsetBondOrder() throws IOException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("C"));
         mol.addBond(0, 1, IBond.Order.UNSET);
@@ -176,7 +174,7 @@ class MDLV3000WriterTest {
 
     @Test
     void solidWedgeBonds() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.SINGLE, IBond.Display.Up);
@@ -188,7 +186,7 @@ class MDLV3000WriterTest {
 
     @Test
     void hashedWedgeBonds() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.SINGLE, IBond.Display.Down);
@@ -200,7 +198,7 @@ class MDLV3000WriterTest {
 
     @Test
     void solidWedgeInvBonds() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.SINGLE, IBond.Display.WedgeEnd);
@@ -212,7 +210,7 @@ class MDLV3000WriterTest {
 
     @Test
     void hashedWedgeInvBonds() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.SINGLE, IBond.Display.WedgedHashEnd);
@@ -224,7 +222,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeLeadingZero() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setPoint2d(new Point2d(0.5, 1.2));
         mol.addAtom(atom);
@@ -233,7 +231,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeParity() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
@@ -263,7 +261,7 @@ class MDLV3000WriterTest {
 
         // ensure round trip of 0D stereo-chemistry
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(res))) {
-            IAtomContainer roundtrip = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer roundtrip = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             List<ITetrahedralChirality> tetrahedrals = new ArrayList<>();
             for (IStereoElement<?, ?> se : roundtrip.stereoElements()) {
                 if (se instanceof ITetrahedralChirality)
@@ -283,7 +281,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeParityHNotLast() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
@@ -315,7 +313,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeParityImplH() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
@@ -342,7 +340,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeParityImplHInverted() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
@@ -369,7 +367,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeSRUs() throws IOException, CDKException {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("O"));
@@ -397,7 +395,7 @@ class MDLV3000WriterTest {
     @Test
     void writeMultipleGroup() throws IOException, CDKException {
         final int repeatAtoms = 50;
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         for (int i = 0; i < repeatAtoms; i++)
             mol.addAtom(new Atom("C"));
@@ -428,7 +426,7 @@ class MDLV3000WriterTest {
     @Test
     void roundTripSRU() throws IOException, CDKException {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-sru-bracketstyles.mol"))) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             String res = writeToStr(mol);
             assertThat(res, CoreMatchers.containsString("M  V30 1 SRU 0 ATOMS=(1 2) XBONDS=(2 1 2) LABEL=n CONNECT=HT BRKXYZ=(9 -2.5742-\n"
                                                         + "M  V30  4.207 0 -3.0692 3.3497 0 0 0 0) BRKXYZ=(9 -3.1626 3.3497 0 -3.6576 4.2-\n"
@@ -442,7 +440,7 @@ class MDLV3000WriterTest {
     @Test
     void roundTripExpandedAbbrv() throws IOException, CDKException {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("triphenyl-phosphate-expanded.mol"))) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             String res = writeToStr(mol);
             assertThat(res, CoreMatchers.containsString("M  V30 1 SUP 0 ATOMS=(6 6 19 20 21 22 23) XBONDS=(1 5) ESTATE=E LABEL=Ph\n"
                                                         + "M  V30 2 SUP 0 ATOMS=(6 8 14 15 16 17 18) XBONDS=(1 7) ESTATE=E LABEL=Ph\n"
@@ -453,7 +451,7 @@ class MDLV3000WriterTest {
     @Test
     void roundTripOrderMixtures() throws IOException, CDKException {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-ord-mixture.mol"))) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             String res = writeToStr(mol);
             assertThat(res, CoreMatchers.containsString("M  V30 1 FOR 0 ATOMS=(24 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21-\n"
                                                         + "M  V30  22 23 24) BRKXYZ=(9 -6.9786 -1.9329 0 -6.9786 4.5847 0 0 0 0) BRKXYZ=(-\n"
@@ -470,7 +468,7 @@ class MDLV3000WriterTest {
     @Test
     void positionalVariationRoundTrip() throws Exception {
         try (MDLV3000Reader mdlr = new MDLV3000Reader(getClass().getResourceAsStream("multicenterBond.mol"))) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             String res = writeToStr(mol);
             assertThat(res, CoreMatchers.containsString("M  V30 8 1 8 9 ATTACH=ANY ENDPTS=(5 2 3 4 5 6)\n"));
         }
@@ -478,7 +476,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeDimensionField() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newAtomContainer();
         IAtom atom = builder.newAtom();
         atom.setSymbol("C");
@@ -494,7 +492,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeDimensionField3D() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newAtomContainer();
         IAtom atom = builder.newAtom();
         atom.setSymbol("C");
@@ -510,7 +508,7 @@ class MDLV3000WriterTest {
 
     @Test
     void writeCustomTitle() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newAtomContainer();
         IAtom atom = builder.newAtom();
         atom.setSymbol("C");
@@ -570,7 +568,7 @@ class MDLV3000WriterTest {
                              "M  V30 END BOND\n" +
                              "M  V30 END CTAB\n" +
                              "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              MDLV3000Writer mdlw = new MDLV3000Writer(sw)) {
@@ -610,7 +608,7 @@ class MDLV3000WriterTest {
                              "M  V30 END BOND\n" +
                              "M  V30 END CTAB\n" +
                              "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              MDLV3000Writer mdlw = new MDLV3000Writer(sw)) {
@@ -653,7 +651,7 @@ class MDLV3000WriterTest {
                              "M  V30 END COLLECTION\n" +
                              "M  V30 END CTAB\n" +
                              "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              MDLV3000Writer mdlw = new MDLV3000Writer(sw)) {
@@ -696,7 +694,7 @@ class MDLV3000WriterTest {
                              "M  V30 END COLLECTION\n" +
                              "M  V30 END CTAB\n" +
                              "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              MDLV3000Writer mdlw = new MDLV3000Writer(sw)) {
@@ -747,7 +745,7 @@ class MDLV3000WriterTest {
                              "M  V30 END COLLECTION\n" +
                              "M  V30 END CTAB\n" +
                              "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              MDLV3000Writer mdlw = new MDLV3000Writer(sw)) {
@@ -763,7 +761,7 @@ class MDLV3000WriterTest {
     @Test
     void writeBondTypeFourTest() throws IOException, CDKException {
         // arrange
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
@@ -796,7 +794,7 @@ class MDLV3000WriterTest {
     @Test
     void writeBondTypeFiveTest() throws IOException, CDKException {
         // arrange
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.addAtom(new Atom("C"));
@@ -837,7 +835,7 @@ class MDLV3000WriterTest {
     @Test
     void writeBondTypeSixTest() throws IOException, CDKException {
         // arrange
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.addAtom(new Atom("C"));
@@ -877,7 +875,7 @@ class MDLV3000WriterTest {
     @Test
     void writeBondTypeSevenTest() throws IOException, CDKException {
         // arrange
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.addAtom(new Atom("C"));
@@ -917,7 +915,7 @@ class MDLV3000WriterTest {
     @Test
     void writeBondTypeEightTest() throws IOException, CDKException {
         // arrange
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.addAtom(new Atom("C"));
@@ -957,7 +955,7 @@ class MDLV3000WriterTest {
     @Test
     void writeBondTypeFiveInRingTest() throws IOException, CDKException {
         // arrange
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.addAtom(new Atom("C"));
@@ -1001,7 +999,7 @@ class MDLV3000WriterTest {
     @Test
     void writeBondTypeSevenInChainTest() throws IOException, CDKException {
         // arrange
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.addAtom(new Atom("C"));
@@ -1047,7 +1045,7 @@ class MDLV3000WriterTest {
     void roundTrip_V3000read_V3000write_bondType4_aromaticBond_test() throws Exception {
         // arrange
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType4_aromaticBond_v3000.mol"))) {
-            final IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             // act
             final String actual = writeToStr(mol);
@@ -1086,7 +1084,7 @@ class MDLV3000WriterTest {
     void roundTrip_V3000read_V3000write_bondType5_singleOrDouble_test() throws Exception {
         // arrange
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_v3000.mol"))) {
-            final IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             // act
             final String actual = writeToStr(mol);
@@ -1118,7 +1116,7 @@ class MDLV3000WriterTest {
     void roundTrip_V3000read_V3000write_bondType6_singleOrAromatic_test() throws Exception {
         // arrange
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType6_singleOrAromatic_v3000.mol"))) {
-            final IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             // act
             final String actual = writeToStr(mol);
@@ -1150,7 +1148,7 @@ class MDLV3000WriterTest {
     void roundTrip_V3000read_V3000write_bondType7_doubleOrAromatic_test() throws Exception {
         // arrange
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType7_doubleOrAromatic_v3000.mol"))) {
-            final IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             // act
             final String actual = writeToStr(mol);
@@ -1182,7 +1180,7 @@ class MDLV3000WriterTest {
     void roundTrip_V3000read_V3000write_bondType8_anyBond_test() throws Exception {
         // arrange
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType8_anyBond_v3000.mol"))) {
-            final IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             // act
             final String actual = writeToStr(mol);
@@ -1214,7 +1212,7 @@ class MDLV3000WriterTest {
     void roundTrip_V3000read_V3000write_bondType5_singleOrDouble_bondTopology_inRing_test() throws Exception {
         // arrange
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_bondTopology_inRing_v3000.mol"))) {
-            final IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             // act
             final String actual = writeToStr(mol);
@@ -1253,7 +1251,7 @@ class MDLV3000WriterTest {
     void roundTrip_V3000read_V3000write_bondType5_singleOrDouble_bondTopology_inChain_test() throws Exception {
         // arrange
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_bondTopology_inChain_v3000.mol"))) {
-            final IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
 
             // act
             final String actual = writeToStr(mol);
@@ -1521,14 +1519,14 @@ class MDLV3000WriterTest {
     @Test
     void reactingCenterStatus_validValueMinusOne_test() throws CDKException, IOException {
         // arrange
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtom atomOne = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom atomOne = NotifyChemObjectBuilder.getInstance().newAtom();
         atomOne.setSymbol("C");
-        IAtom atomTwo = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtom atomTwo = NotifyChemObjectBuilder.getInstance().newAtom();
         atomTwo.setSymbol("C");
         molecule.addAtom(atomOne);
         molecule.addAtom(atomTwo);
-        IBond bond = DefaultChemObjectBuilder.getInstance().newBond();
+        IBond bond = NotifyChemObjectBuilder.getInstance().newBond();
         bond.setAtoms(new IAtom[] {atomOne, atomTwo});
         bond.setOrder(IBond.Order.SINGLE);
         bond.setProperty(CDKConstants.REACTING_CENTER_STATUS, MDLReactingCenterStatus.NOT_REACTING_CENTER);
@@ -1560,14 +1558,14 @@ class MDLV3000WriterTest {
     @Test
     void reactingCenterStatus_validValueOne_test() throws CDKException, IOException {
         // arrange
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtom atomOne = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom atomOne = NotifyChemObjectBuilder.getInstance().newAtom();
         atomOne.setSymbol("C");
-        IAtom atomTwo = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtom atomTwo = NotifyChemObjectBuilder.getInstance().newAtom();
         atomTwo.setSymbol("C");
         molecule.addAtom(atomOne);
         molecule.addAtom(atomTwo);
-        IBond bond = DefaultChemObjectBuilder.getInstance().newBond();
+        IBond bond = NotifyChemObjectBuilder.getInstance().newBond();
         bond.setAtoms(new IAtom[] {atomOne, atomTwo});
         bond.setOrder(IBond.Order.SINGLE);
         bond.setProperty(CDKConstants.REACTING_CENTER_STATUS, MDLReactingCenterStatus.GENERIC_REACTING_CENTER);
@@ -1599,14 +1597,14 @@ class MDLV3000WriterTest {
     @Test
     void reactingCenterStatus_validValueThirteen_test() throws CDKException, IOException {
         // arrange
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtom atomOne = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtom atomOne = NotifyChemObjectBuilder.getInstance().newAtom();
         atomOne.setSymbol("C");
-        IAtom atomTwo = DefaultChemObjectBuilder.getInstance().newAtom();
+        IAtom atomTwo = NotifyChemObjectBuilder.getInstance().newAtom();
         atomTwo.setSymbol("C");
         molecule.addAtom(atomOne);
         molecule.addAtom(atomTwo);
-        IBond bond = DefaultChemObjectBuilder.getInstance().newBond();
+        IBond bond = NotifyChemObjectBuilder.getInstance().newBond();
         bond.setAtoms(new IAtom[] {atomOne, atomTwo});
         bond.setOrder(IBond.Order.SINGLE);
         bond.setProperty(CDKConstants.REACTING_CENTER_STATUS, MDLReactingCenterStatus.GENERIC_REACTING_CENTER_AND_BOND_MADE_OR_BROKEN_AND_BOND_ORDER_CHANGES);

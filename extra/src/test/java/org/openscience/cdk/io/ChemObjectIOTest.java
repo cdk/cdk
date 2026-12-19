@@ -24,19 +24,18 @@ package org.openscience.cdk.io;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.CDKTestCase;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.Reaction;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.io.formats.IResourceFormat;
-import org.openscience.cdk.io.listener.IChemObjectIOListener;
 import org.openscience.cdk.io.setting.IOSetting;
 import org.openscience.cdk.isomorphism.matchers.IRGroupQuery;
 import org.openscience.cdk.isomorphism.matchers.RGroupQuery;
@@ -64,8 +63,8 @@ public abstract class ChemObjectIOTest extends CDKTestCase {
         Assertions.assertNotNull(format, "The IChemObjectIO.getFormat method returned null.");
     }
 
-    private static final IChemObject[] acceptableNNChemObjects = {new ChemFile(), new ChemModel(), SilentChemObjectBuilder.getInstance().newAtomContainer(),
-            new Reaction()                               };
+    private static final IChemObject[] acceptableNNChemObjects = {new ChemFile(), new ChemModel(), ChemObjectBuilder.getInstance().newAtomContainer(),
+                                                                  new Reaction()                               };
 
     @Test
     void testAcceptsAtLeastOneNonotifyObject() {
@@ -80,12 +79,12 @@ public abstract class ChemObjectIOTest extends CDKTestCase {
     
     /** static objects, shared between tests - difficult to locate bugs. */
     @Deprecated
-    protected static final IChemObject[] acceptableChemObjects = {new ChemFile(), new ChemModel(), SilentChemObjectBuilder.getInstance().newAtomContainer(),
-            new Reaction(), new RGroupQuery(DefaultChemObjectBuilder.getInstance())};
+    protected static final IChemObject[] acceptableChemObjects = {new ChemFile(), new ChemModel(), ChemObjectBuilder.getInstance().newAtomContainer(),
+                                                                  new Reaction(), new RGroupQuery(NotifyChemObjectBuilder.getInstance())};
 
     static IChemObject[] acceptableChemObjects() {
-        return new IChemObject[]{new ChemFile(), new ChemModel(), SilentChemObjectBuilder.getInstance().newAtomContainer(), new Reaction(),
-                new RGroupQuery(DefaultChemObjectBuilder.getInstance())};
+        return new IChemObject[]{new ChemFile(), new ChemModel(), ChemObjectBuilder.getInstance().newAtomContainer(), new Reaction(),
+                                 new RGroupQuery(NotifyChemObjectBuilder.getInstance())};
     }
 
     @Test

@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.charges;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Interface for classes that calculate (partial) charges centered

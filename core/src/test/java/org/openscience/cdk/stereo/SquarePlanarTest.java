@@ -26,12 +26,12 @@ package org.openscience.cdk.stereo;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.Arrays;
 import java.util.Iterator;
@@ -44,7 +44,7 @@ class SquarePlanarTest {
 
     @Test
     void normalize() throws InvalidSmilesException {
-        SmilesParser             smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser             smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer           mol    = smipar.parseSmiles("Cl[Pt@SP3](Cl)([NH3])[NH3]");
         Iterator<IStereoElement> ses    = mol.stereoElements().iterator();
         Assertions.assertTrue(ses.hasNext());

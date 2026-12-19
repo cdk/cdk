@@ -26,12 +26,12 @@ package org.openscience.cdk.hash;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 import java.io.IOException;
 
@@ -120,7 +120,7 @@ class BasicMoleculeHashGeneratorTest {
     @Test
     void testGenerate_bicyclohexyl() throws IOException {
         // arrange
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom(6);
         IAtom atom2 = new Atom(6);
         IAtom atom3 = new Atom(6);
@@ -181,7 +181,7 @@ class BasicMoleculeHashGeneratorTest {
     @Test
     void testGenerate_bicyclopentadienyl() throws IOException {
         // arrange
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom(6);
         IAtom atom2 = new Atom(6);
         IAtom atom3 = new Atom(6);
@@ -234,7 +234,7 @@ class BasicMoleculeHashGeneratorTest {
     @Test
     void testGenerate_molecule1() throws IOException {
         // arrange
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom(7);
         IAtom atom2 = new Atom(6);
         IAtom atom3 = new Atom(6);
@@ -303,7 +303,7 @@ class BasicMoleculeHashGeneratorTest {
     @Test
     void testGenerate_molecule2() throws IOException {
         // arrange
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom(7);
         IAtom atom2 = new Atom(6);
         IAtom atom3 = new Atom(6);
@@ -384,7 +384,7 @@ class BasicMoleculeHashGeneratorTest {
     @Test
     void testGenerate_molecule3() throws IOException {
         // arrange
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom(7);
         IAtom atom2 = new Atom(6);
         IAtom atom3 = new Atom(6);
@@ -449,7 +449,7 @@ class BasicMoleculeHashGeneratorTest {
     @Test
     void testGenerate_molecule4() throws IOException {
         // arrange
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom(17);
         IAtom atom2 = new Atom(6);
         IAtom atom3 = new Atom(7);

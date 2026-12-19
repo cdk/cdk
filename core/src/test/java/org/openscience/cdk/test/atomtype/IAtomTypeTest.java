@@ -6,8 +6,8 @@
 package org.openscience.cdk.test.atomtype;
 
 import org.openscience.cdk.atomtype.IAtomTypeMatcher;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.atomtype.AtomTypeFactory;
+import org.openscience.cdk.api.IChemObjectBuilder;
 
 /**
  * Interface for {@link org.openscience.cdk.atomtype.IAtomTypeMatcher} unit tests. It provides various methods

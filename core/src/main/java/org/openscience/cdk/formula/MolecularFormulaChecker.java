@@ -26,9 +26,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.formula.rules.IRule;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IMolecularFormula;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

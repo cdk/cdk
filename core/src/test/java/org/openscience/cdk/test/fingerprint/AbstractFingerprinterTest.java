@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.fingerprint.IFingerprinter;
 import org.openscience.cdk.test.CDKTestCase;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 import static org.mockito.Mockito.mock;
 

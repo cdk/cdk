@@ -23,18 +23,18 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.AtomContainerSet;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IRing;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.AtomContainerSet;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IRing;
 
 /**
  *
@@ -56,7 +56,7 @@ class AtomContainerSetManipulatorTest {
 
     @BeforeEach
     void setUp() {
-        mol1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomInMol1 = new Atom("Cl");
         atomInMol1.setCharge(-1.0);
         atomInMol1.setFormalCharge(-1);
@@ -65,7 +65,7 @@ class AtomContainerSetManipulatorTest {
         mol1.addAtom(new Atom("Cl"));
         bondInMol1 = new Bond(atomInMol1, mol1.getAtom(1));
         mol1.addBond(bondInMol1);
-        mol2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomInMol2 = new Atom("O");
         atomInMol2.setImplicitHydrogenCount(2);
         mol2.addAtom(atomInMol2);
@@ -88,7 +88,7 @@ class AtomContainerSetManipulatorTest {
     @Test
     void testRemoveElectronContainer_IAtomContainerSet_IElectronContainer() {
         IAtomContainerSet ms = new AtomContainerSet();
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.DOUBLE);
@@ -104,7 +104,7 @@ class AtomContainerSetManipulatorTest {
     @Test
     void testRemoveAtomAndConnectedElectronContainers_IAtomContainerSet_IAtom() {
         IAtomContainerSet ms = new AtomContainerSet();
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("O"));
         mol.addAtom(new Atom("O"));
         mol.addBond(0, 1, IBond.Order.DOUBLE);
@@ -185,7 +185,7 @@ class AtomContainerSetManipulatorTest {
     @Test
     void testSort_IAtomContainerSet() {
         // Create some IAtomContainers
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IRing cycloPentane = builder.newInstance(IRing.class, 5, "C");
         IRing cycloHexane = builder.newInstance(IRing.class, 6, "C");
         IAtomContainer hexaneNitrogen = builder.newInstance(IRing.class, 6, "N");
@@ -215,9 +215,9 @@ class AtomContainerSetManipulatorTest {
 
     @Test
     void testContainsByID_IAtomContainerSet_IAtomContainer() {
-        IAtomContainer relevantAtomContainer = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtomContainerSet atomContainerSet = DefaultChemObjectBuilder.getInstance()
-                .newInstance(IAtomContainerSet.class);
+        IAtomContainer relevantAtomContainer = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainerSet atomContainerSet = NotifyChemObjectBuilder.getInstance()
+                                                                    .newInstance(IAtomContainerSet.class);
         atomContainerSet.addAtomContainer(relevantAtomContainer);
         Assertions.assertFalse(AtomContainerSetManipulator.containsByID(atomContainerSet, relevantAtomContainer.getID()));
         relevantAtomContainer.setID("1");

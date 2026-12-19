@@ -26,8 +26,8 @@ package org.openscience.cdk.stereo;
 import javax.vecmath.Point3d;
 import javax.vecmath.Vector3d;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 
 /**
  * Methods to determine or check the stereo class of a set of atoms.

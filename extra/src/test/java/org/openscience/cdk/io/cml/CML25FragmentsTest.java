@@ -26,14 +26,14 @@ import java.io.ByteArrayInputStream;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
 import org.openscience.cdk.io.CMLReader;
-import org.openscience.cdk.silent.ChemFile;
+import org.openscience.cdk.impl.ChemFile;
 
 /**
  * Atomic tests for reading CML documents. All tested CML strings are valid CML 2.5,

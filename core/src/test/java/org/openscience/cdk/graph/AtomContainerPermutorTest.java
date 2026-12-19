@@ -20,10 +20,10 @@ package org.openscience.cdk.graph;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 /**
  */
@@ -31,7 +31,7 @@ class AtomContainerPermutorTest {
 
     @Test
     void testAtomPermutation() {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtomContainer result;
         String atoms;
         ac.addAtom(new Atom("C"));
@@ -60,7 +60,7 @@ class AtomContainerPermutorTest {
 
     @Test
     void testBondPermutation() {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtomContainer result;
         String bonds;
         ac.addAtom(new Atom("C"));

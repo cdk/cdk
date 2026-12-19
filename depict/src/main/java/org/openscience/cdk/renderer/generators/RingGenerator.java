@@ -19,7 +19,7 @@
  */
 package org.openscience.cdk.renderer.generators;
 
-import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
+import static org.openscience.cdk.api.IChemObject.AROMATIC;
 
 import java.awt.Color;
 import java.util.ArrayList;
@@ -29,10 +29,10 @@ import java.util.Set;
 
 import javax.vecmath.Point2d;
 
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IRing;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IRing;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.ElementGroup;
 import org.openscience.cdk.renderer.elements.IRenderingElement;

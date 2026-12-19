@@ -24,22 +24,22 @@ package org.openscience.cdk.group;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * @author maclean
  */
 class BondGroupTests {
 
-    private static final IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private static final IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     IAtomContainer getMol(String smiles) throws InvalidSmilesException {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         parser.kekulise(false);
         return parser.parseSmiles(smiles);
     }
@@ -74,7 +74,7 @@ class BondGroupTests {
     @Test
     void napthaleneB() throws InvalidSmilesException {
         test(AtomContainerPrinter.fromString("C0C1C2C3C4C5C6C7C8C9 0:1(1),1:2(2),2:3(1),3:4(1),4:5(2),"
-                + "5:6(1),6:7(2),7:8(1),3:8(2),8:9(1),0:9(2)", SilentChemObjectBuilder.getInstance()), 4);
+                + "5:6(1),6:7(2),7:8(1),3:8(2),8:9(1),0:9(2)", ChemObjectBuilder.getInstance()), 4);
     }
 
 }

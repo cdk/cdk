@@ -27,10 +27,10 @@ package org.openscience.cdk.hash.stereo;
 import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
@@ -43,8 +43,8 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-import static org.openscience.cdk.interfaces.IBond.Display.Down;
-import static org.openscience.cdk.interfaces.IBond.Display.Solid;
+import static org.openscience.cdk.api.IBond.Display.Down;
+import static org.openscience.cdk.api.IBond.Display.Solid;
 
 /**
  * @author John May

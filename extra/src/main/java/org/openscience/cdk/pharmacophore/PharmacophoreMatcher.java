@@ -18,17 +18,18 @@
  */
 package org.openscience.cdk.pharmacophore;
 
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.impl.ConformerContainer;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.isomorphism.Mappings;
 import org.openscience.cdk.isomorphism.Pattern;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtom;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
-import org.openscience.cdk.smarts.SmartsPattern;
+import org.openscience.cdk.io.SmartsPattern;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -60,7 +61,7 @@ import java.util.Set;
  * 
  * Given the query pharmacophore one can use this class to check with it occurs in a specified molecule.
  * Note that for full generality pharmacophore searches are performed using conformations of molecules.
- * This can easily be accomplished using this class together with the {@link org.openscience.cdk.ConformerContainer}
+ * This can easily be accomplished using this class together with the {@link ConformerContainer}
  * class.  See the example below.
  * 
  * Currently this class will allow you to perform pharmacophore searches using triads, quads or any number
@@ -93,7 +94,7 @@ import java.util.Set;
  * 
  * String filename = "/Users/rguha/pcore1.sdf";
  * IteratingMDLConformerReader reader = new IteratingMDLConformerReader(
- *      new FileReader(new File(filename)), DefaultChemObjectBuilder.getInstance());
+ *      new FileReader(new File(filename)), NotifyChemObjectBuilder.getInstance());
  * 
  * ConformerContainer conformers;
  * if (reader.hasNext()) conformers = (ConformerContainer) reader.next();
@@ -169,10 +170,10 @@ public class PharmacophoreMatcher {
      *
      * @param atomContainer The target molecule. Must have 3D coordinates
      * @return true is the target molecule contains the query pharmacophore
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      *          if the query pharmacophore was not set or the query is invalid or if the molecule
      *          does not have 3D coordinates
-     * @see #matches(org.openscience.cdk.interfaces.IAtomContainer, boolean)
+     * @see #matches(org.openscience.cdk.api.IAtomContainer, boolean)
      */
     public boolean matches(IAtomContainer atomContainer) throws CDKException {
         return matches(atomContainer, true);
@@ -188,7 +189,7 @@ public class PharmacophoreMatcher {
      *                         since for a given molecule, all conformers will have the same pharmacophore groups
      *                         and only the constraints will change from one conformer to another.
      * @return true is the target molecule contains the query pharmacophore
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      *          if the query pharmacophore was not set or the query is invalid or if the molecule
      *          does not have 3D coordinates
      */

@@ -21,13 +21,14 @@ package org.openscience.cdk.config;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.Element;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.notify.Element;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.notify.Isotope;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
@@ -64,7 +65,7 @@ class IsotopesTest {
     void testConfigure_IAtom_IIsotope() throws Exception {
         Isotopes isofac = Isotopes.getInstance();
         Atom atom = new Atom("H");
-        IIsotope isotope = new org.openscience.cdk.Isotope("H", 2);
+        IIsotope isotope = new Isotope("H", 2);
         isofac.configure(atom, isotope);
         Assertions.assertEquals(2, atom.getMassNumber().intValue());
     }
@@ -138,7 +139,7 @@ class IsotopesTest {
 
     @Test
     void testConfigureAtoms_IAtomContainer() throws Exception {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("C"));
         container.addAtom(new Atom("H"));
         container.addAtom(new Atom("N"));

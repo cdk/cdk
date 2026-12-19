@@ -20,7 +20,7 @@ package org.openscience.cdk.reaction;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * Tests for IReactionProcess implementations.

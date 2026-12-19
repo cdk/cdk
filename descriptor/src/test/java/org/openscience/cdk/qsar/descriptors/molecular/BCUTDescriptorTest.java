@@ -22,18 +22,18 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.HINReader;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 
@@ -138,7 +138,7 @@ class BCUTDescriptorTest extends MolecularDescriptorTest {
         String smiles1 = "c1ccccc1";
         String smiles2 = "C1=CC=CC=C1";
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = sp.parseSmiles(smiles1);
         IAtomContainer mol2 = sp.parseSmiles(smiles2);
 
@@ -161,7 +161,7 @@ class BCUTDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testHAddition() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=1C=CC(=CC1)CNC2=CC=C(C=C2N(=O)=O)S(=O)(=O)C(Cl)(Cl)Br");
         DoubleArrayResult result1 = (DoubleArrayResult) descriptor.calculate(mol).getValue();
         for (int i = 0; i < result1.length(); i++)
@@ -193,7 +193,7 @@ class BCUTDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testBug735_ordering1() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(C)(N)=O");
         DescriptorValue val = descriptor.calculate(mol);
         DoubleArrayResult res = (DoubleArrayResult) val.getValue();
@@ -207,7 +207,7 @@ class BCUTDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testBug735_ordering2() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CC(=O)N");
         DescriptorValue val = descriptor.calculate(mol);
         DoubleArrayResult res = (DoubleArrayResult) val.getValue();
@@ -235,7 +235,7 @@ class BCUTDescriptorTest extends MolecularDescriptorTest {
     }
 
     private DoubleArrayResult assertFiniteBcut(String smiles, int length) throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         DescriptorValue value = descriptor.calculate(sp.parseSmiles(smiles));
         Assertions.assertNull(value.getException(), smiles);
         DoubleArrayResult result = (DoubleArrayResult) value.getValue();

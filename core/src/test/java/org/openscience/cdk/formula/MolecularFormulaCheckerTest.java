@@ -21,13 +21,11 @@ package org.openscience.cdk.formula;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.formula.rules.ChargeRule;
-import org.openscience.cdk.formula.rules.IRule;
-import org.openscience.cdk.formula.rules.MMElementRule;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.notify.MolecularFormula;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +36,7 @@ import java.util.List;
  */
 class MolecularFormulaCheckerTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     /**
      *  Constructor for the MolecularFormulaCheckerTest object.

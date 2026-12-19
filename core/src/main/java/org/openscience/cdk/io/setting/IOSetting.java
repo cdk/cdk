@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.io.setting;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.ISetting;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.ISetting;
 
 /**
  * An interface for reader settings. It is subclassed by implementations,

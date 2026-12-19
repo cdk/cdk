@@ -27,9 +27,9 @@ package org.openscience.cdk.graph;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.BitSet;
 
@@ -41,7 +41,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  */
 class MatchingTest {
 
-    private final IChemObjectBuilder bldr   = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder bldr   = ChemObjectBuilder.getInstance();
     private final SmilesParser       smipar = new SmilesParser(bldr);
 
     @Disabled("no operation performed")

@@ -23,9 +23,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractIsotopeTest;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
 import org.openscience.cdk.test.interfaces.ITestObjectBuilder;
 
 /**

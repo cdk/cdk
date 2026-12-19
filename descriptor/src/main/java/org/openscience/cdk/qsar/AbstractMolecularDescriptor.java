@@ -23,7 +23,7 @@
 
 package org.openscience.cdk.qsar;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * A super class for molecular descriptors allowing default implementations for

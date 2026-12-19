@@ -22,28 +22,28 @@
  */
 package org.openscience.cdk.io;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.List;
-
 import org.hamcrest.CoreMatchers;
 import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.test.io.ChemObjectReaderTest;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.List;
 
 /**
  * TestCase for reading CML files.
@@ -84,7 +84,7 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
         InputStream in = getClass().getResourceAsStream("(1R)-1-aminoethan-1-ol.cml");
         CMLReader reader = new CMLReader(in);
         try {
-            IChemFile cfile = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+            IChemFile cfile = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class));
 
             Assertions.assertNotNull(cfile, "ChemFile was Null");
 
@@ -120,7 +120,7 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
         InputStream in = getClass().getResourceAsStream("(1R)-1-aminoethan-1-ol.cml");
         CMLReader reader = new CMLReader(in);
         try {
-            IChemFile cfile = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+            IChemFile cfile = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class));
 
             Assertions.assertNotNull(cfile, "ChemFile was Null");
 
@@ -133,7 +133,8 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
             Assertions.assertNotNull(container, "Null atom container read");
 
             for (IAtom atom : container.atoms()) {
-                Assertions.assertEquals(PeriodicTable.getAtomicNumber(atom.getSymbol()), atom.getAtomicNumber(), "Incorrect atomic number");
+                Assertions.assertEquals(Elements.ofString(atom.getSymbol()).number(),
+                                        atom.getAtomicNumber(), "Incorrect atomic number");
             }
 
         } finally {
@@ -173,7 +174,7 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
         InputStream in = getClass().getResourceAsStream("(1R)-1-aminoethan-1-ol-multipleBondStereo.cml");
         CMLReader reader = new CMLReader(in);
         try {
-            IChemFile cfile = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+            IChemFile cfile = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class));
 
             Assertions.assertNotNull(cfile, "ChemFile was null");
 
@@ -211,7 +212,7 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
         InputStream in = getClass().getResourceAsStream("(1R)-1-aminoethan-1-ol-malformedDictRef.cml");
         CMLReader reader = new CMLReader(in);
         try {
-            IChemFile cfile = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+            IChemFile cfile = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class));
 
             Assertions.assertNotNull(cfile, "ChemFile was null");
 
@@ -239,7 +240,7 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
         InputStream in = getClass().getResourceAsStream("AZD5423.xml");
         CMLReader reader = new CMLReader(in);
         try {
-            IChemFile cfile = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+            IChemFile cfile = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class));
             Assertions.assertNotNull(cfile, "ChemFile was null");
             List<IAtomContainer> containers = ChemFileManipulator.getAllAtomContainers(cfile);
             Assertions.assertEquals(1, containers.size(), "expected a single atom container");
@@ -307,7 +308,7 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
                 + "      </atom>" + "    </atomArray>" + "  </molecule>" + "</molecule>";
         CMLReader reader = new CMLReader(new ByteArrayInputStream(cmlContent.getBytes()));
         try {
-            IChemFile cfile = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+            IChemFile cfile = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class));
             Assertions.assertNotNull(cfile, "ChemFile was null");
             List<IAtomContainer> containers = ChemFileManipulator.getAllAtomContainers(cfile);
             Assertions.assertEquals(1, containers.size(), "expected a single atom container");
@@ -326,7 +327,7 @@ class CMLReaderTest extends SimpleChemObjectReaderTest {
         InputStream in = getClass().getResourceAsStream("US06358966-20020319-C00001-enr.cml");
         CMLReader reader = new CMLReader(in);
         try {
-            IChemFile cfile = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+            IChemFile cfile = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IChemFile.class));
             Assertions.assertEquals(34, ChemFileManipulator.getAtomCount(cfile));
             Assertions.assertEquals(39, ChemFileManipulator.getBondCount(cfile));
         } finally {

@@ -21,8 +21,8 @@ package org.openscience.cdk.qsar;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.result.IDescriptorResult;
 
 /**

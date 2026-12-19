@@ -2,11 +2,11 @@ package org.openscience.cdk.libio.cml;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IPDBAtom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IPDBAtom;
 import org.openscience.cdk.io.CMLWriter;
-import org.openscience.cdk.protein.data.PDBAtom;
+import org.openscience.cdk.notify.PDBAtom;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -22,7 +22,7 @@ class PDBAtomCustomizerTest {
     @Test
     void testPDBAtomCustomization() throws Exception {
         StringWriter writer = new StringWriter();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IPDBAtom atom = new PDBAtom("C");
         atom.setName("CA");
         atom.setResName("PHE");

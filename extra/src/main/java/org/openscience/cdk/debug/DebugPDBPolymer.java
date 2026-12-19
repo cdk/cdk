@@ -20,9 +20,9 @@ package org.openscience.cdk.debug;
 
 import java.util.Collection;
 
-import org.openscience.cdk.interfaces.IBioPolymer;
-import org.openscience.cdk.interfaces.IPDBStructure;
-import org.openscience.cdk.protein.data.PDBPolymer;
+import org.openscience.cdk.api.IBioPolymer;
+import org.openscience.cdk.api.IPDBStructure;
+import org.openscience.cdk.notify.PDBPolymer;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

@@ -25,7 +25,7 @@
 package org.openscience.cdk.isomorphism;
 
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 
 import java.util.Iterator;

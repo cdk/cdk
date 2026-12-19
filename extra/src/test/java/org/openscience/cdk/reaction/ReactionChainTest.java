@@ -20,10 +20,10 @@ package org.openscience.cdk.reaction;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  * Tests for IReactionChain implementations.
@@ -31,7 +31,7 @@ import org.openscience.cdk.silent.SilentChemObjectBuilder;
  */
 class ReactionChainTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     /**
      *  Constructor for the ReactionEngineTest object.

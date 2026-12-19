@@ -24,7 +24,7 @@
 
 package org.openscience.cdk.hash.stereo;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Describes a factory for stereo elements. The factory create encoders for

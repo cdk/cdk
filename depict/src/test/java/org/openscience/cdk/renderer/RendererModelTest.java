@@ -30,19 +30,19 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.event.ICDKChangeListener;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.ICDKChangeListener;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 import org.openscience.cdk.renderer.generators.IGenerator;
 import org.openscience.cdk.renderer.generators.IGeneratorParameter;
-import org.openscience.cdk.renderer.selection.IChemObjectSelection;
+import org.openscience.cdk.api.IChemObjectSelection;
 
 import static org.hamcrest.CoreMatchers.hasItem;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -265,7 +265,7 @@ class RendererModelTest {
         RendererModel model = new RendererModel();
         // test default
         Assertions.assertNull(model.getClipboardContent());
-        IAtomContainer content = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer content = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         model.setClipboardContent(content);
         Assertions.assertEquals(content, model.getClipboardContent());
         model.setClipboardContent(null);
@@ -277,7 +277,7 @@ class RendererModelTest {
         RendererModel model = new RendererModel();
         // test default
         Assertions.assertNull(model.getExternalSelectedPart());
-        IAtomContainer content = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer content = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         model.setExternalSelectedPart(content);
         Assertions.assertEquals(content, model.getExternalSelectedPart());
         model.setExternalSelectedPart(null);

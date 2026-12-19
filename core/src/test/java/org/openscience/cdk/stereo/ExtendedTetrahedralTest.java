@@ -26,16 +26,16 @@ package org.openscience.cdk.stereo;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Mockito.mock;
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo.CLOCKWISE;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo.CLOCKWISE;
 
 /**
  * @author John May
@@ -75,7 +75,7 @@ final class ExtendedTetrahedralTest {
     void nonCumulatedAtomThrowsException() {
         Assertions.assertThrows(IllegalArgumentException.class,
                                 () -> {
-                                    IAtomContainer ac = SilentChemObjectBuilder.getInstance().newAtomContainer();
+                                    IAtomContainer ac = ChemObjectBuilder.getInstance().newAtomContainer();
                                     ac.addAtom(new Atom("C"));
                                     ac.addAtom(new Atom("C"));
                                     ac.addAtom(new Atom("C"));
@@ -87,7 +87,7 @@ final class ExtendedTetrahedralTest {
 
     @Test
     void terminalAtomsAreFoundUnordered() {
-        IAtomContainer ac = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = ChemObjectBuilder.getInstance().newAtomContainer();
         ac.addAtom(new Atom("C"));
         ac.addAtom(new Atom("C"));
         ac.addAtom(new Atom("C"));
@@ -101,7 +101,7 @@ final class ExtendedTetrahedralTest {
 
     @Test
     void terminalAtomsAreFoundOrdered() {
-        IAtomContainer ac = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = ChemObjectBuilder.getInstance().newAtomContainer();
         ac.addAtom(new Atom("C"));
         ac.addAtom(new Atom("C"));
         ac.addAtom(new Atom("C"));

@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractReactionSchemeTest;
-import org.openscience.cdk.interfaces.IReactionScheme;
+import org.openscience.cdk.api.IReactionScheme;
 
 /**
  * Checks the functionality of the {@link DebugReactionScheme}.

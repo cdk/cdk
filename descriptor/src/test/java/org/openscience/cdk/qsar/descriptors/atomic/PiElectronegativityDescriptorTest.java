@@ -21,16 +21,16 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.LonePairElectronChecker;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -40,7 +40,7 @@ import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
  */
 class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
 
-    private final IChemObjectBuilder      builder = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder      builder = ChemObjectBuilder.getInstance();
     private final LonePairElectronChecker lpcheck = new LonePairElectronChecker();
 
     /**
@@ -108,7 +108,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
         Integer[] params = new Integer[1];
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("FC");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -148,7 +148,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
         Integer[] params = new Integer[1];
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("ClC");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -188,7 +188,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
         Integer[] params = new Integer[1];
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("IC");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -227,7 +227,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
         Integer[] params = new Integer[1];
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("BrC");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -266,7 +266,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
         Integer[] params = new Integer[1];
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("OC");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -306,7 +306,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
         Integer[] params = new Integer[1];
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=O");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -363,7 +363,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
                                                                               */
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=C");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -408,7 +408,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
                                                                        */
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("F-C=C");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -448,7 +448,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
                                                                  */
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(=O)O");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -504,7 +504,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
                                                                                          */
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=C-O-C");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -559,7 +559,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
                                                                                           */
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("F[C+][C-]");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -593,7 +593,7 @@ class PiElectronegativityDescriptorTest extends AtomicDescriptorTest {
                                 */
         IAtomicDescriptor descriptor = new PiElectronegativityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCOCCCO");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);

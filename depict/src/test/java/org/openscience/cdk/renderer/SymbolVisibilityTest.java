@@ -27,10 +27,10 @@ package org.openscience.cdk.renderer;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
 
 import javax.vecmath.Point2d;
 import java.util.Arrays;

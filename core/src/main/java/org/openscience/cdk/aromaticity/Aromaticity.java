@@ -25,14 +25,14 @@
 
 package org.openscience.cdk.aromaticity;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.Intractable;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.Intractable;
 import org.openscience.cdk.graph.CycleFinder;
 import org.openscience.cdk.graph.Cycles;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
 import java.lang.reflect.Field;
@@ -43,8 +43,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import static org.openscience.cdk.aromaticity.Aromaticity.*;
-import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
+import static org.openscience.cdk.api.IChemObject.AROMATIC;
 import static org.openscience.cdk.graph.GraphUtil.EdgeToBondMap;
 
 /**

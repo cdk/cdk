@@ -25,11 +25,11 @@ package org.openscience.cdk.io;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.ICrystal;
-import org.openscience.cdk.silent.ChemFile;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.ICrystal;
+import org.openscience.cdk.impl.ChemFile;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 
 import java.io.IOException;

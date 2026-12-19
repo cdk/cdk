@@ -27,8 +27,8 @@ import java.util.List;
 
 import javax.vecmath.Point2d;
 
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 import org.openscience.cdk.renderer.font.IFontManager;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator.BondLength;

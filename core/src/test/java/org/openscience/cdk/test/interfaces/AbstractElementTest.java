@@ -7,14 +7,15 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.notify.Element;
 import org.openscience.cdk.tools.diff.ElementDiff;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IElement} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IElement} implementations.
  *
  *
- * @see org.openscience.cdk.Element
+ * @see Element
  */
 public abstract class AbstractElementTest extends AbstractChemObjectTest {
 

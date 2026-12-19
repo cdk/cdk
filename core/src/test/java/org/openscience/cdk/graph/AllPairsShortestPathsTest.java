@@ -25,9 +25,9 @@ package org.openscience.cdk.graph;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -50,7 +50,7 @@ class AllPairsShortestPathsTest {
     @Test
     void testConstruction_Empty() {
 
-        AllPairsShortestPaths asp = new AllPairsShortestPaths(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        AllPairsShortestPaths asp = new AllPairsShortestPaths(ChemObjectBuilder.getInstance().newAtomContainer());
 
         // all vs all fro -10 -> 10
         for (int i = -10; i < 10; i++) {

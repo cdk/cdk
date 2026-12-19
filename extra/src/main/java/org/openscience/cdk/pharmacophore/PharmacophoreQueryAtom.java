@@ -18,10 +18,10 @@
  */
 package org.openscience.cdk.pharmacophore;
 
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.api.IAtom;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtom;
-import org.openscience.cdk.smarts.SmartsPattern;
+import org.openscience.cdk.io.SmartsPattern;
 
 /**
  * Represents a query pharmacophore group.

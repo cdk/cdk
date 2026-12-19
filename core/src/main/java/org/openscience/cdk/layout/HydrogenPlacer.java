@@ -22,10 +22,10 @@
  */
 package org.openscience.cdk.layout;
 
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -77,7 +77,7 @@ public final class HydrogenPlacer {
      * @param atom      the atom of which to place connected hydrogens
      * @throws IllegalArgumentException if the <i>atom</i> does not have 2d
      *                                  coordinates
-     * @see #placeHydrogens2D(org.openscience.cdk.interfaces.IAtomContainer,
+     * @see #placeHydrogens2D(org.openscience.cdk.api.IAtomContainer,
      *      double)
      */
     public void placeHydrogens2D(IAtomContainer container, IAtom atom) {

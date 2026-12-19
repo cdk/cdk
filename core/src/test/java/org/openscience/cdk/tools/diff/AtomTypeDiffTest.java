@@ -21,14 +21,14 @@ package org.openscience.cdk.tools.diff;
 import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomType;
+import org.openscience.cdk.api.IAtomType;
 import org.openscience.cdk.tools.diff.tree.IDifference;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-import static org.openscience.cdk.interfaces.IAtomType.Hybridization.PLANAR3;
-import static org.openscience.cdk.interfaces.IAtomType.Hybridization.SP3;
+import static org.openscience.cdk.api.IAtomType.Hybridization.PLANAR3;
+import static org.openscience.cdk.api.IAtomType.Hybridization.SP3;
 
 /**
  */

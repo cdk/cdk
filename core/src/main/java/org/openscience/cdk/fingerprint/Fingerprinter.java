@@ -23,12 +23,12 @@
 package org.openscience.cdk.fingerprint;
 
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.PathTools;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.ringsearch.AllRingsFinder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.graph.AllRingsFinder;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -159,7 +159,7 @@ public class Fingerprinter extends AbstractFingerprinter implements IFingerprint
      *
      * @param container The AtomContainer for which a Fingerprint is generated
      * @param ringFinder An instance of
-     *                   {@link org.openscience.cdk.ringsearch.AllRingsFinder}
+     *                   {@link AllRingsFinder}
      * @exception CDKException if there is a timeout in ring or aromaticity
      *                         perception
      * @return A {@link BitSet} representing the fingerprint

@@ -22,14 +22,14 @@ import javax.vecmath.Point3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IBondDescriptor;
-import org.openscience.cdk.test.qsar.DescriptorTest;
+import org.openscience.cdk.qsar.DescriptorTest;
 import org.openscience.cdk.tools.diff.BondDiff;
 
 /**
@@ -125,12 +125,12 @@ abstract class BondDescriptorTest extends DescriptorTest<IBondDescriptor> {
     }
 
     private IAtomContainer someoneBringMeSomeWater() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom c1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom c1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
         c1.setPoint3d(new Point3d(0.0, 0.0, 0.0));
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
         h1.setPoint3d(new Point3d(1.0, 0.0, 0.0));
-        IAtom h2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
         h2.setPoint3d(new Point3d(-1.0, 0.0, 0.0));
         mol.addAtom(c1);
         mol.addAtom(h1);

@@ -30,9 +30,9 @@
 
 package org.openscience.cdk.fingerprint.model;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.fingerprint.CircularFingerprinter;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -149,7 +149,7 @@ public class Bayesian {
 
     /**
      * Sets whether stereochemistry should be re-perceived from 2D/3D
-     * coordinates. By default stereochemistry encoded as {@link org.openscience.cdk.interfaces.IStereoElement}s
+     * coordinates. By default stereochemistry encoded as {@link org.openscience.cdk.api.IStereoElement}s
      * are used.
      *
      * @param val perceived from 2D

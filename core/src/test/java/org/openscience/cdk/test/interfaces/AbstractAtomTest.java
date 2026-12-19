@@ -10,12 +10,12 @@ import javax.vecmath.Point3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.IAtom;
 import org.openscience.cdk.tools.diff.AtomDiff;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IAtom} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IAtom} implementations.
  *
  */
 public abstract class AbstractAtomTest extends AbstractAtomTypeTest {

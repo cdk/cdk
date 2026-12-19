@@ -20,6 +20,7 @@ package org.openscience.cdk.isomorphism.mcss;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.isomorphism.RNode;
 
 /**
  */

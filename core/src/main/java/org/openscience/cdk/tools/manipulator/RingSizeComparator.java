@@ -24,7 +24,7 @@ package org.openscience.cdk.tools.manipulator;
 
 import java.util.Comparator;
 
-import org.openscience.cdk.interfaces.IRing;
+import org.openscience.cdk.api.IRing;
 
 /**
  */

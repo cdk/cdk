@@ -20,6 +20,7 @@ package org.openscience.cdk.exception;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.api.InvalidSmilesException;
 
 /**
  */

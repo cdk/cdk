@@ -21,11 +21,11 @@
  */
 package org.openscience.cdk.qsar.descriptors.molecular;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType.Hybridization;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType.Hybridization;
 import org.openscience.cdk.qsar.AbstractMolecularDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
@@ -70,7 +70,7 @@ public class HybridizationRatioDescriptor extends AbstractMolecularDescriptor im
      * Sets the parameters attribute of the HybridizationRatioDescriptor object.
      *
      * @param params The new parameters value
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      *          if more than 1 parameter is specified or if the parameter
      *          is not of type String
      * @see #getParameters

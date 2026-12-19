@@ -24,13 +24,14 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemFile;
 import org.openscience.cdk.io.MDLV2000Reader;
+import org.openscience.cdk.notify.ChemFile;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 
@@ -60,35 +61,35 @@ class WeightedPathDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testButane() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCCC");
         assertWeights(mol, 6.871320, 1.717830, 0.0, 0.0, 0.0);
     }
 
     @Test
     void testPyrrole() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[nH]1cccc1");
         assertWeights(mol, 9.6875,1.9375,2.875,0.0,2.875);
     }
 
     @Test
     void testFuran() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("o1cccc1");
         assertWeights(mol, 9.6875,1.9375,2.875,2.875,0.0);
     }
 
     @Test
     void testIndole() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[nH]1ccc2c1cccc2");
         assertWeights(mol, 18.55905,2.06211,3.05042,0.0,3.05042);
     }
 
     @Test
     void testAbilify() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C1CC(=O)NC2=C1C=CC(=C2)OCCCCN3CCN(CC3)C4=C(C(=CC=C4)Cl)Cl");
         assertWeights(mol, 61.78692,2.05956,20.71642,5.6356,10.01866);
     }
@@ -97,7 +98,7 @@ class WeightedPathDescriptorTest extends MolecularDescriptorTest {
     void testWpo() throws Exception {
         try (InputStream ins = this.getClass().getResourceAsStream("wpo.sdf");
              MDLV2000Reader reader = new MDLV2000Reader(ins)) {
-            IChemFile content = reader.read(new org.openscience.cdk.ChemFile());
+            IChemFile content = reader.read(new ChemFile());
             List<IAtomContainer> cList = ChemFileManipulator.getAllAtomContainers(content);
             IAtomContainer mol = cList.get(0);
             AtomContainerManipulator.suppressHydrogens(mol);
@@ -109,7 +110,7 @@ class WeightedPathDescriptorTest extends MolecularDescriptorTest {
     void testWPN() throws Exception {
         try (InputStream ins = this.getClass().getResourceAsStream("wpn.sdf");
              MDLV2000Reader reader = new MDLV2000Reader(ins)) {
-            IChemFile content = reader.read(new org.openscience.cdk.ChemFile());
+            IChemFile content = reader.read(new ChemFile());
             List<IAtomContainer> cList = ChemFileManipulator.getAllAtomContainers(content);
             IAtomContainer mol = cList.get(0);
             AtomContainerManipulator.suppressHydrogens(mol);

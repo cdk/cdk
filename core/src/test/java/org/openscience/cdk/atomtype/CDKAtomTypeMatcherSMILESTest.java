@@ -21,11 +21,11 @@ package org.openscience.cdk.atomtype;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
@@ -40,8 +40,8 @@ class CDKAtomTypeMatcherSMILESTest extends AbstractCDKAtomTypeTest {
 
     @BeforeAll
     static void setup() {
-        smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
-        atomTypeMatcher = CDKAtomTypeMatcher.getInstance(SilentChemObjectBuilder.getInstance());
+        smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
+        atomTypeMatcher = CDKAtomTypeMatcher.getInstance(ChemObjectBuilder.getInstance());
     }
 
     /**

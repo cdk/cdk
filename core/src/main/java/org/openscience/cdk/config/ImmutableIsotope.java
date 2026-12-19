@@ -22,11 +22,10 @@
  */
 package org.openscience.cdk.config;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IIsotope;
 
 import java.util.Collections;
 import java.util.Map;

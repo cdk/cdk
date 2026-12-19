@@ -29,16 +29,16 @@ import java.util.Iterator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.Reaction;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IMapping;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IMapping;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -145,7 +145,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
         // default mode of MDLRXNV2000Reader is RELAXED
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(
                 this.getClass().getResourceAsStream("ethylesterification_countsLineHasAgents_countsLineMatchesMolfiles.rxn"))) {
-            IReaction reaction = reader.read(SilentChemObjectBuilder.getInstance().newReaction());
+            IReaction reaction = reader.read(ChemObjectBuilder.getInstance().newReaction());
             assertThat(reaction.getReactants().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getProducts().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getAgents().getAtomContainerCount()).isEqualTo(1);
@@ -157,7 +157,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
         // default mode of MDLRXNV2000Reader is RELAXED
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(
                 this.getClass().getResourceAsStream("ethylesterification_countsLineHasAgents_countsLineMismatchMolfiles.rxn"))) {
-            IReaction reaction = reader.read(SilentChemObjectBuilder.getInstance().newReaction());
+            IReaction reaction = reader.read(ChemObjectBuilder.getInstance().newReaction());
             assertThat(reaction.getReactants().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getProducts().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getAgents().getAtomContainerCount()).isEqualTo(1);
@@ -169,7 +169,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
         // default mode of MDLRXNV2000Reader is RELAXED
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(
                 this.getClass().getResourceAsStream("ethylesterification_countsLineHasNoAgents_countsLineMatchesMolfiles.rxn"))) {
-            IReaction reaction = reader.read(SilentChemObjectBuilder.getInstance().newReaction());
+            IReaction reaction = reader.read(ChemObjectBuilder.getInstance().newReaction());
             assertThat(reaction.getReactants().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getProducts().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getAgents().getAtomContainerCount()).isEqualTo(0);
@@ -181,7 +181,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
         // default mode of MDLRXNV2000Reader is RELAXED
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(
                 this.getClass().getResourceAsStream("ethylesterification_countsLineHasNoAgents_countsLineMismatchMolfiles.rxn"))) {
-            IReaction reaction = reader.read(SilentChemObjectBuilder.getInstance().newReaction());
+            IReaction reaction = reader.read(ChemObjectBuilder.getInstance().newReaction());
             assertThat(reaction.getReactants().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getProducts().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getAgents().getAtomContainerCount()).isEqualTo(1);
@@ -193,7 +193,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(
                 this.getClass().getResourceAsStream("ethylesterification_countsLineHasNoAgents_countsLineMatchesMolfiles.rxn"),
                 Mode.STRICT)) {
-            IReaction reaction = reader.read(SilentChemObjectBuilder.getInstance().newReaction());
+            IReaction reaction = reader.read(ChemObjectBuilder.getInstance().newReaction());
             assertThat(reaction.getReactants().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getProducts().getAtomContainerCount()).isEqualTo(2);
             assertThat(reaction.getAgents().getAtomContainerCount()).isEqualTo(0);
@@ -205,7 +205,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(
                 this.getClass().getResourceAsStream("ethylesterification_countsLineHasAgents_countsLineMatchesMolfiles.rxn"),
                 Mode.STRICT)) {
-            assertThatThrownBy(() -> reader.read(SilentChemObjectBuilder.getInstance().newReaction()))
+            assertThatThrownBy(() -> reader.read(ChemObjectBuilder.getInstance().newReaction()))
                     .isInstanceOf(CDKException.class)
                     .hasMessage("RXN files uses agent count extension. This is not supported in mode STRICT");
         }
@@ -216,7 +216,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(
                 this.getClass().getResourceAsStream("ethylesterification_countsLineHasNoAgents_countsLineMismatchMolfiles.rxn"),
                 Mode.STRICT)) {
-            assertThatThrownBy(() -> reader.read(SilentChemObjectBuilder.getInstance().newReaction()))
+            assertThatThrownBy(() -> reader.read(ChemObjectBuilder.getInstance().newReaction()))
                     .isInstanceOf(CDKException.class)
                     .hasMessage("Agents are not supported in mode STRICT. Found 5 molecular entities, but there are only 4 molecular entities declared on the counts line.");
         }
@@ -244,7 +244,7 @@ class MDLRXNV2000ReaderTest extends SimpleChemObjectReaderTest {
                 "$MOL\n" +
                 dummyRecord;
 
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLRXNV2000Reader reader = new MDLRXNV2000Reader(new StringReader(sb))) {
             IReaction rxn = reader.read(bldr.newInstance(IReaction.class));
             assertThat(rxn.getReactants().getAtomContainerCount()).isEqualTo(2);

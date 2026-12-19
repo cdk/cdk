@@ -23,14 +23,14 @@
 
 package org.openscience.cdk.isomorphism.matchers;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ReactionRole;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.ReactionRole;
 import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.isomorphism.DfPattern;
 import static org.openscience.cdk.isomorphism.matchers.Expr.Type.*;
 
@@ -908,7 +908,7 @@ public final class Expr {
         /** True if an atom has the specified reaction role. */
         REACTION_ROLE,
         /** True if an atom or bond has the specified stereochemistry value, see
-         *  ({@link org.openscience.cdk.interfaces.IStereoElement}) for a list of
+         *  ({@link org.openscience.cdk.api.IStereoElement}) for a list of
          *  values.*/
         STEREOCHEMISTRY,
         /** True if the bond order {@link IBond#getOrder()} equals the specified

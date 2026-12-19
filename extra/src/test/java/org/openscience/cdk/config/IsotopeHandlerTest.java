@@ -21,7 +21,7 @@ package org.openscience.cdk.config;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemObject;
+import org.openscience.cdk.notify.ChemObject;
 
 /**
  * Checks the functionality of the IsotopeFactory

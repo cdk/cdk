@@ -24,9 +24,9 @@ package org.openscience.cdk.config;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IElement;
 
 /**
  */

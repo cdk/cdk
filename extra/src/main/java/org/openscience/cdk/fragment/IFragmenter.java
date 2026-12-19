@@ -22,8 +22,8 @@
  */
 package org.openscience.cdk.fragment;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * An interface for classes implementing fragmentation algorithms.
@@ -37,7 +37,7 @@ public interface IFragmenter {
      * Generate fragments for the input molecule.
      *
      * @param atomContainer The input molecule
-     * @throws org.openscience.cdk.exception.CDKException if ring detection fails
+     * @throws CDKException if ring detection fails
      */
     void generateFragments(IAtomContainer atomContainer) throws CDKException;
 

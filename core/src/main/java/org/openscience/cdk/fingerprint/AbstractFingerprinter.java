@@ -23,9 +23,9 @@
 
 package org.openscience.cdk.fingerprint;
 
-import org.openscience.cdk.CDK;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.config.CDK;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.BitSet;
 import java.util.Collections;

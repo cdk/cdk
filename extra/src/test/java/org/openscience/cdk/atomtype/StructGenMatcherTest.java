@@ -22,15 +22,14 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.atomtype.AbstractAtomTypeTest;
 
 import java.util.HashMap;
@@ -47,7 +46,7 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     private final static String          ATOMTYPE_LIST = "structgen_atomtypes.owl";
 
     private final static AtomTypeFactory factory       = AtomTypeFactory.getInstance("org/openscience/cdk/config/data/"
-                                                               + ATOMTYPE_LIST, SilentChemObjectBuilder.getInstance());
+                                                               + ATOMTYPE_LIST, ChemObjectBuilder.getInstance());
 
     @Override
     public String getAtomTypeListName() {
@@ -74,8 +73,8 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testFindMatchingAtomType_IAtomContainer_IAtom() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom.setImplicitHydrogenCount(4);
         mol.addAtom(atom);
 
@@ -88,7 +87,7 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testN3() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         atom.setImplicitHydrogenCount(3);
         mol.addAtom(atom);
@@ -102,14 +101,14 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testFlourine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setImplicitHydrogenCount(0);
         mol.addAtom(atom1);
         for (int i = 0; i < 4; i++) {
-            IAtom floruineAtom = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
+            IAtom floruineAtom = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
             mol.addAtom(floruineAtom);
-            IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
+            IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
             mol.addBond(bond);
         }
 
@@ -126,14 +125,14 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testChlorine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setImplicitHydrogenCount(0);
         mol.addAtom(atom1);
         for (int i = 0; i < 4; i++) {
-            IAtom floruineAtom = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+            IAtom floruineAtom = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
             mol.addAtom(floruineAtom);
-            IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
+            IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
             mol.addBond(bond);
         }
 
@@ -150,14 +149,14 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testBromine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setImplicitHydrogenCount(0);
         mol.addAtom(atom1);
         for (int i = 0; i < 4; i++) {
-            IAtom floruineAtom = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
+            IAtom floruineAtom = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
             mol.addAtom(floruineAtom);
-            IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
+            IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
             mol.addBond(bond);
         }
 
@@ -174,14 +173,14 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testIodine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setImplicitHydrogenCount(0);
         mol.addAtom(atom1);
         for (int i = 0; i < 4; i++) {
-            IAtom floruineAtom = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "I");
+            IAtom floruineAtom = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "I");
             mol.addAtom(floruineAtom);
-            IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
+            IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, floruineAtom, atom1);
             mol.addBond(bond);
         }
 
@@ -198,10 +197,10 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testLithium() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Li");
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
-        IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, atom1, atom2);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Li");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
+        IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, atom1, atom2);
         mol.addAtom(atom1);
         mol.addAtom(atom2);
         mol.addBond(bond);
@@ -219,15 +218,15 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
      */
     @Test
     void testArsenic() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "As");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "As");
         atom1.setImplicitHydrogenCount(0);
         mol.addAtom(atom1);
         for (int i = 0; i < 3; i++) {
-            IAtom atom = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+            IAtom atom = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
             mol.addAtom(atom);
-            IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, atom, atom1,
-                    IBond.Order.SINGLE);
+            IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, atom, atom1,
+                                                                           IBond.Order.SINGLE);
             mol.addBond(bond);
         }
 
@@ -247,17 +246,17 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
      */
     @Test
     void testOxygen1() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom carbon = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom o1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom carbon = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom o1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
 
         carbon.setImplicitHydrogenCount(1);
         o1.setImplicitHydrogenCount(1);
         o2.setImplicitHydrogenCount(0);
 
-        IBond bond1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, carbon, o1, IBond.Order.SINGLE);
-        IBond bond2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, carbon, o2, IBond.Order.DOUBLE);
+        IBond bond1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, carbon, o1, IBond.Order.SINGLE);
+        IBond bond2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, carbon, o2, IBond.Order.DOUBLE);
 
         mol.addAtom(carbon);
         mol.addAtom(o1);
@@ -283,15 +282,15 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
      */
     @Test
     void testOxygen2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom o1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
-        IAtom h2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom o1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond bond1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, h1, o1, IBond.Order.SINGLE);
-        IBond bond2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, o1, o2, IBond.Order.SINGLE);
-        IBond bond3 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, o2, h2, IBond.Order.SINGLE);
+        IBond bond1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, h1, o1, IBond.Order.SINGLE);
+        IBond bond2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, o1, o2, IBond.Order.SINGLE);
+        IBond bond3 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, o2, h2, IBond.Order.SINGLE);
 
         mol.addAtom(o1);
         mol.addAtom(o2);
@@ -323,17 +322,17 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
      */
     @Test
     void testP4() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom p = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "P");
-        IAtom cl1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
-        IAtom cl2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
-        IAtom cl3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom p = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "P");
+        IAtom cl1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IAtom cl2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IAtom cl3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
 
-        IBond bond1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, p, cl1, IBond.Order.SINGLE);
-        IBond bond2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, p, cl2, IBond.Order.SINGLE);
-        IBond bond3 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, p, cl3, IBond.Order.SINGLE);
-        IBond bond4 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, p, s, IBond.Order.DOUBLE);
+        IBond bond1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, p, cl1, IBond.Order.SINGLE);
+        IBond bond2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, p, cl2, IBond.Order.SINGLE);
+        IBond bond3 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, p, cl3, IBond.Order.SINGLE);
+        IBond bond4 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, p, s, IBond.Order.DOUBLE);
 
         mol.addAtom(p);
         mol.addAtom(cl1);
@@ -366,25 +365,25 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
      */
     @Test
     void testP3() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom p = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "P");
-        IAtom o1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom c1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom c2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom c3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom p = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "P");
+        IAtom o1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom c1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom c2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom c3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
 
         c1.setImplicitHydrogenCount(3);
         c2.setImplicitHydrogenCount(3);
         c3.setImplicitHydrogenCount(3);
 
-        IBond bond1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, p, o1, IBond.Order.SINGLE);
-        IBond bond2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, p, o2, IBond.Order.SINGLE);
-        IBond bond3 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, p, o3, IBond.Order.SINGLE);
-        IBond bond4 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, c1, o1, IBond.Order.SINGLE);
-        IBond bond5 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, c2, o2, IBond.Order.SINGLE);
-        IBond bond6 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, c3, o3, IBond.Order.SINGLE);
+        IBond bond1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, p, o1, IBond.Order.SINGLE);
+        IBond bond2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, p, o2, IBond.Order.SINGLE);
+        IBond bond3 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, p, o3, IBond.Order.SINGLE);
+        IBond bond4 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, c1, o1, IBond.Order.SINGLE);
+        IBond bond5 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, c2, o2, IBond.Order.SINGLE);
+        IBond bond6 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, c3, o3, IBond.Order.SINGLE);
 
         mol.addAtom(p);
         mol.addAtom(o1);
@@ -414,10 +413,10 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Test Na1, Cl1 */
     @Test
     void testNa1() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom na = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Na");
-        IAtom cl = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
-        IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, na, cl, IBond.Order.SINGLE);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom na = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Na");
+        IAtom cl = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, na, cl, IBond.Order.SINGLE);
         mol.addAtom(na);
         mol.addAtom(cl);
         mol.addBond(bond);
@@ -435,19 +434,19 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Test Si4, C4, Cl1 */
     @Test
     void testSi4() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom si = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Si");
-        IAtom c1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom cl1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
-        IAtom cl2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
-        IAtom cl3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom si = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Si");
+        IAtom c1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom cl1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IAtom cl2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
+        IAtom cl3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Cl");
 
         c1.setImplicitHydrogenCount(3);
 
-        IBond bond1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, si, c1, IBond.Order.SINGLE);
-        IBond bond2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, si, cl1, IBond.Order.SINGLE);
-        IBond bond3 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, si, cl2, IBond.Order.SINGLE);
-        IBond bond4 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, si, cl3, IBond.Order.SINGLE);
+        IBond bond1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, si, c1, IBond.Order.SINGLE);
+        IBond bond2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, si, cl1, IBond.Order.SINGLE);
+        IBond bond3 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, si, cl2, IBond.Order.SINGLE);
+        IBond bond4 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, si, cl3, IBond.Order.SINGLE);
 
         mol.addAtom(si);
         mol.addAtom(c1);
@@ -478,8 +477,8 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Tests S2, H1 */
     @Test
     void testS2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
         s.setImplicitHydrogenCount(2);
 
         mol.addAtom(s);
@@ -490,12 +489,12 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
         matched = matcher.findMatchingAtomType(mol, mol.getAtom(0));
         assertAtomType(testedAtomTypes, "S2", matched);
 
-        mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
-        IAtom h2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, h2, IBond.Order.SINGLE);
+        mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, h2, IBond.Order.SINGLE);
 
         mol.addAtom(s);
         mol.addAtom(h1);
@@ -517,13 +516,13 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Tests S3, O2 */
     @Test
     void testS3() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
-        IAtom o1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtom o1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, o1, IBond.Order.DOUBLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, o2, IBond.Order.DOUBLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, o1, IBond.Order.DOUBLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, o2, IBond.Order.DOUBLE);
 
         mol.addAtom(s);
         mol.addAtom(o1);
@@ -548,13 +547,13 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Tests S4, Cl1 */
     @Test
     void testS4() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
         mol.addAtom(s);
         for (int i = 0; i < 6; i++) {
-            IAtom f = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
+            IAtom f = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
             mol.addAtom(f);
-            IBond bond = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, f, IBond.Order.SINGLE);
+            IBond bond = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, f, IBond.Order.SINGLE);
             mol.addBond(bond);
         }
 
@@ -573,15 +572,15 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Tests S4, O2 */
     @Test
     void testS4oxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
-        IAtom o1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtom o1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, o1, IBond.Order.DOUBLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, o2, IBond.Order.DOUBLE);
-        IBond b3 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, o3, IBond.Order.DOUBLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, o1, IBond.Order.DOUBLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, o2, IBond.Order.DOUBLE);
+        IBond b3 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, o3, IBond.Order.DOUBLE);
 
         mol.addAtom(s);
         mol.addAtom(o1);
@@ -611,13 +610,13 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Tests N3, O2 */
     @Test
     void testN3acid() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom n = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
-        IAtom o = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom h = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom n = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom o = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom h = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, n, o, IBond.Order.DOUBLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, n, h, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, n, o, IBond.Order.DOUBLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, n, h, IBond.Order.SINGLE);
 
         mol.addAtom(n);
         mol.addAtom(o);
@@ -641,16 +640,16 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testN3cyanide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom n = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
-        IAtom c1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom c2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom n = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom c1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom c2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
 
         c1.setImplicitHydrogenCount(0);
         c2.setImplicitHydrogenCount(3);
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, n, c1, IBond.Order.TRIPLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, c1, c2, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, n, c1, IBond.Order.TRIPLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, c1, c2, IBond.Order.SINGLE);
 
         mol.addAtom(n);
         mol.addAtom(c1);
@@ -675,17 +674,17 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Tests N5, O2, C4 */
     @Test
     void testN5() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom n = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
-        IAtom o1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom c = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom n = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom o1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom c = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
 
         c.setImplicitHydrogenCount(3);
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, n, o1, IBond.Order.DOUBLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, n, o2, IBond.Order.DOUBLE);
-        IBond b3 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, n, c, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, n, o1, IBond.Order.DOUBLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, n, o2, IBond.Order.DOUBLE);
+        IBond b3 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, n, c, IBond.Order.SINGLE);
 
         mol.addAtom(n);
         mol.addAtom(o1);
@@ -715,15 +714,15 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     /* Test B3, F1 */
     @Test
     void testB3() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom b = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "B");
-        IAtom f1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
-        IAtom f2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
-        IAtom f3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom b = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "B");
+        IAtom f1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
+        IAtom f2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
+        IAtom f3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "F");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, b, f1, IBond.Order.SINGLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, b, f2, IBond.Order.SINGLE);
-        IBond b3 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, b, f3, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, b, f1, IBond.Order.SINGLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, b, f2, IBond.Order.SINGLE);
+        IBond b3 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, b, f3, IBond.Order.SINGLE);
 
         mol.addAtom(b);
         mol.addAtom(f1);
@@ -751,10 +750,10 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testSe2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom se = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
-        IAtom o = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, se, o, IBond.Order.DOUBLE);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom se = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
+        IAtom o = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, se, o, IBond.Order.DOUBLE);
         mol.addAtom(se);
         mol.addAtom(o);
         mol.addBond(b1);
@@ -782,7 +781,7 @@ class StructGenMatcherTest extends AbstractAtomTypeTest {
     @Test
     void utestCountTestedAtomTypes() {
         AtomTypeFactory factory = AtomTypeFactory.getInstance(
-                "org/openscience/cdk/config/data/structgen_atomtypes.xml", SilentChemObjectBuilder.getInstance());
+            "org/openscience/cdk/config/data/structgen_atomtypes.xml", ChemObjectBuilder.getInstance());
 
         IAtomType[] expectedTypes = factory.getAllAtomTypes();
         if (expectedTypes.length != testedAtomTypes.size()) {

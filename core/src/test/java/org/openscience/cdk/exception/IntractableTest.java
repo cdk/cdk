@@ -24,6 +24,7 @@
 package org.openscience.cdk.exception;
 
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.api.Intractable;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;

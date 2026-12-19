@@ -29,18 +29,18 @@ import java.io.StringWriter;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBioPolymer;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBioPolymer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
 import org.openscience.cdk.io.CMLReader;
 import org.openscience.cdk.io.CMLWriter;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.io.PDBReader;
 import org.openscience.cdk.libio.cml.PDBAtomCustomizer;
-import org.openscience.cdk.protein.data.PDBPolymer;
+import org.openscience.cdk.notify.PDBPolymer;
 
 /**
  * TestCase for the {@link PDBAtomCustomizer} class.

@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractRingSetTest;
-import org.openscience.cdk.interfaces.IRingSet;
+import org.openscience.cdk.api.IRingSet;
 
 /**
  * Checks the functionality of the {@link DebugRingSet}.

@@ -40,7 +40,7 @@ import java.util.Objects;
  *
  * @author John May
  * @author Till Schäfer (predefined vertex ordering)
- * @see org.openscience.cdk.ringsearch.RingSearch
+ * @see RingSearch
  * @see GraphUtil
  * @see <a href="http://en.wikipedia.org/wiki/Biconnected_component">Wikipedia:
  *      Biconnected Component</a>

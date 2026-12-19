@@ -25,7 +25,7 @@
 package org.openscience.cdk.renderer.generators.standard;
 
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Vector2d;

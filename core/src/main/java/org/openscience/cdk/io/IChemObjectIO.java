@@ -22,9 +22,8 @@
  */
 package org.openscience.cdk.io;
 
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.io.formats.IResourceFormat;
-import org.openscience.cdk.io.listener.IChemObjectIOListener;
 import org.openscience.cdk.io.setting.IOSetting;
 
 import java.io.Closeable;
@@ -91,8 +90,8 @@ public interface IChemObjectIO extends Closeable {
     /**
      * Access all the listeners for this ChemObject Reader or Writer. This will
      * returned an unmodifiable list of listeners. Listeners should be added to and
-     * removed from the reader/writer using {@link #addChemObjectIOListener(org.openscience.cdk.io.listener.IChemObjectIOListener)} and
-     * {@link #removeChemObjectIOListener(org.openscience.cdk.io.listener.IChemObjectIOListener)}
+     * removed from the reader/writer using {@link #addChemObjectIOListener(IChemObjectIOListener)} and
+     * {@link #removeChemObjectIOListener(IChemObjectIOListener)}
      *
      * @return all listeners managed by this IO object
      */
@@ -117,7 +116,7 @@ public interface IChemObjectIO extends Closeable {
      *
      * @return usable setting
      *
-     * @see org.openscience.cdk.io.setting.SettingManager#add(org.openscience.cdk.interfaces.ISetting)
+     * @see org.openscience.cdk.io.setting.SettingManager#add(org.openscience.cdk.api.ISetting)
      */
     <S extends IOSetting> S addSetting(IOSetting setting);
 

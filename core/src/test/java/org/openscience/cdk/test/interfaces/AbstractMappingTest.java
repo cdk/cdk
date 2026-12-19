@@ -9,12 +9,12 @@ import java.util.Iterator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IMapping;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IMapping;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IMapping} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IMapping} implementations.
  *
  */
 public abstract class AbstractMappingTest extends AbstractChemObjectTest {

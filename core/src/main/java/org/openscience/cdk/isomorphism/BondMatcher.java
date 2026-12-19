@@ -24,10 +24,10 @@
 
 package org.openscience.cdk.isomorphism;
 
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
 
-import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
+import static org.openscience.cdk.api.IChemObject.AROMATIC;
 
 /**
  * Defines compatibility checking of bonds for (subgraph)-isomorphism mapping.

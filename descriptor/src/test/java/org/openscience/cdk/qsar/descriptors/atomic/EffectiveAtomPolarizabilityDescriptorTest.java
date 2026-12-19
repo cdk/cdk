@@ -21,11 +21,11 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
@@ -44,7 +44,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
     @Test
     void testCalculateDoesNotModifyInput() throws Exception {
         IAtomicDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCO");
         IAtomContainer before = mol.clone();
 
@@ -71,7 +71,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
         double[] testResult = {4.7253, 6.1345, 6.763, 6.925, 5.41, 5.41};
         IAtomicDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NCCN(C)(C)");
         addExplicitHydrogens(mol);
 
@@ -96,7 +96,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
                                                        */
         EffectiveAtomPolarizabilityDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCCl");
         addExplicitHydrogens(mol);
         for (int i = 0; i < 3; i++) {
@@ -117,7 +117,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
                                      */
         EffectiveAtomPolarizabilityDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=CCBr");
         addExplicitHydrogens(mol);
 
@@ -159,7 +159,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
                                                                               */
         EffectiveAtomPolarizabilityDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(C)(C)CCI");
         addExplicitHydrogens(mol);
 
@@ -181,7 +181,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
                                     */
         EffectiveAtomPolarizabilityDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCOCC");
         addExplicitHydrogens(mol);
 
@@ -206,7 +206,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
                                                                */
         EffectiveAtomPolarizabilityDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("NCCO");
         addExplicitHydrogens(mol);
         for (int i = 0; i < 4; i++) {
@@ -232,7 +232,7 @@ class EffectiveAtomPolarizabilityDescriptorTest extends AtomicDescriptorTest {
                                                                */
         EffectiveAtomPolarizabilityDescriptor descriptor = new EffectiveAtomPolarizabilityDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=CCS");
         addExplicitHydrogens(mol);
         for (int i = 0; i < 4; i++) {

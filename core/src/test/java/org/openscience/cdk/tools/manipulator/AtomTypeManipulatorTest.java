@@ -21,11 +21,11 @@ package org.openscience.cdk.tools.manipulator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.AtomType;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.AtomType;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;

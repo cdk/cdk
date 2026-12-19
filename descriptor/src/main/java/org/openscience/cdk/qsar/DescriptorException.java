@@ -23,7 +23,7 @@
  */
 package org.openscience.cdk.qsar;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * Exception that is thrown by descriptor routines when a problem has occurred.

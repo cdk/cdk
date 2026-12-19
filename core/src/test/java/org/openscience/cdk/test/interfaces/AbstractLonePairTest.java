@@ -7,14 +7,15 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IElectronContainer;
-import org.openscience.cdk.interfaces.ILonePair;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.notify.LonePair;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.ILonePair} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.ILonePair} implementations.
  *
- * @see org.openscience.cdk.LonePair
+ * @see LonePair
  *
  */
 public abstract class AbstractLonePairTest extends AbstractElectronContainerTest {

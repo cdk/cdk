@@ -23,10 +23,10 @@
 
 package org.openscience.cdk.isomorphism;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtom;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
 
@@ -180,8 +180,8 @@ final class DfState implements Iterable<int[]> {
         if (BUILDER != null)
             return BUILDER;
         for (String name : new String[]{
-                "org.openscience.cdk.silent.SilentChemObjectBuilder",
-                "org.openscience.cdk.DefaultChemObjectBuilder"
+                "org.openscience.cdk.impl.ChemObjectBuilder",
+                "org.openscience.cdk.notify.NotifyChemObjectBuilder"
         }) {
             try {
                 Class<?> cls    = Class.forName(name);

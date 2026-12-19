@@ -23,13 +23,13 @@ import javax.vecmath.Point2d;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.qsar.result.IntegerResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
@@ -39,7 +39,7 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
     @BeforeEach
     void setUp() throws Exception {
         setDescriptor(AcidicGroupCountDescriptor.class,
-                      DefaultChemObjectBuilder.getInstance());
+                      NotifyChemObjectBuilder.getInstance());
     }
 
     @Test
@@ -50,12 +50,12 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
     @Test
     void uninitalisedError() {
         Assertions.assertThrows(IllegalStateException.class,
-                                () -> {new BasicGroupCountDescriptor().calculate(DefaultChemObjectBuilder.getInstance().newAtomContainer());});
+                                () -> {new BasicGroupCountDescriptor().calculate(NotifyChemObjectBuilder.getInstance().newAtomContainer());});
     }
 
     @Test
     void testOneAcidGroup() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CC(=O)O");
         IntegerResult result = (IntegerResult) descriptor.calculate(mol).getValue();
         Assertions.assertEquals(1, result.intValue());
@@ -63,7 +63,7 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testSulphurAcidGroup() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("OS(=O)(=O)O");
         IntegerResult result = (IntegerResult) descriptor.calculate(mol).getValue();
         Assertions.assertEquals(2, result.intValue());
@@ -71,7 +71,7 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testPhosphorusAcidGroup() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=P(=O)O");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         IntegerResult result = (IntegerResult) descriptor.calculate(mol).getValue();
@@ -80,7 +80,7 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testFancyGroup() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[NH](S(=O)=O)C(F)(F)F");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         IntegerResult result = (IntegerResult) descriptor.calculate(mol).getValue();
@@ -89,7 +89,7 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testNitroRing() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[nH]1nnnc1");
         IntegerResult result = (IntegerResult) descriptor.calculate(mol).getValue();
         Assertions.assertEquals(2, result.intValue());
@@ -100,7 +100,7 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
      */
     @Test
     void testTwoGroup() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "O");
         a1.setFormalCharge(0);
         a1.setPoint2d(new Point2d(5.9019, 0.5282));
@@ -174,7 +174,7 @@ class AcidicGroupCountDescriptorTest extends MolecularDescriptorTest {
      */
     @Test
     void testCID() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "S");
         a1.setFormalCharge(0);
         a1.setPoint2d(new Point2d(9.4651, 0.25));

@@ -18,7 +18,7 @@
  */
 package org.openscience.cdk.tools.diff.tree;
 
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 
 import java.util.Iterator;
 

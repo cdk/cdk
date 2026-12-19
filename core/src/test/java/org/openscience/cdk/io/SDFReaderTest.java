@@ -25,14 +25,14 @@ package org.openscience.cdk.io;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.silent.AtomContainer;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.impl.AtomContainer;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 
 import java.io.InputStream;
@@ -66,7 +66,7 @@ class SDFReaderTest extends SimpleChemObjectReaderTest {
         ChemFile fileContents = reader.read(new ChemFile());
         reader.close();
         Assertions.assertEquals(1, fileContents.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence sequence = fileContents.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence sequence = fileContents.getChemSequence(0);
         Assertions.assertNotNull(sequence);
         Assertions.assertEquals(9, sequence.getChemModelCount());
         for (int i = 0; i < sequence.getChemModelCount(); i++) {
@@ -82,10 +82,10 @@ class SDFReaderTest extends SimpleChemObjectReaderTest {
         ChemFile fileContents = reader.read(new ChemFile());
         reader.close();
         Assertions.assertEquals(1, fileContents.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence sequence = fileContents.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence sequence = fileContents.getChemSequence(0);
         Assertions.assertNotNull(sequence);
         Assertions.assertEquals(9, sequence.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = sequence.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = sequence.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IAtomContainerSet som = model.getMoleculeSet();
@@ -130,7 +130,7 @@ class SDFReaderTest extends SimpleChemObjectReaderTest {
         ChemFile fileContents = reader.read(new ChemFile());
         reader.close();
         Assertions.assertEquals(1, fileContents.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence sequence = fileContents.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence sequence = fileContents.getChemSequence(0);
         Assertions.assertNotNull(sequence);
         Assertions.assertEquals(2, sequence.getChemModelCount());
         for (int i = 0; i < sequence.getChemModelCount(); i++) {
@@ -146,7 +146,7 @@ class SDFReaderTest extends SimpleChemObjectReaderTest {
         ChemFile fileContents = reader.read(new ChemFile());
         reader.close();
         Assertions.assertEquals(1, fileContents.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence sequence = fileContents.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence sequence = fileContents.getChemSequence(0);
         Assertions.assertNotNull(sequence);
         Assertions.assertEquals(2, sequence.getChemModelCount());
         for (int i = 0; i < sequence.getChemModelCount(); i++) {
@@ -162,7 +162,7 @@ class SDFReaderTest extends SimpleChemObjectReaderTest {
         ChemFile fileContents = reader.read(new ChemFile());
         reader.close();
         Assertions.assertEquals(1, fileContents.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence sequence = fileContents.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence sequence = fileContents.getChemSequence(0);
         Assertions.assertNotNull(sequence);
         Assertions.assertEquals(2, sequence.getChemModelCount());
         for (int i = 0; i < sequence.getChemModelCount(); i++) {
@@ -183,7 +183,7 @@ class SDFReaderTest extends SimpleChemObjectReaderTest {
         ChemFile fileContents = reader.read(new ChemFile());
         reader.close();
         Assertions.assertEquals(1, fileContents.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence sequence = fileContents.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence sequence = fileContents.getChemSequence(0);
         Assertions.assertNotNull(sequence);
         Assertions.assertEquals(3, sequence.getChemModelCount());
         for (int i = 0; i < sequence.getChemModelCount(); i++) {

@@ -9,13 +9,13 @@ import javax.vecmath.Vector3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.ICrystal;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.ICrystal;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.ICrystal} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.ICrystal} implementations.
  *
  */
 public abstract class AbstractCrystalTest extends AbstractAtomContainerTest {

@@ -7,10 +7,10 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IPDBMonomer;
+import org.openscience.cdk.api.IPDBMonomer;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IPDBMonomer} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IPDBMonomer} implementations.
  *
  */
 public abstract class AbstractPDBMonomerTest extends AbstractMonomerTest {

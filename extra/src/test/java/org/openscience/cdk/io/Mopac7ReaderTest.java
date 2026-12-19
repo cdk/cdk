@@ -26,7 +26,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
-import org.openscience.cdk.silent.AtomContainer;
+import org.openscience.cdk.impl.AtomContainer;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 
 /**

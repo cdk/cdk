@@ -80,7 +80,7 @@ public final class MinimumCycleBasis {
      * Generate the minimum cycle basis for a graph.
      *
      * @param graph undirected adjacency list
-     * @see org.openscience.cdk.ringsearch.RingSearch#fused()
+     * @see RingSearch#fused()
      * @see GraphUtil#subgraph(int[][], int[])
      */
     public MinimumCycleBasis(final int[][] graph) {

@@ -23,9 +23,7 @@
  */
 package org.openscience.cdk.tools;
 
-import org.openscience.cdk.geometry.CrystalGeometryTools;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.tools.features.MoleculeFeaturesTool;
 
 /**

@@ -26,12 +26,12 @@ package org.openscience.cdk.depict;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -50,7 +50,7 @@ class DepictionTest {
     @Test
     void depictAsPs() throws CDKException {
         DepictionGenerator dg = new DepictionGenerator();
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer ac = sp.parseSmiles("[nH]1cccc1");
         String eps = dg.depict(ac).toPsStr();
         String nl = System.lineSeparator();
@@ -62,7 +62,7 @@ class DepictionTest {
     @Test
     void depictAsEps() throws CDKException {
         DepictionGenerator dg = new DepictionGenerator();
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer ac = sp.parseSmiles("[nH]1cccc1");
         String eps = dg.depict(ac).toEpsStr();
         String nl = System.lineSeparator();
@@ -74,7 +74,7 @@ class DepictionTest {
     @Test
     void depictAsEps2() throws CDKException {
         DepictionGenerator dg = new DepictionGenerator();
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer ac = sp.parseSmiles("C1CCCCC1CCCCC");
         String eps = dg.depict(ac).toEpsStr();
         String nl = System.lineSeparator();
@@ -86,7 +86,7 @@ class DepictionTest {
     @Test
     void depictAsSvg() throws CDKException {
         DepictionGenerator dg = new DepictionGenerator();
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer ac = sp.parseSmiles("[nH]1cccc1");
         String svg = dg.depict(ac).toSvgStr();
         String nl = "\n";
@@ -98,7 +98,7 @@ class DepictionTest {
     @Test
     void connectMolWithTitlesInSvg() throws CDKException
     {
-        final SmilesParser smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         IReaction rxn = smilesParser.parseReactionSmiles("O.CCCCC(N)=O>>[NH4+].CCCCC([O-])=O");
         int count = 0;
         for(IAtomContainer reactant : rxn.getReactants().atomContainers()) {
@@ -131,7 +131,7 @@ class DepictionTest {
     @Test
     void testAtomPropertyAnnotationLabelCleanup() throws CDKException {
         DepictionGenerator depictionGenerator = new DepictionGenerator().withAtomValues();
-        SmilesParser smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer atomContainer = smilesParser.parseSmiles("C1CCCCC1CCCCC");
         atomContainer.atoms().forEach(a -> a.setProperty(CDKConstants.COMMENT, "21"));
         depictionGenerator.depict(atomContainer);
@@ -141,7 +141,7 @@ class DepictionTest {
     @Test
     void testAtomPropertyEmptyStringAnnotationLabel() throws CDKException {
         DepictionGenerator depictionGenerator = new DepictionGenerator().withAtomValues();
-        SmilesParser smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer molecule = smilesParser.parseSmiles("C1CCCCC1CCCCC");
         molecule.atoms().forEach(a -> a.setProperty(CDKConstants.COMMENT, ""));
         depictionGenerator.depict(molecule);
@@ -153,7 +153,7 @@ class DepictionTest {
             throws CDKException, IOException
     {
         List<String> source = readResourceFile("rhea-net-reaction.svg");
-        final SmilesParser smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
         IReaction rxn = smilesParser.parseReactionSmiles("O.CCCCC(N)=O>>[NH4+].CCCCC([O-])=O");
         rxn.setDirection(IReaction.Direction.UNDIRECTED);
         DepictionGenerator dg = new DepictionGenerator();

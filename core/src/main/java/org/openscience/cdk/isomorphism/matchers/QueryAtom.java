@@ -19,20 +19,21 @@
  */
 package org.openscience.cdk.isomorphism.matchers;
 
-import javax.vecmath.Point2d;
-import javax.vecmath.Point3d;
-
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.notify.Crystal;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
+
+import javax.vecmath.Point2d;
+import javax.vecmath.Point3d;
 
 /**
  */
@@ -92,8 +93,8 @@ public class QueryAtom extends QueryChemObject implements IQueryAtom {
     /**
      * The formal charge of the atom with CDKConstants.UNSET as default. Implements RFC #6.
      * <p>
-     * Note that some constructors e.g. ({@link org.openscience.cdk.silent.AtomType#AtomType(String)} and
-     * {@link org.openscience.cdk.silent.AtomType#AtomType(String, String)} ) will explicitly set this field to 0
+     * Note that some constructors e.g. ({@link org.openscience.cdk.impl.AtomType#AtomType(String)} and
+     * {@link org.openscience.cdk.impl.AtomType#AtomType(String, String)} ) will explicitly set this field to 0
      */
     protected Integer formalCharge = null;
 
@@ -153,7 +154,7 @@ public class QueryAtom extends QueryChemObject implements IQueryAtom {
     public QueryAtom(String symbol, IChemObjectBuilder builder) {
         this(builder);
         this.symbol = symbol;
-        this.atomicNumber = PeriodicTable.getAtomicNumber(symbol);
+        this.atomicNumber = Elements.ofString(symbol).number();
     }
 
     public QueryAtom(IChemObjectBuilder builder) {
@@ -279,7 +280,7 @@ public class QueryAtom extends QueryChemObject implements IQueryAtom {
      *
      * @param point3d A point in a 3d fractional unit cell space
      * @see #getFractionalPoint3d
-     * @see org.openscience.cdk.Crystal
+     * @see Crystal
      */
     @Override
     public void setFractionalPoint3d(Point3d point3d) {
@@ -291,7 +292,7 @@ public class QueryAtom extends QueryChemObject implements IQueryAtom {
      * Sets the stereo parity for this atom.
      *
      * @param stereoParity The stereo parity for this atom
-     * @see org.openscience.cdk.CDKConstants for predefined values.
+     * @see CDKConstants for predefined values.
      * @see #getStereoParity
      */
     @Override
@@ -330,7 +331,7 @@ public class QueryAtom extends QueryChemObject implements IQueryAtom {
      *
      * @return A point in 3d fractional unit cell space. Null if unset.
      * @see #setFractionalPoint3d
-     * @see org.openscience.cdk.CDKConstants for predefined values.
+     * @see CDKConstants for predefined values.
      */
     @Override
     public Point3d getFractionalPoint3d() {
@@ -342,7 +343,7 @@ public class QueryAtom extends QueryChemObject implements IQueryAtom {
      * found in CDKConstants.
      *
      * @return The stereo parity for this atom
-     * @see org.openscience.cdk.CDKConstants
+     * @see CDKConstants
      * @see #setStereoParity
      */
     @Override

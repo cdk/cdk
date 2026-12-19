@@ -22,11 +22,11 @@
  */
 package org.openscience.cdk.geometry.cip;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 
 /**
  * Stereochemistry specification for quadrivalent atoms to be used for the CIP algorithm only.

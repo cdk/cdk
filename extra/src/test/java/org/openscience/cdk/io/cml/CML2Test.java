@@ -31,25 +31,25 @@ import java.util.Iterator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.graph.invariant.CanonicalLabeler;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.graph.CanonicalLabeler;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.io.CMLWriter;
 import org.openscience.cdk.io.IChemObjectReader;
 import org.openscience.cdk.io.MDLReader;
-import org.openscience.cdk.smiles.InvPair;
-import org.openscience.cdk.smiles.SmilesGenerator;
+import org.openscience.cdk.graph.InvPair;
+import org.openscience.cdk.io.SmilesGenerator;
 import org.openscience.cdk.test.CDKTestCase;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.io.CMLReader;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -114,10 +114,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -146,10 +146,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -178,10 +178,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -206,10 +206,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -234,10 +234,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -262,10 +262,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -290,10 +290,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -318,10 +318,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -346,10 +346,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -374,10 +374,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -402,10 +402,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -430,10 +430,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -458,10 +458,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -486,10 +486,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -518,10 +518,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getMoleculeSet().getAtomContainerCount(), 1);
 
@@ -550,10 +550,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getReactionSet().getReactionCount(), 1);
 
@@ -583,10 +583,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(seq.getChemModelCount(), 1);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(model.getReactionSet().getReactionCount(), 1);
 
@@ -617,10 +617,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         Assertions.assertEquals(2, model.getReactionSet().getReactionCount());
         Assertions.assertEquals("1.3.2", model.getReactionSet().getReaction(0).getID());
@@ -735,7 +735,7 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
         IChemModel model = seq.getChemModel(0);
@@ -774,7 +774,7 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
         IChemModel model = seq.getChemModel(0);
@@ -813,10 +813,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         // test reaction
@@ -853,10 +853,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         // test reaction
@@ -893,10 +893,10 @@ class CML2Test extends CDKTestCase {
         // test the resulting ChemFile content
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(chemFile.getChemSequenceCount(), 1);
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         // test reaction
@@ -973,7 +973,7 @@ class CML2Test extends CDKTestCase {
         String filename = "bug1014344-1.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLReader reader = new MDLReader(ins, IChemObjectReader.Mode.STRICT);
-        IAtomContainer mol1 = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol1 = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         addImplicitHydrogens(mol1);
         StringWriter output = new StringWriter();
         CMLWriter cmlWriter = new CMLWriter(output);
@@ -1005,7 +1005,7 @@ class CML2Test extends CDKTestCase {
         String filename = "org/openscience/cdk/cml/bug1014344-1.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLReader reader = new MDLReader(ins, IChemObjectReader.Mode.STRICT);
-        IAtomContainer mol1 = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol1 = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         addImplicitHydrogens(mol1);
         SmilesGenerator sg = new SmilesGenerator();
         String molSmiles = sg.create(mol1);
@@ -1016,7 +1016,7 @@ class CML2Test extends CDKTestCase {
         IAtomContainer mol2 = ((IChemFile) cmlreader.read(new ChemFile())).getChemSequence(0).getChemModel(0)
                                                                           .getMoleculeSet().getAtomContainer(0);
         addImplicitHydrogens(mol2);
-        String cmlSmiles = sg.create(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, mol2));
+        String cmlSmiles = sg.create(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, mol2));
         Assertions.assertEquals(molSmiles, cmlSmiles);
     }
 }

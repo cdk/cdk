@@ -22,8 +22,8 @@
  */
 package org.openscience.cdk.libio.md;
 
-import org.openscience.cdk.AtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.AtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * A residue is a named, numbered collection of atoms in an MDMolecule.

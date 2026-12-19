@@ -24,13 +24,13 @@
 
 package org.openscience.cdk.aromaticity;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.exception.NoSuchAtomTypeException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.atomtype.AtomTypeFactory;
+import org.openscience.cdk.api.NoSuchAtomTypeException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -38,7 +38,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import static org.openscience.cdk.interfaces.IAtomType.Hybridization;
+import static org.openscience.cdk.api.IAtomType.Hybridization;
 
 /**
  * Electron donation model using the CDK atom types. This model closely mirrors

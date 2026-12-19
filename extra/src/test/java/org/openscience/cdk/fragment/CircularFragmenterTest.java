@@ -21,14 +21,14 @@ package org.openscience.cdk.fragment;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -49,7 +49,7 @@ class CircularFragmenterTest {
     @Test
     void testEmptyMolecule() {
         CircularFragmenter fragmenter = new CircularFragmenter();
-        IAtomContainer empty = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer empty = ChemObjectBuilder.getInstance().newAtomContainer();
         List<IAtomContainer> fragments = fragmenter.getCircularFragments(empty);
         Assertions.assertTrue(fragments.isEmpty(),
                 "Empty molecule should produce an empty fragment list.");
@@ -63,7 +63,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testFragmentCountEqualsAtomCount() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         // Ethanol (3 heavy atoms)
         IAtomContainer mol = smiPar.parseSmiles("CCO");
@@ -83,7 +83,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testRadius0SingleAtomFragments() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CCCCC"); // pentane
         CircularFragmenter fragmenter = new CircularFragmenter(0);
         List<IAtomContainer> fragments = fragmenter.getCircularFragments(mol);
@@ -106,7 +106,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testLinearChainCenterAtomRadius1and2() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         // CCCCC: atoms 0–4, middle atom is index 2
         IAtomContainer pentane = smiPar.parseSmiles("CCCCC");
@@ -137,7 +137,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testLinearChainTerminalAtomRadius1() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer pentane = smiPar.parseSmiles("CCCCC");
         CircularFragmenter fragmenter = new CircularFragmenter(1);
@@ -159,7 +159,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testBenzeneRadius1() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer benzene = smiPar.parseSmiles("c1ccccc1");
         CircularFragmenter fragmenter = new CircularFragmenter(1);
@@ -196,7 +196,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testBenzeneRadius2() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer benzene = smiPar.parseSmiles("c1ccccc1");
         CircularFragmenter fragmenter = new CircularFragmenter(2);
@@ -220,7 +220,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testBenzeneRadius3AllAtoms() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer benzene = smiPar.parseSmiles("c1ccccc1");
         CircularFragmenter fragmenter = new CircularFragmenter(3);
@@ -253,7 +253,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testEthylbenzeneTerminalRadius2AtomAndBondCount() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer mol = smiPar.parseSmiles("CCc1ccccc1");
         CircularFragmenter fragmenter = new CircularFragmenter(2);
@@ -275,7 +275,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testEthylbenzeneRadius5FullMolecule() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer mol = smiPar.parseSmiles("CCc1ccccc1");
         int atomCount = mol.getAtomCount();
@@ -300,7 +300,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testFragmentAtomsAreDeepCopies() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CCO");
         // Collect all original atom references
         Set<IAtom> originalAtoms = new HashSet<>((int) (mol.getAtomCount() * 1.4));
@@ -325,7 +325,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testFragmentBondsAreDeepCopies() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CCO");
         Set<IBond> originalBonds = new HashSet<>((int) (mol.getBondCount() * 1.4));
         for (IBond bond : mol.bonds()) {
@@ -349,7 +349,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testMutatingFragmentDoesNotAffectOriginal() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CCO");
         CircularFragmenter fragmenter = new CircularFragmenter(2);
         List<IAtomContainer> fragments = fragmenter.getCircularFragments(mol);
@@ -370,7 +370,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testFragmentBondsReferenceCopiedAtoms() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CCO");
         // Collect all original atom references
         Set<IAtom> originalAtoms = new HashSet<>((int) (mol.getAtomCount() * 1.4));
@@ -396,7 +396,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testBondOrderPreservedInFragment() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         // Ethene: C=C (one double bond)
         IAtomContainer mol = smiPar.parseSmiles("C=C");
@@ -419,7 +419,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testRingExtractionCyclopentane() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer cyclopentane = smiPar.parseSmiles("C1CCCC1");
         CircularFragmenter fragmenter = new CircularFragmenter(2);
@@ -440,7 +440,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testChargePreservationGlycine() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         // Glycine zwitterion: [NH3+]CC([O-])=O
         IAtomContainer zwitterion = smiPar.parseSmiles("[NH3+]CC([O-])=O");
@@ -467,7 +467,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testStereoElementsPreservedWhenFlagTrue() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo);
         // L-alanine: [C@@H] at index 0
         IAtomContainer alanine = smiPar.parseSmiles("[C@@H](C(O)=O)(C)N");
@@ -488,7 +488,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testStereoElementsAbsentWhenFlagFalse() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo);
         IAtomContainer alanine = smiPar.parseSmiles("[C@@H](C(O)=O)(C)N");
         CircularFragmenter fragmenter = new CircularFragmenter(5, false); // preserveStereo=false (default)
@@ -500,7 +500,7 @@ class CircularFragmenterTest {
 
     /**
      * When {@link CircularFragmenter#isMarkAttachments()} is {@code true}, every broken bond at
-     * the fragment boundary is replaced by a bond to an {@link org.openscience.cdk.interfaces.IPseudoAtom}
+     * the fragment boundary is replaced by a bond to an {@link org.openscience.cdk.api.IPseudoAtom}
      * labelled {@code "*"}.
      * This test verifies the SMILES representation of all radius-1 fragments of alanine,
      * including correct pseudo-atom bond orders (single and double) and charge/element preservation.
@@ -509,7 +509,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testPseudoAtomSaturation() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer alanine = smiPar.parseSmiles("[C@@H](C(O)=O)(C)N");
         CircularFragmenter fragmenter = new CircularFragmenter(1, false, true);
@@ -542,7 +542,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testLTryptophanZwitterIonRadius1() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo);
         IAtomContainer tryptophan = smiPar.parseSmiles("[NH3+][C@@H](Cc1c[nH]c2ccccc12)C(=O)[O-]");
         CircularFragmenter fragmenter = new CircularFragmenter(1, true, false);
@@ -591,7 +591,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testLTryptophanZwitterIonRadius2() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo);
         IAtomContainer tryptophan = smiPar.parseSmiles("[NH3+][C@@H](Cc1c[nH]c2ccccc12)C(=O)[O-]");
         CircularFragmenter fragmenter = new CircularFragmenter(2, true, false);
@@ -635,7 +635,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testDepthAnnotationsInFragments() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         //note the additional smi flavor atom-atom-map
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols | SmiFlavor.AtomAtomMap);
         IAtomContainer tryptophan = smiPar.parseSmiles("[NH3+][C@@H](Cc1c[nH]c2ccccc12)C(=O)[O-]");
@@ -689,7 +689,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testGetCircularFragmentByAtomBasicUsage() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer pentane = smiPar.parseSmiles("CCCCC");
         CircularFragmenter fragmenter = new CircularFragmenter(1);
@@ -711,7 +711,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testGetCircularFragmentByAtomEquivalentToBatchMethod() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer mol = smiPar.parseSmiles("CCc1ccccc1");
         CircularFragmenter fragmenter = new CircularFragmenter(2);
@@ -733,7 +733,7 @@ class CircularFragmenterTest {
      */
     @Test
     void testPreviousCDKHOSECodeGeneratorBugOnOxabenzochrysenone() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         //5-Methoxy-6-oxa-benzo[def]chrysen-3-one -> PubChem CID 636441
         IAtomContainer mol = smiPar.parseSmiles("COC1=C2C3=C(C=CC4=C3C(=C1)C(=O)C=C4)C5=CC=CC=C5O2");
@@ -745,7 +745,7 @@ class CircularFragmenterTest {
     //TODO:removed this or finish it to be a proper test
     @Test
     void testHydroxyAziridine() throws CDKException {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical | SmiFlavor.UseAromaticSymbols);
         IAtomContainer hydroxyAziridine = smiPar.parseSmiles("ON1CC1");
         CircularFragmenter fragmenter = new CircularFragmenter(1);

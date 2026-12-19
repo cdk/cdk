@@ -2,17 +2,17 @@ package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IChemObjectBuilder;
 
 /**
  * @author John May
  */
 class SimpleAtomComparatorTest {
 
-    private final IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
     @Test
     void testCompare_NullHybridization() throws Exception {

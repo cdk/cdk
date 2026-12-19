@@ -22,10 +22,10 @@
 package org.openscience.cdk.qsar.descriptors.molecular;
 
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
 import org.openscience.cdk.qsar.AbstractMolecularDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
@@ -83,7 +83,7 @@ public class FractionalCSP3Descriptor extends AbstractMolecularDescriptor implem
     /**
      * Calculates the Fsp<sup>3</sup> descriptor value for the given {@link IAtomContainer}.
      *
-     * @param mol An {@link org.openscience.cdk.interfaces.IAtomContainer} for which this descriptor
+     * @param mol An {@link org.openscience.cdk.api.IAtomContainer} for which this descriptor
      *            should be calculated
      * @return An object of {@link org.openscience.cdk.qsar.DescriptorValue} that contains the
      *         calculated Fsp<sup>3</sup> descriptor value

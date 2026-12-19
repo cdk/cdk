@@ -28,9 +28,9 @@ import org.junit.jupiter.api.Test;
 import org.openscience.cdk.geometry.cip.ILigand;
 import org.openscience.cdk.geometry.cip.Ligand;
 import org.openscience.cdk.geometry.cip.VisitedAtoms;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +39,7 @@ import java.util.List;
  */
 class CombinedAtomicMassNumberRuleTest {
 
-    private static final SmilesParser   smiles = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    private static final SmilesParser   smiles = new SmilesParser(ChemObjectBuilder.getInstance());
     private static IAtomContainer molecule;
 
     @BeforeAll

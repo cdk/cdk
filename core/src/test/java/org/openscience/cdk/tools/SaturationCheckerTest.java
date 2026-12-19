@@ -21,15 +21,15 @@ package org.openscience.cdk.tools;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.ISingleElectron;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.ISingleElectron;
 
 /**
  *
@@ -52,7 +52,7 @@ class SaturationCheckerTest {
     @Test
     void testAllSaturated() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom c = new Atom("C");
         Atom h1 = new Atom("H");
         Atom h2 = new Atom("H");
@@ -70,7 +70,7 @@ class SaturationCheckerTest {
         Assertions.assertTrue(satcheck.allSaturated(m));
 
         // test methane with implicit hydrogen
-        m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         c = new Atom("C");
         c.setImplicitHydrogenCount(4);
         m.addAtom(c);
@@ -83,7 +83,7 @@ class SaturationCheckerTest {
     @Test
     void testIsSaturated() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom c = new Atom("C");
         Atom h1 = new Atom("H");
         Atom h2 = new Atom("H");
@@ -112,7 +112,7 @@ class SaturationCheckerTest {
     @Test
     void testIsSaturated_NegativelyChargedOxygen() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom c = new Atom("C");
         Atom h1 = new Atom("H");
         Atom h2 = new Atom("H");
@@ -142,7 +142,7 @@ class SaturationCheckerTest {
     @Test
     void testIsSaturated_PositivelyChargedNitrogen() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom n = new Atom("N");
         Atom h1 = new Atom("H");
         Atom h2 = new Atom("H");
@@ -177,7 +177,7 @@ class SaturationCheckerTest {
         c2.setImplicitHydrogenCount(2);
         Bond b = new Bond(c1, c2, IBond.Order.SINGLE);
         // force single bond, saturate() must fix that
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c1);
         m.addAtom(c2);
         m.addBond(b);
@@ -203,7 +203,7 @@ class SaturationCheckerTest {
         Bond b2 = new Bond(c3, c2, IBond.Order.SINGLE);
         Bond b3 = new Bond(c3, c4, IBond.Order.SINGLE);
         // force single bond, saturate() must fix that
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c1);
         m.addAtom(c2);
         m.addAtom(c3);
@@ -219,7 +219,7 @@ class SaturationCheckerTest {
 
     @Test
     void testSaturate_ParaDiOxygenBenzene() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom a1 = new Atom("C");
         mol.addAtom(a1);
         Atom a2 = new Atom("O");
@@ -285,7 +285,7 @@ class SaturationCheckerTest {
     @Test
     void testBug772316() throws Exception {
         // test methane with explicit hydrogen
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom sulphur = new Atom("S");
         Atom o1 = new Atom("O");
         Atom o2 = new Atom("O");
@@ -317,7 +317,7 @@ class SaturationCheckerTest {
 
     @Test
     void testBug777529() throws Exception {
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(new Atom("C"));
         m.addAtom(new Atom("C"));
         m.addAtom(new Atom("C"));
@@ -414,7 +414,7 @@ class SaturationCheckerTest {
 
     @Test
     void testCalculateNumberOfImplicitHydrogens() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
 
         IAtomContainer proton = builder.newInstance(IAtomContainer.class);
         IAtom hplus = builder.newInstance(IAtom.class, "H");

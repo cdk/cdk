@@ -18,15 +18,15 @@
  */
 package org.openscience.cdk.qsar.descriptors.atomic;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.qsar.AbstractAtomicDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
 
 import java.io.IOException;
 
@@ -115,8 +115,7 @@ public class VdWRadiusDescriptor extends AbstractAtomicDescriptor implements IAt
 
     @Override
     public DescriptorValue calculate(IAtom atom, IAtomContainer container) {
-        String symbol = atom.getSymbol();
-        double vdwradius = PeriodicTable.getVdwRadius(symbol);
+        double vdwradius = Elements.ofString(atom.getSymbol()).vdwRadius();
         return new DescriptorValue(getSpecification(), getParameterNames(), getParameters(),
                 new DoubleResult(vdwradius), NAMES);
 

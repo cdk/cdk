@@ -35,16 +35,16 @@ import io.github.dan2097.jnainchi.InchiRadical;
 import io.github.dan2097.jnainchi.InchiStereo;
 import io.github.dan2097.jnainchi.InchiStereoParity;
 import io.github.dan2097.jnainchi.JnaInchi;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 import org.openscience.cdk.stereo.ExtendedTetrahedral;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -135,7 +135,7 @@ public class InChIGenerator {
      *
      * @param atomContainer       AtomContainer to generate InChI for.
      * @param ignoreAromaticBonds if aromatic bonds should be treated as bonds of type single and double
-     * @throws org.openscience.cdk.exception.CDKException if there is an
+     * @throws CDKException if there is an
      *                                                    error during InChI generation
      */
     protected InChIGenerator(IAtomContainer atomContainer, boolean ignoreAromaticBonds) throws CDKException {
@@ -364,7 +364,7 @@ public class InChIGenerator {
                 IBond[] surroundingBonds = dbStereo.getBonds();
                 if (surroundingBonds[0] == null || surroundingBonds[1] == null)
                     throw new CDKException("Cannot generate an InChI with incomplete double bond info");
-                org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation stereoType = dbStereo
+                org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation stereoType = dbStereo
                         .getStereo();
 
                 IBond stereoBond = dbStereo.getStereoBond();
@@ -393,9 +393,9 @@ public class InChIGenerator {
                     at3 = atomMap.get(surroundingBonds[1].getBegin());
                 }
                 InchiStereoParity p;
-                if (stereoType == org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.TOGETHER) {
+                if (stereoType == org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.TOGETHER) {
                     p = InchiStereoParity.ODD;
-                } else if (stereoType == org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.OPPOSITE) {
+                } else if (stereoType == org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.OPPOSITE) {
                     p = InchiStereoParity.EVEN;
                 } else {
                     throw new CDKException("Unknown double bond stereochemistry");

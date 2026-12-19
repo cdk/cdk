@@ -23,14 +23,14 @@
  *  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.config.AtomTypeFactory;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.atomtype.AtomTypeFactory;
 import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.*;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupType;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.*;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupType;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
 import java.util.*;
@@ -411,7 +411,7 @@ public class MolecularFormulaManipulator {
     }
 
     /**
-     * @deprecated  Use {@link #getString(org.openscience.cdk.interfaces.IMolecularFormula)}
+     * @deprecated  Use {@link #getString(org.openscience.cdk.api.IMolecularFormula)}
      */
     @Deprecated
     public static String getHillString(IMolecularFormula formula) {
@@ -728,8 +728,8 @@ public class MolecularFormulaManipulator {
      * @param  stringMF           The molecularFormula string
      * @param  assumeMajorIsotope If true, it will take the major isotope for each element
      * @return                    The filled IMolecularFormula
-     * @see                       #getMolecularFormula(String, org.openscience.cdk.interfaces.IChemObjectBuilder)
-     * @see #getMolecularFormula(String, boolean, org.openscience.cdk.interfaces.IChemObjectBuilder)
+     * @see                       #getMolecularFormula(String, org.openscience.cdk.api.IChemObjectBuilder)
+     * @see #getMolecularFormula(String, boolean, org.openscience.cdk.api.IChemObjectBuilder)
      */
     private static IMolecularFormula getMolecularFormula(String stringMF, IMolecularFormula formula,
             boolean assumeMajorIsotope) {

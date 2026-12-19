@@ -22,7 +22,7 @@ package org.openscience.cdk.debug;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IPDBStructure;
+import org.openscience.cdk.api.IPDBStructure;
 import org.openscience.cdk.test.interfaces.AbstractPDBStructureTest;
 
 /**

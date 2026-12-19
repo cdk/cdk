@@ -24,8 +24,8 @@
 
 package org.openscience.cdk.io.cml;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemFile;
 import org.openscience.cdk.libio.md.ChargeGroup;
 import org.openscience.cdk.libio.md.MDMolecule;
 import org.openscience.cdk.libio.md.Residue;

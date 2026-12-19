@@ -25,7 +25,7 @@ package org.openscience.cdk.geometry.cip;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * Helper class for the {@link CIPTool} to keep track of which atoms have

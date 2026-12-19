@@ -26,17 +26,17 @@ package org.openscience.cdk.forcefield.mmff;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
-import static org.openscience.cdk.interfaces.IBond.Order.SINGLE;
+import static org.openscience.cdk.api.IBond.Order.SINGLE;
 
 /**
  * Unit tests for MMFF symbolic atom types. This class primarily tests preconditions and some
@@ -49,7 +49,7 @@ class MmffAtomTypeMatcherTest {
 
     @Test
     void hydrogenCountMustBeDefined() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("C"));
         container.addAtom(new Atom("H"));
         container.addAtom(new Atom("H"));
@@ -67,7 +67,7 @@ class MmffAtomTypeMatcherTest {
 
     @Test
     void hydrogenCountMustBeExplicit() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("C"));
         container.getAtom(0).setImplicitHydrogenCount(4);
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
@@ -77,7 +77,7 @@ class MmffAtomTypeMatcherTest {
 
     @Test
     void aromaticCompoundsAreRejected() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("C"));
         container.getAtom(0).setImplicitHydrogenCount(4);
         container.getAtom(0).setFlag(IChemObject.AROMATIC, true);
@@ -94,7 +94,7 @@ class MmffAtomTypeMatcherTest {
      */
     @Test
     void bug3523240IsResolved() throws Exception {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("H", 0));
         container.addAtom(atom("O", 0));
         container.addAtom(atom("C", 0));
@@ -212,7 +212,7 @@ class MmffAtomTypeMatcherTest {
      */
     @Test
     void bug3524734IsResolved() throws Exception {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("H", 0));
         container.addAtom(atom("C", 0));
         container.addAtom(atom("H", 0));
@@ -245,7 +245,7 @@ class MmffAtomTypeMatcherTest {
      */
     @Test
     void hydroxyurea() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("H", 0));
         container.addAtom(atom("O", 0));
         container.addAtom(atom("N", 0));
@@ -275,7 +275,7 @@ class MmffAtomTypeMatcherTest {
      */
     @Test
     void molecularHydrogenDoesNotBreakAssignment() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("H", 0));
         container.addAtom(atom("H", 0));
         container.addBond(0, 1, SINGLE);
@@ -291,7 +291,7 @@ class MmffAtomTypeMatcherTest {
      */
     @Test
     void methylamine() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("H", 0));
         container.addAtom(atom("N", 0));
         container.addAtom(atom("H", 0));
@@ -316,7 +316,7 @@ class MmffAtomTypeMatcherTest {
      */
     @Test
     void thiophene() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("H", 0));
         container.addAtom(atom("C", 0));
         container.addAtom(atom("C", 0));
@@ -346,7 +346,7 @@ class MmffAtomTypeMatcherTest {
      */
     @Test
     void furane() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("H", 0));
         container.addAtom(atom("C", 0));
         container.addAtom(atom("C", 0));
@@ -372,7 +372,7 @@ class MmffAtomTypeMatcherTest {
 
     @Test
     void methane() {
-        IAtomContainer container = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = ChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(atom("C", 0));
         container.addAtom(atom("H", 0));
         container.addAtom(atom("H", 0));
@@ -414,7 +414,7 @@ class MmffAtomTypeMatcherTest {
     }
 
     static IAtom atom(String symb, int h) {
-        IAtom atom = new org.openscience.cdk.silent.Atom(symb);
+        IAtom atom = new org.openscience.cdk.impl.Atom(symb);
         atom.setImplicitHydrogenCount(h);
         return atom;
     }

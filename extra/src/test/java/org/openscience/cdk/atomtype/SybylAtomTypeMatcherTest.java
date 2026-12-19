@@ -27,19 +27,18 @@ import java.util.Map;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.PseudoAtom;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.PseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.test.atomtype.AbstractAtomTypeTest;
 import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
@@ -58,7 +57,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
     final static AtomTypeFactory factory = AtomTypeFactory
             .getInstance("org/openscience/cdk/dict/data/"
                          + ATOMTYPE_LIST,
-                         SilentChemObjectBuilder.getInstance());
+                         ChemObjectBuilder.getInstance());
 
     @Override
     public String getAtomTypeListName() {
@@ -108,13 +107,13 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testGetInstance_IChemObjectBuilder() {
-        IAtomTypeMatcher matcher = SybylAtomTypeMatcher.getInstance(SilentChemObjectBuilder.getInstance());
+        IAtomTypeMatcher matcher = SybylAtomTypeMatcher.getInstance(ChemObjectBuilder.getInstance());
         Assertions.assertNotNull(matcher);
     }
 
     @Test
     void testFindMatchingAtomType_IAtomContainer_IAtom() throws Exception {
-        IAtomTypeMatcher matcher = SybylAtomTypeMatcher.getInstance(SilentChemObjectBuilder.getInstance());
+        IAtomTypeMatcher matcher = SybylAtomTypeMatcher.getInstance(ChemObjectBuilder.getInstance());
         Assertions.assertNotNull(matcher);
         IAtomContainer ethane = TestMoleculeFactory.makeAlkane(2);
         String[] expectedTypes = {"C.3", "C.3"};
@@ -124,7 +123,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
     @Test
     void testFindMatchingAtomType_IAtomContainer() throws Exception {
         // String filename = "atomtyping.mol2";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer molecule = builder.newAtomContainer();
         IAtom a0 = molecule.newAtom(IElement.O);
         a0.setAtomTypeName("O.2");
@@ -155,7 +154,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
         molecule.newBond(a4, a6, IBond.Order.DOUBLE);
 
         // just check consistency; other methods do perception testing
-        SybylAtomTypeMatcher matcher = SybylAtomTypeMatcher.getInstance(DefaultChemObjectBuilder.getInstance());
+        SybylAtomTypeMatcher matcher = SybylAtomTypeMatcher.getInstance(NotifyChemObjectBuilder.getInstance());
         IAtomType[] types = matcher.findMatchingAtomTypes(molecule);
         for (int i = 0; i < types.length; i++) {
             IAtomType type = matcher.findMatchingAtomType(molecule, molecule.getAtom(i));
@@ -166,7 +165,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
     @Test
     void testAtomTyping() throws Exception {
         // String filename = "atomtyping.mol2";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer molecule = builder.newAtomContainer();
         IAtom a0 = molecule.newAtom(IElement.O);
         a0.setAtomTypeName("O.2");
@@ -253,7 +252,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
     @Test
     void testAtomTyping4() throws Exception {
 //        String filename = "atomtyping4.mol2";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer molecule = builder.newAtomContainer();
         IAtom a0 = molecule.newAtom(IElement.C);
         a0.setAtomTypeName("C.ar");
@@ -321,7 +320,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
      */
     @Test
     void testNonExistingType() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom();
         mol.addAtom(atom);
         SybylAtomTypeMatcher matcher = SybylAtomTypeMatcher.getInstance(mol.getBuilder());
@@ -333,7 +332,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
     @Test
     void testAtomTyping2() throws Exception {
 //        String filename = "atomtyping2.mol2";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer m = builder.newAtomContainer();
         IAtom a0 = m.newAtom(IElement.Cl);
         a0.setAtomTypeName("Cl");
@@ -406,7 +405,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
     @Test
     void testAtomTyping3() throws Exception {
         // String filename = "atomtyping3.mol2";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer m = builder.newAtomContainer();
         IAtom a0 = m.newAtom(IElement.C);
         a0.setAtomTypeName("C.3");
@@ -495,7 +494,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testDummy() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new PseudoAtom("R");
         mol.addAtom(atom);
 
@@ -505,7 +504,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testEthene() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -518,7 +517,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testImine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("N");
         mol.addAtom(atom);
@@ -531,7 +530,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testPropyne() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -547,7 +546,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testAllene() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -563,7 +562,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testHalogenatedMethane() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("F"));
         mol.addAtom(new Atom("Cl"));
@@ -580,7 +579,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testMnF4() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         IAtom atom2 = new Atom("Mn");
         IAtom atom3 = new Atom("F");
@@ -603,7 +602,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testAmide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("N");
@@ -619,7 +618,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testCarboxylicAcid() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("O");
@@ -635,7 +634,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testCarboxylate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("O");
@@ -652,7 +651,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testMethylAmine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -665,7 +664,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testMethylNitro_Charged() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         mol.addAtom(atom);
         IAtom atom2 = new Atom("N");
@@ -686,7 +685,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testAmmonia() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom2 = new Atom("N");
         IAtom atom3 = new Atom("H");
@@ -709,7 +708,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testMethanol() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -722,7 +721,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testDMSO() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("S");
         IAtom atom3 = new Atom("C");
@@ -741,7 +740,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testDMSOO() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("O");
         IAtom atom2 = new Atom("S");
@@ -763,7 +762,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testCarbokation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom2 = new Atom("C");
         atom2.setFormalCharge(+1);
@@ -783,7 +782,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testSilicon() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "Si");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "O");
@@ -858,7 +857,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testThioAmide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("S");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("N");
@@ -874,7 +873,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testSalts() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom = new Atom("Na");
         atom.setFormalCharge(+1);
@@ -882,35 +881,35 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
         String[] expectedTypes = new String[]{"Na"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("K");
         atom.setFormalCharge(+1);
         mol.addAtom(atom);
         expectedTypes = new String[]{"K"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Ca");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Ca"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Mg");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Mg"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Cu");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Cu"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Al");
         atom.setFormalCharge(+3);
         mol.addAtom(atom);
@@ -920,13 +919,13 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testH2S() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
-        IAtom h2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, h2, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, h2, IBond.Order.SINGLE);
 
         mol.addAtom(s);
         mol.addAtom(h1);
@@ -941,7 +940,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testFerrocene() throws Exception {
-        IAtomContainer ferrocene = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ferrocene = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ferrocene.addAtom(new Atom("C"));
         ferrocene.addAtom(new Atom("C"));
         ferrocene.addAtom(new Atom("C"));
@@ -974,7 +973,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testHCN() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -1003,7 +1002,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testLithiumMethanoxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("Li");
@@ -1019,7 +1018,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testTinCompound() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("Sn");
         IAtom atom3 = new Atom("C");
@@ -1041,7 +1040,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testZincChloride() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Zn"));
         mol.addAtom(new Atom("Cl"));
         mol.addAtom(new Atom("Cl"));
@@ -1057,13 +1056,13 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
      */
     @Test
     void testH2Se() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom se = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
-        IAtom h2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom se = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, se, h1, IBond.Order.SINGLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, se, h2, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, se, h1, IBond.Order.SINGLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, se, h2, IBond.Order.SINGLE);
 
         mol.addAtom(se);
         mol.addAtom(h1);
@@ -1078,7 +1077,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testPhosphate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("P");
         IAtom atom3 = new Atom("O");
@@ -1100,7 +1099,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void test_Mo_4() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = new Atom("Mo");
         mol.addAtom(a1);
         IAtom a2 = new Atom("C");
@@ -1122,7 +1121,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testCrth() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // this is made up
         IAtom a1 = new Atom("Cr");
         mol.addAtom(a1);
@@ -1138,7 +1137,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testCroh() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // this is made up, and may be wrong; info on the web is sparse, and PubChem has no
         // octa-coordinate structure; lone pairs involved?
         IAtom a1 = new Atom("Cr");
@@ -1155,7 +1154,7 @@ class SybylAtomTypeMatcherTest extends AbstractAtomTypeTest {
 
     @Test
     void testCooh() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // this is made up, and may be wrong; info on the web is sparse, and PubChem has no
         // octa-coordinate structure; lone pairs involved?
         IAtom a1 = new Atom("Co");

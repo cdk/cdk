@@ -22,8 +22,8 @@ import java.util.HashMap;
 import java.util.Set;
 import java.util.Map.Entry;
 
-import org.openscience.cdk.ReactionSet;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.notify.ReactionSet;
+import org.openscience.cdk.api.IReaction;
 
 /**
  * Classes that extends the definition of reaction to a chain reaction.

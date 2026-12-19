@@ -23,7 +23,7 @@ import java.util.Iterator;
 import java.util.Map;
 
 import org.openscience.cdk.dict.DictionaryDatabase;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

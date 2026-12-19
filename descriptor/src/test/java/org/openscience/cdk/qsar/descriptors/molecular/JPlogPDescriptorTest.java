@@ -21,13 +21,13 @@ import java.util.Map;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 class JPlogPDescriptorTest {
@@ -36,7 +36,7 @@ class JPlogPDescriptorTest {
 
 	@Test
     void testPyridine() throws CDKException {
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer struct = parseSmiles("c1ncccc1");
 		JPlogPDescriptor desc = new JPlogPDescriptor();
 		DescriptorValue answer = desc.calculate(struct);
@@ -47,7 +47,7 @@ class JPlogPDescriptorTest {
 
 	@Test
     void testPropionicAcid() throws CDKException {
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer struct = parseSmiles("CCC(=O)O");
 		JPlogPDescriptor desc = new JPlogPDescriptor();
 		DescriptorValue answer = desc.calculate(struct);
@@ -58,7 +58,7 @@ class JPlogPDescriptorTest {
 
 	@Test
     void testAcetonitrile() throws CDKException {
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer struct = parseSmiles("CC#N");
 		JPlogPDescriptor desc = new JPlogPDescriptor();
 		DescriptorValue answer = desc.calculate(struct);
@@ -69,7 +69,7 @@ class JPlogPDescriptorTest {
 
 	@Test
     void testAniline() throws CDKException {
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer struct = parseSmiles("Nc1ccccc1");
 		JPlogPDescriptor desc = new JPlogPDescriptor();
 		DescriptorValue answer = desc.calculate(struct);
@@ -80,7 +80,7 @@ class JPlogPDescriptorTest {
 
 	@Test
     void testFluorobenzene() throws CDKException {
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer struct = parseSmiles("Fc1ccccc1");
 		JPlogPDescriptor desc = new JPlogPDescriptor();
 		DescriptorValue answer = desc.calculate(struct);
@@ -104,7 +104,7 @@ class JPlogPDescriptorTest {
 	@Test
     void testGetHologram() throws CDKException {
 		JPlogPDescriptor desc = new JPlogPDescriptor();
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer molecule = parseSmiles("c1ccccc1");
 		Map<Integer, Integer> holo = desc.jplogp.getMappedHologram(molecule);
 		Assertions.assertEquals(2, holo.keySet().size());
@@ -114,7 +114,7 @@ class JPlogPDescriptorTest {
 
 
 	private static IAtomContainer parseSmiles(String smiles) throws CDKException {
-		parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+		parser = new SmilesParser(ChemObjectBuilder.getInstance());
 		IAtomContainer molecule = parser.parseSmiles(smiles);
 		AtomContainerManipulator.percieveAtomTypesAndConfigureUnsetProperties(molecule);
 		AtomContainerManipulator.convertImplicitToExplicitHydrogens(molecule);

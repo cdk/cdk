@@ -34,18 +34,18 @@ import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Tag;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.silent.AtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.impl.AtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -139,10 +139,10 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
 
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IAtomContainerSet som = model.getMoleculeSet();
@@ -197,7 +197,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
                 + "7 4 8 1\n"
                 + "8 4 9 1\n";
         Mol2Reader reader = new Mol2Reader(new StringReader(mol2));
-        IAtomContainer molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals(9, molecule.getAtomCount());
         Assertions.assertEquals(8, molecule.getBondCount());
@@ -232,7 +232,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
                 + "6 6 1 ar\n"
                 + "7 2 7 2\n";
         Mol2Reader reader = new Mol2Reader(new StringReader(mol2));
-        IAtomContainer molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals(7, molecule.getAtomCount());
         Assertions.assertEquals(7, molecule.getBondCount());
@@ -269,7 +269,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
                 + "5 5 1 1\n"
                 + "6 2 6 2\n";
         Mol2Reader reader = new Mol2Reader(new StringReader(mol2));
-        IAtomContainer molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals(6, molecule.getAtomCount());
         Assertions.assertEquals(6, molecule.getBondCount());
@@ -288,7 +288,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "fromWebsite.mol2";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         Mol2Reader reader = new Mol2Reader(ins);
-        IAtomContainer molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(molecule);
         IAtomContainer reference = molecule.clone();
@@ -357,7 +357,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "fromWebsite.mol2";
         InputStream in = Mol2ReaderTest.class.getResourceAsStream(filename);
         Mol2Reader reader = new Mol2Reader(in);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(12, mol.getAtomCount());
@@ -543,7 +543,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
                 + "   130   122   124    1\n" + "   131   122   125    1\n" + "   132    91   126    1\n"
                 + "   133   126   127    1\n" + "   134     4   128    1\n" + "   135   128   129    1\n";
         Mol2Reader r = new Mol2Reader(new StringReader(problematicMol2));
-        IChemModel model = r.read(SilentChemObjectBuilder.getInstance().newInstance(IChemModel.class));
+        IChemModel model = r.read(ChemObjectBuilder.getInstance().newInstance(IChemModel.class));
         r.close();
         Assertions.assertNotNull(model);
         List<IAtomContainer> containers = ChemModelManipulator.getAllAtomContainers(model);
@@ -560,7 +560,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
     private void checkMol(StringBuilder buf) throws Exception {
         StringReader sr = new StringReader(buf.toString());
         Mol2Reader reader = new Mol2Reader(sr);
-        IChemFile mol = reader.read(SilentChemObjectBuilder.getInstance().newInstance(IChemFile.class));
+        IChemFile mol = reader.read(ChemObjectBuilder.getInstance().newInstance(IChemFile.class));
         reader.close();
         Assertions.assertTrue(mol.getChemSequenceCount() > 0);
         Assertions.assertTrue(mol.getChemSequence(0).getChemModelCount() > 0);
@@ -574,7 +574,7 @@ class Mol2ReaderTest extends SimpleChemObjectReaderTest {
         Mol2Reader mol2Reader = null;
         try {
             mol2Reader = new Mol2Reader(getClass().getResourceAsStream("CLMW1.mol2"));
-            IAtomContainer container = mol2Reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = mol2Reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             for (IAtom atom : container.atoms())
                 Assertions.assertNotNull(atom.getAtomicNumber());
         } finally {

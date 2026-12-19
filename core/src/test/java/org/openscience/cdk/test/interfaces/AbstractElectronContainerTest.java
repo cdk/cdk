@@ -7,13 +7,14 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IElectronContainer;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.notify.ElectronContainer;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IElectronContainer} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IElectronContainer} implementations.
  *
  *
- * @see org.openscience.cdk.ElectronContainer
+ * @see ElectronContainer
  */
 public abstract class AbstractElectronContainerTest extends AbstractChemObjectTest {
 

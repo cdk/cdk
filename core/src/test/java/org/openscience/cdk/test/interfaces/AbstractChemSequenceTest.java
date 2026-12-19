@@ -9,13 +9,13 @@ import java.util.Iterator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IChemSequence;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IChemSequence} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IChemSequence} implementations.
  *
  */
 public abstract class AbstractChemSequenceTest extends AbstractChemObjectTest {

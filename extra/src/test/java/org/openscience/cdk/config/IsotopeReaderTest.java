@@ -21,8 +21,8 @@ package org.openscience.cdk.config;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IIsotope;
 
 import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;

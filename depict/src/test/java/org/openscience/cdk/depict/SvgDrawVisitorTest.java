@@ -27,7 +27,7 @@ import org.hamcrest.core.StringContains;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.ResourceLock;
 import org.junit.jupiter.api.parallel.Resources;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 import org.openscience.cdk.renderer.elements.GeneralPath;
@@ -42,7 +42,7 @@ import java.awt.geom.RoundRectangle2D;
 import java.util.Locale;
 import java.io.StringReader;
 import javax.xml.parsers.DocumentBuilderFactory;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.w3c.dom.Element;
 import org.xml.sax.InputSource;
 
@@ -71,7 +71,7 @@ class SvgDrawVisitorTest {
     private void assertMarkedAttributes(IRenderingElement element, String tag) throws Exception {
         String id = "molecule'\"<&>";
         String classes = "label'\"<&>\tline\nreturn\r";
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.setProperty(MarkedElement.ID_KEY, id);
         mol.setProperty(MarkedElement.CLASS_KEY, classes);
         RendererModel model = new RendererModel();

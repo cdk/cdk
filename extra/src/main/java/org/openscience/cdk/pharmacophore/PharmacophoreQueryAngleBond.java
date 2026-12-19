@@ -18,11 +18,11 @@
  */
 package org.openscience.cdk.pharmacophore;
 
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
-import org.openscience.cdk.BondRef;
+import org.openscience.cdk.api.BondRef;
 
 /**
  * Represents a pharmacophore query angle constraint.

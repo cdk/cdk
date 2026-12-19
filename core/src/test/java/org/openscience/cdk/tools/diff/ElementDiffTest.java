@@ -21,7 +21,7 @@ package org.openscience.cdk.tools.diff;
 import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.tools.diff.tree.IDifference;
 
 import static org.hamcrest.CoreMatchers.containsString;

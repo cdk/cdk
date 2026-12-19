@@ -29,9 +29,9 @@ import javax.vecmath.Point3d;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
@@ -51,7 +51,7 @@ class GaussianInputWriterTest extends ChemObjectIOTest {
 
     @Test
     void writeRamanFrequencyRoute() throws Exception {
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("H", new Point3d(0, 0, 0)));
         molecule.addAtom(new Atom("H", new Point3d(0, 0, 0.74)));
 
@@ -86,7 +86,7 @@ class GaussianInputWriterTest extends ChemObjectIOTest {
 
     @Test
     void writeMolecularCharge() throws Exception {
-        IAtomContainer hydroxide = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer hydroxide = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom hydrogen = new Atom("H", new Point3d(0.0, 0.0, 0.0));
         hydrogen.setFormalCharge(null);
         hydroxide.addAtom(hydrogen);
@@ -103,9 +103,9 @@ class GaussianInputWriterTest extends ChemObjectIOTest {
 
     @Test
     void testIndependentWriters() throws Exception {
-        IAtomContainer helium = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer helium = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         helium.addAtom(new Atom("He", new Point3d(0.0, 0.0, 0.0)));
-        IAtomContainer neon = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer neon = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         neon.addAtom(new Atom("Ne", new Point3d(0.0, 0.0, 0.0)));
         StringWriter heliumOutput = new StringWriter();
         StringWriter neonOutput = new StringWriter();

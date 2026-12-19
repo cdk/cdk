@@ -20,14 +20,14 @@ package org.openscience.cdk.layout;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLReader;
 import org.openscience.cdk.tools.ILoggingTool;
@@ -47,7 +47,7 @@ class HydrogenPlacerTest {
     void testAtomWithoutCoordinates() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             HydrogenPlacer hydrogenPlacer = new HydrogenPlacer();
-            hydrogenPlacer.placeHydrogens2D(DefaultChemObjectBuilder.getInstance().newAtomContainer(), new Atom(), 1.5);
+            hydrogenPlacer.placeHydrogens2D(NotifyChemObjectBuilder.getInstance().newAtomContainer(), new Atom(), 1.5);
         });
     }
 
@@ -62,7 +62,7 @@ class HydrogenPlacerTest {
     @Test
     void testNoConnections() {
         HydrogenPlacer hydrogenPlacer = new HydrogenPlacer();
-        IAtomContainer  container     = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer  container     = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom           atom         = new Atom("C", new Point2d(0, 0));
         container.addAtom(atom);
         hydrogenPlacer.placeHydrogens2D(container, atom, 1.5);
@@ -76,7 +76,7 @@ class HydrogenPlacerTest {
         // h1 has no coordinates
         IAtom h1 = new Atom("H");
         IAtom h2 = new Atom("H", new Point2d(0, 0));
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(h1);
         m.addAtom(h2);
         m.addBond(new Bond(h1, h2));
@@ -92,7 +92,7 @@ class HydrogenPlacerTest {
             // c2 is unplaced
             IAtom c1 = new Atom("C", new Point2d(0, 0));
             IAtom c2 = new Atom("C");
-            IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
             m.addAtom(c1);
             m.addAtom(c2);
             m.addBond(new Bond(c1, c2));
@@ -103,7 +103,7 @@ class HydrogenPlacerTest {
     /** @cdk.bug 933572 */
     @Test
     void testBug933572() throws Exception {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac.addAtom(new Atom("H"));
         ac.getAtom(0).setPoint2d(new Point2d(0, 0));
         AtomContainerManipulator.normalizeHydrogens(ac, HydrogenState.Explicit);
@@ -117,7 +117,7 @@ class HydrogenPlacerTest {
     @Test
     void testPlaceHydrogens2D() throws Exception {
         HydrogenPlacer hydrogenPlacer = new HydrogenPlacer();
-        IAtomContainer dichloromethane = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer dichloromethane = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom carbon = new Atom("C");
         Point2d carbonPos = new Point2d(0.0, 0.0);
         carbon.setPoint2d(carbonPos);
@@ -164,8 +164,8 @@ class HydrogenPlacerTest {
         InputStream ins = this.getClass().getClassLoader().getResourceAsStream(filename);
         MDLReader reader = new MDLReader(ins, Mode.STRICT);
         ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         IAtomContainer mol = model.getMoleculeSet().getAtomContainer(0);
         double bondLength = GeometryUtil.getBondLengthAverage(mol);
         logger.debug("Read Reserpine");

@@ -20,9 +20,9 @@ package org.openscience.cdk.debug;
 
 import javax.vecmath.Point3d;
 
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IPDBAtom;
-import org.openscience.cdk.protein.data.PDBAtom;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IPDBAtom;
+import org.openscience.cdk.notify.PDBAtom;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

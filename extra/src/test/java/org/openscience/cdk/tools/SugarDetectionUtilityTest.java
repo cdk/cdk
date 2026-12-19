@@ -22,13 +22,13 @@ package org.openscience.cdk.tools;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -60,9 +60,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         // Map of input SMILES codes to list of expected aglycone and sugar SMILES codes
         Map<String, List<String>> testCases = new HashMap<>((int) ((60.0/0.75) + 3.0));
         //most structures were taken from an earlier version of COCONUT
@@ -423,9 +423,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionWithRTestAsserting() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         // Map of input SMILES codes to list of expected aglycone and sugar SMILES codes
         Map<String, List<String>> testCases = new HashMap<>((int) ((60.0/0.75) + 3.0));
         //most structures were taken from an earlier version of COCONUT
@@ -679,11 +679,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionStrictosidinicAcidTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0225072.2
         IAtomContainer mol = smiPar.parseSmiles("C=CC1C(C[C@@H]2NCCC3=C2NC2=CC=CC=C32)C(C(=O)O)=CO[C@H]1O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         //aglycone
@@ -699,11 +699,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionCNP0580945_1Test() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0580945.1
         IAtomContainer mol = smiPar.parseSmiles("CC(=O)N[C@H]1[C@H](O[C@@H]2C3CO[C@H](O3)[C@H](NC(C)=O)[C@H]2O[C@H](C)C(=O)N[C@@H](C)C(=O)N[C@H](CCC(=O)N[C@@H](CCC[C@@H](N)C(=O)O)C(=O)N[C@H](C)C(=O)O)C(=O)O)O[C@H](CO)[C@@H](O)[C@@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         //aglycone
@@ -719,11 +719,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionFusacandin_BTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0295326.2
         IAtomContainer mol = smiPar.parseSmiles("CCCCC/C=C/C=C/C(O)C/C=C/C=C/C(=O)O[C@@H]1[C@@H](O)[C@H](C2=C(O)C=C(O)C=C2CO)O[C@H](CO)[C@H]1O[C@@H]1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O[C@@H]1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         //aglycone
@@ -746,11 +746,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionCID131999265Test() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CID	131999265
         IAtomContainer mol = smiPar.parseSmiles("CCCCCCCCCCCCOCC(COCCOCC(COCCCCCCCCCCCC)O[C@H]1[C@H](C([C@@H](C(O1)CO)O)O)O)O[C@H]2[C@H](C([C@@H](C(O2)CO)O)O)O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(3, candidates.size());
         //aglycone
@@ -768,11 +768,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionCNP0381981_2Test() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0381981.2
         IAtomContainer mol = smiPar.parseSmiles("CC1=C(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)C=CC2=C1OC(=O)C1=C2CCCC1");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         //aglycone
@@ -788,11 +788,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionCNP0151033_2NonTerminalTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0151033.2
         IAtomContainer mol = smiPar.parseSmiles("CC(=O)OC[C@]1(O)[C@H]2[C@H](OC(=O)CC(C)C)OC=C(CO[C@@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@H]3OC(=O)/C=C/C3=CC=C(O)C=C3)[C@H]2C[C@@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         sdu.setRemoveOnlyTerminalSugarsSetting(false);
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
@@ -809,11 +809,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionRiboseBisPhosphateTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0125332.1
         IAtomContainer mol = smiPar.parseSmiles("O=P(O)(O)OC[C@H]1O[C@H](OP(=O)(O)O)[C@H](O)[C@@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         sdu.setPreservationModeThresholdSetting(7);
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
@@ -830,11 +830,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionCNP0104886_1Test() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0104886.1
         IAtomContainer mol = smiPar.parseSmiles("CNC(=N)NC[C@H](CNC[C@]1(O)[C@H](OC2=CC=C3C(=O)C(C4=CC=C(O)C=C4)=COC3=C2)O[C@H](C(=O)O)[C@@H](O)[C@@H]1O)C(C)C");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         sdu.setRemoveOnlyTerminalSugarsSetting(false);
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
@@ -851,11 +851,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionTangshenosideITest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0218440.3
         IAtomContainer mol = smiPar.parseSmiles("COC1=CC(/C=C/COC(=O)C[C@](C)(CC(=O)O)O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)=CC(OC)=C1O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(3, candidates.size());
         //aglycone
@@ -873,11 +873,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionGitoninTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0209335.4
         IAtomContainer mol = smiPar.parseSmiles("C[C@@H]1CC[C@@]2(OC1)O[C@H]1C[C@H]3[C@@H]4CC[C@H]5C[C@@H](O[C@@H]6O[C@H](CO)[C@H](O[C@@H]7O[C@H](CO)[C@@H](O)[C@H](O[C@@H]8OC[C@@H](O)[C@H](O)[C@H]8O)[C@H]7O[C@@H]7O[C@H](CO)[C@H](O)[C@H](O)[C@H]7O)[C@H](O)[C@H]6O)[C@H](O)C[C@]5(C)[C@H]4CC[C@]3(C)[C@H]1[C@@H]2C");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         //aglycone
@@ -893,11 +893,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionAlphaMannuronicAcidTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0171089.22
         IAtomContainer mol = smiPar.parseSmiles("O=C(O)[C@@H]1O[C@@H](O)[C@H](O)[C@H](O)[C@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         //empty aglycone
@@ -913,11 +913,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionglycanG00008Test() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0083402.1
         IAtomContainer mol = smiPar.parseSmiles("CC(=O)N[C@H]1[C@H](O[C@H]2[C@H](O)[C@@H](NC(C)=O)[C@@H](OP(=O)(O)OP(=O)(O)OCCC(C)CC/C=C(\\C)CC/C=C(\\C)CC/C=C(\\C)CCC=C(C)C)O[C@@H]2CO)O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO[C@H]3O[C@H](CO[C@H]4O[C@H](CO)[C@@H](O[C@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]5O)[C@H](O)[C@@H]4O)[C@@H](O)[C@H](O[C@H]4O[C@H](CO)[C@@H](O[C@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]5O)[C@H](O)[C@@H]4O)[C@@H]3O)[C@@H](O)[C@H](O[C@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]3O[C@H]3O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]3O[C@H]3O[C@H](CO)[C@@H](O)[C@H](O[C@H]4O[C@H](CO)[C@@H](O)[C@H](O[C@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@H]5O[C@H]5O[C@H](CO)[C@@H](O)[C@H](O)[C@H]5O)[C@H]4O)[C@@H]3O)[C@@H]2O)[C@@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         //aglycone
@@ -933,11 +933,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionTestEster() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0214620.1
         IAtomContainer mol = smiPar.parseSmiles("O=C(OC1=CC2=C(C(O)=C1O)C(=O)C=C(C1=CC=C(O)C(O)=C1)O2)[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, false);
         Assertions.assertEquals(2, candidates.size());
         // aglycone
@@ -953,11 +953,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionTestSpiro() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0360010.1 without the two standard sugars
         IAtomContainer mol = smiPar.parseSmiles("C[C@@H]1CC[C@]2(O[C@H]3C[C@H]4[C@@H]5CC[C@H]6C[C@H](CC[C@@]6([C@H]5CC[C@@]4([C@H]3[C@@H]2C)C)C)O)CO1");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         sdu.setDetectSpiroRingsAsCircularSugarsSetting(true);
         sdu.setDetectCircularSugarsOnlyWithEnoughExocyclicOxygenAtomsSetting(false);
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, true, false);
@@ -976,11 +976,11 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionTestSpiroInSugar() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0308702.1
         IAtomContainer mol = smiPar.parseSmiles("CO[C@@H]1C[C@H](C[C@@H](O)CC[C@H](C)/C=C(/C)C(=O)O)O[C@]2(O[C@@](C)([C@@H]3CC[C@@](C)([C@H]4O[C@@H]([C@H]5O[C@@](O)(CO)[C@@H](C)C[C@H]5C)C[C@@H]4C)O3)C[C@@H]2C)[C@H]1C");
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         sdu.setDetectSpiroRingsAsCircularSugarsSetting(true);
         sdu.setDetectCircularSugarsOnlyWithEnoughExocyclicOxygenAtomsSetting(false);
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(mol, true, false, true, false);
@@ -998,9 +998,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest1() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0183311.1
         String glycosidicNP = "N[C@H]1[C@@H](O)[C@@H](O)[C@H](O)O[C@H]1[C@H](O)[C@H](O)[C@H](O)[C@H](O)[C@H](O)CO";
         List<String> expectedSmilesList = Arrays.asList(
@@ -1020,9 +1020,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest2() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0151166.1
         String smiles = "CCCCCCCCCCCCCCCC[C@@H](C(=O)O)[C@](O)(CC(=O)O)C(=O)O";
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, false, false);
@@ -1040,9 +1040,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest3() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0119227.1
         String smiles = "OC[C@H](O)[C@H](O)[C@H](O)[C@H](O)[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O";
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, false, false);
@@ -1061,9 +1061,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest4() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0438078.1
         String smiles = "O=C(/C=C\\C1=CC=C(O)C=C1)C1=C(O)[C@@](O)([C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)C(=O)[C@H]([C@H](O)[C@H]2OC[C@@H](O)[C@@H](O)[C@@H]2O)C1=O";
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, false, false);
@@ -1083,9 +1083,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest5() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         String smiles = "CC(N)C(=O)NC(CCC(N)=O)C(=O)NOC1OC(O)C(O)C(O)C1O";
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, false, false);
         List<String> expectedSmilesList = Arrays.asList(
@@ -1103,9 +1103,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest6() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         String smiles = "OC1OC(O)C(O)C1OC1C(OCCCCCCCCCCCCCCCCC)OC(OCCCCCCCCCCC)C(O)C1OC1C(O)C(O)C(O)OC(O)C1O";
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, false, false);
         List<String> expectedSmilesList = Arrays.asList(
@@ -1124,9 +1124,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest7() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         String smiles = "CCCCCC=CC=CC(O)CC=CC=CC(=O)OC1C(O)C(C2=C(O)C=C(O)C=C2CO)OC(CO)C1OC1OC(C)C(O)C(O)C1OC1OC(O)C(O)C(O)C1O";
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, false, false);
         List<String> expectedSmilesList = Arrays.asList(
@@ -1145,9 +1145,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest8() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0336316.1
         String smiles = "NC(=O)N[C@@H](C=O)[C@@H](O)[C@H](O)[C@H](O)CO";
         List<IAtomContainer> candidates = sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, true, false);
@@ -1166,9 +1166,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionIndividualTest9() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0595604.0
         String smiles = "CC(=O)NC(C=O)C(O)C(OC1OC(CO)C(OC2OC(COC3OC(CO)C(O)C(O)C3O)C(O)C(OC3OC(CO)C(O)C(O)C3O)C2O)C(O)C1NC(C)=O)C(O)CO";
         List<IAtomContainer> candidates =sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, true, false);
@@ -1187,9 +1187,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionCircularAndLinearSugarPostprocessingTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0274023.1
         String smiles = "CC(=O)N[C@H]1[C@@H](O[C@@H]([C@H](O)[C@@H](O)C=O)[C@H](O)CO)O[C@H](CO)[C@H](O)[C@@H]1O";
         List<IAtomContainer> candidates =sdu.copyAndExtractAglyconeAndSugars(smiPar.parseSmiles(smiles), true, true, false, true);
@@ -1209,9 +1209,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void sugarExtractionTribenosideTest() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         sdu.setRemoveOnlyTerminalSugarsSetting(false);
         //CNP0273794.1
         String smiles = "CCOC1O[C@H]([C@@H](COCC2=CC=CC=C2)OCC2=CC=CC=C2)[C@H](OCC2=CC=CC=C2)[C@H]1O";
@@ -1231,9 +1231,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testC6Correction() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //Robustaside D (CNP0296149.1)
         String smiles = "O=C1C=CC(O)(/C=C/C(=O)OC[C@H]2O[C@@H](OC3=CC=C(O)C=C3)[C@H](O)[C@@H](O)[C@@H]2O)C=C1";
         sdu.setRemoveOnlyTerminalSugarsSetting(false);
@@ -1253,9 +1253,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testNicofuranose() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0074341.1
         String smiles = "O=C(OC[C@H]1O[C@](O)(COC(=O)C2=CC=CN=C2)[C@@H](OC(=O)C2=CC=CN=C2)[C@@H]1OC(=O)C1=CC=CN=C1)C1=CC=CN=C1";
         sdu.setRemoveOnlyTerminalSugarsSetting(false);
@@ -1275,9 +1275,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testTetraGalacturonicAcidHydroxyMethylEster() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0074587.1
         String smiles = "CCOC(=O)[C@H]1O[C@H](O[C@@H]2[C@H](O)[C@@H](O)[C@@H](O[C@@H]3[C@H](O)[C@@H](O)[C@@H](O)O[C@@H]3C(=O)OCO)O[C@@H]2C(=O)OCO)[C@H](O)[C@@H](O)[C@H]1O[C@H]1O[C@H](C(=O)OCO)[C@H](O)[C@H](O)[C@H]1O";
         sdu.setRemoveOnlyTerminalSugarsSetting(false);
@@ -1300,9 +1300,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testEsterSplittingInLinearSugars() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0138295
         String smiles = "O=CC(O)C(O)C(O)C(O)COC(O)(C(O)COC(=O)C(O)C(O)C(O)C(O)COC1=CC=CC=2C(=O)C3=CC(=CC(O)=C3C(=O)C12)C)C(O)C(O)C=O";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1322,9 +1322,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testEtherCrossLinkingSplittingInLinearSugars() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0138295
         String smiles = "O=CC(O)C(O)C(O)C(O)COC(O)(C(O)COC(=O)C(O)C(O)C(O)C(O)COC1=CC=CC=2C(=O)C3=CC(=CC(O)=C3C(=O)C12)C)C(O)C(O)C=O";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1344,9 +1344,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testEtherSplittingInLinearSugars() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0138295
         String smiles = "O=CC(O)C(O)C(O)C(O)COC(O)(C(O)COC(=O)C(O)C(O)C(O)C(O)COC1=CC=CC=2C(=O)C3=CC(=CC(O)=C3C(=O)C12)C)C(O)C(O)C=O";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1367,9 +1367,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testPeroxideSplittingInLinearSugars() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0206763.1
         String smiles = "COC1=C2C[C@@H](C(C)(C)O)OC2=CC2=C1C(=O)C=C(COOC[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO)O2";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1391,9 +1391,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testSplitOGlycosidicBondsInCircularSugars() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0595604.0
         String smiles = "CC(=O)NC(C=O)C(O)C(OC1OC(CO)C(OC2OC(COC3OC(CO)C(O)C(O)C3O)C(O)C(OC3OC(CO)C(O)C(O)C3O)C2O)C(O)C1NC(C)=O)C(O)CO";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1422,9 +1422,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testSplitOGlycosidicBondsInCircularSugarsWithStereo() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //Beta-sophorose CID441432
         String smiles = "OC[C@H]1O[C@@H](O[C@@H]2[C@@H](O)[C@H](O)[C@@H](CO)O[C@H]2O)[C@H](O)[C@@H](O)[C@@H]1O";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1440,9 +1440,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testSplitEsterBondsInCircularSugarsWithStereo() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0320668.1
         String smiles = "CC[C@H](/C=C/[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O[C@@H]5O[C@H](C(=O)O[C@@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@H]6O)[C@@H](O)[C@H](O)[C@H]5O)CC[C@]4(C)[C@H]3CC[C@]12C)C(C)C";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1463,9 +1463,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testSplitPeroxideBondsInCircularSugarsWithStereo() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo | SmiFlavor.UseAromaticSymbols);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0125702.0 but with artificially added stereochemistry
         String smiles = "C[C@@H]1O[C@@H](OO[C@@H]2O[C@@H](Oc3ccccc3O)[C@@H](O)[C@@H](O)[C@@H]2O)[C@@H](O)[C@@H](O)[C@@H]1O";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1487,9 +1487,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testSplitEtherEsterPeroxideBondsLinearSugarsPostprocessing() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0138295
         String smiles = "O=CC(O)C(O)C(O)C(O)COC(O)(C(O)COC(=O)C(O)C(O)C(O)C(O)COC1=CC=CC=2C(=O)C3=CC(=CC(O)=C3C(=O)C12)C)C(O)C(O)C=O";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1510,9 +1510,9 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testSmallFragmentPreservationInPostProcessing() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Canonical);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //CNP0189711.1
         String smiles = "CO[C@@H]1[C@@H](O)[C@@H](O[C@@H]2O[C@H](C)[C@@H](O)[C@H](O)[C@H]2OC)[C@H](O[C@@H]2[C@@H](O)[C@@H](CO)O[C@@H](O)[C@@H]2NC(C)=O)O[C@@H]1CO";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
@@ -1595,8 +1595,8 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testRetrievalOfAtomIndices() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //Fusacandin B (CNP0295326.4)
         String smiles = "CCCCC/C=C/C=C/[C@@H](O)C/C=C/C=C/C(=O)OC1C(O)[C@H](C2=C(O)C=C(O)C=C2CO)O[C@H](CO)[C@H]1O[C@@H]1OC(CO)[C@H](O)[C@H](O)C1O[C@@H]1OC(CO)[C@H](O)[C@H](O)C1O";
         IAtomContainer mol = smiPar.parseSmiles(smiles);
@@ -1629,8 +1629,8 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testGetGroupIndicesForAllAtoms() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         //Fusacandin B (CNP0295326.4)
         String smiles = "CCCCC/C=C/C=C/[C@@H](O)C/C=C/C=C/C(=O)OC1C(O)[C@H](C2=C(O)C=C(O)C=C2CO)O[C@H](CO)[C@H]1O[C@@H]1OC(CO)[C@H](O)[C@H](O)C1O[C@@H]1OC(CO)[C@H](O)[C@H](O)C1O";
         IAtomContainer mol = smiPar.parseSmiles(smiles);
@@ -1663,12 +1663,12 @@ class SugarDetectionUtilityTest {
      */
     @Test
     void testCopy() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smiGen = new SmilesGenerator(SmiFlavor.Stereo);
         //CNP0208164.1
         String smiles = "CC(=O)OC[C@H]1O[C@H](CO[C@]2(CO)O[C@H](COC(=O)/C=C/C3=CC=C(O)C=C3)[C@H](OC(C)=O)[C@H]2O)[C@H](O)[C@@H](OC(C)=O)[C@@H]1OC(C)=O";
         IAtomContainer molecule = smiPar.parseSmiles(smiles);
-        SugarDetectionUtility sdu = new SugarDetectionUtility(SilentChemObjectBuilder.getInstance());
+        SugarDetectionUtility sdu = new SugarDetectionUtility(ChemObjectBuilder.getInstance());
         IAtomContainer copy = sdu.deeperCopy(molecule, new HashMap<>(), new HashMap<>());
         Assertions.assertEquals(smiGen.create(molecule), smiGen.create(copy));
     }

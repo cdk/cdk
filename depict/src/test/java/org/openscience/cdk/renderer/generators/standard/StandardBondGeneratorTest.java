@@ -26,15 +26,16 @@ package org.openscience.cdk.renderer.generators.standard;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.layout.StructureDiagramGenerator;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.ElementGroup;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 import org.openscience.cdk.renderer.generators.BasicSceneGenerator;
-import org.openscience.cdk.templates.TestMoleculeFactory;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.awt.Font;
 
@@ -42,7 +43,7 @@ class StandardBondGeneratorTest {
 
     @Test
     void ensureAnnotationsAreGenerator() throws CDKException {
-        IAtomContainer furane = TestMoleculeFactory.makePyrrole();
+        IAtomContainer furane = new SmilesParser(ChemObjectBuilder.getInstance()).parseSmiles("O1C=CC=C1");
         for (IBond bond : furane.bonds()) {
             bond.setProperty(StandardGenerator.ANNOTATION_LABEL,
                              1+bond.getIndex());

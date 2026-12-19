@@ -21,12 +21,12 @@ package org.openscience.cdk.qsar.descriptors.molecular;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 /**
  * TestSuite that runs all QSAR tests.
@@ -41,7 +41,7 @@ class TPSADescriptorTest extends MolecularDescriptorTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         setDescriptor(TPSADescriptor.class);
         Object[] params = {true};
         descriptor.setParameters(params);
@@ -136,7 +136,7 @@ class TPSADescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testRing() throws Exception {
-        sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C1CCCC1CCC2CCCNC2");
         addExplicitHydrogens(mol);
         DescriptorValue dv = descriptor.calculate(mol);

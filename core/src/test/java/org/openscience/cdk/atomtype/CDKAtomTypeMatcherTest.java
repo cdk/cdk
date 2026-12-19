@@ -22,33 +22,31 @@
  */
 package org.openscience.cdk.atomtype;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.PseudoAtom;
-import org.openscience.cdk.Ring;
-import org.openscience.cdk.config.AtomTypeFactory;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IAtomType.Hybridization;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IAtomType.Hybridization;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.AtomType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.PseudoAtom;
+import org.openscience.cdk.notify.Ring;
+import org.openscience.cdk.impl.AtomType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import static org.hamcrest.CoreMatchers.is;
 
@@ -65,20 +63,20 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testGetInstance_IChemObjectBuilder() throws Exception {
-        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(matcher);
     }
 
     @Test
     void testGetInstance_IChemObjectBuilder_int() throws Exception {
-        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(DefaultChemObjectBuilder.getInstance(),
-                CDKAtomTypeMatcher.REQUIRE_EXPLICIT_HYDROGENS);
+        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(NotifyChemObjectBuilder.getInstance(),
+                                                                    CDKAtomTypeMatcher.REQUIRE_EXPLICIT_HYDROGENS);
         Assertions.assertNotNull(matcher);
     }
 
     @Test
     void testFindMatchingAtomType_IAtomContainer_IAtom() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         final IAtomType.Hybridization thisHybridization = IAtomType.Hybridization.SP3;
         atom.setHybridization(thisHybridization);
@@ -90,14 +88,14 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testFindMatchingAtomType_IAtomContainer() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         final IAtomType.Hybridization thisHybridization = IAtomType.Hybridization.SP3;
         atom.setHybridization(thisHybridization);
         mol.addAtom(atom);
 
         // just check consistency; other methods do perception testing
-        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(NotifyChemObjectBuilder.getInstance());
         IAtomType[] types = matcher.findMatchingAtomTypes(mol);
         for (int i = 0; i < types.length; i++) {
             IAtomType type = matcher.findMatchingAtomType(mol, mol.getAtom(i));
@@ -107,7 +105,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testDummy() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new PseudoAtom("R");
         mol.addAtom(atom);
 
@@ -120,10 +118,10 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testNonExistingType() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom();
         mol.addAtom(atom);
-        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(NotifyChemObjectBuilder.getInstance());
         IAtomType type = matcher.findMatchingAtomType(mol, atom);
         Assertions.assertNotNull(type);
         org.hamcrest.MatcherAssert.assertThat(type.getAtomTypeName(), is("X"));
@@ -131,7 +129,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testEthene() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -144,7 +142,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testEthyneKation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         atom2.setFormalCharge(+1);
@@ -158,7 +156,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testEthyneRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -172,7 +170,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testImine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("N");
         mol.addAtom(atom);
@@ -185,7 +183,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testImineRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("N");
         mol.addAtom(atom);
@@ -199,7 +197,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testEtheneRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -213,7 +211,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testGuanineMethyl() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom("C");
         IAtom atom2 = new Atom("N");
         IAtom atom3 = new Atom("C");
@@ -259,7 +257,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPropyne() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -275,7 +273,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testFormaldehyde() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -288,7 +286,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testCarboxylate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("C");
         IAtom atom2 = new Atom("O");
@@ -308,7 +306,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testFormaldehydeRadicalKation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         atom.setFormalCharge(+1);
         IAtom atom2 = new Atom("C");
@@ -327,7 +325,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testPartialMethane() throws Exception {
-        IAtomContainer methane = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer methane = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom carbon = new Atom("C");
         methane.addAtom(carbon);
 
@@ -349,7 +347,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethanol() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -362,7 +360,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testLithiumMethanoxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("Li");
@@ -378,7 +376,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHCN() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -391,7 +389,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHNO2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("O");
         IAtom atom3 = new Atom("O");
@@ -412,7 +410,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testNitromethane() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("O");
         IAtom atom3 = new Atom("O");
@@ -431,7 +429,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethylAmine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -444,7 +442,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethylAmineRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -459,7 +457,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethyleneImine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("C");
         mol.addAtom(atom);
@@ -472,7 +470,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testEthene_withHybridInfo() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         final IAtomType.Hybridization thisHybridization = IAtomType.Hybridization.SP2;
@@ -502,13 +500,13 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testS3() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
-        IAtom o1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom o2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtom o1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom o2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, o1, IBond.Order.DOUBLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, o2, IBond.Order.DOUBLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, o1, IBond.Order.DOUBLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, o2, IBond.Order.DOUBLE);
 
         mol.addAtom(s);
         mol.addAtom(o1);
@@ -523,13 +521,13 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testH2S() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
-        IAtom h2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, h2, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, h2, IBond.Order.SINGLE);
 
         mol.addAtom(s);
         mol.addAtom(h1);
@@ -547,13 +545,13 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testH2Se() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom se = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
-        IAtom h2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom se = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, se, h1, IBond.Order.SINGLE);
-        IBond b2 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, se, h2, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, se, h1, IBond.Order.SINGLE);
+        IBond b2 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, se, h2, IBond.Order.SINGLE);
 
         mol.addAtom(se);
         mol.addAtom(h1);
@@ -571,12 +569,12 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testH2Se_oneImplH() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom se = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom se = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
         se.setImplicitHydrogenCount(1);
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, se, h1, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, se, h1, IBond.Order.SINGLE);
 
         mol.addAtom(se);
         mol.addAtom(h1);
@@ -591,8 +589,8 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testH2Se_twoImplH() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom se = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom se = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
         se.setImplicitHydrogenCount(2);
         mol.addAtom(se);
 
@@ -602,8 +600,8 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSelenide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom se = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom se = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Se");
         se.setImplicitHydrogenCount(0);
         se.setFormalCharge(-2);
         mol.addAtom(se);
@@ -614,8 +612,8 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testH2S_Hybridization() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
         s.setHybridization(Hybridization.SP3);
         mol.addAtom(s);
         String[] expectedTypes = {"S.3"};
@@ -624,12 +622,12 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHS() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom s = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom s = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "S");
         s.setFormalCharge(-1);
-        IAtom h1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+        IAtom h1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
 
-        IBond b1 = DefaultChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
+        IBond b1 = NotifyChemObjectBuilder.getInstance().newInstance(IBond.class, s, h1, IBond.Order.SINGLE);
 
         mol.addAtom(s);
         mol.addAtom(h1);
@@ -641,7 +639,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testDMSOCharged() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         atom.setFormalCharge(-1);
         IAtom atom2 = new Atom("S");
@@ -662,7 +660,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testDMSO() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("S");
         IAtom atom3 = new Atom("C");
@@ -681,7 +679,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testDMSOO() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("O");
         IAtom atom2 = new Atom("S");
@@ -703,7 +701,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testStrioxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("O");
         IAtom atom2 = new Atom("S");
@@ -722,7 +720,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAmide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("N");
@@ -738,7 +736,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAmineOxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("N");
         IAtom atom3 = new Atom("C");
@@ -760,7 +758,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testThioAmide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("S");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("N");
@@ -784,7 +782,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAmide2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("C");
         IAtom atom2 = new Atom("N");
@@ -803,7 +801,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAmide3() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("C");
         IAtom atom2 = new Atom("N");
@@ -825,7 +823,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testLactam() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("C");
         IAtom atom2 = new Atom("N");
@@ -851,7 +849,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testThioAcetone() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("S");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -870,7 +868,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSulphuricAcid() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("S");
         IAtom atom3 = new Atom("O");
@@ -895,7 +893,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testThioSulphonate() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "S");
         mol.addAtom(a1);
@@ -922,7 +920,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSulphuricAcid_Charged() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("S");
         IAtom atom3 = new Atom("O");
@@ -947,7 +945,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSF6() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         IAtom atom2 = new Atom("S");
         IAtom atom3 = new Atom("F");
@@ -975,7 +973,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMnF4() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         IAtom atom2 = new Atom("Mn");
         IAtom atom3 = new Atom("F");
@@ -998,7 +996,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testCrF6() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         IAtom atom2 = new Atom("Cr");
         IAtom atom3 = new Atom("F");
@@ -1026,7 +1024,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testXeF4() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         IAtom atom2 = new Atom("Xe");
         IAtom atom3 = new Atom("F");
@@ -1048,7 +1046,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPhosphate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("P");
         IAtom atom3 = new Atom("O");
@@ -1073,7 +1071,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testHydroxyTriMethylPhophanium() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("P");
         atom2.setFormalCharge(+1);
@@ -1096,7 +1094,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPhosphateCharged() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         atom.setFormalCharge(-1);
         IAtom atom2 = new Atom("P");
@@ -1120,7 +1118,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPhosphorusTriradical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("P");
         mol.addAtom(atom);
         mol.addSingleElectron(0);
@@ -1133,7 +1131,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAmmonia() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom2 = new Atom("N");
         IAtom atom3 = new Atom("H");
@@ -1156,7 +1154,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testNitrogenRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom2 = new Atom("N");
         IAtom atom3 = new Atom("H");
@@ -1173,7 +1171,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testTMS() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("Si");
         IAtom atom3 = new Atom("C");
@@ -1195,7 +1193,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testTinCompound() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("Sn");
         IAtom atom3 = new Atom("C");
@@ -1217,7 +1215,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testArsenicPlus() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("As");
         atom2.setFormalCharge(+1);
@@ -1240,7 +1238,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPhosphine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom2 = new Atom("P");
         IAtom atom3 = new Atom("H");
@@ -1262,7 +1260,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testPhosphorousAcid() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IChemObjectBuilder builder = mol.getBuilder();
         IAtom a1 = builder.newInstance(IAtom.class, "P");
         a1.setFormalCharge(1);
@@ -1294,7 +1292,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testDiethylPhosphine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("P");
         IAtom atom3 = new Atom("C");
@@ -1313,7 +1311,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testPhosphorCompound() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("P");
         IAtom atom3 = new Atom("C");
@@ -1329,7 +1327,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testCarbokation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom2 = new Atom("C");
         atom2.setFormalCharge(+1);
@@ -1349,7 +1347,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testCarbokation_implicitHydrogen() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom2 = new Atom("C");
         atom2.setFormalCharge(+1);
         mol.addAtom(atom2);
@@ -1360,7 +1358,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHydrogen() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         mol.addAtom(atom);
 
@@ -1370,7 +1368,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHydroxyl() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom oxygen = new Atom("O");
         oxygen.setFormalCharge(-1);
@@ -1384,7 +1382,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHydroxyl2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom oxygen = new Atom("O");
         oxygen.setFormalCharge(-1);
         mol.addAtom(oxygen);
@@ -1395,7 +1393,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHydroxonium() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom1 = new Atom("H");
         IAtom atom2 = new Atom("H");
@@ -1415,7 +1413,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPositiveCarbonyl() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         IAtom atom1 = new Atom("H");
         IAtom atom2 = new Atom("H");
@@ -1438,7 +1436,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testProton() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         atom.setFormalCharge(1);
         mol.addAtom(atom);
@@ -1449,7 +1447,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHalides() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom = new Atom("Cl");
         atom.setFormalCharge(-1);
@@ -1457,21 +1455,21 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
         String[] expectedTypes = {"Cl.minus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("F");
         atom.setFormalCharge(-1);
         mol.addAtom(atom);
         expectedTypes = new String[]{"F.minus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Br");
         atom.setFormalCharge(-1);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Br.minus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("I");
         atom.setFormalCharge(-1);
         mol.addAtom(atom);
@@ -1481,7 +1479,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHalogens() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom = new Atom("Cl");
         IAtom hydrogen = new Atom("H");
@@ -1491,7 +1489,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
         String[] expectedTypes = new String[]{"Cl", "H"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("I");
         mol.addAtom(atom);
         mol.addAtom(hydrogen);
@@ -1499,7 +1497,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
         expectedTypes = new String[]{"I", "H"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Br");
         mol.addAtom(atom);
         mol.addAtom(hydrogen);
@@ -1507,7 +1505,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
         expectedTypes = new String[]{"Br", "H"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("F");
         mol.addAtom(atom);
         mol.addAtom(hydrogen);
@@ -1518,7 +1516,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testFluorRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         mol.addAtom(atom);
         mol.addSingleElectron(0);
@@ -1529,7 +1527,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testChlorRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("Cl");
         mol.addAtom(atom);
         mol.addSingleElectron(0);
@@ -1540,7 +1538,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testBromRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("Br");
         mol.addAtom(atom);
         mol.addSingleElectron(0);
@@ -1551,7 +1549,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testIodRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("I");
         mol.addAtom(atom);
         mol.addSingleElectron(0);
@@ -1562,7 +1560,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testIMinusF2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         IAtom atom2 = new Atom("I");
         IAtom atom3 = new Atom("F");
@@ -1579,7 +1577,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHydride() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         atom.setFormalCharge(-1);
         mol.addAtom(atom);
@@ -1590,7 +1588,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHydrogenRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("H");
         mol.addAtom(atom);
         mol.addSingleElectron(0);
@@ -1601,7 +1599,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAzide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("N");
         atom2.setFormalCharge(-1);
@@ -1622,7 +1620,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAllene() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom("C");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -1638,7 +1636,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAzide2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("N");
         IAtom atom3 = new Atom("N");
@@ -1659,7 +1657,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMercuryComplex() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom = new Atom("Hg");
         atom.setFormalCharge(-1);
@@ -1684,7 +1682,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Hg_2plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Hg");
         a1.setFormalCharge(2);
@@ -1696,7 +1694,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Hg_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Hg");
         a1.setFormalCharge(1);
@@ -1713,7 +1711,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Hg_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Hg");
         a1.setFormalCharge(0);
@@ -1725,7 +1723,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Hg_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Hg");
         a1.setFormalCharge(0);
@@ -1742,7 +1740,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Hg_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Hg");
         a1.setFormalCharge(0);
@@ -1764,7 +1762,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPoloniumComplex() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom = new Atom("O");
         IAtom atom1 = new Atom("Po");
@@ -1783,7 +1781,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testStronglyBoundKations() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("O"));
         mol.getAtom(1).setFormalCharge(+1);
@@ -1798,20 +1796,20 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMetallics() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom = new Atom("W");
         mol.addAtom(atom);
         String[] expectedTypes = new String[]{"W.metallic"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("K");
         mol.addAtom(atom);
         expectedTypes = new String[]{"K.metallic"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Co");
         mol.addAtom(atom);
         expectedTypes = new String[]{"Co.metallic"};
@@ -1820,7 +1818,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSalts() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom = new Atom("Na");
         atom.setFormalCharge(+1);
@@ -1828,63 +1826,63 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
         String[] expectedTypes = new String[]{"Na.plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("K");
         atom.setFormalCharge(+1);
         mol.addAtom(atom);
         expectedTypes = new String[]{"K.plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Ca");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Ca.2plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Mg");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Mg.2plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Ni");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Ni.2plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Pt");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Pt.2plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Co");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Co.2plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Co");
         atom.setFormalCharge(+3);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Co.3plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Cu");
         atom.setFormalCharge(+2);
         mol.addAtom(atom);
         expectedTypes = new String[]{"Cu.2plus"};
         assertAtomTypes(testedAtomTypes, expectedTypes, mol);
 
-        mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atom = new Atom("Al");
         atom.setFormalCharge(+3);
         mol.addAtom(atom);
@@ -1895,7 +1893,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void fix_Ca_2() throws Exception {
         String molName = "Ca_2";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ca");
         a1.setFormalCharge(0);
@@ -1918,7 +1916,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void fix_Ca_1() throws Exception {
         String molName1 = "Ca_1";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ca");
         a1.setFormalCharge(0);
@@ -1935,7 +1933,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testCyclopentadienyl() throws Exception {
-        IAtomContainer cp = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer cp = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         cp.addAtom(new Atom("C"));
         cp.getAtom(0).setHybridization(IAtomType.Hybridization.SP2);
         cp.getAtom(0).setImplicitHydrogenCount(1);
@@ -1965,7 +1963,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testFerrocene() throws Exception {
-        IAtomContainer ferrocene = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ferrocene = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ferrocene.addAtom(new Atom("C"));
         ferrocene.addAtom(new Atom("C"));
         ferrocene.addAtom(new Atom("C"));
@@ -1998,7 +1996,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testFuran() throws Exception {
-        IAtomContainer furan = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer furan = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         furan.addAtom(new Atom("C"));
         furan.addAtom(new Atom("C"));
         furan.addAtom(new Atom("C"));
@@ -2015,7 +2013,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPerchlorate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("Cl");
         IAtom atom3 = new Atom("O");
@@ -2040,7 +2038,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testGallate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         atom.setFormalCharge(-1);
         IAtom atom2 = new Atom("Ga");
@@ -2066,7 +2064,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testGallateCovalent() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("Ga");
         IAtom atom3 = new Atom("O");
@@ -2085,7 +2083,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPerchlorate_ChargedBonds() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("Cl");
         IAtom atom3 = new Atom("O");
@@ -2111,7 +2109,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testChlorate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("Cl");
         IAtom atom3 = new Atom("O");
@@ -2130,7 +2128,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testOxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         atom.setFormalCharge(-2);
         mol.addAtom(atom);
@@ -2170,7 +2168,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void testBenzene() throws Exception {
         String[] expectedTypes = {"C.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2"};
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.add(new Ring(6, "C"));
         for (IBond bond : molecule.bonds()) {
             bond.setFlag(IChemObject.AROMATIC, true);
@@ -2184,7 +2182,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void testBenzene_SingleOrDouble() throws Exception {
         String[] expectedTypes = {"C.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2"};
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.add(new Ring(6, "C"));
         for (IBond bond : molecule.bonds()) {
             bond.setOrder(IBond.Order.UNSET);
@@ -2317,7 +2315,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void testPyridineDirect() throws Exception {
         String[] expectedTypes = {"N.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2"};
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("N"));
         mol.addAtom(new Atom("C"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -2339,7 +2337,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void testPyridineWithSP2() throws Exception {
         String[] expectedTypes = {"N.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2", "C.sp2"};
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "N");
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "C");
         IAtom a3 = mol.getBuilder().newInstance(IAtom.class, "C");
@@ -2391,7 +2389,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPyridineOxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("N")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -2414,7 +2412,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPyridineOxide_SP2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C")); // 0
         mol.getAtom(0).setHybridization(Hybridization.SP2);
         mol.addAtom(new Atom("N")); // 1
@@ -2489,7 +2487,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void testNiCovalentlyBound() throws Exception {
         String[] expectedTypes = {"C.sp3", "C.sp3", "S.3", "Ni", "S.3"};
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -2505,7 +2503,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHaloniumsF() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom carbon1 = new Atom("C");
         IAtom carbon2 = new Atom("C");
@@ -2524,7 +2522,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHaloniumsCl() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom carbon1 = new Atom("C");
         IAtom carbon2 = new Atom("C");
@@ -2543,7 +2541,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHaloniumsBr() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom carbon1 = new Atom("C");
         IAtom carbon2 = new Atom("C");
@@ -2562,7 +2560,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testHaloniumsI() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom carbon1 = new Atom("C");
         IAtom carbon2 = new Atom("C");
@@ -2581,7 +2579,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testRearrangementCarbokation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom carbon1 = new Atom("C");
         carbon1.setFormalCharge(+1);
@@ -2600,7 +2598,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testChargedSpecies() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom1 = new Atom("C");
         atom1.setFormalCharge(-1);
@@ -2618,7 +2616,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     //    [O+]=C-[C-]
     @Test
     void testChargedSpecies2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom1 = new Atom("O");
         atom1.setFormalCharge(1);
@@ -2639,7 +2637,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     //    [C-]=C-C
     @Test
     void testChargedSpecies3() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom1 = new Atom("C");
         atom1.setFormalCharge(-1);
@@ -2659,7 +2657,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     // [C-]#[N+]C
     @Test
     void testIsonitrile() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         IAtom atom1 = new Atom("C");
         IAtom atom2 = new Atom("N");
@@ -2680,7 +2678,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testNobleGases() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         mol.addAtom(new Atom("He"));
         mol.addAtom(new Atom("Ne"));
@@ -2695,7 +2693,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testZincChloride() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Zn"));
         mol.addAtom(new Atom("Cl"));
         mol.addAtom(new Atom("Cl"));
@@ -2708,7 +2706,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testZinc() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Zn"));
         mol.getAtom(0).setFormalCharge(+2);
 
@@ -2718,7 +2716,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSilicon() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "Si");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "O");
@@ -2793,7 +2791,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testScandium() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Sc"));
         mol.getAtom(0).setFormalCharge(-3);
         mol.addAtom(new Atom("O"));
@@ -2828,7 +2826,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testVanadium() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("V"));
         mol.getAtom(0).setFormalCharge(-3);
         mol.addAtom(new Atom("C"));
@@ -2863,7 +2861,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testTitanium() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Ti"));
         mol.getAtom(0).setFormalCharge(-3);
         mol.addAtom(new Atom("C"));
@@ -2898,7 +2896,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testBoronTetraFluoride() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("B"));
         mol.getAtom(0).setFormalCharge(-1);
         mol.addAtom(new Atom("F"));
@@ -2916,7 +2914,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testBerylliumTetraFluoride() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Be"));
         mol.getAtom(0).setFormalCharge(-2);
         mol.addAtom(new Atom("F"));
@@ -2934,7 +2932,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testArsine() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("As"));
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("H"));
@@ -2949,7 +2947,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testBoron() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("B"));
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("H"));
@@ -2964,7 +2962,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testCarbonMonoxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setFormalCharge(-1);
         mol.addAtom(new Atom("O"));
@@ -2977,7 +2975,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testTitaniumFourCoordinate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Ti"));
         mol.addAtom(new Atom("Cl"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -2997,7 +2995,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void bug1872969() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("S"));
         mol.addAtom(new Atom("O"));
@@ -3023,13 +3021,13 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void testAllElementsRepresented() throws Exception {
         AtomTypeFactory factory = AtomTypeFactory.getInstance("org/openscience/cdk/dict/data/cdk-atom-types.owl",
-                SilentChemObjectBuilder.getInstance());
+                                                              ChemObjectBuilder.getInstance());
         Assertions.assertTrue(factory.getSize() != 0, "Could not read the atom types");
         String errorMessage = "Elements without atom type(s) defined in the XML:";
         final int testUptoAtomicNumber = 36; // TODO: 92 ?
         int elementsMissingTypes = 0;
         for (int i = 1; i < testUptoAtomicNumber; i++) {
-            String symbol = PeriodicTable.getSymbol(i);
+            String symbol = Elements.ofNumber(i).symbol();
             IAtomType[] expectedTypes = factory.getAtomTypes(symbol);
             if (expectedTypes.length == 0) {
                 errorMessage += " " + symbol;
@@ -3041,7 +3039,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAssumeExplicitHydrogens() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         CDKAtomTypeMatcher atm = CDKAtomTypeMatcher.getInstance(mol.getBuilder(),
                 CDKAtomTypeMatcher.REQUIRE_EXPLICIT_HYDROGENS);
 
@@ -3060,13 +3058,13 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testStructGenMatcher() throws Exception {
-        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(matcher);
     }
 
     @Test
     void testCarbonRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -3089,7 +3087,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testCarbonDiradical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         mol.addAtom(atom);
         mol.addSingleElectron(0);
@@ -3102,7 +3100,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testEthoxyEthaneRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -3120,7 +3118,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethylFluorRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("F");
         mol.addAtom(atom);
@@ -3135,7 +3133,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethylChloroRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("Cl");
         mol.addAtom(atom);
@@ -3150,7 +3148,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethylBromoRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("Br");
         mol.addAtom(atom);
@@ -3165,7 +3163,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethylIodoRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("I");
         mol.addAtom(atom);
@@ -3180,7 +3178,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethyleneFluorKation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("F");
         mol.addAtom(atom);
@@ -3194,7 +3192,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethyleneChlorKation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("Cl");
         mol.addAtom(atom);
@@ -3208,7 +3206,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethyleneBromKation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("Br");
         mol.addAtom(atom);
@@ -3222,7 +3220,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethyleneIodKation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("I");
         mol.addAtom(atom);
@@ -3236,7 +3234,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethanolRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         IAtom atom2 = new Atom("O");
         mol.addAtom(atom);
@@ -3250,7 +3248,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testMethylMethylimineRadical() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("N");
         IAtom atom2 = new Atom("C");
         IAtom atom3 = new Atom("C");
@@ -3268,7 +3266,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testChargeSeparatedFluoroEthane() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("F");
         IAtom atom2 = new Atom("C");
         atom2.setFormalCharge(+1);
@@ -3289,7 +3287,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testSulphurCompound() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "S");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "N");
@@ -3311,7 +3309,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testAluminumChloride() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "Cl");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "Cl");
@@ -3336,7 +3334,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void cid1145() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "O");
         mol.addAtom(a1);
         a1.setFormalCharge(-1);
@@ -3401,7 +3399,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testChiPathFail() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         mol.addAtom(a1);
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "C");
@@ -3489,7 +3487,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testDimethylThiirane() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
@@ -3510,7 +3508,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testSulphonylLookalike() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
@@ -3525,7 +3523,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testNOxide() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         IAtom a2 = mol.getBuilder().newInstance(IAtom.class, "C");
         IAtom a3 = mol.getBuilder().newInstance(IAtom.class, "N");
@@ -3549,7 +3547,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testGermaniumFourCoordinate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Ge"));
         mol.addAtom(new Atom("Cl"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -3566,7 +3564,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPlatinumFourCoordinate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Pt"));
         mol.addAtom(new Atom("Cl"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -3583,7 +3581,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPlatinumSixCoordinate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("Pt"));
         mol.addAtom(new Atom("Cl"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -3607,7 +3605,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testWeirdNitrogen() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("N"));
         mol.addAtom(new Atom("C"));
@@ -3626,7 +3624,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testAnotherNitrogen() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setHybridization(Hybridization.SP2);
         mol.addAtom(new Atom("C"));
@@ -3667,7 +3665,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testFormalChargeRepresentation() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("O");
         final IAtomType.Hybridization thisHybridization = IAtomType.Hybridization.SP3;
         atom.setHybridization(thisHybridization);
@@ -3693,7 +3691,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void testP() throws Exception {
         IAtom atomP = new Atom("P");
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(atomP);
         String[] expectedTypes = {"P.ine"};
 
@@ -3720,7 +3718,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_S_sp3d1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "S");
         a1.setFormalCharge(0);
@@ -3757,7 +3755,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_S_inyl_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "S");
         a1.setFormalCharge(0);
@@ -3779,7 +3777,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_S_2minus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "S");
         a1.setFormalCharge(-2);
@@ -3791,7 +3789,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_S_sp3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "S");
         a1.setFormalCharge(0);
@@ -3813,7 +3811,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_S_sp3_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "S");
         a1.setFormalCharge(0);
@@ -3845,7 +3843,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_3plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(3);
@@ -3857,7 +3855,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(0);
@@ -3869,7 +3867,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_plus_6() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(1);
@@ -3911,7 +3909,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_2plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(2);
@@ -3923,7 +3921,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_plus_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(1);
@@ -3945,7 +3943,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -3967,7 +3965,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_6() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(0);
@@ -4009,7 +4007,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_plus_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(1);
@@ -4041,7 +4039,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(0);
@@ -4073,7 +4071,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_plus_5() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(1);
@@ -4113,7 +4111,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_Co_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a2 = builder.newInstance(IAtom.class, "Co");
         a2.setFormalCharge(1);
@@ -4125,7 +4123,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_plus_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -4142,7 +4140,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Co_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Co");
         a1.setFormalCharge(0);
@@ -4164,7 +4162,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_Br_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Br");
         a1.setFormalCharge(0);
@@ -4191,7 +4189,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Zn_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Zn");
         a1.setFormalCharge(0);
@@ -4203,7 +4201,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Zn_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Zn");
         a1.setFormalCharge(0);
@@ -4225,7 +4223,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_V_3minus_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "V");
         a1.setFormalCharge(-3);
@@ -4261,7 +4259,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_Al_3minus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Al");
         a1.setFormalCharge(-3);
@@ -4303,7 +4301,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_sp3d1_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Se");
         a1.setFormalCharge(0);
@@ -4335,7 +4333,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_sp3_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Se");
         a1.setFormalCharge(0);
@@ -4367,7 +4365,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_sp2_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Se");
         a1.setFormalCharge(0);
@@ -4389,7 +4387,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -4406,7 +4404,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Se");
         a1.setFormalCharge(0);
@@ -4428,7 +4426,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_sp3_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -4455,7 +4453,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_4plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Se");
         a1.setFormalCharge(4);
@@ -4467,7 +4465,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_plus_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -4494,7 +4492,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testSe_5() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Se");
         a1.setFormalCharge(0);
@@ -4531,7 +4529,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Se_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Se");
         a1.setImplicitHydrogenCount(0);
@@ -4547,7 +4545,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testTellane() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Te");
         a1.setFormalCharge(0);
@@ -4572,7 +4570,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testPhosphanium() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "P");
         a1.setFormalCharge(1);
@@ -4602,7 +4600,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testPhosphide() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "P");
         a1.setFormalCharge(0);
@@ -4624,7 +4622,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void testPentaMethylPhosphane() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "P");
         a1.setFormalCharge(0);
@@ -4661,7 +4659,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Sb_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -4693,7 +4691,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Sb_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Sb");
         a1.setFormalCharge(0);
@@ -4720,7 +4718,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_B_3plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "B");
         a1.setFormalCharge(3);
@@ -4752,7 +4750,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Sr_2plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Sr");
         a1.setFormalCharge(2);
@@ -4764,7 +4762,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Te_4plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Te");
         a1.setFormalCharge(4);
@@ -4776,7 +4774,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Be_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Be");
         a1.setFormalCharge(0);
@@ -4788,7 +4786,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cl_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cl");
         a1.setFormalCharge(0);
@@ -4810,7 +4808,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_K_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "K");
         a1.setFormalCharge(0);
@@ -4827,7 +4825,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Li_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Li");
         a1.setFormalCharge(0);
@@ -4839,7 +4837,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Li_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Li");
         a1.setFormalCharge(1);
@@ -4851,7 +4849,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_I_sp3d2_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "I");
         a1.setFormalCharge(0);
@@ -4887,7 +4885,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testAzoCompound() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "N");
         a1.setFormalCharge(1);
         mol.addAtom(a1);
@@ -4922,7 +4920,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testMethylphosphinicAcid() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "P");
         a1.setFormalCharge(0);
@@ -4974,7 +4972,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ti_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ti");
         a1.setFormalCharge(0);
@@ -4996,7 +4994,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ni_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ni");
         a1.setFormalCharge(0);
@@ -5008,7 +5006,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ni_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5025,7 +5023,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Pb_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Pb");
         a1.setFormalCharge(0);
@@ -5042,7 +5040,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Pb_2plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Pb");
         a1.setFormalCharge(2);
@@ -5054,7 +5052,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Pb_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Pb");
         a1.setFormalCharge(0);
@@ -5066,7 +5064,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Tl_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Tl");
         a1.setFormalCharge(0);
@@ -5078,7 +5076,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Tl_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5095,7 +5093,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Tl_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Tl");
         a1.setFormalCharge(1);
@@ -5107,7 +5105,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mg_neutral_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5129,7 +5127,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mg_neutral_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5161,7 +5159,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mg_neutral_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Mg");
         a1.setFormalCharge(0);
@@ -5178,7 +5176,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Gd_3plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Gd");
         a1.setFormalCharge(3);
@@ -5190,7 +5188,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mo_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Mo");
         a1.setFormalCharge(0);
@@ -5222,7 +5220,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mo_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Mo");
         a1.setFormalCharge(0);
@@ -5234,7 +5232,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Pt_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Pt");
         a1.setFormalCharge(0);
@@ -5256,7 +5254,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Pt_2plus_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Pt");
         a1.setFormalCharge(2);
@@ -5288,7 +5286,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cu_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cu");
         a1.setFormalCharge(0);
@@ -5300,7 +5298,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cu_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cu");
         a1.setFormalCharge(1);
@@ -5312,7 +5310,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cu_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cu");
         a1.setFormalCharge(0);
@@ -5329,7 +5327,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ra() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ra");
         a1.setFormalCharge(0);
@@ -5341,7 +5339,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cr_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cr");
         a1.setFormalCharge(0);
@@ -5353,7 +5351,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Rb_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Rb");
         a1.setFormalCharge(0);
@@ -5365,7 +5363,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Rb_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Rb");
         a1.setFormalCharge(1);
@@ -5377,7 +5375,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cr_4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cr");
         a1.setFormalCharge(0);
@@ -5409,7 +5407,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cr_3plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cr");
         a1.setFormalCharge(3);
@@ -5421,7 +5419,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cr_6plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cr");
         a1.setFormalCharge(6);
@@ -5433,7 +5431,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ba_2plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ba");
         a1.setFormalCharge(2);
@@ -5445,7 +5443,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Au_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5462,7 +5460,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ag_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ag");
         a1.setFormalCharge(0);
@@ -5477,7 +5475,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_Ag_plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ag");
         a1.setFormalCharge(1);
@@ -5492,7 +5490,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_Ag_covalent() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ag");
         mol.addAtom(a1);
@@ -5506,7 +5504,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_In_3plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "In");
         a1.setFormalCharge(3);
@@ -5518,7 +5516,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_In_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "In");
         a1.setFormalCharge(0);
@@ -5545,7 +5543,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_In_1() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "In");
         a1.setFormalCharge(0);
@@ -5562,7 +5560,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_In() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "In");
         a1.setFormalCharge(0);
@@ -5574,7 +5572,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cd_2plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cd");
         a1.setFormalCharge(2);
@@ -5586,7 +5584,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cd_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cd");
         a1.setFormalCharge(0);
@@ -5608,7 +5606,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Cd_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Cd");
         a1.setFormalCharge(0);
@@ -5620,7 +5618,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Pu() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Pu");
         a1.setFormalCharge(0);
@@ -5632,7 +5630,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Th() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Th");
         a1.setFormalCharge(0);
@@ -5644,7 +5642,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ge_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5671,7 +5669,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Na_neutral() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Na");
         a1.setFormalCharge(0);
@@ -5683,7 +5681,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mn_3plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Mn");
         a1.setFormalCharge(3);
@@ -5695,7 +5693,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mn_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Mn");
         a1.setFormalCharge(0);
@@ -5717,7 +5715,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Mn_metallic() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Mn");
         a1.setFormalCharge(0);
@@ -5729,7 +5727,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Si_2minus_6() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Si");
         a1.setFormalCharge(-2);
@@ -5771,7 +5769,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Si_3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Si");
         a1.setFormalCharge(0);
@@ -5798,7 +5796,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Si_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Si");
         a1.setFormalCharge(0);
@@ -5820,7 +5818,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_As_minus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "As");
         a1.setFormalCharge(-1);
@@ -5862,7 +5860,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_As_3plus() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "As");
         a1.setFormalCharge(3);
@@ -5874,7 +5872,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_As_2() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5896,7 +5894,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_As_planar3() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5918,7 +5916,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_As_5() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "As");
         a1.setFormalCharge(0);
@@ -5951,7 +5949,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_metallic() throws Exception {
         String molName = "Fe_metallic";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(0);
@@ -5963,7 +5961,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_plus() throws Exception {
         String molName1 = "Fe_plus";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -5986,7 +5984,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_4() throws Exception {
         String molName2 = "Fe_4";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -6018,7 +6016,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_3minus() throws Exception {
         String molName3 = "Fe_3minus";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(-3);
@@ -6060,7 +6058,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_2plus() throws Exception {
         String molName4 = "Fe_2plus";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(2);
@@ -6072,7 +6070,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_4minus() throws Exception {
         String molName5 = "Fe_4minus";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(-4);
@@ -6115,7 +6113,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_5() throws Exception {
         String molNameFe5 = "Fe_5";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(0);
@@ -6152,7 +6150,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_6() throws Exception {
         String molName7 = "Fe_6";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(0);
@@ -6194,7 +6192,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_2minus() throws Exception {
         String molName8 = "Fe_2minus";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(-2);
@@ -6236,7 +6234,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_3plus() throws Exception {
         String molName9 = "Fe_3plus";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(3);
@@ -6248,7 +6246,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_2() throws Exception {
         String molNameA = "Fe_2";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "C");
         a1.setFormalCharge(0);
@@ -6270,7 +6268,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_Fe_3() throws Exception {
         String molNameB = "Fe_3";
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Fe");
         a1.setFormalCharge(0);
@@ -6299,7 +6297,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void testSulphur4() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "S");
         mol.addAtom(a1);
@@ -6349,7 +6347,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_Ru_3minus_6() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ru");
         a1.setFormalCharge(-3);
@@ -6394,7 +6392,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
      */
     @Test
     void test_Ru_2minus_6() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ru");
         a1.setFormalCharge(-2);
@@ -6436,7 +6434,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ru_10plus_6() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ru");
         a1.setFormalCharge(0);
@@ -6478,7 +6476,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
 
     @Test
     void test_Ru_6() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         IAtom a1 = builder.newInstance(IAtom.class, "Ru");
         a1.setFormalCharge(0);
@@ -6525,7 +6523,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_n_planar3_sp2_aromaticity() throws Exception {
 
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
         // simulate an IAtomContainer returned from a SDFile with bond order 4 to indicate aromaticity
         IAtomContainer pyrrole = builder.newInstance(IAtomContainer.class);
@@ -6570,7 +6568,7 @@ class CDKAtomTypeMatcherTest extends AbstractCDKAtomTypeTest {
     @Test
     void test_n_planar3_sp2_aromaticity_explicitH() throws Exception {
 
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
         // simulate an IAtomContainer returned from a SDFile with bond order 4 to indicate aromaticity
         IAtomContainer pyrrole = builder.newInstance(IAtomContainer.class);

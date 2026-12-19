@@ -21,12 +21,13 @@ package org.openscience.cdk.formula;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IMolecularFormulaSet;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IMolecularFormulaSet;
+import org.openscience.cdk.notify.MolecularFormula;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator;
 
@@ -38,7 +39,7 @@ import java.time.Duration;
  */
 class MolecularFormulaGeneratorTest {
 
-    private final IChemObjectBuilder builder = SilentChemObjectBuilder
+    private final IChemObjectBuilder builder = ChemObjectBuilder
             .getInstance();
 
     /**

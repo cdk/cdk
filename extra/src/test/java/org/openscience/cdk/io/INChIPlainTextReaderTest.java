@@ -29,10 +29,10 @@ import java.io.StringReader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -75,10 +75,10 @@ class INChIPlainTextReaderTest extends SimpleChemObjectReaderTest {
 
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         IAtomContainerSet moleculeSet = model.getMoleculeSet();
         Assertions.assertNotNull(moleculeSet);
@@ -99,10 +99,10 @@ class INChIPlainTextReaderTest extends SimpleChemObjectReaderTest {
 
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         IAtomContainerSet moleculeSet = model.getMoleculeSet();
         Assertions.assertNotNull(moleculeSet);
@@ -123,10 +123,10 @@ class INChIPlainTextReaderTest extends SimpleChemObjectReaderTest {
 
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
         IAtomContainerSet moleculeSet = model.getMoleculeSet();
         Assertions.assertNotNull(moleculeSet);

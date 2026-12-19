@@ -21,17 +21,17 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.NoSuchAtomException;
-import org.openscience.cdk.exception.NoSuchAtomTypeException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.NoSuchAtomException;
+import org.openscience.cdk.api.NoSuchAtomTypeException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IAtomicDescriptor;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.smiles.InvPair;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.graph.InvPair;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.LonePairElectronChecker;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -42,7 +42,7 @@ import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 class IPAtomicHOSEDescriptorTest extends AtomicDescriptorTest {
 
     private final IPAtomicHOSEDescriptor  descriptor;
-    private final SmilesParser    sp      = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+    private final SmilesParser    sp      = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     private final LonePairElectronChecker lpcheck = new LonePairElectronChecker();
 
     /**
@@ -438,7 +438,7 @@ class IPAtomicHOSEDescriptorTest extends AtomicDescriptorTest {
     //    @Test
     //    public void testIPDescriptorReaction2() throws Exception{
     //
-    //		SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+    //		SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     //		IAtomContainer mol = sp.parseSmiles("CCCCCC");
     //
     //		addExplicitHydrogens(mol);
@@ -464,7 +464,7 @@ class IPAtomicHOSEDescriptorTest extends AtomicDescriptorTest {
     //    @Test
     //    public void testIPPySystemWithHeteroatomDescriptor3() throws Exception{
     //
-    //		SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+    //		SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     //		IAtomContainer mol = sp.parseSmiles("O(C=CC=C)C");
     //
     //		addExplicitHydrogens(mol);
@@ -492,7 +492,7 @@ class IPAtomicHOSEDescriptorTest extends AtomicDescriptorTest {
     //    @Test
     //    public void testIPPySystemWithHeteroatomDescriptor2() throws Exception{
     //
-    //		SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+    //		SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     //		IAtomContainer mol = sp.parseSmiles("OC=CC");
     //
     //		addExplicitHydrogens(mol);
@@ -520,7 +520,7 @@ class IPAtomicHOSEDescriptorTest extends AtomicDescriptorTest {
     //    @Test
     //    public void testIPPySystemWithHeteroatomDescriptor1() throws Exception{
     //
-    //		SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+    //		SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     //		IAtomContainer mol = sp.parseSmiles("C1=C(C)CCS1");
     //
     //		addExplicitHydrogens(mol);
@@ -549,7 +549,7 @@ class IPAtomicHOSEDescriptorTest extends AtomicDescriptorTest {
     //    @Test
     //    public void testIDescriptor5() throws Exception{
     //
-    //		SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+    //		SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     //		IAtomContainer mol = sp.parseSmiles("OC(C#CC)(C)C");
     //
     //		addExplicitHydrogens(mol);

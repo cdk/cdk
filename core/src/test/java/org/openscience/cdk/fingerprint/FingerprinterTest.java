@@ -35,24 +35,24 @@ import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Tag;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.CDK;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.Reaction;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.config.CDK;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.AtomContainerAtomPermutor;
 import org.openscience.cdk.graph.AtomContainerBondPermutor;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLRXNV2000Reader;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -191,7 +191,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     /**
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      * @cdk.bug 2819557
      */
     @Test
@@ -223,7 +223,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     @Test
     void testHydrogenRepresentations() throws CDKException, CloneNotSupportedException {
         String smiles = "C=1C=C(C(=C(C1)Cl)Cl)N2CCN(CC2)CCCCOC=3C=CC4=C(C3)NC(=O)CC4";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IAtomContainer abilify = new SmilesParser(bldr).parseSmiles(smiles);
         IAtomContainer abilifyExplH = abilify.clone();
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(abilifyExplH);
@@ -285,7 +285,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     static IAtomContainer makeFragment1() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -304,7 +304,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     static IAtomContainer makeFragment4() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
 
@@ -313,7 +313,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     static IAtomContainer makeFragment2() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -333,7 +333,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     static IAtomContainer makeFragment3() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -352,7 +352,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     static IAtomContainer makeButane() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -366,7 +366,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     static IAtomContainer makePropylAmine() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -381,7 +381,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void pseudoAtomFingerprint() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         final String query  = "*1CCCC1";
         final String indole = "N1CCCC1";
         IAtomContainer queryMol  = smipar.parseSmiles(query);
@@ -400,7 +400,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void pseudoAtomFingerprintArom() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         final String query  = "*1cnccc1";
         final String indole = "n1cnccc1";
         IAtomContainer queryMol  = smipar.parseSmiles(query);
@@ -440,7 +440,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void rawFpTestLinear() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         Fingerprinter fpr = new Fingerprinter(1024, 7);
         fpr.setPathLimit(2000);
         final String smi  = "CCC=O";
@@ -459,7 +459,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void rawFpTestBranching() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         Fingerprinter fpr = new Fingerprinter(1024, 7);
         fpr.setPathLimit(2000);
         final String smi  = "CCC(O)=O";
@@ -482,7 +482,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void rawFpTestBranching2() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         Fingerprinter fpr = new Fingerprinter(1024, 7);
         fpr.setPathLimit(2000);
         final String smi  = "C(Cl)CC(O)=O";
@@ -511,7 +511,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void rawFpTestRings() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         Fingerprinter fpr = new Fingerprinter(1024, 7);
         fpr.setPathLimit(2000);
         final String smi  = "c1cc(Cl)c(C)cc1";
@@ -544,7 +544,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void rawFpTestDepth() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         Fingerprinter fpr = new Fingerprinter(1024, 7); // 7 bonds
         fpr.setPathLimit(2000);
         final String smi  = "CCCCCCCCCC";
@@ -564,7 +564,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     @Test public void testGetRawFingerprint() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         Fingerprinter fpr = new Fingerprinter(1024, 7); // 7 bonds
         fpr.setPathLimit(2000);
         final String smi  = "CC(=O)OC1=CC=CC=C1C(=O)O";
@@ -649,7 +649,7 @@ class FingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     @Test public void testGetCountFingerprint() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         Fingerprinter fpr = new Fingerprinter(1024, 7); // 7 bonds
         fpr.setPathLimit(2000);
         final String smi  = "CC(=O)OC1=CC=CC=C1C(=O)O";

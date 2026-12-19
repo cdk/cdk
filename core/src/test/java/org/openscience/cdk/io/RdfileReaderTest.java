@@ -19,9 +19,9 @@ package org.openscience.cdk.io;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.*;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.*;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -38,7 +38,7 @@ import static org.hamcrest.Matchers.is;
  * @author Uli Fechner
  */
 class RdfileReaderTest {
-    private static final IChemObjectBuilder chemObjectBuilder = SilentChemObjectBuilder.getInstance();
+    private static final IChemObjectBuilder chemObjectBuilder = ChemObjectBuilder.getInstance();
 
     @Test
     void testRdfile_oneRecord_mfmt_mol_dataBlock() throws IOException, CDKException {

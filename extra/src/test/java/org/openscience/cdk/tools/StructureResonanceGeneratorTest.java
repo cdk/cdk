@@ -21,16 +21,16 @@ package org.openscience.cdk.tools;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.LonePair;
-import org.openscience.cdk.SingleElectron;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.LonePair;
+import org.openscience.cdk.notify.SingleElectron;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.isomorphism.UniversalIsomorphismTester;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainerCreator;
@@ -45,7 +45,7 @@ import org.openscience.cdk.reaction.type.RearrangementRadicalReaction;
 import org.openscience.cdk.reaction.type.SharingLonePairReaction;
 import org.openscience.cdk.reaction.type.parameters.IParameterReact;
 import org.openscience.cdk.reaction.type.parameters.SetReactionCenter;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.test.CDKTestCase;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -59,7 +59,7 @@ import java.util.List;
 */
 public class StructureResonanceGeneratorTest extends CDKTestCase  {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
     private final LonePairElectronChecker                 lpcheck = new LonePairElectronChecker();
 
     /**
@@ -195,7 +195,7 @@ public class StructureResonanceGeneratorTest extends CDKTestCase  {
     //	 * @return    The test suite
     //	 */
     //	@Test public void testGetAllStructures_IAtomContainer() throws Exception {
-    //		IAtomContainer molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CC(=O)C=O");
+    //		IAtomContainer molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CC(=O)C=O");
     //        addExplicitHydrogens(molecule);
     //		AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
     //        LonePairElectronChecker lpcheck = new LonePairElectronChecker();
@@ -224,7 +224,7 @@ public class StructureResonanceGeneratorTest extends CDKTestCase  {
     //		Assert.assertEquals(8,setOfMolecules.getAtomContainerCount());
     //
     //		/*1*/
-    //        IAtomContainer molecule1 = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("C[C+](O)C=O");
+    //        IAtomContainer molecule1 = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("C[C+](O)C=O");
     //        for(int i = 0; i < 4; i++)
     //			molecule1.addAtom(new Atom("H"));
     //		molecule1.addBond(0, 5, IBond.Order.SINGLE);
@@ -275,7 +275,7 @@ public class StructureResonanceGeneratorTest extends CDKTestCase  {
     //	 * @return    The test suite
     //	 */
     //	@Test public void testGetStructures_IAtomContainer() throws Exception {
-    //		IAtomContainer molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CC(=O)C=O");
+    //		IAtomContainer molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CC(=O)C=O");
     //        addExplicitHydrogens(molecule);
     //		AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
     //        LonePairElectronChecker lpcheck = new LonePairElectronChecker();
@@ -293,7 +293,7 @@ public class StructureResonanceGeneratorTest extends CDKTestCase  {
     //
     //		Assert.assertEquals(2,setOfMolecules.getAtomContainerCount());
     //
-    //		IAtomContainer molecule1 = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CC(=O)C=O");
+    //		IAtomContainer molecule1 = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CC(=O)C=O");
     //		addExplicitHydrogens(molecule1);
     //		lpcheck.saturate(molecule1);
     //		IAtom atom1 =  molecule1.getAtom(4);
@@ -313,7 +313,7 @@ public class StructureResonanceGeneratorTest extends CDKTestCase  {
     //	 * @return    The test suite
     //	 */
     //	@Test public void testGetStructures2() throws Exception {
-    //		IAtomContainer molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CCC(=O)C(C)=O");
+    //		IAtomContainer molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CCC(=O)C(C)=O");
     //        addExplicitHydrogens(molecule);
     //		AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
     //        LonePairElectronChecker lpcheck = new LonePairElectronChecker();
@@ -331,7 +331,7 @@ public class StructureResonanceGeneratorTest extends CDKTestCase  {
     //
     //		Assert.assertEquals(2,setOfMolecules.getAtomContainerCount());
     //
-    //		IAtomContainer molecule1 = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CCC(=O)C(C)=O");
+    //		IAtomContainer molecule1 = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CCC(=O)C(C)=O");
     //		addExplicitHydrogens(molecule1);
     //		lpcheck.saturate(molecule1);
     //

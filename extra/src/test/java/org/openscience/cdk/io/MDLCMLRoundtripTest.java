@@ -28,9 +28,10 @@ import java.io.StringWriter;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.notify.ChemFile;
 
 /**
  * Combined TestCase for the reading/writing of mdl and cml files.
@@ -52,7 +53,7 @@ class MDLCMLRoundtripTest {
         String filename = "bug-1649526.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLReader reader = new MDLReader(ins);
-        IAtomContainer mol = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         //Write it as cml
         StringWriter writer = new StringWriter();
@@ -61,7 +62,7 @@ class MDLCMLRoundtripTest {
         cmlWriter.close();
         //Read this again
         CMLReader cmlreader = new CMLReader(new ByteArrayInputStream(writer.toString().getBytes()));
-        IChemFile file = cmlreader.read(new org.openscience.cdk.ChemFile());
+        IChemFile file = cmlreader.read(new ChemFile());
         cmlreader.close();
         //And finally write as mol
         StringWriter writermdl = new StringWriter();

@@ -23,18 +23,18 @@ package org.openscience.cdk.graph.invariant;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 class HuLuIndexToolTest {
 
     @Test
     void testFigure2Weights() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("hulu_fig2.mol"))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             double[] expected = new double[]{
@@ -47,7 +47,7 @@ class HuLuIndexToolTest {
 
     @Test
     void testFigure2ExtendedMatrix() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("hulu_fig2.mol"))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             // note the diagonal values for Carbon are different but match
@@ -70,7 +70,7 @@ class HuLuIndexToolTest {
 
     @Test
     void testFigure2EAID() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("hulu_fig2.mol"))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Assertions.assertEquals(17.62199170, HuLuIndexTool.getEAIDNumber(mol), 0.0001);
@@ -82,7 +82,7 @@ class HuLuIndexToolTest {
      */
     @Test
     void bug737() throws InvalidSmilesException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
         IAtomContainer mol = smipar.parseSmiles("Cl.O=S(=O)(C1=CC=C(NN)C(=C1)C)C");
         double[] cdkWeights = HuLuIndexTool.getAtomWeights(mol);

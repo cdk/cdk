@@ -23,8 +23,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractMolecularFormulaSetTest;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IMolecularFormulaSet;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IMolecularFormulaSet;
 
 /**
  * Checks the functionality of the {@link DebugMolecularFormulaSet}.

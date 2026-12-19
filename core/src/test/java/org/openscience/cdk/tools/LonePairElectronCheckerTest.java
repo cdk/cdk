@@ -22,13 +22,13 @@ package org.openscience.cdk.tools;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.LonePair;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.LonePair;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
@@ -57,7 +57,7 @@ class LonePairElectronCheckerTest {
     @Test
     void testAllSaturated_Formaldehyde() throws Exception {
         // test Formaldehyde, CH2=O with explicit hydrogen
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom c = new Atom("C");
         Atom h1 = new Atom("H");
         Atom h2 = new Atom("H");
@@ -91,7 +91,7 @@ class LonePairElectronCheckerTest {
 
         Bond b1 = new Bond(c, s, IBond.Order.SINGLE);
 
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c);
         m.addAtom(s);
         m.addBond(b1);
@@ -115,7 +115,7 @@ class LonePairElectronCheckerTest {
         Atom cl = new Atom("Cl");
         Bond b1 = new Bond(c1, cl, IBond.Order.SINGLE);
 
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c1);
         m.addAtom(cl);
         m.addBond(b1);
@@ -138,7 +138,7 @@ class LonePairElectronCheckerTest {
         o.setImplicitHydrogenCount(1);
         Bond b1 = new Bond(c1, o, IBond.Order.SINGLE);
 
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c1);
         m.addAtom(o);
         m.addBond(b1);
@@ -155,7 +155,7 @@ class LonePairElectronCheckerTest {
     @Test
     void testNewSaturate_Methyl_alcohol_AddH() throws Exception {
         // test Methyl alcohol, CH3OH
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(new Atom("C"));
         m.addAtom(new Atom("O"));
         for (int i = 0; i < 4; i++)
@@ -186,7 +186,7 @@ class LonePairElectronCheckerTest {
         o.setImplicitHydrogenCount(2);
         Bond b1 = new Bond(c1, o, IBond.Order.SINGLE);
 
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c1);
         m.addAtom(o);
         m.addBond(b1);
@@ -209,7 +209,7 @@ class LonePairElectronCheckerTest {
         o.setFormalCharge(-1);
         Bond b1 = new Bond(c1, o, IBond.Order.SINGLE);
 
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c1);
         m.addAtom(o);
         m.addBond(b1);
@@ -229,7 +229,7 @@ class LonePairElectronCheckerTest {
         Atom n = new Atom("N");
         n.setImplicitHydrogenCount(3);
 
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(n);
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(m);
@@ -251,7 +251,7 @@ class LonePairElectronCheckerTest {
         n.setFormalCharge(+1);
         Bond b1 = new Bond(c, n, IBond.Order.SINGLE);
 
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(c);
         m.addAtom(n);
         m.addBond(b1);
@@ -268,7 +268,7 @@ class LonePairElectronCheckerTest {
     @Test
     void testNewSaturate_withHAdded() throws Exception {
         // O=C([H])[C+]([H])[C-]([H])[H]
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C([H])[C+]([H])[C-]([H])[H]");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         lpcheck.saturate(mol);

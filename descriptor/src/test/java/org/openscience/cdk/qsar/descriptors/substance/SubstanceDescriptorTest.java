@@ -18,8 +18,8 @@ package org.openscience.cdk.qsar.descriptors.substance;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Substance;
-import org.openscience.cdk.interfaces.ISubstance;
+import org.openscience.cdk.notify.Substance;
+import org.openscience.cdk.api.ISubstance;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.IDescriptorResult;
 

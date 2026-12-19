@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractReactionSetTest;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.IReactionSet;
 
 /**
  * Checks the functionality of the {@link DebugReactionSet}.

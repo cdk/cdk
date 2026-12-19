@@ -24,21 +24,21 @@
 
 package org.openscience.cdk.isomorphism;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Predicate;
 
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation;
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.TOGETHER;
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo.CLOCKWISE;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.TOGETHER;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo.CLOCKWISE;
 
 /**
  * Filters out (sub)graph-isomorphism matches that have invalid stereochemistry

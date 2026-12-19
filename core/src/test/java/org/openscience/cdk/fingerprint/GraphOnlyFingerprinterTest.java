@@ -24,14 +24,14 @@ package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.isomorphism.UniversalIsomorphismTester;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -55,7 +55,7 @@ class GraphOnlyFingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     void testFingerprint() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IFingerprinter printer = new GraphOnlyFingerprinter();
 
         IBitFingerprint bs1 = printer.getBitFingerprint(parser.parseSmiles("C=C-C#N"));
@@ -107,7 +107,7 @@ class GraphOnlyFingerprinterTest extends AbstractFixedLengthFingerprinterTest {
             ISimpleChemObjectReader reader = new MDLV2000Reader(new StringReader(molecule));
             Assertions.assertNotNull(reader, "Could not create reader");
             if (reader.accepts(IAtomContainer.class)) {
-                structure = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+                structure = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
             }
         }
         return structure;
@@ -115,7 +115,7 @@ class GraphOnlyFingerprinterTest extends AbstractFixedLengthFingerprinterTest {
 
     @Test
     public void testGetRawFingerprint() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         GraphOnlyFingerprinter fpr = new GraphOnlyFingerprinter(1024, 7); // 7 bonds
         fpr.setPathLimit(2000);
         final String smi  = "CC(=O)OC1=CC=CC=C1C(=O)O";
@@ -173,7 +173,7 @@ class GraphOnlyFingerprinterTest extends AbstractFixedLengthFingerprinterTest {
     }
 
     @Test public void testGetCountFingerprint() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         GraphOnlyFingerprinter fpr = new GraphOnlyFingerprinter(1024, 7); // 7 bonds
         fpr.setPathLimit(2000);
         final String smi  = "CC(=O)OC1=CC=CC=C1C(=O)O";

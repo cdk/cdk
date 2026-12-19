@@ -26,17 +26,17 @@ package org.openscience.cdk.layout;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.stereo.DoubleBondStereochemistry;
 
 import javax.vecmath.Point2d;
 
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.OPPOSITE;
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation.TOGETHER;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.OPPOSITE;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation.TOGETHER;
 
 /**
  * @author John May
@@ -46,7 +46,7 @@ class CorrectGeometricConfigurationTest {
     // C/C=C/CCC
     @Test
     void cis() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, -0.74d, 5.00d));
         m.addAtom(atom("C", 1, -1.49d, 3.70d));
         m.addAtom(atom("C", 1, -0.74d, 2.40d));
@@ -69,7 +69,7 @@ class CorrectGeometricConfigurationTest {
     // C/C=C\CCC
     @Test
     void trans() {
-        IAtomContainer m = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = ChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, -0.74d, 5.00d));
         m.addAtom(atom("C", 1, -1.49d, 3.70d));
         m.addAtom(atom("C", 1, -0.74d, 2.40d));

@@ -22,13 +22,13 @@ import java.util.Comparator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.PseudoAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IRing;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.PseudoAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IRing;
+import org.openscience.cdk.api.IBond.Order;
 
 /**
  */
@@ -40,7 +40,7 @@ class AtomContainerComparatorTest {
 
     @Test
     void testCompare_Null_IAtomContainer() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IRing cycloPentane = builder.newInstance(IRing.class, 5, "C");
 
         // Instantiate the comparator
@@ -64,11 +64,11 @@ class AtomContainerComparatorTest {
         // Instantiate the comparator
         Comparator<IAtomContainer> comparator = new AtomContainerComparator();
 
-        IAtomContainer atomContainer1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         atomContainer1.addAtom(new Atom("C"));
 
-        IAtomContainer atomContainer2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         atomContainer2.addAtom(new PseudoAtom("*"));
 
@@ -77,7 +77,7 @@ class AtomContainerComparatorTest {
 
     @Test
     void testCompare_IAtomContainer_Null() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IRing cycloPentane = builder.newInstance(IRing.class, 5, "C");
 
         // Instantiate the comparator
@@ -90,7 +90,7 @@ class AtomContainerComparatorTest {
     @Test
     void testCompare_RingSize() {
         // Create some IAtomContainers
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IRing cycloPentane = builder.newInstance(IRing.class, 5, "C");
         IRing cycloHexane = builder.newInstance(IRing.class, 6, "C");
 
@@ -105,7 +105,7 @@ class AtomContainerComparatorTest {
     @Test
     void testCompare_Ring_NonRing() {
         // Create some IAtomContainers
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IRing cycloHexane = builder.newInstance(IRing.class, 6, "C");
         IAtomContainer hexaneNitrogen = builder.newInstance(IRing.class, 6, "N");
         hexaneNitrogen.removeBond(0);
@@ -121,7 +121,7 @@ class AtomContainerComparatorTest {
     @Test
     void testCompare_Ring_NonRing2() {
         // Create some IAtomContainers
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer hexaneNitrogen = builder.newInstance(IRing.class, 6, "N");
         hexaneNitrogen.removeBond(0);
         IRing cycloHexaneNitrogen = builder.newInstance(IRing.class, 6, "N");
@@ -137,7 +137,7 @@ class AtomContainerComparatorTest {
     @Test
     void testCompare_BondOrder() {
         // Create some IAtomContainers
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IRing cycloHexaneNitrogen = builder.newInstance(IRing.class, 6, "N");
         IRing cycloHexeneNitrogen = builder.newInstance(IRing.class, 6, "N");
         cycloHexeneNitrogen.getBond(0).setOrder(Order.DOUBLE);

@@ -24,7 +24,7 @@ package org.openscience.cdk.io.cml;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.api.IChemFile;
 
 /**
  * TestCase for the {@link CMLModuleStack} class.

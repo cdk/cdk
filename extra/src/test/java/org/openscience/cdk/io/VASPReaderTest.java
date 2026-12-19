@@ -27,7 +27,7 @@ import java.io.InputStream;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
+import org.openscience.cdk.notify.ChemFile;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -57,15 +57,15 @@ class VASPReaderTest extends SimpleChemObjectReaderTest {
         VASPReader reader = new VASPReader(ins);
         ChemFile chemFile = reader.read(new ChemFile());
         Assertions.assertNotNull(chemFile);
-        org.openscience.cdk.interfaces.IChemSequence sequence = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence sequence = chemFile.getChemSequence(0);
         Assertions.assertNotNull(sequence);
         Assertions.assertEquals(6, sequence.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = sequence.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = sequence.getChemModel(0);
         Assertions.assertNotNull(model);
-        org.openscience.cdk.interfaces.ICrystal crystal = model.getCrystal();
+        org.openscience.cdk.api.ICrystal crystal = model.getCrystal();
         Assertions.assertNotNull(crystal);
         Assertions.assertEquals(16, crystal.getAtomCount());
-        org.openscience.cdk.interfaces.IAtom atom = crystal.getAtom(0);
+        org.openscience.cdk.api.IAtom atom = crystal.getAtom(0);
         Assertions.assertNotNull(atom);
         Assertions.assertNotNull(atom.getFractionalPoint3d());
     }

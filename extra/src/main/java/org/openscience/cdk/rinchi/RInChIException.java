@@ -18,7 +18,7 @@
  */
 package org.openscience.cdk.rinchi;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * Exception thrown by classes residing in the module {@code cdk-rinchi}.

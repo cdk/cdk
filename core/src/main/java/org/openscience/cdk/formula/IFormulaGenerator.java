@@ -1,7 +1,7 @@
 package org.openscience.cdk.formula;
 
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IMolecularFormulaSet;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IMolecularFormulaSet;
 
 interface IFormulaGenerator {
     IMolecularFormula getNextFormula();

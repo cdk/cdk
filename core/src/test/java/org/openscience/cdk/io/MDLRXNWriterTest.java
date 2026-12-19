@@ -26,18 +26,18 @@ import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.Mapping;
-import org.openscience.cdk.Reaction;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
-import org.openscience.cdk.silent.ReactionSet;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.Mapping;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
+import org.openscience.cdk.impl.ReactionSet;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 
 import java.io.IOException;
@@ -58,7 +58,7 @@ class MDLRXNWriterTest extends ChemObjectIOTest {
 
     @BeforeAll
     static void setup() {
-        builder = DefaultChemObjectBuilder.getInstance();
+        builder = NotifyChemObjectBuilder.getInstance();
         setChemObjectIO(new MDLRXNWriter());
     }
 
@@ -317,7 +317,7 @@ class MDLRXNWriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLRXNV3000Reader mdlr = new MDLRXNV3000Reader(new StringReader(rxnfile));
              MDLRXNWriter mdlw = new MDLRXNWriter(sw)) {
-            IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+            IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
             mdlw.write(mdlr.read(bldr.newInstance(IReaction.class)));
         }
         String output = sw.toString();
@@ -455,7 +455,7 @@ class MDLRXNWriterTest extends ChemObjectIOTest {
         StringWriter sw = new StringWriter();
         try (MDLRXNV2000Reader mdlr = new MDLRXNV2000Reader(new StringReader(rxnfile));
              MDLRXNWriter mdlw = new MDLRXNWriter(sw)) {
-            IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+            IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
             mdlw.write(mdlr.read(bldr.newInstance(IReaction.class)));
         }
         String output = sw.toString();

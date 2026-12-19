@@ -18,6 +18,26 @@
  */
 package org.openscience.cdk.protein;
 
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBioPolymer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.IPDBAtom;
+import org.openscience.cdk.atomtype.AtomTypeFactory;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.io.ISimpleChemObjectReader;
+import org.openscience.cdk.io.ReaderFactory;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.tools.GridGenerator;
+import org.openscience.cdk.tools.ILoggingTool;
+import org.openscience.cdk.tools.LoggingToolFactory;
+import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
+
+import javax.vecmath.Point3d;
 import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -27,27 +47,6 @@ import java.util.Collections;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
-
-import javax.vecmath.Point3d;
-
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBioPolymer;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.IPDBAtom;
-import org.openscience.cdk.io.ISimpleChemObjectReader;
-import org.openscience.cdk.io.ReaderFactory;
-import org.openscience.cdk.tools.GridGenerator;
-import org.openscience.cdk.tools.ILoggingTool;
-import org.openscience.cdk.tools.LoggingToolFactory;
-import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
 
 /**
  * The detection of pocket and cavities in a bioPolymer is done similar to the program
@@ -207,7 +206,7 @@ public class ProteinPocketFinder {
             }
             gridPoint = gridGenerator.getGridPointFrom3dCoordinates(atom.getPoint3d());
             this.grid[(int) gridPoint.x][(int) gridPoint.y][(int) gridPoint.z] = -1;
-            vdWRadius = PeriodicTable.getVdwRadius(atom.getSymbol());
+            vdWRadius = Elements.ofString(atom.getSymbol()).vdwRadius();
             if (vdWRadius == 0) {
                 vdWRadius = rAtom;
             }

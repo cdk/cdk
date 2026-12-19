@@ -18,7 +18,7 @@
  */
 package org.openscience.cdk.isomorphism.matchers;
 
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IBond;
 
 /**
  * Defines the ability to be matched against IBond's.

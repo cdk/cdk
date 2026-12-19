@@ -20,8 +20,8 @@ package org.openscience.cdk.templates;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.AminoAcid;
-import org.openscience.cdk.interfaces.IAminoAcid;
+import org.openscience.cdk.notify.AminoAcid;
+import org.openscience.cdk.api.IAminoAcid;
 
 import java.util.Map;
 

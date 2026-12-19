@@ -27,13 +27,13 @@ package org.openscience.cdk.fragment;
 
 import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.graph.ConnectivityChecker;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.ILonePair;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.ISingleElectron;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.ISingleElectron;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -78,7 +78,7 @@ import java.util.Queue;
  * need to be set and aromaticity needs to be detected beforehand:
  * <pre>{@code
  * //Prepare input
- * SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+ * SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
  * IAtomContainer inputMol = smiPar.parseSmiles("C[C@@H]1CN(C[C@H](C)N1)" +
  *         "C2=C(C(=C3C(=C2F)N(C=C(C3=O)C(=O)O)C4CC4)N)F"); //PubChem CID 5257
  * AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(inputMol);

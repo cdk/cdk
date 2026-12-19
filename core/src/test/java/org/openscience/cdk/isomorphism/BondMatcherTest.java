@@ -26,12 +26,12 @@ package org.openscience.cdk.isomorphism;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
+import static org.openscience.cdk.api.IChemObject.AROMATIC;
 
 /**
  * @author John May

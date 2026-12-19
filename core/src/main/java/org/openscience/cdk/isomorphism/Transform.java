@@ -20,9 +20,10 @@
 
 package org.openscience.cdk.isomorphism;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.io.Smirks;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.Collections;
@@ -38,10 +39,10 @@ import java.util.NoSuchElementException;
  * library generation. <br/>
  * This base class provides the low level implementation needed to run a
  * transformation, in practice you would use something like
- * {@link org.openscience.cdk.smirks.Smirks} in the <code>cdk-smarts</code>
+ * {@link Smirks} in the <code>cdk-smarts</code>
  * module to parse a transform from a string representation.
  * <br/>
- * The simplest way to use a transform is the {@link #apply(org.openscience.cdk.interfaces.IAtomContainer)}
+ * The simplest way to use a transform is the {@link #apply(org.openscience.cdk.api.IAtomContainer)}
  * method, this runs the transform in-place over non-overlapping matches.
  * <pre>{@code
  * Transform tform = new Transform();
@@ -70,7 +71,7 @@ import java.util.NoSuchElementException;
  * @author John Mayfield
  * @see org.openscience.cdk.isomorphism.Pattern
  * @see org.openscience.cdk.isomorphism.TransformOp
- * @see org.openscience.cdk.smirks.Smirks
+ * @see Smirks
  */
 public class Transform {
 
@@ -158,7 +159,7 @@ public class Transform {
     /**
      * Indicate there is an error with this transform. This
      * method will clear any existing message and status. Any attempt to call
-     * {@link #apply(org.openscience.cdk.interfaces.IAtomContainer)} will
+     * {@link #apply(org.openscience.cdk.api.IAtomContainer)} will
      * be ignored (no-op) and return false (did not apply).
      * <br/>
      * You can clear the error status by calling,

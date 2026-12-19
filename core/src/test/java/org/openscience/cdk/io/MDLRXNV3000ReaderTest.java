@@ -30,14 +30,14 @@ import java.io.StringReader;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.Reaction;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -209,7 +209,7 @@ class MDLRXNV3000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  V30 END AGENT\n" +
                 "M  END\n";
         try (final MDLRXNV3000Reader mdlr = new MDLRXNV3000Reader(new StringReader(rxnFile))) {
-            IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+            IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
             IReaction reaction = mdlr.read(bldr.newReaction());
             Assertions.assertEquals(2, reaction.getReactantCount());
             Assertions.assertEquals(1, reaction.getProductCount());
@@ -242,7 +242,7 @@ class MDLRXNV3000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  V30 END PRODUCT\n" +
                 "M  END\n";
         try (final MDLRXNV3000Reader mdlrxnv3000Reader = new MDLRXNV3000Reader(new StringReader(rxnFile))) {
-            IChemObjectBuilder chemObjectBuilder = SilentChemObjectBuilder.getInstance();
+            IChemObjectBuilder chemObjectBuilder = ChemObjectBuilder.getInstance();
             IReaction reaction = mdlrxnv3000Reader.read(chemObjectBuilder.newReaction());
             Assertions.assertEquals(0, reaction.getReactantCount());
             Assertions.assertEquals(1, reaction.getProductCount());

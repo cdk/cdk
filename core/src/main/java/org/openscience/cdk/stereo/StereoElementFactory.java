@@ -24,15 +24,15 @@
 
 package org.openscience.cdk.stereo;
 
-import org.openscience.cdk.geometry.GeometryUtil;
+import org.openscience.cdk.tools.GeometryUtil;
 import org.openscience.cdk.graph.Cycles;
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -47,8 +47,8 @@ import java.util.List;
 import java.util.Set;
 
 import static org.openscience.cdk.graph.GraphUtil.EdgeToBondMap;
-import static org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation;
-import static org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
+import static org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation;
+import static org.openscience.cdk.api.ITetrahedralChirality.Stereo;
 
 /**
  * Create stereo elements for a structure with 2D and 3D coordinates. The

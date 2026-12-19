@@ -25,13 +25,13 @@
 package org.openscience.cdk.layout;
 
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry.Conformation;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.ringsearch.RingSearch;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IDoubleBondStereochemistry.Conformation;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.graph.RingSearch;
 import org.openscience.cdk.stereo.ExtendedCisTrans;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -42,7 +42,7 @@ import java.util.Map;
 
 /**
  * Correct double-bond configuration depiction in 2D to be correct for it's
- * specified {@link org.openscience.cdk.interfaces.IDoubleBondStereochemistry}. Ideally double-bond adjustment
+ * specified {@link org.openscience.cdk.api.IDoubleBondStereochemistry}. Ideally double-bond adjustment
  * should be done in when generating a structure diagram (and consider
  * overlaps). This method finds double bonds with incorrect depicted
  * configuration and reflects one side to correct the configuration.

@@ -29,9 +29,9 @@ import javax.vecmath.Vector3d;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -67,19 +67,19 @@ class CrystClustReaderTest extends SimpleChemObjectReaderTest {
 
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(2, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
-        org.openscience.cdk.interfaces.ICrystal crystal = model.getCrystal();
+        org.openscience.cdk.api.ICrystal crystal = model.getCrystal();
         Assertions.assertNotNull(crystal);
         Assertions.assertEquals(42, crystal.getAtomCount());
         Assertions.assertEquals(1, crystal.getZ().intValue());
 
         // test reading of partial charges
-        org.openscience.cdk.interfaces.IAtom atom = crystal.getAtom(0);
+        org.openscience.cdk.api.IAtom atom = crystal.getAtom(0);
         Assertions.assertNotNull(atom);
         Assertions.assertEquals("O", atom.getSymbol());
         Assertions.assertEquals(-0.68264902, atom.getCharge(), 0.00000001);

@@ -23,7 +23,7 @@
  */
 package org.openscience.cdk.io.setting;
 
-import org.openscience.cdk.interfaces.ISetting;
+import org.openscience.cdk.api.ISetting;
 
 import java.security.InvalidParameterException;
 import java.util.Collection;
@@ -71,7 +71,7 @@ public class SettingManager<T extends ISetting> {
     /**
      * Uses to remove white space from names.
      *
-     * @see #key(org.openscience.cdk.interfaces.ISetting)
+     * @see #key(org.openscience.cdk.api.ISetting)
      * @see #key(String)
      */
     private static final Pattern WHITE_SPACE = Pattern.compile("\\s+");

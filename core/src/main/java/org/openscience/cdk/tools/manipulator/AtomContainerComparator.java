@@ -23,11 +23,11 @@
 package org.openscience.cdk.tools.manipulator;
 
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -124,7 +124,7 @@ public class AtomContainerComparator implements Comparator<IAtomContainer> {
      * Returns the molecular weight (exact mass) of the major isotopes
      * of all heavy atoms of the given IAtomContainer.
      * @param atomContainer an IAtomContainer to calculate the mocular weight for
-     * @throws org.openscience.cdk.exception.CDKException if an error occurs with the IsotopeFactory
+     * @throws CDKException if an error occurs with the IsotopeFactory
      * @return the molecularweight (exact mass) of the major isotopes
      *         of all heavy atoms of the given IAtomContainer
      */

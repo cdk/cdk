@@ -22,7 +22,7 @@ package org.openscience.cdk.io.cml;
 import java.util.Hashtable;
 import java.util.Map;
 
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.api.IChemFile;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.xml.sax.Attributes;

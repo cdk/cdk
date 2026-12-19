@@ -23,9 +23,9 @@
  */
 package org.openscience.cdk.fingerprint;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType.Hybridization;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType.Hybridization;
+import org.openscience.cdk.api.IBond;
 
 /**
  * Generates a fingerprint for a given {@link IAtomContainer}. Fingerprints are

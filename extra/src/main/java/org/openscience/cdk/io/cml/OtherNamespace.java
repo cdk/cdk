@@ -22,7 +22,7 @@
  */
 package org.openscience.cdk.io.cml;
 
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.api.IChemFile;
 import org.xml.sax.Attributes;
 
 /**

@@ -28,38 +28,36 @@ import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
-import org.openscience.cdk.io.iterator.IteratingSDFReader;
-import org.openscience.cdk.io.listener.PropertiesListener;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtom;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupBracket;
-import org.openscience.cdk.sgroup.SgroupKey;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupBracket;
+import org.openscience.cdk.api.SgroupKey;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -161,10 +159,10 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IAtomContainerSet som = model.getMoleculeSet();
@@ -176,7 +174,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         Assertions.assertEquals(2, m.getBondCount());
 
         // test reading of formal charges
-        org.openscience.cdk.interfaces.IAtom a = m.getAtom(0);
+        org.openscience.cdk.api.IAtom a = m.getAtom(0);
         Assertions.assertNotNull(a);
         Assertions.assertEquals("Na", a.getSymbol());
         Assertions.assertEquals(1, a.getFormalCharge().intValue());
@@ -263,7 +261,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals("a-pinen.mol", mol.getTitle());
     }
@@ -393,7 +391,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "superspiro.mol"; // just a random file
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer superspiro = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer superspiro = ChemObjectBuilder.getInstance().newAtomContainer();
         superspiro.setID("superspiro");
         IAtomContainer result = reader.read(superspiro);
         reader.close();
@@ -423,10 +421,10 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         reader.close();
         Assertions.assertNotNull(chemFile);
         Assertions.assertEquals(1, chemFile.getChemSequenceCount());
-        org.openscience.cdk.interfaces.IChemSequence seq = chemFile.getChemSequence(0);
+        org.openscience.cdk.api.IChemSequence seq = chemFile.getChemSequence(0);
         Assertions.assertNotNull(seq);
         Assertions.assertEquals(1, seq.getChemModelCount());
-        org.openscience.cdk.interfaces.IChemModel model = seq.getChemModel(0);
+        org.openscience.cdk.api.IChemModel model = seq.getChemModel(0);
         Assertions.assertNotNull(model);
 
         IAtomContainerSet som = model.getMoleculeSet();
@@ -444,7 +442,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals("R2", ((IPseudoAtom) mol.getAtom(19)).getLabel());
     }
@@ -455,7 +453,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         IAtom atom = mol.getAtom(0);
         Assertions.assertInstanceOf(IPseudoAtom.class, atom);
@@ -485,7 +483,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String mdl = "proton.mol\n" + "\n" + "\n" + "  1  0  0  0  0                 1 V2000\n"
                 + "   -0.0073   -0.5272    0.9655 H   0  0  0  0  0\n" + "M  CHG  1   1   1\n" + "M  END\n";
         MDLV2000Reader reader = new MDLV2000Reader(new StringReader(mdl));
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(1, mol.getAtomCount());
@@ -512,7 +510,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void testEmptyString() throws Exception {
         String emptyString = "";
         MDLV2000Reader reader = new MDLV2000Reader(new StringReader(emptyString));
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNull(mol);
     }
@@ -557,7 +555,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         reader.addChemObjectIOListener(listener);
         reader.customizeJob();
 
-        IAtomContainer mol = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(5, mol.getAtomCount());
@@ -575,7 +573,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(5, mol.getAtomCount());
@@ -654,7 +652,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 + "  2  6  1  0  0  0\n" + "  2  7  1  6  0  0\n" + "  3  8  1  6  0  0\n" + "  3  9  1  0  0  0\n"
                 + "M  END\n";
         MDLV2000Reader reader = new MDLV2000Reader(new StringReader(mdl));
-        IAtomContainer molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(molecule);
         Assertions.assertEquals(9, molecule.getAtomCount());
@@ -671,7 +669,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals(IBond.Display.Crossed, mol.getBond(1).getDisplay());
         Assertions.assertEquals(IBond.Display.Crossed, mol.getBond(6).getDisplay());
@@ -684,7 +682,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "a-pinene-with-undefined-stereo.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertEquals(IBond.Display.Wavy, mol.getBond(1).getDisplay());
     }
@@ -724,7 +722,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 + "  2  6  1  0  0  0\n" + "  2  7  1  6  0  0\n" + "  3  8  1  6  0  0\n" + "  3  9  1  0  0  0\n"
                 + "M  END\n";
         MDLV2000Reader reader = new MDLV2000Reader(new StringReader(mdl));
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(9, mol.getAtomCount());
@@ -759,7 +757,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         for (IBond bond : mol.bonds()) {
             IPseudoAtom rGroup;
@@ -795,7 +793,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         reader.close();
         for (IBond bond : mol.bonds()) {
             IPseudoAtom rGroup;
@@ -822,7 +820,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
 
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(2, mol.getAtom(0).getValency().intValue());
@@ -844,7 +842,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "glycine-short-lines.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, mode);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(5, mol.getAtomCount());
@@ -857,7 +855,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(mol);
         Assertions.assertEquals(1, ((Integer) mol.getAtom(0).getProperty(CDKConstants.ATOM_ATOM_MAPPING)).intValue());
@@ -874,7 +872,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         InputStream ins = this.getClass().getResourceAsStream(filenameMol);
         IAtomContainer molOne;
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        molOne = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        molOne = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         Assertions.assertNotNull(molOne.getAtom(0).getPoint2d());
         Assertions.assertNotNull(molOne.getAtom(0).getPoint3d());
@@ -885,7 +883,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "atomValueLines.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer testMolecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer testMolecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         IAtomContainer result = reader.read(testMolecule);
         reader.close();
         IAtom oxygen = result.getAtom(0);
@@ -905,7 +903,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         reader.addChemObjectIOListener(listener);
         reader.customizeJob();
 
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         molecule = reader.read(molecule);
         reader.close();
         int deuteriumCount = 0;
@@ -920,7 +918,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemblMolregno5369.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.DEFAULT);
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         molecule = reader.read(molecule);
         reader.close();
         IAtom deuterium = molecule.getAtom(molecule.getAtomCount() - 1);
@@ -933,7 +931,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemblMolregno7039.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         molecule = reader.read(molecule);
         reader.close();
         int tritiumCount = 0;
@@ -948,7 +946,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemblMolregno7039.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         molecule = reader.read(molecule);
         reader.close();
         IAtom tritium = molecule.getAtom(molecule.getAtomCount() - 1);
@@ -964,7 +962,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "iridiumCoordination.chebi52748.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer atc = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer atc = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
 
         int queryBondCount = 0;
@@ -990,7 +988,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chebi.querybond.51736.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer atc = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer atc = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         int queryBondCount = 0;
 
@@ -1011,7 +1009,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void testRGroupHighAtomNumber() throws Exception {
         InputStream in = getClass().getResourceAsStream("brenda_molfile_rgroup.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         reader.read(molecule);
         reader.close();
         IAtom atom = molecule.getAtom(55);
@@ -1023,7 +1021,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void testAliasAtomNaming() throws Exception {
         InputStream in = getClass().getResourceAsStream("mol_testAliasAtomNaming.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         reader.read(molecule);
         reader.close();
 
@@ -1043,7 +1041,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void testPseudoAtomLabels() throws Exception {
         InputStream in = getClass().getResourceAsStream("pseudoatoms.sdf");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertInstanceOf(IPseudoAtom.class, molecule.getAtom(4));
@@ -1059,7 +1057,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void testMissingAtomProperties() throws Exception {
         InputStream in = getClass().getResourceAsStream("bug3485634.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertEquals(9, molecule.getAtomCount());
@@ -1069,7 +1067,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void testBondOrderFour() throws Exception {
         InputStream in = getClass().getResourceAsStream("mdlWithBond4.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertEquals(9, molecule.getAtomCount());
@@ -1084,7 +1082,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
         InputStream in = getClass().getResourceAsStream("mol_testAtomParity.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -1107,7 +1105,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
         InputStream in = getClass().getResourceAsStream("singleSingletRadical.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -1119,7 +1117,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
         InputStream in = getClass().getResourceAsStream("singleDoubletRadical.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -1131,7 +1129,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
         InputStream in = getClass().getResourceAsStream("singleTripletRadical.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -1143,7 +1141,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
         InputStream in = getClass().getResourceAsStream("multipleRadicals.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
 
@@ -1162,7 +1160,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void fe_iii_valence() throws Exception {
         InputStream in = getClass().getResourceAsStream("iron-iii.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         assertThat(molecule.getAtom(0).getImplicitHydrogenCount(), is(1));
@@ -1174,7 +1172,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void bismuth_ion_valence() throws Exception {
         InputStream in = getClass().getResourceAsStream("bismuth-ion.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         assertThat(molecule.getAtom(0).getImplicitHydrogenCount(), is(3));
@@ -1184,7 +1182,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void e_butene_2D() throws Exception {
         InputStream in = getClass().getResourceAsStream("e_butene_2d.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertTrue(molecule.stereoElements().iterator().hasNext());
@@ -1195,7 +1193,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void e_butene_0D() throws Exception {
         InputStream in = getClass().getResourceAsStream("e_butene_0d.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertNotNull(molecule);
@@ -1216,7 +1214,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         reader.addChemObjectIOListener(listener);
         reader.customizeJob();
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertNotNull(molecule);
@@ -1234,7 +1232,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         reader.addChemObjectIOListener(listener);
         reader.customizeJob();
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertNotNull(molecule);
@@ -1253,7 +1251,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         reader.addChemObjectIOListener(listener);
         reader.customizeJob();
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         molecule = reader.read(molecule);
         reader.close();
         Assertions.assertNotNull(molecule);
@@ -1301,7 +1299,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void sdValueWithAngleBracketsRoundTrip() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer molecule = builder.newAtomContainer();
         molecule.addAtom(builder.newInstance(IAtom.class, "C"));
         molecule.setProperty("COMPARISON", "p < 0.05 and q > 0.1");
@@ -1368,7 +1366,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                     header + "\nnumbered\nignored\n\n" +
                     "> <B>\nvalB\n\n$$$$\n";
             BufferedReader input = new BufferedReader(new StringReader(sb));
-            IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
 
             MDLV2000Reader.readNonStructuralData(input, molecule);
 
@@ -1504,7 +1502,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void testAliasAfterRgroup() throws Exception {
         InputStream in = getClass().getResourceAsStream("r-group-with-alias.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer container = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer container = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         assertThat(container.getAtom(6), is(instanceOf(IPseudoAtom.class)));
         assertThat(((IPseudoAtom) container.getAtom(6)).getLabel(), is("R6"));
@@ -1516,7 +1514,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void keepAtomicNumberOfAlias() throws Exception {
         InputStream in = getClass().getResourceAsStream("element-with-alias.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer container = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer container = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         assertThat(container.getAtom(6), is(instanceOf(IPseudoAtom.class)));
         assertThat(((IPseudoAtom) container.getAtom(6)).getLabel(), is("N1"));
@@ -1550,7 +1548,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void radicalsReflectedInHydrogenCount() throws Exception {
         MDLV2000Reader r = new MDLV2000Reader(getClass().getResourceAsStream("structure-with-radical.mol"));
-        IAtomContainer m = r.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer m = r.read(ChemObjectBuilder.getInstance().newAtomContainer());
         r.close();
         assertThat(m.getAtom(0).getAtomicNumber(), is(8));
         assertThat(m.getAtom(0).getImplicitHydrogenCount(), is(0));
@@ -1563,7 +1561,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void nonNegativeHydrogenCount() throws Exception {
         InputStream in = getClass().getResourceAsStream("ChEBI_30668.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer container = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer container = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         for (IAtom atom : container.atoms()) {
             assertThat(atom.getImplicitHydrogenCount(), is(greaterThanOrEqualTo(0)));
@@ -1577,7 +1575,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void nonNegativeHydrogenCountOnHydrogenRadical() throws Exception {
         InputStream in = getClass().getResourceAsStream("ChEBI_29293.mol");
         MDLV2000Reader reader = new MDLV2000Reader(in);
-        IAtomContainer container = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer container = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
         assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(0));
         assertThat(container.getAtom(1).getImplicitHydrogenCount(), is(0));
@@ -1592,7 +1590,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemsketch-all-labelled.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        Assertions.assertThrows(CDKException.class, () -> reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer()));
+        Assertions.assertThrows(CDKException.class, () -> reader.read(ChemObjectBuilder.getInstance().newAtomContainer()));
     }
 
     /**
@@ -1604,7 +1602,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemsketch-one-label.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
 
         assertThat(mol.getAtom(1).getProperty(CDKConstants.ACDLABS_LABEL), is("6"));
@@ -1619,7 +1617,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemsketch-printable-ascii.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
 
         // Printable ASCII characters, excluding whitespace. Note each string contains an atom number
@@ -1643,7 +1641,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemsketch-all-labelled.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
 
         Iterable<IAtom> atoms = mol.atoms();
@@ -1661,7 +1659,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemsketch-leading-trailing-space.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
 
         // Leading and trailing whitespace in both prefix and suffix
@@ -1678,7 +1676,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemsketch-embedded-space.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
 
         // Embedded whitespace in both prefix and suffix
@@ -1695,7 +1693,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String filename = "chemsketch-longest-label.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         reader.close();
 
         // Longest allowed atom label is 103 characters
@@ -1710,7 +1708,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void testSgroupAbbreviation() throws Exception {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-abbrv.mol"))) {
-            final IAtomContainer container = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer container = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             List<Sgroup> sgroups = Sgroup.get(container);
             Assertions.assertNotNull(sgroups);
             assertThat(sgroups.size(), is(1));
@@ -1724,7 +1722,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void testSgroupRepeatUnit() throws Exception {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-sru.mol"))) {
-            IAtomContainer container = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             List<Sgroup> sgroups = Sgroup.get(container);
             Assertions.assertNotNull(sgroups);
             assertThat(sgroups.size(), is(1));
@@ -1753,7 +1751,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void testSgroupUnorderedMixture() throws Exception {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-unord-mixture.mol"))) {
-            IAtomContainer container = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             List<Sgroup> sgroups = Sgroup.get(container);
             Assertions.assertNotNull(sgroups);
             assertThat(sgroups.size(), is(3));
@@ -1777,7 +1775,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void testSgroupExpandedAbbreviation() throws Exception {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("triphenyl-phosphate-expanded.mol"))) {
-            IAtomContainer container = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             List<Sgroup> sgroups = Sgroup.get(container);
             Assertions.assertNotNull(sgroups);
             assertThat(sgroups.size(), is(3));
@@ -1805,7 +1803,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                                 () -> {
                                     try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-sru-bad-scn.mol"))) {
                                         mdlr.setReaderMode(Mode.STRICT);
-                                        mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+                                        mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
                                     }
                                 });
     }
@@ -1816,7 +1814,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                                 () -> {
                                     try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-sru-bad-def.mol"))) {
                                         mdlr.setReaderMode(Mode.STRICT);
-                                        mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+                                        mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
                                     }
                                 });
     }
@@ -1824,7 +1822,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void testSgroupBracketStyle() throws Exception {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("sgroup-sru-bracketstyles.mol"))) {
-            IAtomContainer container = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             List<Sgroup> sgroups = Sgroup.get(container);
             Assertions.assertNotNull(sgroups);
             assertThat(sgroups.size(), is(2));
@@ -1840,7 +1838,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void testReading0DStereochemistry() throws Exception {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("tetrahedral-parity-withImplH.mol"))) {
-            IAtomContainer container = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             Iterable<IStereoElement> selements = container.stereoElements();
             Iterator<IStereoElement> siter = selements.iterator();
             Assertions.assertTrue(siter.hasNext());
@@ -1856,7 +1854,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void testReading0DStereochemistryWithHydrogen() throws Exception {
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("tetrahedral-parity-withExpH.mol"))) {
-            IAtomContainer container = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             Iterable<IStereoElement> selements = container.stereoElements();
             Iterator<IStereoElement> siter = selements.iterator();
             Assertions.assertTrue(siter.hasNext());
@@ -1887,10 +1885,10 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                        + "M  END\n";
         IAtomContainer sorted, swapped;
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(atoms + "  1  2  1  0  0  0  0\n" + "  2  3  1  0  0  0  0\n" + bonds))) {
-            sorted = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            sorted = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
         }
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(atoms + "  2  3  1  0  0  0  0\n" + "  1  2  1  0  0  0  0\n" + bonds))) {
-            swapped = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            swapped = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
         }
         for (IAtomContainer mol : new IAtomContainer[]{sorted, swapped}) {
             ITetrahedralChirality tc = (ITetrahedralChirality) mol.stereoElements().iterator().next();
@@ -1911,7 +1909,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void seaborgiumMassDelta() {
         try (InputStream in = getClass().getResourceAsStream("seaborgium.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in, Mode.STRICT)) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             Assertions.assertEquals(267, mol.getAtom(0).getMassNumber());
         } catch (IOException | CDKException e) {
             throw new RuntimeException(e);
@@ -1922,7 +1920,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void seaborgiumAbsMass() throws Exception {
         try (InputStream in = getClass().getResourceAsStream("seaborgium_abs.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in, Mode.STRICT)) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             assertThat(mol.getAtom(0).getMassNumber(), is(261));
         }
     }
@@ -1931,7 +1929,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void rMassDelta() {
         try (InputStream in = getClass().getResourceAsStream("r-isotope.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in, Mode.STRICT)) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             Assertions.assertEquals(1, mol.getAtom(0).getMassNumber());
         } catch (IOException | CDKException e) {
             throw new RuntimeException(e);
@@ -1944,7 +1942,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 + "    0.0000    0.0000    0.0000 H  +1  0  0  0  0\n"
                 + "M  END\n";
         try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(mdl), Mode.STRICT)) {
-            IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             IAtom atom = mol.getAtom(0);
             Assertions.assertEquals(1, atom.getAtomicNumber().intValue());
             Assertions.assertEquals(2, atom.getMassNumber().intValue());
@@ -1997,7 +1995,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 "\n";
         final MDLV2000Reader mdlv2000Reader = new MDLV2000Reader(new ByteArrayInputStream(mol.getBytes(StandardCharsets.UTF_8)));
         mdlv2000Reader.setReaderMode(IChemObjectReader.Mode.DEFAULT);
-        final IAtomContainer atomContainer = mdlv2000Reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        final IAtomContainer atomContainer = mdlv2000Reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         Assertions.assertEquals(17, atomContainer.getAtomCount());
     }
 
@@ -2011,7 +2009,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                        "A   1\n" +
                        "Blah\n" +
                        "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             assertThat(mol.getAtom(0),
@@ -2026,7 +2024,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void atomList() throws Exception {
         try (InputStream in = getClass().getResourceAsStream("query_atomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
-            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(SilentChemObjectBuilder.getInstance()));
+            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(ChemObjectBuilder.getInstance()));
             IAtom               deref     = AtomRef.deref(mol.getAtom(0));
             assertThat(deref, CoreMatchers.instanceOf(QueryAtom.class));
             QueryAtom           queryAtom = (QueryAtom) deref;
@@ -2041,7 +2039,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void legacyAtomList() throws Exception {
         try (InputStream in = getClass().getResourceAsStream("query_legacyatomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
-            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(SilentChemObjectBuilder.getInstance()));
+            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(ChemObjectBuilder.getInstance()));
             IAtom               deref     = AtomRef.deref(mol.getAtom(0));
             assertThat(deref, CoreMatchers.instanceOf(QueryAtom.class));
             QueryAtom           queryAtom = (QueryAtom) deref;
@@ -2057,7 +2055,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void notatomList() throws Exception {
         try (InputStream in = getClass().getResourceAsStream("query_notatomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
-            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(SilentChemObjectBuilder.getInstance()));
+            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(ChemObjectBuilder.getInstance()));
             IAtom               deref     = AtomRef.deref(mol.getAtom(0));
             assertThat(deref, CoreMatchers.instanceOf(QueryAtom.class));
             QueryAtom           queryAtom = (QueryAtom) deref;
@@ -2073,7 +2071,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void legacynotatomList() throws Exception {
         try (InputStream in = getClass().getResourceAsStream("query_legacynotatomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
-            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(SilentChemObjectBuilder.getInstance()));
+            IQueryAtomContainer mol       = mdlr.read(new QueryAtomContainer(ChemObjectBuilder.getInstance()));
             IAtom               deref     = AtomRef.deref(mol.getAtom(0));
             assertThat(deref, CoreMatchers.instanceOf(QueryAtom.class));
             QueryAtom           queryAtom = (QueryAtom) deref;
@@ -2092,7 +2090,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         try (InputStream in = getClass().getResourceAsStream("sgroup-sup.mol3");
              MDLV3000Reader mdlr = new MDLV3000Reader(in);
              MDLV2000Writer mdlw = new MDLV2000Writer(sw)) {
-            IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
             mol = mdlr.read(mol);
             mdlw.write(mol);
         }
@@ -2103,7 +2101,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     void checkFuseBondWithFewerBondsThanAtoms() throws IOException, CDKException {
         try (InputStream in = getClass().getResourceAsStream("potentialLateFuse.mol");
             MDLV2000Reader reader = new MDLV2000Reader(in)) {
-            IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             assertThat(mol.getAtomCount(), is(108));
         }
     }
@@ -2113,7 +2111,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         try (InputStream in = getClass().getResourceAsStream("query_notatomlist.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
 
-            IAtomContainer mol   = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol   = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             IAtom          deref = AtomRef.deref(mol.getAtom(0));
             assertThat(deref, CoreMatchers.instanceOf(QueryAtom.class));
         }
@@ -2124,7 +2122,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         String path = "hbr_acoh_mix.mol";
         try (InputStream in = getClass().getResourceAsStream(path)) {
             MDLV2000Reader     mdlr     = new MDLV2000Reader(in);
-            IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+            IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
             IAtomContainer mol = mdlr.read(builder.newAtomContainer());
             List<Sgroup> sgroups = Sgroup.get(mol);
             Sgroup dataSgroup = null;
@@ -2161,7 +2159,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 + dataLines
                 + "M  END\n";
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(input))) {
-            IAtomContainer mol = mdlr.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = mdlr.read(ChemObjectBuilder.getInstance().newAtomContainer());
             List<Sgroup> sgroups = mol.getProperty(CDKConstants.CTAB_SGROUPS);
             return (String) sgroups.get(0).getValue(SgroupKey.Data);
         }
@@ -2203,7 +2201,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 "  1  6  1  0  0  0  0\n" +
                 "  1  7  1  1  0  0  0\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Iterable<IStereoElement> iter = mol.stereoElements();
@@ -2235,7 +2233,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 "  1  6  1  0  0  0  0\n" +
                 "  1  7  1  1  0  0  0\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Iterable<IStereoElement> iter = mol.stereoElements();
@@ -2341,7 +2339,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 " 40 10  1  0  0  0  0\n" +
                 " 12 32  1  0  0  0  0\n" +
                 "M  END\n";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         MDLV2000Reader mdlv2000Reader = new MDLV2000Reader(new StringReader(input));
 
         // act & assert
@@ -2374,7 +2372,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 "  1  7  1  0  0  0  0\n" +
                 "M  END\n";
 
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         MDLV2000Reader mdlv2000Reader = new MDLV2000Reader(new StringReader(input));
 
         // act & assert
@@ -2425,7 +2423,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  SMT   3 Me\n" +
                 "M  END\n";
 
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlv2000Reader = new MDLV2000Reader(new StringReader(molfile))) {
             IAtomContainer mol = mdlv2000Reader.read(builder.newAtomContainer());
             List<Sgroup> sgroups = Sgroup.get(mol);
@@ -2438,7 +2436,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testNoSuchAtom() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV2000Reader mdlr = new MDLV2000Reader(getClass().getResourceAsStream("chebi_48572.sdf"))) {
             mdlr.read(bldr.newAtomContainer());
         }
@@ -2447,7 +2445,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void reactingCenterStatusValidValueMinusOneTest() throws CDKException, IOException {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer actual;
         // act
         try (MDLV2000Reader mdlv2000Reader = new MDLV2000Reader(getClass().getResourceAsStream("reactingCenterStatus_valueMinusOne_V2000.mol"))) {
@@ -2464,7 +2462,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void reactingCenterStatusValidValueOneTest() throws CDKException, IOException {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer actual;
         // act
         try (MDLV2000Reader mdlv2000Reader = new MDLV2000Reader(getClass().getResourceAsStream("reactingCenterStatus_valueOne_V2000.mol"))) {
@@ -2481,7 +2479,7 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void reactingCenterStatusInvalidValueSevenTest() throws CDKException, IOException {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer actual;
         // act
         try (MDLV2000Reader mdlv2000Reader = new MDLV2000Reader(getClass().getResourceAsStream("reactingCenterStatus_valueSeven_V2000.mol"))) {

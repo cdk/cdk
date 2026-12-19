@@ -22,21 +22,21 @@ package org.openscience.cdk.modeling.builder3d;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.layout.StructureDiagramGenerator;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 import org.openscience.cdk.tools.manipulator.HydrogenState;
@@ -89,14 +89,14 @@ class ModelBuilder3DTest {
     //  A unit test for JUnit with methylenfluoride\
     @Test
     void testModelBuilder3D_CF() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         Point3d c_coord = new Point3d(1.392, 0.0, 0.0);
         Point3d f_coord = new Point3d(0.0, 0.0, 0.0);
         Point3d h1_coord = new Point3d(1.7439615035767404, 1.0558845107302222, 0.0);
         Point3d h2_coord = new Point3d(1.7439615035767404, -0.5279422553651107, 0.914422809754875);
         Point3d h3_coord = new Point3d(1.7439615035767402, -0.5279422553651113, -0.9144228097548747);
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CF");
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
         //mb3d.setTemplateHandler();
@@ -111,9 +111,9 @@ class ModelBuilder3DTest {
 
     @Test
     void testModelBuilder3D_CccccC() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String smile = "CccccC";
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles(smile);
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
         mol = mb3d.generate3DCoordinates(mol, false);
@@ -126,9 +126,9 @@ class ModelBuilder3DTest {
 
     @Test
     void testModelBuilder3D_c1ccccc1C0() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String smile = "c1ccccc1C=O";
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles(smile);
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
         mb3d.generate3DCoordinates(mol, false);
@@ -142,9 +142,9 @@ class ModelBuilder3DTest {
     @Tag("SlowTest")
     void testModelBuilder3D_Konstanz() throws Exception {
 
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String smile = "C12(-[H])-C3(-C(-[H])(-[H])-C(-C4(-C5(-C(-Cl)(-Cl)-C(-C-3-4-[H])(-Cl)-C(-Cl)(-[H])-C-5(-Cl)-[H])-Cl)-[H])(-[H])-C-2(-O-1)-[H])-[H]";
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles(smile);
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
         mol = mb3d.generate3DCoordinates(mol, false);
@@ -157,9 +157,9 @@ class ModelBuilder3DTest {
     @Test
     void xtestModelBuilder3D_Konstanz2() throws Exception {
 
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String smile = "c1(:c(:c(:c(-[H]):c(-Cl):c:1-[H])-[H])-[H])-[H]";
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles(smile);
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
         mol = mb3d.generate3DCoordinates(mol, false);
@@ -171,9 +171,9 @@ class ModelBuilder3DTest {
 
     @Test
     void testModelBuilder3D_C1CCCCCCC1CC() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String smile = "C1CCCCCCC1CC";
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles(smile);
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
         mol = mb3d.generate3DCoordinates(mol, false);
@@ -190,9 +190,9 @@ class ModelBuilder3DTest {
      */
     @Test
     void testModelBuilder3D_CCCCCCCCCC_with2d() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String smile = "CCCCCCCCCC";
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles(smile);
         for (int i = 0; i < mol.getAtomCount(); i++) {
             mol.getAtom(i).setPoint2d(new Point2d(1, 1));
@@ -211,14 +211,14 @@ class ModelBuilder3DTest {
     @Test
     @Tag("SlowTest")
     void testModelBuilder3D_232() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String filename = "allmol232.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
         ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
         reader.close();
         List<IAtomContainer> containersList = ChemFileManipulator.getAllAtomContainers(chemFile);
-        IAtomContainer ac = SilentChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
+        IAtomContainer ac = ChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
         AtomContainerManipulator.normalizeHydrogens(ac, HydrogenState.Explicit);
         ac = mb3d.generate3DCoordinates(ac, false);
         Assertions.assertNotNull(ac.getAtom(0).getPoint3d());
@@ -236,14 +236,14 @@ class ModelBuilder3DTest {
 
     @Test
     void testModelBuilder3D_231() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String filename = "allmol231.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
         ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
         reader.close();
         List<IAtomContainer> containersList = ChemFileManipulator.getAllAtomContainers(chemFile);
-        IAtomContainer ac = SilentChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
+        IAtomContainer ac = ChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
         AtomContainerManipulator.normalizeHydrogens(ac, HydrogenState.Explicit);
         ac = mb3d.generate3DCoordinates(ac, false);
         for (int i = 0; i < ac.getAtomCount(); i++) {
@@ -258,9 +258,9 @@ class ModelBuilder3DTest {
      */
     @Test
     void testModelBuilder3D_keepChemObjectIDs() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
 
-        IAtomContainer methanol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer methanol = ChemObjectBuilder.getInstance().newAtomContainer();
         IChemObjectBuilder builder = methanol.getBuilder();
 
         IAtom carbon1 = builder.newInstance(IAtom.class, "C");
@@ -291,7 +291,7 @@ class ModelBuilder3DTest {
 
     @Test
     void testModelBuilder3D_keepsElements() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         ModelBuilder3D mb3d = ModelBuilder3D.getInstance(builder);
         SmilesParser smipar = new SmilesParser(builder);
         for (String smi : new String[]{"CSC", "c1ccsc1", "CS(C)=O", "CP(C)C", "CS(C)(=O)=O"}) {
@@ -308,7 +308,7 @@ class ModelBuilder3DTest {
 
     @Test
     void testModelBuilder3D_exactMasses() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = new SmilesParser(builder).parseSmiles("[13CH3]SC");
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Explicit);
         Double carbon13 = Isotopes.get(IElement.C, 13).getExactMass();
@@ -335,7 +335,7 @@ class ModelBuilder3DTest {
 
         String[] smiles = new String[]{"CC", "OCC", "O(C)CCC", "c1ccccc1", "C(=C)=C", "OCC=CCc1ccccc1(C=C)",
                 "O(CC=C)CCN", "CCCCCCCCCCCCCCC", "OCC=CCO", "NCCCCN"};
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer[] atomContainer = new IAtomContainer[smiles.length];
         for (int i = 0; i < smiles.length; i++) {
             atomContainer[i] = sp.parseSmiles(smiles[i]);
@@ -366,9 +366,9 @@ class ModelBuilder3DTest {
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////
         // Test for the method Model3DBuildersWithMM2ForceField
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         for (int i = 0; i < inputList.size(); i++) {
             // shallow copy
             IAtomContainer mol = builder.newInstance(IAtomContainer.class, inputList.get(i));
@@ -391,14 +391,14 @@ class ModelBuilder3DTest {
     @Test
     @Tag("SlowTest")
     void testModelBuilder3D_bug_1241421() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String filename = "bug1241421.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
         ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
         reader.close();
         List<IAtomContainer> containersList = ChemFileManipulator.getAllAtomContainers(chemFile);
-        IAtomContainer ac = SilentChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
+        IAtomContainer ac = ChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
         ac = mb3d.generate3DCoordinates(ac, false);
         checkAverageBondLength(ac);
     }
@@ -406,14 +406,14 @@ class ModelBuilder3DTest {
     @Test
     @Tag("SlowTest")
     void testModelBuilder3D_reserpine() throws Exception {
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance());
         String filename = "reserpine.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
         ChemFile chemFile = (ChemFile) reader.read((ChemObject) new ChemFile());
         reader.close();
         List<IAtomContainer> containersList = ChemFileManipulator.getAllAtomContainers(chemFile);
-        IAtomContainer ac = SilentChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
+        IAtomContainer ac = ChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, containersList.get(0));
         ac = mb3d.generate3DCoordinates(ac, false);
         for (int i = 0; i < ac.getAtomCount(); i++) {
             Assertions.assertNotNull(ac.getAtom(i).getPoint3d());
@@ -425,20 +425,20 @@ class ModelBuilder3DTest {
     void testAlkanes() throws CDKException, IOException, CloneNotSupportedException {
         String smiles1 = "CCCCCCCCCCCCCCCCCC";
         String smiles2 = "CCCCCC(CCCC)CCCC";
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer nonBranchedAlkane = parser.parseSmiles(smiles1);
         IAtomContainer branchedAlkane = parser.parseSmiles(smiles2);
-        ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance()).generate3DCoordinates(nonBranchedAlkane,
-                false);
-        ModelBuilder3D.getInstance(DefaultChemObjectBuilder.getInstance()).generate3DCoordinates(branchedAlkane, false);
+        ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance()).generate3DCoordinates(nonBranchedAlkane,
+                                                                                                false);
+        ModelBuilder3D.getInstance(NotifyChemObjectBuilder.getInstance()).generate3DCoordinates(branchedAlkane, false);
     }
     
     @Test
     void hydrogenAsFirstAtomInMethane() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer methane = smipar.parseSmiles("[H]C([H])([H])[H]");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(methane);
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(SilentChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(ChemObjectBuilder.getInstance());
         mb3d.generate3DCoordinates(methane, false);
         for (IAtom atom : methane.atoms())
             Assertions.assertNotNull(atom.getPoint3d());
@@ -446,10 +446,10 @@ class ModelBuilder3DTest {
 
     @Test
     void hydrogenAsFirstAtomInEthane() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer ethane = smipar.parseSmiles("[H]C([H])([H])C([H])([H])[H]");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(ethane);
-        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(SilentChemObjectBuilder.getInstance());
+        ModelBuilder3D mb3d = ModelBuilder3D.getInstance(ChemObjectBuilder.getInstance());
         mb3d.generate3DCoordinates(ethane, false);
         for (IAtom atom : ethane.atoms())
             Assertions.assertNotNull(atom.getPoint3d());

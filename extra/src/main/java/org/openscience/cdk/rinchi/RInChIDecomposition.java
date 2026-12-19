@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.rinchi;
 
-import org.openscience.cdk.ReactionRole;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.ReactionRole;
+import org.openscience.cdk.api.IReaction;
 
 import java.util.*;
 import java.util.regex.Matcher;

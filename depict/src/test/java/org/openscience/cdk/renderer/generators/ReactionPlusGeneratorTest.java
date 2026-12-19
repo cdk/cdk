@@ -27,7 +27,7 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 
 /**

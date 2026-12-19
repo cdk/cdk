@@ -19,11 +19,11 @@
  */
 package org.openscience.cdk.qsar.descriptors.molecular;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.PathTools;
-import org.openscience.cdk.graph.matrix.AdjacencyMatrix;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.graph.AdjacencyMatrix;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.AbstractMolecularDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
@@ -146,7 +146,7 @@ public class MDEDescriptor extends AbstractMolecularDescriptor implements IMolec
      * Sets the parameters attribute of the WeightDescriptor object.
      *
      * @param params The new parameters value
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      *          if more than 1 parameter is specified or if the parameter
      *          is not of type String
      * @see #getParameters
@@ -173,7 +173,7 @@ public class MDEDescriptor extends AbstractMolecularDescriptor implements IMolec
     }
 
     /**
-     * Calculate the weight of specified element type in the supplied {@link org.openscience.cdk.interfaces.IAtomContainer}.
+     * Calculate the weight of specified element type in the supplied {@link org.openscience.cdk.api.IAtomContainer}.
      *
      * @param container The AtomContainer for which this descriptor is to be calculated. If 'H'
      *                  is specified as the element symbol make sure that the AtomContainer has hydrogens.

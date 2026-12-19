@@ -34,22 +34,22 @@ import java.util.Set;
 import java.util.TreeMap;
 
 import org.junit.jupiter.api.Assertions;
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.BondRef;
-import org.openscience.cdk.exception.Intractable;
-import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.api.BondRef;
+import org.openscience.cdk.api.Intractable;
+import org.openscience.cdk.api.InvalidSmilesException;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IStereoElement;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtom;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.AtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smarts.Smarts;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.AtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.Smarts;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.stereo.DoubleBondStereochemistry;
 import org.openscience.cdk.stereo.TetrahedralChirality;
 
@@ -77,11 +77,11 @@ final class MCSTesting {
     }
 
     static IAtomContainer smi(String smiles) throws InvalidSmilesException {
-        return new SmilesParser(SilentChemObjectBuilder.getInstance()).parseSmiles(smiles);
+        return new SmilesParser(ChemObjectBuilder.getInstance()).parseSmiles(smiles);
     }
 
     static IAtomContainer smarts(String smarts) {
-        IAtomContainer query = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer query = ChemObjectBuilder.getInstance().newAtomContainer();
         Assertions.assertTrue(Smarts.parse(query, smarts), smarts);
         return query;
     }
@@ -559,7 +559,7 @@ final class MCSTesting {
      * probability 1/2.
      */
     static IAtomContainer randomGraph(Random random, int n, double density, String... elements) {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         for (int i = 0; i < n; i++) {
             mol.addAtom(new Atom(elements[random.nextInt(elements.length)]));
         }

@@ -24,23 +24,23 @@ import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.dict.Dictionary;
 import org.openscience.cdk.dict.DictionaryDatabase;
 import org.openscience.cdk.dict.Entry;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IMolecularDescriptor;
-import org.openscience.cdk.test.qsar.DescriptorTest;
+import org.openscience.cdk.qsar.DescriptorTest;
 import org.openscience.cdk.qsar.result.BooleanResult;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
 import org.openscience.cdk.qsar.result.DoubleResult;
@@ -107,7 +107,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
     void testCalculate_IAtomContainer() {
         IAtomContainer mol = null;
         try {
-            mol = someoneBringMeSomeWater(DefaultChemObjectBuilder.getInstance());
+            mol = someoneBringMeSomeWater(NotifyChemObjectBuilder.getInstance());
         } catch (Exception e) {
             LoggingToolFactory.createLoggingTool(MolecularDescriptorTest.class)
                               .warn("Unexpected Error:", e);
@@ -126,7 +126,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
 
     @Test
     void testCalculate_NoModifications() throws Exception {
-        IAtomContainer mol = someoneBringMeSomeWater(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = someoneBringMeSomeWater(NotifyChemObjectBuilder.getInstance());
         IAtomContainer clone = mol.clone();
         descriptor.calculate(mol);
         String diff = AtomContainerDiff.diff(clone, mol);
@@ -141,7 +141,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
      */
     @Test
     void testLabels() throws Exception {
-        IAtomContainer mol = someoneBringMeSomeWater(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = someoneBringMeSomeWater(NotifyChemObjectBuilder.getInstance());
 
         DescriptorValue v = descriptor.calculate(mol);
         Assertions.assertNotNull(v);
@@ -166,7 +166,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
     */
     @Test
     void testNamesConsistency() throws Exception {
-        IAtomContainer mol = someoneBringMeSomeWater(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = someoneBringMeSomeWater(NotifyChemObjectBuilder.getInstance());
 
         String[] names1 = descriptor.getDescriptorNames();
         DescriptorValue v = descriptor.calculate(mol);
@@ -184,7 +184,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
         IDescriptorResult result = descriptor.getDescriptorResultType();
         Assertions.assertNotNull(result, "The getDescriptorResultType() must not be null.");
 
-        IAtomContainer mol = someoneBringMeSomeWater(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = someoneBringMeSomeWater(NotifyChemObjectBuilder.getInstance());
         DescriptorValue v = descriptor.calculate(mol);
 
         Assertions.assertTrue(result.getClass().getName().contains(v.getValue().getClass().getName()), "The getDescriptorResultType() is inconsistent with the calculated descriptor results");
@@ -193,7 +193,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
 
     @Test
     void testTakeIntoAccountImplicitHydrogens() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer methane1 = builder.newInstance(IAtomContainer.class);
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         c1.setImplicitHydrogenCount(4);
@@ -231,7 +231,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
 
     @Test
     void testTakeIntoAccountImplicitHydrogensInEthane() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer ethane1 = builder.newInstance(IAtomContainer.class);
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom c2 = builder.newInstance(IAtom.class, "C");
@@ -316,8 +316,8 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
 
     @Test
     void testImplementationIndependence() throws Exception {
-        IAtomContainer water1 = someoneBringMeSomeWater(DefaultChemObjectBuilder.getInstance());
-        IAtomContainer water2 = someoneBringMeSomeWater(SilentChemObjectBuilder.getInstance());
+        IAtomContainer water1 = someoneBringMeSomeWater(NotifyChemObjectBuilder.getInstance());
+        IAtomContainer water2 = someoneBringMeSomeWater(ChemObjectBuilder.getInstance());
 
         IDescriptorResult v1 = descriptor.calculate(water1).getValue();
         IDescriptorResult v2 = descriptor.calculate(water2).getValue();
@@ -330,9 +330,9 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
 
     @Test
     void testAtomContainerHandling() throws Exception {
-        IAtomContainer water1 = someoneBringMeSomeWater(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer water1 = someoneBringMeSomeWater(NotifyChemObjectBuilder.getInstance());
         // creates an AtomContainer with the atoms / bonds from water1
-        IAtomContainer water2 = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer water2 = ChemObjectBuilder.getInstance().newAtomContainer();
         water2.add(water1);
 
         IDescriptorResult v1 = descriptor.calculate(water1).getValue();
@@ -350,8 +350,8 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
      */
     @Test
     void testDisconnectedStructureHandling() throws Exception {
-        IAtomContainer disconnected = SilentChemObjectBuilder.getInstance()
-                                                             .newAtomContainer();
+        IAtomContainer disconnected = ChemObjectBuilder.getInstance()
+                                                       .newAtomContainer();
         IAtom chloride = new Atom("Cl");
         chloride.setFormalCharge(-1);
         disconnected.addAtom(chloride);
@@ -368,7 +368,7 @@ public abstract class MolecularDescriptorTest extends DescriptorTest<IMolecularD
     @Disabled
     @Test
     void testTakeIntoAccountBondHybridization() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer ethane1 = builder.newInstance(IAtomContainer.class);
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom c2 = builder.newInstance(IAtom.class, "C");

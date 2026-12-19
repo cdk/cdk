@@ -19,7 +19,7 @@
  */
 package org.openscience.cdk.validate;
 
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IBond;
 
 /**
  * Validates the 3D geometry of the model.

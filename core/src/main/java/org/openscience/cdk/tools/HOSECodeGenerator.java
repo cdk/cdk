@@ -24,19 +24,19 @@
  */
 package org.openscience.cdk.tools;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.config.Elements;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.graph.invariant.CanonicalLabeler;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.smiles.InvPair;
+import org.openscience.cdk.graph.CanonicalLabeler;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.graph.InvPair;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -230,7 +230,7 @@ public class HOSECodeGenerator implements java.io.Serializable {
      * @param  root The root atom for which to produce the HOSE code
      * @param  noOfSpheres  The number of spheres to look at
      * @return The HOSECode value
-     * @exception  org.openscience.cdk.exception.CDKException  Thrown if something is wrong
+     * @exception CDKException  Thrown if something is wrong
      */
     public String getHOSECode(IAtomContainer ac, IAtom root, int noOfSpheres) throws CDKException {
         return getHOSECode(ac, root, noOfSpheres, false);
@@ -252,7 +252,7 @@ public class HOSECodeGenerator implements java.io.Serializable {
      * @param  noOfSpheres  The number of spheres to look at
      * @param  ringsize  The size of the ring(s) it is in is included in center atom code
      * @return The HOSECode value
-     * @exception  org.openscience.cdk.exception.CDKException  Thrown if something is wrong
+     * @exception CDKException  Thrown if something is wrong
      */
     public String getHOSECode(IAtomContainer ac, IAtom root, int noOfSpheres, boolean ringsize) throws CDKException {
         CanonicalLabeler canLabler = new CanonicalLabeler();
@@ -337,7 +337,7 @@ public class HOSECodeGenerator implements java.io.Serializable {
      *  recursion is done in <code>nextSphere()</code>.
      *
      *@param  root  The atom at which we start the search
-     *@exception  org.openscience.cdk.exception.CDKException  If something goes wrong.
+     *@exception CDKException  If something goes wrong.
      */
     private void breadthFirstSearch(IAtom root, boolean addTreeNode) throws CDKException {
         sphere = 0;
@@ -385,7 +385,7 @@ public class HOSECodeGenerator implements java.io.Serializable {
      *  <code>nextSphere()</code>.
      *
      *@param  sphereNodes The sphereNodes to be inspected
-     *@exception  org.openscience.cdk.exception.CDKException  If something goes wrong
+     *@exception CDKException  If something goes wrong
      */
     private void nextSphere(List<TreeNode> sphereNodes) throws CDKException {
         spheres[sphere] = sphereNodes;
@@ -444,7 +444,7 @@ public class HOSECodeGenerator implements java.io.Serializable {
      *  After recursively having established the spheres and assigning each node an
      *  appropriate score, we now generate the complete HOSE code.
      *
-     *@exception  org.openscience.cdk.exception.CDKException  Thrown if something goes wrong
+     *@exception CDKException  Thrown if something goes wrong
      */
     private void createCode() throws CDKException {
         for (int f = 0; f < atomContainer.getAtomCount(); f++) {
@@ -500,7 +500,7 @@ public class HOSECodeGenerator implements java.io.Serializable {
      *
      *@param  sphereNodes A vector of TreeNodes for which a string code is to be generated
      *@return The SphereCode value
-     *@exception  org.openscience.cdk.exception.CDKException  Thrown if something goes wrong
+     *@exception CDKException  Thrown if something goes wrong
      */
     private String getSphereCode(List<TreeNode> sphereNodes) throws CDKException {
         if (sphereNodes == null || sphereNodes.size() < 1) {
@@ -589,7 +589,7 @@ public class HOSECodeGenerator implements java.io.Serializable {
      *  within one sphere.
      *
      *@param  sphereNodes The nodes for which the score is to be calculated.
-     *@exception  org.openscience.cdk.exception.CDKException  Thrown if something goes wrong.
+     *@exception CDKException  Thrown if something goes wrong.
      */
     private void calculateNodeScores(List<TreeNode> sphereNodes) throws CDKException {
         TreeNode treeNode;

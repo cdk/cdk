@@ -19,9 +19,9 @@
 
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 /**
  * Internal API - use {@link Cycles#markRingAtomsAndBonds}.

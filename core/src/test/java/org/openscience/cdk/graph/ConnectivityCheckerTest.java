@@ -21,28 +21,28 @@ package org.openscience.cdk.graph;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.LonePair;
-import org.openscience.cdk.SingleElectron;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.LonePair;
+import org.openscience.cdk.notify.SingleElectron;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
 import org.openscience.cdk.tools.manipulator.ReactionManipulator;
@@ -75,7 +75,7 @@ class ConnectivityCheckerTest {
     @Test
     void testPartitionIntoMolecules_IAtomContainer() {
         //logger.debug(atomCon);
-        IAtomContainer atomCon = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomCon = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomCon.add(TestMoleculeFactory.make4x3CondensedRings());
         atomCon.add(TestMoleculeFactory.makeAlphaPinene());
         atomCon.add(TestMoleculeFactory.makeSpiroRings());
@@ -89,7 +89,7 @@ class ConnectivityCheckerTest {
      */
     @Test
     void testPartitionIntoMoleculesKeepsAtomIDs() {
-        IAtomContainer atomCon = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomCon = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom1 = new Atom("C");
         atom1.setID("atom1");
         Atom atom2 = new Atom("C");
@@ -99,8 +99,8 @@ class ConnectivityCheckerTest {
         IAtomContainerSet moleculeSet = ConnectivityChecker.partitionIntoMolecules(atomCon);
         Assertions.assertNotNull(moleculeSet);
         Assertions.assertEquals(2, moleculeSet.getAtomContainerCount());
-        org.openscience.cdk.interfaces.IAtom copy1 = moleculeSet.getAtomContainer(0).getAtom(0);
-        org.openscience.cdk.interfaces.IAtom copy2 = moleculeSet.getAtomContainer(1).getAtom(0);
+        org.openscience.cdk.api.IAtom copy1 = moleculeSet.getAtomContainer(0).getAtom(0);
+        org.openscience.cdk.api.IAtom copy2 = moleculeSet.getAtomContainer(1).getAtom(0);
 
         Assertions.assertEquals(atom1.getID(), copy1.getID());
         Assertions.assertEquals(atom2.getID(), copy2.getID());
@@ -113,7 +113,7 @@ class ConnectivityCheckerTest {
     @Test
     void testPartitionIntoMolecules_IsConnected_Consistency() {
         //logger.debug(atomCon);
-        IAtomContainer atomCon = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomCon = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomCon.add(TestMoleculeFactory.make4x3CondensedRings());
         atomCon.add(TestMoleculeFactory.makeAlphaPinene());
         atomCon.add(TestMoleculeFactory.makeSpiroRings());
@@ -132,15 +132,15 @@ class ConnectivityCheckerTest {
      */
     @Test
     void testDontDeleteSingleElectrons() {
-        IAtomContainer atomCon = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomCon = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // make two molecules; one with an LonePair, the other with a SingleElectron
-        IAtomContainer mol1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom1 = new Atom("C");
         mol1.addAtom(atom1);
         LonePair lp1 = new LonePair(atom1);
         mol1.addLonePair(lp1);
         // mol2
-        IAtomContainer mol2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom2 = new Atom("C");
         mol2.addAtom(atom2);
         SingleElectron se2 = new SingleElectron(atom2);
@@ -184,7 +184,7 @@ class ConnectivityCheckerTest {
 
     @Test
     void testIsConnectedArtemisinin1() throws InvalidSmilesException {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer container = sp.parseSmiles("C1CN2CCN(CCCN(CCN(C1)Cc1ccccn1)CC2)C");
         Assertions.assertTrue(ConnectivityChecker.isConnected(container));
     }
@@ -195,7 +195,7 @@ class ConnectivityCheckerTest {
     @Test
     void testIsConnectedFromHINFile() throws Exception {
         // connectivity1.hin
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer m = builder.newAtomContainer();
         IAtom a1 = m.newAtom(IElement.C);
         IAtom a2 = m.newAtom(IElement.C);
@@ -334,7 +334,7 @@ class ConnectivityCheckerTest {
 
     @Test
     void testPartitionExtendedTetrahedral() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer container = smipar.parseSmiles("CC=[C@]=CC.C");
         IAtomContainerSet containerSet = ConnectivityChecker.partitionIntoMolecules(container);
         assertThat(containerSet.getAtomContainerCount(), is(2));
@@ -346,7 +346,7 @@ class ConnectivityCheckerTest {
      */
     @Test
     void testNoAtomsIsConnected() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Assertions.assertTrue(ConnectivityChecker.isConnected(container), "Molecule appears not to be connected");
     }
 
@@ -378,7 +378,7 @@ class ConnectivityCheckerTest {
 
     @Test
     void splitSgroups() throws IOException, CDKException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("sgroup-frags.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
             IAtomContainer mol = mdlr.read(builder.newAtomContainer());
@@ -392,7 +392,7 @@ class ConnectivityCheckerTest {
 
     @Test
     void splitSgroupsParent() throws IOException, CDKException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("sgroup-mix.mol");
              MDLV2000Reader mdlr = new MDLV2000Reader(in)) {
             IAtomContainer mol = mdlr.read(builder.newAtomContainer());
@@ -428,7 +428,7 @@ class ConnectivityCheckerTest {
     static void assertSplit(String smi,
                             boolean strict,
                             String... expected) throws CDKException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default + SmiFlavor.UseAromaticSymbols);
         List<String> actual = new ArrayList<>();
         IAtomContainer mol = smi.contains(">") ? ReactionManipulator.toMolecule(smipar.parseReactionSmiles(smi)) : smipar.parseSmiles(smi);

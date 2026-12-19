@@ -26,8 +26,8 @@ package org.openscience.cdk.fingerprint;
 import java.util.BitSet;
 import java.util.Map;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Interface for fingerprint calculators.

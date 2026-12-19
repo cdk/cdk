@@ -21,7 +21,8 @@ package org.openscience.cdk;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.notify.Atom;
 
 /**
  * Checks the functionality of the Association class.

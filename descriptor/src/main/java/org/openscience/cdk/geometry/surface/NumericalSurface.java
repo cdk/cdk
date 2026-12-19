@@ -20,13 +20,13 @@
 
 package org.openscience.cdk.geometry.surface;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.config.Elements;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
-import org.openscience.cdk.tools.periodictable.PeriodicTable;
 
 import javax.vecmath.Point3d;
 import java.util.ArrayList;
@@ -126,9 +126,9 @@ public class NumericalSurface {
         Point3d cp = new Point3d(0, 0, 0);
         double maxRadius = 0;
         for (IAtom atom : atoms) {
-            double vdwr = PeriodicTable.getVdwRadius(atom.getSymbol());
+            double vdwr = Elements.ofString(atom.getSymbol()).vdwRadius();
             if (vdwr + solventRadius > maxRadius)
-                maxRadius = PeriodicTable.getVdwRadius(atom.getSymbol()) + solventRadius;
+                maxRadius = vdwr + solventRadius;
 
             cp.x = cp.x + atom.getPoint3d().x;
             cp.y = cp.y + atom.getPoint3d().y;
@@ -255,7 +255,7 @@ public class NumericalSurface {
     }
 
     private void translatePoints(int atmIdx, Point3d[][] points, int pointDensity, IAtom atom, Point3d cp) {
-        double totalRadius = PeriodicTable.getVdwRadius(atom.getSymbol()) + solventRadius;
+        double totalRadius = Elements.ofString(atom.getSymbol()).vdwRadius() + solventRadius;
 
         double area = 4 * Math.PI * (totalRadius * totalRadius) * points.length / pointDensity;
 
@@ -285,7 +285,7 @@ public class NumericalSurface {
 
     private Point3d[][] atomicSurfacePoints(NeighborList nbrlist, int currAtomIdx, IAtom atom, Tessellate tess) {
 
-        double totalRadius = PeriodicTable.getVdwRadius(atom.getSymbol()) + solventRadius;
+        double totalRadius = Elements.ofString(atom.getSymbol()).vdwRadius() + solventRadius;
         double totalRadius2 = totalRadius * totalRadius;
         double twiceTotalRadius = 2 * totalRadius;
 
@@ -297,7 +297,7 @@ public class NumericalSurface {
             double z12 = atoms[nlist[i]].getPoint3d().z - atom.getPoint3d().z;
 
             double d2 = x12 * x12 + y12 * y12 + z12 * z12;
-            double tmp = PeriodicTable.getVdwRadius(atoms[nlist[i]].getSymbol()) + solventRadius;
+            double tmp = Elements.ofString(atoms[nlist[i]].getSymbol()).vdwRadius() + solventRadius;
             tmp = tmp * tmp;
             double thresh = (d2 + totalRadius2 - tmp) / twiceTotalRadius;
 

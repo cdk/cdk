@@ -2,14 +2,14 @@ package org.openscience.cdk.renderer.generators.standard;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.SymbolVisibility;
-import org.openscience.cdk.silent.Atom;
+import org.openscience.cdk.impl.Atom;
 
 import javax.vecmath.Point2d;
 
@@ -22,7 +22,7 @@ class SelectionVisibilityTest {
 
     @Test
     void noHighlightOrGlow() {
-        IAtomContainer methyl = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer methyl = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         methyl.addAtom(atomAt("C", new Point2d(0, 0)));
         methyl.addAtom(atomAt("H", new Point2d(0, 1)));
         methyl.addAtom(atomAt("H", new Point2d(0, -1)));
@@ -39,7 +39,7 @@ class SelectionVisibilityTest {
 
     @Test
     void withHighlight() {
-        IAtomContainer methyl = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer methyl = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         methyl.addAtom(atomAt("C", new Point2d(0, 0)));
         methyl.addAtom(atomAt("H", new Point2d(0, 1)));
         methyl.addAtom(atomAt("H", new Point2d(0, -1)));
@@ -57,7 +57,7 @@ class SelectionVisibilityTest {
 
     @Test
     void isolated() {
-        IAtomContainer methyl = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer methyl = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         methyl.addAtom(atomAt("C", new Point2d(0, 0)));
         methyl.addAtom(atomAt("H", new Point2d(0, 1)));
         methyl.addAtom(atomAt("H", new Point2d(0, -1)));
@@ -75,7 +75,7 @@ class SelectionVisibilityTest {
 
     @Test
     void unIsolated() {
-        IAtomContainer methyl = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer methyl = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         methyl.addAtom(atomAt("C", new Point2d(0, 0)));
         methyl.addAtom(atomAt("H", new Point2d(0, 1)));
         methyl.addAtom(atomAt("H", new Point2d(0, -1)));

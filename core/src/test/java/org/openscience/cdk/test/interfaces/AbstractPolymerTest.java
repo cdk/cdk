@@ -10,12 +10,12 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IPolymer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IPolymer;
 
 /**
- * TestCase for {@link org.openscience.cdk.interfaces.IPolymer} implementations.
+ * TestCase for {@link org.openscience.cdk.api.IPolymer} implementations.
  *
  * @author Edgar Luttmann &lt;edgar@uni-paderborn.de&gt;
  * @author Martin Eklund &lt;martin.eklund@farmbio.uu.se&gt;

@@ -26,19 +26,19 @@ import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 /**
@@ -51,13 +51,13 @@ class PathToolsTest {
     @BeforeAll
     static void setUp() {
         molecule = TestMoleculeFactory.makeAlphaPinene();
-        sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     }
 
     @Test
     void testBreadthFirstTargetSearch_IAtomContainer_List_IAtom_int_int() {
-        org.openscience.cdk.interfaces.IAtom atom1 = molecule.getAtom(0);
-        org.openscience.cdk.interfaces.IAtom atom2 = molecule.getAtom(8);
+        org.openscience.cdk.api.IAtom atom1 = molecule.getAtom(0);
+        org.openscience.cdk.api.IAtom atom2 = molecule.getAtom(8);
         List<IAtom> sphere = new ArrayList<>();
         sphere.add(atom1);
         int length = PathTools.breadthFirstTargetSearch(molecule, sphere, atom2, 0, 3);
@@ -67,7 +67,7 @@ class PathToolsTest {
 
     @Test
     void testResetFlags_IAtomContainer() throws Exception {
-        IAtomContainer atomContainer = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainer = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom("C");
         atom1.setFlag(IChemObject.VISITED, true);
         IAtom atom2 = new Atom("C");
@@ -94,7 +94,7 @@ class PathToolsTest {
         IAtom start;
         IAtom end;
         List<IAtom> path;
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         atomContainer = sp.parseSmiles("CCCC");
         start = atomContainer.getAtom(0);
         end = atomContainer.getAtom(3);
@@ -119,7 +119,7 @@ class PathToolsTest {
         String filename = "shortest_path_test.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer testMolecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer testMolecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         reader.read(testMolecule);
 
         List<IAtom> path = PathTools.getShortestPath(testMolecule, testMolecule.getAtom(0), testMolecule.getAtom(9));
@@ -278,7 +278,7 @@ class PathToolsTest {
             atom.setFlag(IChemObject.VISITED, false);
         }
 
-        IAtomContainer paths = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer paths = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         IAtom root = molecule.getAtom(0);
         IAtom target = null;
 

@@ -22,12 +22,12 @@
  */
 package org.openscience.cdk.signature;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  * @author maclean
@@ -35,7 +35,7 @@ import org.openscience.cdk.silent.SilentChemObjectBuilder;
  */
 class AbstractSignatureTest {
 
-    static final IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    static final IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     public static void print(IAtomContainer mol) {
         for (int i = 0; i < mol.getAtomCount(); i++) {

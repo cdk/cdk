@@ -18,13 +18,13 @@
 
 package org.openscience.cdk.structgen.maygen;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.group.Permutation;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -57,7 +57,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * To collect the structures you provide a {@link Maygen.Consumer} instance,
  * here is basic usage:
  * <pre>{@code
- * IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+ * IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
  * SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
  *
  * Maygen maygen = new Maygen(builder);

@@ -23,8 +23,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractLonePairTest;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.ILonePair;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.ILonePair;
 
 /**
  * Checks the functionality of the {@link DebugLonePair}.

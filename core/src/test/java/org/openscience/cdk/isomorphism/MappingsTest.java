@@ -26,10 +26,10 @@ package org.openscience.cdk.isomorphism;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.*;
-import org.openscience.cdk.silent.AtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.*;
+import org.openscience.cdk.impl.AtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.Arrays;
 import java.util.Iterator;
@@ -326,7 +326,7 @@ class MappingsTest {
         }
     }
 
-    private final IChemObjectBuilder bldr   = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder bldr   = ChemObjectBuilder.getInstance();
     private final SmilesParser       smipar = new SmilesParser(bldr);
 
     IAtomContainer smi(String smi) throws Exception {

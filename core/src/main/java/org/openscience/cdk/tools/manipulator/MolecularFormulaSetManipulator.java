@@ -26,10 +26,10 @@ import java.util.Iterator;
 import java.util.List;
 
 import org.openscience.cdk.formula.MolecularFormulaRange;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IMolecularFormulaSet;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IMolecularFormulaSet;
 
 /**
  * Class with convenience methods that provide methods to manipulate

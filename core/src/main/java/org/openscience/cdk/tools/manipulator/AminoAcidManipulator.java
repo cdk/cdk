@@ -22,12 +22,12 @@
  *  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAminoAcid;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAminoAcid;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IElement;
 
 /**
  * Class with convenience methods that provide methods to manipulate

@@ -27,18 +27,18 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.*;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.*;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryBond;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
-import org.openscience.cdk.renderer.selection.IChemObjectSelection;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.AtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectSelection;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.AtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.SimpleChemObjectReaderTest;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -72,23 +72,23 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @BeforeEach
     void setupBondsToMatch() {
-        singleBond = SilentChemObjectBuilder.getInstance().newBond();
+        singleBond = ChemObjectBuilder.getInstance().newBond();
         singleBond.setOrder(IBond.Order.SINGLE);
-        doubleBond = SilentChemObjectBuilder.getInstance().newBond();
+        doubleBond = ChemObjectBuilder.getInstance().newBond();
         doubleBond.setOrder(IBond.Order.DOUBLE);
-        tripleBond = SilentChemObjectBuilder.getInstance().newBond();
+        tripleBond = ChemObjectBuilder.getInstance().newBond();
         tripleBond.setOrder(IBond.Order.TRIPLE);
-        aromaticBond = SilentChemObjectBuilder.getInstance().newBond();
+        aromaticBond = ChemObjectBuilder.getInstance().newBond();
         aromaticBond.setOrder(IBond.Order.UNSET);
         aromaticBond.setFlag(IChemObject.AROMATIC, true);
         aromaticBond.setFlag(IChemObject.SINGLE_OR_DOUBLE, true);
-        singleBondInRing = SilentChemObjectBuilder.getInstance().newBond();
+        singleBondInRing = ChemObjectBuilder.getInstance().newBond();
         singleBondInRing.setOrder(IBond.Order.SINGLE);
         singleBondInRing.setIsInRing(true);
-        doubleBondInRing = SilentChemObjectBuilder.getInstance().newBond();
+        doubleBondInRing = ChemObjectBuilder.getInstance().newBond();
         doubleBondInRing.setOrder(IBond.Order.DOUBLE);
         doubleBondInRing.setIsInRing(true);
-        aromaticBondInRing = SilentChemObjectBuilder.getInstance().newBond();
+        aromaticBondInRing = ChemObjectBuilder.getInstance().newBond();
         aromaticBondInRing.setOrder(IBond.Order.UNSET);
         aromaticBondInRing.setFlag(IChemObject.AROMATIC, true);
         aromaticBondInRing.setFlag(IChemObject.SINGLE_OR_DOUBLE, true);
@@ -111,7 +111,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
         logger.info("Testing: " + filename);
         try (InputStream ins = this.getClass().getResourceAsStream(filename);
              MDLV3000Reader reader = new MDLV3000Reader(ins)) {
-            IAtomContainer m = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer m = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             reader.close();
             Assertions.assertNotNull(m);
             Assertions.assertEquals(31, m.getAtomCount());
@@ -129,7 +129,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     void testEmptyString() throws Exception {
         String emptyString = "";
         try (MDLV3000Reader reader = new MDLV3000Reader(new StringReader(emptyString))) {
-            reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             reader.close();
             Assertions.fail("Should have received a CDK Exception");
         } catch (CDKException cdkEx) {
@@ -141,7 +141,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     void testPseudoAtomLabels() throws Exception {
         try (InputStream in = getClass().getResourceAsStream("pseudoatomsv3000.mol");
         MDLV3000Reader reader = new MDLV3000Reader(in)) {
-            IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+            IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
             molecule = reader.read(molecule);
             reader.close();
             Assertions.assertInstanceOf(IPseudoAtom.class, molecule.getAtom(9));
@@ -154,7 +154,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void pseudoAtomReplacement() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("pseudoAtomReplacement.mol"))) {
-            IAtomContainer container = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
             for (IAtom atom : container.getBond(9).atoms()) {
                 Assertions.assertTrue(container.contains(atom));
             }
@@ -164,7 +164,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void positionalVariation() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("multicenterBond.mol"))) {
-            IAtomContainer container = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
             assertThat(container.getBondCount(), is(8));
             List<Sgroup> sgroups = Sgroup.get(container);
             Assertions.assertNotNull(sgroups);
@@ -176,7 +176,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void radicalsInCH3() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("CH3.mol"))) {
-            IAtomContainer container = reader.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer container = reader.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
             assertThat(container.getSingleElectronCount(), is(1));
             assertThat(container.getAtom(0).getImplicitHydrogenCount(), is(3));
         }
@@ -185,14 +185,14 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void issue602() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("issue602.mol"))) {
-            IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtomContainer mol = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             assertThat(mol.getAtomCount(), CoreMatchers.is(31));
         }
     }
 
     @Test
     void forceReadAs3D() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("issue602.mol"))) {
             IAtomContainer mol = reader.read(builder.newAtomContainer());
             Assertions.assertEquals(31, mol.getAtomCount());
@@ -215,7 +215,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void massSpecification() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("(methyl-13C)-cyclohexane.mdl3"))) {
             IAtomContainer mol = reader.read(builder.newAtomContainer());
             IAtom atom = mol.getAtom(6);
@@ -226,7 +226,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void hydIsotopes() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("cyclohexane-d6.mdl3"))) {
             IAtomContainer mol = reader.read(builder.newAtomContainer());
             int nDeuterium = 0;
@@ -243,7 +243,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     // InterpretHydrogenIsotopes=false means D comes in as an IPseudoAtom
     @Test
     void hydIsotopesAsPseudo() throws Exception {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("cyclohexane-d6.mdl3"))) {
             reader.getSetting("InterpretHydrogenIsotopes").setSetting("false");
             IAtomContainer mol = reader.read(builder.newAtomContainer());
@@ -261,7 +261,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void fluoroethane_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("fluoroethane_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.readMolecule(SilentChemObjectBuilder.getInstance());
+            final IAtomContainer atomContainer = reader.readMolecule(ChemObjectBuilder.getInstance());
             assertThat(atomContainer.getAtomCount(), is(3));
             assertThat(atomContainer.getBondCount(), is(2));
         }
@@ -273,7 +273,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType4_aromaticBond_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType4_aromaticBond_v3000.mol"))) {
-            final IAtomContainer container = reader.readMolecule(SilentChemObjectBuilder.getInstance());
+            final IAtomContainer container = reader.readMolecule(ChemObjectBuilder.getInstance());
             for (IBond bond: container.bonds()) {
                 assertThat(bond.getOrder(), notNullValue());
                 assertThat(bond.getOrder(), is(IBond.Order.UNSET));
@@ -286,7 +286,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType5_singleOrDouble_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -308,7 +308,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType6_singleOrAromatic_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType6_singleOrAromatic_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -330,7 +330,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType7_doubleOrAromatic_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType7_doubleOrAromatic_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -353,7 +353,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType8_anyBond_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType8_anyBond_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -376,7 +376,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     void bondType9_coordinationBond_cdkExceptionExpected_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType9_coordinationBond_v3000.mol"))) {
             final CDKException exception =
-                    assertThrows(CDKException.class, () -> reader.readMolecule(SilentChemObjectBuilder.getInstance()));
+                    assertThrows(CDKException.class, () -> reader.readMolecule(ChemObjectBuilder.getInstance()));
             assertThat(exception.getMessage(), is("Error while parsing bond type: Unsupported bond type: 9, line='M  V30 2 9 2 3'"));
         }
     }
@@ -385,7 +385,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     void bondType10_hydrogenBond_cdkExceptionExpected_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType10_hydrogenBond_v3000.mol"))) {
             final CDKException exception =
-                    assertThrows(CDKException.class, () -> reader.readMolecule(SilentChemObjectBuilder.getInstance()));
+                    assertThrows(CDKException.class, () -> reader.readMolecule(ChemObjectBuilder.getInstance()));
             assertThat(exception.getMessage(), is("Error while parsing bond type: Unsupported bond type: 10, line='M  V30 2 10 2 3'"));
         }
     }
@@ -394,7 +394,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     void bondType11_invalidType_cdkExceptionExpected_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType11_invalidType_v3000.mol"))) {
             final CDKException exception =
-                    assertThrows(CDKException.class, () -> reader.readMolecule(SilentChemObjectBuilder.getInstance()));
+                    assertThrows(CDKException.class, () -> reader.readMolecule(ChemObjectBuilder.getInstance()));
             assertThat(exception.getMessage(), is("Error while parsing bond type: Invalid bond type: 11, line='M  V30 2 11 2 3'"));
         }
     }
@@ -402,7 +402,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType5_singleOrDouble_bondTopology_notSpecified_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_bondTopology_notSpecified_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -433,7 +433,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType5_singleOrDouble_bondTopology_inRing_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_bondTopology_inRing_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -465,7 +465,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType5_singleOrDouble_bondTopology_inChain_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_bondTopology_inChain_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -497,7 +497,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType5_singleOrDouble_bondTopology_invalidValue_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType5_singleOrDouble_bondTopology_invalidValue_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -527,7 +527,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType8_any_bondTopology_inRing_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType8_any_bondTopology_inRing_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("QueryAtomContainer"));
             // atom assertions
@@ -560,7 +560,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void bondType1_nonQueryBondType_bondTopology_inRing_test() throws Exception {
         try (MDLV3000Reader reader = new MDLV3000Reader(getClass().getResourceAsStream("bondType1_nonQueryBondType_bondTopology_inRing_v3000.mol"))) {
-            final IAtomContainer atomContainer = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            final IAtomContainer atomContainer = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
             // atom container assertions
             assertThat(atomContainer.getClass().getSimpleName(), is("AtomContainer"));
             // atom assertions
@@ -605,7 +605,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  V30 END BOND\n" +
                 "M  V30 END CTAB\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Iterable<IStereoElement> iter = mol.stereoElements();
@@ -644,7 +644,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  V30 END BOND\n" +
                 "M  V30 END CTAB\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Iterable<IStereoElement> iter = mol.stereoElements();
@@ -687,7 +687,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  V30 END COLLECTION\n" +
                 "M  V30 END CTAB\n" +
                 "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Iterable<IStereoElement> iter = mol.stereoElements();
@@ -729,7 +729,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  V30 END COLLECTION\n" +
                 "M  V30 END CTAB\n" +
                 "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             for (IStereoElement<?,?> se : mol.stereoElements()) {
@@ -755,7 +755,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
                 "M  V30 END BOND\n" +
                 "M  V30 END CTAB\n" +
                 "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Assertions.assertEquals(2, mol.getAtomCount());
@@ -765,7 +765,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testStereo0d() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("stereo0d.mdl3");
              MDLV3000Reader mdlr = new MDLV3000Reader(in)) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
@@ -814,7 +814,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
                        + "M  V30 END BOND\n"
                        + "M  V30 END CTAB\n"
                        + "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IAtomContainer sorted, swapped;
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(atoms + "M  V30 1 1 1 2\n" + "M  V30 2 1 2 3\n" + bonds))) {
             sorted = mdlr.read(bldr.newAtomContainer());
@@ -831,7 +831,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testV3000AtomMapping() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("atom-mapping-v3000.mol");
              MDLV3000Reader mdlr = new MDLV3000Reader(in)) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
@@ -844,7 +844,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testSdProperties() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("pubchem_paracetamol.mol");
              MDLV3000Reader mdlr = new MDLV3000Reader(in)) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
@@ -859,7 +859,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testSdPropertiesNoDelim() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("pubchem_paracetamol_nodelim.mol");
              MDLV3000Reader mdlr = new MDLV3000Reader(in)) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
@@ -874,7 +874,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testSdPropertiesDelimTrailingSpace() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("pubchem_paracetamol_delimnoise.mol");
              MDLV3000Reader mdlr = new MDLV3000Reader(in)) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
@@ -889,7 +889,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testInvalidStereochemistryCollectionShouldThrow() throws IOException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("invalid_stereochemistry_collection.mol");
              MDLV3000Reader mdlr = new MDLV3000Reader(in)) {
             mdlr.setReaderMode(IChemObjectReader.Mode.STRICT);
@@ -900,7 +900,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void testShouldIgnoreInvalidStereochemistryCollection() throws IOException, CDKException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (InputStream in = getClass().getResourceAsStream("invalid_stereochemistry_collection.mol");
              MDLV3000Reader mdlr = new MDLV3000Reader(in)) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
@@ -946,7 +946,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
                          "M  V30 END COLLECTION\n" +
                          "M  V30 END CTAB\n" +
                          "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(molfile))) {
             IAtomContainer mol = mdlr.read(bldr.newAtomContainer());
             Assertions.assertNotNull(mol);
@@ -962,7 +962,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void reactingCenterStatusValidValueMinusOneTest() throws CDKException, IOException {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer actual;
         // act
         try (MDLV3000Reader mdlv3000Reader = new MDLV3000Reader(getClass().getResourceAsStream("reactingCenterStatus_valueMinusOne_V3000.mol"))) {
@@ -979,7 +979,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void reactingCenterStatusValidValueOneTest() throws CDKException, IOException {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IAtomContainer actual;
         // act
         try (MDLV3000Reader mdlv3000Reader = new MDLV3000Reader(getClass().getResourceAsStream("reactingCenterStatus_valueOne_V3000.mol"))) {
@@ -996,7 +996,7 @@ class MDLV3000ReaderTest extends SimpleChemObjectReaderTest {
     @Test
     void reactingCenterStatusInvalidValueSevenTest() throws IOException {
         // arrange
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
         // act & assert
         try (MDLV3000Reader mdlv3000Reader = new MDLV3000Reader(getClass().getResourceAsStream("reactingCenterStatus_valueSeven_V3000.mol"))) {

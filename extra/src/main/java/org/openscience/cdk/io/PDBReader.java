@@ -40,31 +40,31 @@ import java.util.Set;
 
 import javax.vecmath.Point3d;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.config.AtomTypeFactory;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.graph.rebond.RebondTool;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IStrand;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.atomtype.AtomTypeFactory;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.RebondTool;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IStrand;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.PDBFormat;
 import org.openscience.cdk.io.setting.BooleanIOSetting;
 import org.openscience.cdk.io.setting.IOSetting;
-import org.openscience.cdk.protein.data.PDBAtom;
-import org.openscience.cdk.protein.data.PDBMonomer;
-import org.openscience.cdk.protein.data.PDBPolymer;
+import org.openscience.cdk.notify.PDBAtom;
+import org.openscience.cdk.notify.PDBMonomer;
+import org.openscience.cdk.notify.PDBPolymer;
 import org.openscience.cdk.protein.data.PDBStrand;
-import org.openscience.cdk.protein.data.PDBStructure;
+import org.openscience.cdk.notify.PDBStructure;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
@@ -723,7 +723,7 @@ public class PDBReader extends DefaultChemObjectReader {
         if (hetDictionary == null) {
             readHetDictionary();
             cdkAtomTypeFactory = AtomTypeFactory.getInstance("org/openscience/cdk/dict/data/cdk-atom-types.owl",
-                    DefaultChemObjectBuilder.getInstance());
+                                                             NotifyChemObjectBuilder.getInstance());
         }
 
         // lookup the atom type using the residue and name, if the atom is a hydrogen

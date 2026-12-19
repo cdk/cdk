@@ -22,7 +22,7 @@ import java.awt.Color;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * Atom coloring following RasMol/Chime Color scheme

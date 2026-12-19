@@ -19,8 +19,8 @@
 
 package org.openscience.cdk.isomorphism.matchers;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Represents a single substitute structure in an {@link IRGroupList}. <P>

@@ -7,13 +7,13 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IChemSequence;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IChemFile} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IChemFile} implementations.
  *
  */
 public abstract class AbstractChemFileTest extends AbstractChemObjectTest {

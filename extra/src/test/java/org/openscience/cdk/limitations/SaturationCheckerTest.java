@@ -22,16 +22,16 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IRing;
-import org.openscience.cdk.interfaces.IRingSet;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IRing;
+import org.openscience.cdk.api.IRingSet;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.SaturationChecker;
 
@@ -60,7 +60,7 @@ class SaturationCheckerTest {
      */
     @Test
     void testSaturate_WithNitrate() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom a1 = new Atom("O");
         mol.addAtom(a1);
         Atom a2 = new Atom("N");
@@ -135,7 +135,7 @@ class SaturationCheckerTest {
      */
     @Test
     void testSaturation_S4AtomType() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom a1 = new Atom("N");
         mol.addAtom(a1);
         Atom a2 = new Atom("H");
@@ -242,7 +242,7 @@ class SaturationCheckerTest {
      */
     @Test
     void testSaturate_NumberingProblem() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom a1 = new Atom("C");
         mol.addAtom(a1);
         Atom a2 = new Atom("C");
@@ -293,7 +293,7 @@ class SaturationCheckerTest {
     @Test
     void testIsSaturated_Proton() throws Exception {
         // test H+
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom h = new Atom("H");
         h.setFormalCharge(+1);
         m.addAtom(h);

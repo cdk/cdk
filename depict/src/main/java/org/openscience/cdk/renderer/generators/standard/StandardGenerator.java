@@ -24,16 +24,16 @@
 
 package org.openscience.cdk.renderer.generators.standard;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.geometry.GeometryUtil;
+import org.openscience.cdk.tools.GeometryUtil;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.IStereoElement;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.SymbolVisibility;
 import org.openscience.cdk.renderer.color.IAtomColorer;
@@ -54,8 +54,8 @@ import org.openscience.cdk.renderer.generators.BasicSceneGenerator;
 import org.openscience.cdk.renderer.generators.IGenerator;
 import org.openscience.cdk.renderer.generators.IGeneratorParameter;
 import org.openscience.cdk.renderer.generators.parameter.AbstractGeneratorParameter;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupType;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupType;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Vector2d;
@@ -1154,7 +1154,7 @@ public final class StandardGenerator implements IGenerator<IAtomContainer> {
      * @param bonds      the bonds connected to the atom
      * @param auxVectors additional vectors to avoid (filled spaced)
      * @return unit vector along which the annotation should be placed.
-     * @see #isPlainBond(org.openscience.cdk.interfaces.IBond)
+     * @see #isPlainBond(org.openscience.cdk.api.IBond)
      * @see VecmathUtil#newVectorInLargestGap(java.util.List)
      */
     static Vector2d newAtomAnnotationVector(IAtom atom, List<IBond> bonds, List<Vector2d> auxVectors) {

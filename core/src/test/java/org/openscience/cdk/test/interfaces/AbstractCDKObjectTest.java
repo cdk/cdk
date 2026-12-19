@@ -7,12 +7,12 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.test.CDKTestCase;
 
 /**
- * Tests the functionality of {@link org.openscience.cdk.interfaces.ICDKObject} implementations.
+ * Tests the functionality of {@link org.openscience.cdk.api.ICDKObject} implementations.
  *
  * @cdk.created 2010-10-22
  */

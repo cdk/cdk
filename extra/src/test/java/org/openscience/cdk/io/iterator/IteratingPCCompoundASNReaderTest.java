@@ -24,8 +24,8 @@ package org.openscience.cdk.io.iterator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -43,7 +43,7 @@ class IteratingPCCompoundASNReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getClassLoader().getResourceAsStream(filename);
         IteratingPCCompoundASNReader reader = new IteratingPCCompoundASNReader(ins,
-                DefaultChemObjectBuilder.getInstance());
+                                                                               NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         while (reader.hasNext()) {

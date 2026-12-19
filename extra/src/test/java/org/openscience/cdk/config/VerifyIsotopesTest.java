@@ -22,8 +22,8 @@ package org.openscience.cdk.config;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -38,7 +38,7 @@ class VerifyIsotopesTest {
 
     @Test
     void verifyIsotopeData() throws IOException {
-        IsotopeFactory expected = XMLIsotopeFactory.getInstance(SilentChemObjectBuilder.getInstance());
+        IsotopeFactory expected = XMLIsotopeFactory.getInstance(ChemObjectBuilder.getInstance());
         IsotopeFactory actual = Isotopes.getInstance();
 
         List<IIsotope> expectedIsotopes = new ArrayList<>(expected.isotopes());

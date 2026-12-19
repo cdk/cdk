@@ -20,9 +20,10 @@ package org.openscience.cdk.formula.rules;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Isotope;
-import org.openscience.cdk.formula.MolecularFormula;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.formula.IRule;
+import org.openscience.cdk.notify.Isotope;
+import org.openscience.cdk.notify.MolecularFormula;
+import org.openscience.cdk.api.IMolecularFormula;
 
 /**
  * Tests for formula restriction rules.

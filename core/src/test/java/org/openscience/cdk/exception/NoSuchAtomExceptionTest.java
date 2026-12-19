@@ -22,12 +22,13 @@ package org.openscience.cdk.exception;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.api.NoSuchAtomException;
 
 /**
  * Checks the functionality of the NoSuchAtomException class.
  *
  *
- * @see org.openscience.cdk.exception.NoSuchAtomException
+ * @see NoSuchAtomException
  */
 class NoSuchAtomExceptionTest {
 

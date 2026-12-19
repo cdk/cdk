@@ -25,8 +25,8 @@ package org.openscience.cdk.signature;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
 
 import signature.AbstractGraphSignature;
 import signature.AbstractVertexSignature;

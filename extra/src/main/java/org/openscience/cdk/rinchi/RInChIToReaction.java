@@ -19,12 +19,12 @@
 package org.openscience.cdk.rinchi;
 
 import io.github.dan2097.jnainchi.InchiStatus;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.inchi.InChIGeneratorFactory;
 import org.openscience.cdk.inchi.InChIToStructure;
-import org.openscience.cdk.interfaces.ICDKObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.ICDKObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IReaction;
 
 /**
  * This class generates a CDK IReaction for a given IUPAC Reaction International Chemical Identifier (RInChI).
@@ -43,7 +43,7 @@ import org.openscience.cdk.interfaces.IReaction;
  * </p>
  * Given a RInChI string a CDK reaction object can be produced as follows:
  * <pre>
- *     IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+ *     IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
  *     String rinchi = ....
  *     RInChIToReaction rinchiToReaction = new RInChIToReaction(rinchi, builder);
  *     if (rinchiToReaction.getStatus() == Status.SUCCESS) {

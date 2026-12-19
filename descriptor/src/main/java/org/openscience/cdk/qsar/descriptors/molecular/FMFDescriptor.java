@@ -20,9 +20,9 @@
 
 package org.openscience.cdk.qsar.descriptors.molecular;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.fragment.MurckoFragmenter;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.qsar.AbstractMolecularDescriptor;
 import org.openscience.cdk.qsar.DescriptorSpecification;
 import org.openscience.cdk.qsar.DescriptorValue;
@@ -57,7 +57,7 @@ public class FMFDescriptor extends AbstractMolecularDescriptor implements IMolec
     /**
      * Calculates the FMF descriptor value for the given {@link IAtomContainer}.
      *
-     * @param container An {@link org.openscience.cdk.interfaces.IAtomContainer} for which this descriptor
+     * @param container An {@link org.openscience.cdk.api.IAtomContainer} for which this descriptor
      *                  should be calculated
      * @return An object of {@link org.openscience.cdk.qsar.DescriptorValue} that contains the
      *         calculated FMF descriptor value as well as specification details
@@ -162,7 +162,7 @@ public class FMFDescriptor extends AbstractMolecularDescriptor implements IMolec
      * This method does nothing, since the descriptor has no parameters
      *
      * @param params An array of Object containing the parameters for this descriptor
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      *          if invalid number of type of parameters are passed to it
      * @see #getParameters
      */

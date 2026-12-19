@@ -24,7 +24,7 @@
 
 package org.openscience.cdk.renderer.color;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 import java.awt.Color;
 

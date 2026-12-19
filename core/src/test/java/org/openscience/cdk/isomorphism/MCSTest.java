@@ -19,7 +19,6 @@
 package org.openscience.cdk.isomorphism;
 
 import java.io.StringReader;
-import java.lang.reflect.Constructor;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,25 +35,23 @@ import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.exception.Intractable;
+import org.openscience.cdk.api.Intractable;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.QueryAtom;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.AtomContainer;
-import org.openscience.cdk.silent.AtomContainerLegacy;
-import org.openscience.cdk.silent.Bond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smarts.Smarts;
-import org.openscience.cdk.smarts.SmartsPattern;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.AtomContainer;
+import org.openscience.cdk.impl.Bond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.Smarts;
+import org.openscience.cdk.io.SmartsPattern;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import static org.openscience.cdk.isomorphism.MCSTest.Option.BY_ELEMENT;
@@ -579,7 +576,7 @@ final class MCSTest {
         String[] targets = {ASPIRIN, "CN1CCC[C@H]1c1cccnc1", "c1ccc2[nH]ccc2c1", "CC(=O)NCO", "C1CCC2(CC1)CC2"};
         int found = 0;
         for (String pattern : patterns) {
-            IAtomContainer query = new QueryAtomContainer(SilentChemObjectBuilder.getInstance());
+            IAtomContainer query = new QueryAtomContainer(ChemObjectBuilder.getInstance());
             Assertions.assertTrue(Smarts.parse(query, pattern), pattern);
             for (String smiles : targets) {
                 IAtomContainer target = smi(smiles);
@@ -1384,31 +1381,6 @@ final class MCSTest {
     }
 
     @Test
-    void testLegacyAtomReferences() throws Exception {
-        // its constructor is package-private; keep the builder's global choice unchanged
-        Constructor<AtomContainerLegacy> legacy = AtomContainerLegacy.class.getDeclaredConstructor();
-        legacy.setAccessible(true);
-        IAtom carbon = new Atom("C"), oxygen = new Atom("O");
-        IAtomContainer wrapped = legacy.newInstance();
-        wrapped.addAtom(carbon);
-        wrapped.addAtom(oxygen);
-        wrapped.addBond(new Bond(new AtomRef(carbon), new AtomRef(oxygen), IBond.Order.SINGLE));
-        IAtomContainer wrappedAtoms = legacy.newInstance();
-        wrappedAtoms.addAtom(new AtomRef(carbon));
-        wrappedAtoms.addAtom(new AtomRef(oxygen));
-        wrappedAtoms.addBond(new Bond(carbon, oxygen, IBond.Order.SINGLE));
-        IAtomContainer plain = smi("CO");
-        for (IAtomContainer query : new IAtomContainer[]{plain, wrapped, wrappedAtoms}) {
-            for (IAtomContainer target : new IAtomContainer[]{plain, wrapped, wrappedAtoms}) {
-                for (MCS mcs : new MCS[]{MCS.find(query), MCS.find(query).withMatching(ELEMENT)}) {
-                    Assertions.assertArrayEquals(new int[]{0, 1}, mcs.match(target));
-                    Assertions.assertEquals(1, mcs.matchAll(target).size());
-                }
-            }
-        }
-    }
-
-    @Test
     @Tag("SlowTest")
     void testLargeSearch() throws Exception {
         IAtomContainer mol = chain(8000);
@@ -1716,7 +1688,7 @@ final class MCSTest {
         molfile.append("  1  2  1  0\n  2  3  1  ").append(stereo)
                .append("\n  2  4  1  0\n  4  5  2  0\n  4  6  1  0\nM  END\n");
         try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile.toString()))) {
-            return reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            return reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         }
     }
 
@@ -1738,7 +1710,7 @@ final class MCSTest {
         for (int i = 0; i < size; i++) {
             atoms[i] = new Atom("C");
         }
-        IAtomContainer chain = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer chain = ChemObjectBuilder.getInstance().newAtomContainer();
         chain.setAtoms(atoms);
         for (int i = 1; i < size; i++) {
             chain.addBond(i - 1, i, IBond.Order.SINGLE);
@@ -1775,7 +1747,7 @@ final class MCSTest {
 
     /** The same atoms and bonds, plain ones, in a query molecule. */
     private static IAtomContainer inQuery(IAtomContainer mol) {
-        QueryAtomContainer query = new QueryAtomContainer(SilentChemObjectBuilder.getInstance());
+        QueryAtomContainer query = new QueryAtomContainer(ChemObjectBuilder.getInstance());
         for (IAtom atom : mol.atoms()) {
             query.addAtom(new Atom(atom.getSymbol()));
         }

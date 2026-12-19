@@ -19,9 +19,9 @@
 
 package org.openscience.cdk.aromaticity;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IElement;
 
 /**
  * Determine the {@link org.openscience.cdk.aromaticity.AromaticType} of an
@@ -119,7 +119,7 @@ final class AromaticTypeMatcher {
      * <br/>
      * <b>Prerequisites: the atom and attached bonds should have their
      * ring membership marked using:
-     * ({@link org.openscience.cdk.graph.Cycles#markRingAtomsAndBonds(org.openscience.cdk.interfaces.IAtomContainer)} )</b>
+     * ({@link org.openscience.cdk.graph.Cycles#markRingAtomsAndBonds(org.openscience.cdk.api.IAtomContainer)} )</b>
      *
      * @param atom the atom
      * @return the aromatic atom type

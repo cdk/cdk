@@ -21,14 +21,14 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.qsar.result.IntegerResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.LonePairElectronChecker;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -54,7 +54,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
         //O=CC
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom O1 = new Atom("O");
         Atom c2 = new Atom("C");
         c2.setImplicitHydrogenCount(1);
@@ -83,7 +83,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
         //[O+]#CC
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom O1 = new Atom("O");
         O1.setFormalCharge(1);
         Atom c2 = new Atom("C");
@@ -112,7 +112,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
         //[C+]CC
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom c1 = new Atom("C");
         c1.setFormalCharge(1);
         c1.setImplicitHydrogenCount(2);
@@ -143,7 +143,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
         //SO3
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom S1 = new Atom("S");
         Atom O2 = new Atom("O");
         Atom O3 = new Atom("O");
@@ -175,7 +175,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
         //XeF4
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom Xe1 = new Atom("Xe");
         Atom F2 = new Atom("F");
         Atom F3 = new Atom("F");
@@ -211,7 +211,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
         //IF2-
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom I1 = new Atom("I");
         I1.setFormalCharge(-1);
         Atom F2 = new Atom("F");
@@ -247,7 +247,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
 
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("F-C=C");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
@@ -274,7 +274,7 @@ class AtomHybridizationVSEPRDescriptorTest extends AtomicDescriptorTest {
 
         AtomHybridizationVSEPRDescriptor descriptor = new AtomHybridizationVSEPRDescriptor();
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[F+]=C-[C-]");
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);

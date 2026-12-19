@@ -20,7 +20,7 @@ package org.openscience.cdk.renderer.generators;
 
 import java.util.List;
 
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.IRenderingElement;
 

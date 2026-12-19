@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractPolymerTest;
-import org.openscience.cdk.interfaces.IPolymer;
+import org.openscience.cdk.api.IPolymer;
 
 /**
  * Checks the functionality of the {@link DebugPolymer}.

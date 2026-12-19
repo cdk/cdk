@@ -27,15 +27,16 @@ import java.io.ByteArrayInputStream;
 import nu.xom.Element;
 
 import org.junit.jupiter.api.Assertions;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 import org.openscience.cdk.io.CMLReader;
 import org.openscience.cdk.libio.cml.Convertor;
+import org.openscience.cdk.notify.ChemFile;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -65,7 +66,7 @@ class CMLRoundTripTool {
         logger.debug("CML string: ", cmlString);
         CMLReader reader = new CMLReader(new ByteArrayInputStream(cmlString.getBytes()));
 
-        IChemFile file = reader.read(new org.openscience.cdk.ChemFile());
+        IChemFile file = reader.read(new ChemFile());
         reader.close();
         Assertions.assertNotNull(file);
         Assertions.assertEquals(1, file.getChemSequenceCount());
@@ -113,7 +114,7 @@ class CMLRoundTripTool {
         logger.debug("CML string: ", cmlString);
         CMLReader reader = new CMLReader(new ByteArrayInputStream(cmlString.getBytes()));
 
-        IChemFile file = reader.read(new org.openscience.cdk.ChemFile());
+        IChemFile file = reader.read(new ChemFile());
         reader.close();
         Assertions.assertNotNull(file);
         Assertions.assertEquals(1, file.getChemSequenceCount());

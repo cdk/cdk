@@ -20,8 +20,8 @@ package org.openscience.cdk.tools;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IBioPolymer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IBioPolymer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  */
@@ -29,7 +29,7 @@ class ProteinBuilderToolTest {
 
     @Test
     void testCreateProtein() throws Exception {
-        IBioPolymer protein = ProteinBuilderTool.createProtein("GAGA", SilentChemObjectBuilder.getInstance());
+        IBioPolymer protein = ProteinBuilderTool.createProtein("GAGA", ChemObjectBuilder.getInstance());
         Assertions.assertNotNull(protein);
         Assertions.assertEquals(4, protein.getMonomerCount());
         Assertions.assertEquals(1, protein.getStrandCount());

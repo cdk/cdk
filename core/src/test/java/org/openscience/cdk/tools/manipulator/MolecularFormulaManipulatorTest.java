@@ -20,22 +20,22 @@ package org.openscience.cdk.tools.manipulator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.Isotope;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.Isotope;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.formula.MolecularFormula;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.notify.MolecularFormula;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IMolecularFormula;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
 
@@ -55,7 +55,7 @@ import static org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator.
  */
 class MolecularFormulaManipulatorTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     /**
      *  Constructor for the MolecularFormulaManipulatorTest object.
@@ -753,7 +753,7 @@ class MolecularFormulaManipulatorTest {
     void testGetAtomContainer_String_IChemObjectBuilder() {
         String mf = "C2H4";
         IAtomContainer atomContainer = MolecularFormulaManipulator.getAtomContainer(mf,
-                DefaultChemObjectBuilder.getInstance());
+                                                                                    NotifyChemObjectBuilder.getInstance());
         Assertions.assertEquals(6, atomContainer.getAtomCount());
     }
 
@@ -963,12 +963,12 @@ class MolecularFormulaManipulatorTest {
      */
     @Test
     void testSingleAtomFromSmiles() throws CDKException {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
 
         // previously performed inside SmilesParser
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
-        CDKHydrogenAdder.getInstance(DefaultChemObjectBuilder.getInstance()).addImplicitHydrogens(mol);
+        CDKHydrogenAdder.getInstance(NotifyChemObjectBuilder.getInstance()).addImplicitHydrogens(mol);
 
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula(mol);
         double exactMass = MolecularFormulaManipulator.getTotalExactMass(mf);
@@ -1121,7 +1121,7 @@ class MolecularFormulaManipulatorTest {
         IAtomContainer mol = mols.get(0);
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
-        CDKHydrogenAdder ha = CDKHydrogenAdder.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKHydrogenAdder ha = CDKHydrogenAdder.getInstance(NotifyChemObjectBuilder.getInstance());
         ha.addImplicitHydrogens(mol);
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
 
@@ -1135,7 +1135,7 @@ class MolecularFormulaManipulatorTest {
      */
     @Test
     void testHelium() {
-        IAtomContainer helium = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer helium = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         helium.addAtom(new Atom("He"));
 
         IMolecularFormula formula = MolecularFormulaManipulator.getMolecularFormula(helium);
@@ -1148,7 +1148,7 @@ class MolecularFormulaManipulatorTest {
      */
     @Test
     void testAmericum() {
-        IAtomContainer helium = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer helium = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         helium.addAtom(new Atom("Am"));
 
         IMolecularFormula formula = MolecularFormulaManipulator.getMolecularFormula(helium);
@@ -1162,7 +1162,7 @@ class MolecularFormulaManipulatorTest {
     @Test
     void testImplicitH() throws Exception {
 
-        CDKHydrogenAdder adder = CDKHydrogenAdder.getInstance(SilentChemObjectBuilder.getInstance());
+        CDKHydrogenAdder adder = CDKHydrogenAdder.getInstance(ChemObjectBuilder.getInstance());
 
         IAtomContainer mol = TestMoleculeFactory.makeBenzene();
 
@@ -1218,7 +1218,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void acceptMinusAsInput() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula("[PO4]3–",
                                                                                bldr);
         assertThat(mf.getCharge(), is(-3));
@@ -1226,7 +1226,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void deprotonatePhenol() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula("C6H6O", bldr);
         Assertions.assertTrue(adjustProtonation(mf, -1));
         assertThat(MolecularFormulaManipulator.getString(mf), is("[C6H5O]-"));
@@ -1235,7 +1235,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void protonatePhenolate() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula("[C6H5O]-", bldr);
         Assertions.assertTrue(adjustProtonation(mf, +1));
         assertThat(MolecularFormulaManipulator.getString(mf), is("C6H6O"));
@@ -1245,7 +1245,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void protonatePhenolateMajorIsotopes() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMajorIsotopeMolecularFormula("[C6H5O]-", bldr);
         Assertions.assertTrue(adjustProtonation(mf, +1));
         assertThat(MolecularFormulaManipulator.getString(mf), is("C6H6O"));
@@ -1255,7 +1255,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void deprotonateHClInsufficientHydrogens() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula("HCl", bldr);
         String formula = MolecularFormulaManipulator.getString(mf);
         Integer charge = mf.getCharge();
@@ -1266,7 +1266,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void deprontateHCl() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula("HCl", bldr);
         Assertions.assertTrue(adjustProtonation(mf, -1));
         assertThat(MolecularFormulaManipulator.getString(mf), is("[Cl]-"));
@@ -1276,7 +1276,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void prontateChloride() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula("[Cl]-", bldr);
         Assertions.assertTrue(adjustProtonation(mf, +1));
         assertThat(MolecularFormulaManipulator.getString(mf), is("ClH"));
@@ -1286,14 +1286,14 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void deprontateChloride() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula("[Cl]-", bldr);
         Assertions.assertFalse(adjustProtonation(mf, -1));
     }
 
     @Test
     void protonateDeuteratedPhenolate() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = bldr.newInstance(IMolecularFormula.class);
         // [C6DH4O]- (parser not good enough ATM so need to create like this)
         IIsotope deuterium = Isotopes.get(IElement.H, 2);
@@ -1313,7 +1313,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void testMassNumberDisplay() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = bldr.newInstance(IMolecularFormula.class);
 
         mf.addIsotope(new Atom("C"), 7);
@@ -1328,14 +1328,14 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void largeNumberOfAtoms() {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         assertThat(getAtomCount(getMolecularFormula("C9999999", builder)),
                 is(9999999));
     }
 
     @Test
     void tooLargeNumberOfAtoms() {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         Assertions.assertThrows(NumberFormatException.class,
                                 () -> {
                                     getAtomCount(getMolecularFormula("C10000000", builder)); // should throw
@@ -1344,7 +1344,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void testMassNumberDisplayWithDefinedIsotopes() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = bldr.newInstance(IMolecularFormula.class);
 
         mf.addIsotope(Isotopes.major(IElement.C), 7);
@@ -1360,7 +1360,7 @@ class MolecularFormulaManipulatorTest {
     @Test
     void parseMFMass() throws Exception {
         String str = "C7H3[81]BrBrO3";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula(str, builder);
         assertThat(MolecularFormulaManipulator.getString(mf, false, true),
             is("C7H3Br[81]BrO3"));
@@ -1371,7 +1371,7 @@ class MolecularFormulaManipulatorTest {
         String f = "[C3H7]+";
         IMolecularFormula m =
                 MolecularFormulaManipulator.getMolecularFormula(f,
-                                                                SilentChemObjectBuilder.getInstance());
+                                                                ChemObjectBuilder.getInstance());
         assertThat(MolecularFormulaManipulator.getString(m), is("[C3H7]+"));
     }
 
@@ -1387,7 +1387,7 @@ class MolecularFormulaManipulatorTest {
 
 
     private static void assertMass(String str, double expMass, int flav) {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf =
             MolecularFormulaManipulator.getMolecularFormula(str, bldr);
         double act = MolecularFormulaManipulator.getMass(mf, flav);
@@ -1417,7 +1417,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void getMassCranbin() {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf =
                 MolecularFormulaManipulator.getMolecularFormula("C202H315N55O64S6",
                                                                 bldr);
@@ -1433,7 +1433,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void getMassCranbinSpecIsotopes() {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf =
                 MolecularFormulaManipulator.getMolecularFormula("[12]C200[13]C2[1]H315[14]N55[16]O64[32]S6",
                                                                bldr);
@@ -1449,7 +1449,7 @@ class MolecularFormulaManipulatorTest {
 
     @Test
     void getMassCranbinMixedSpecIsotopes() {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf =
                 MolecularFormulaManipulator.getMolecularFormula("C200[13]C2H315N55O64S6",
                                                                 bldr);
@@ -1464,7 +1464,7 @@ class MolecularFormulaManipulatorTest {
     }
 
     void roundtrip(String mfStr, String expected) {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IMolecularFormula mf =
             MolecularFormulaManipulator.getMolecularFormula(mfStr, bldr);
         String actual = getString(mf, false, true);

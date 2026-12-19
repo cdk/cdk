@@ -7,10 +7,10 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IMonomer;
+import org.openscience.cdk.api.IMonomer;
 
 /**
- * TestCase for {@link org.openscience.cdk.interfaces.IMonomer} implementations.
+ * TestCase for {@link org.openscience.cdk.api.IMonomer} implementations.
  *
  *
  * @author Edgar Luttman &lt;edgar@uni-paderborn.de&gt;

@@ -26,8 +26,8 @@ import java.util.HashMap;
 
 import javax.vecmath.Point2d;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Tool to make projections from 3D to 2D.

@@ -25,12 +25,12 @@
 package org.openscience.cdk.stereo;
 
 import org.openscience.cdk.graph.GraphUtil;
-import org.openscience.cdk.graph.invariant.Canon;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.ringsearch.RingSearch;
+import org.openscience.cdk.graph.Canon;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.graph.RingSearch;
 
 import java.util.ArrayList;
 import java.util.Arrays;

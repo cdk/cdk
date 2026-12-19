@@ -34,16 +34,16 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.aromaticity.ElectronDonation;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.ConnectivityChecker;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smarts.Smarts;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.Smarts;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import static org.openscience.cdk.isomorphism.MCSCasesTest.Condition.ANY;
@@ -898,7 +898,7 @@ final class MCSCasesTest {
             return prepare(c.pair.query, c.prep);
         }
         // a query container, as VentoFoggia and UniversalIsomorphismTester take only that as a query
-        IAtomContainer query = new QueryAtomContainer(SilentChemObjectBuilder.getInstance());
+        IAtomContainer query = new QueryAtomContainer(ChemObjectBuilder.getInstance());
         Assertions.assertTrue(Smarts.parse(query, c.pair.query), c.pair.query);
         return query;
     }

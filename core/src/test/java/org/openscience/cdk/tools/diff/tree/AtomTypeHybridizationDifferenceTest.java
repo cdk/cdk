@@ -20,7 +20,7 @@ package org.openscience.cdk.tools.diff.tree;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomType;
+import org.openscience.cdk.api.IAtomType;
 
 /**
  */

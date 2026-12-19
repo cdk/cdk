@@ -2,17 +2,17 @@ package org.openscience.cdk.graph;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IRingSet;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IRingSet;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 import java.util.Arrays;
@@ -38,7 +38,7 @@ import static org.openscience.cdk.templates.TestMoleculeFactory.makeNaphthalene;
 class CyclesTest {
 
     private static void assertRingAtomMembership(String smi, int rcount, int ratoms, int rbonds) throws InvalidSmilesException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(builder);
         IAtomContainer mol = smipar.parseSmiles(smi);
         Assertions.assertEquals(rcount, Cycles.markRingAtomsAndBonds(mol), "Unexpected ring count");
@@ -294,7 +294,7 @@ class CyclesTest {
         String path = "boronBuckyBall.mol";
         MDLV2000Reader mdl = new MDLV2000Reader(getClass().getResourceAsStream(path));
         try {
-            return mdl.read(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+            return mdl.read(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         } finally {
             mdl.close();
         }
@@ -305,13 +305,13 @@ class CyclesTest {
     }
 
     private static IAtomContainer loadSmiles(String smi) throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         return mol;
     }
 
     private static void assertRingSizes(String smi, int ... expected) throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         Cycles.markRingAtomsAndBonds(mol);
         int[] actual = new int[mol.getAtomCount()];

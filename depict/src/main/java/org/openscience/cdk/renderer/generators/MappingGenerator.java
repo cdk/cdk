@@ -25,9 +25,9 @@ import java.util.List;
 
 import javax.vecmath.Point2d;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IMapping;
-import org.openscience.cdk.interfaces.IReaction;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IMapping;
+import org.openscience.cdk.api.IReaction;
 import org.openscience.cdk.renderer.RendererModel;
 import org.openscience.cdk.renderer.elements.ElementGroup;
 import org.openscience.cdk.renderer.elements.IRenderingElement;

@@ -26,26 +26,26 @@ import javax.vecmath.Point2d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.test.CDKTestCase;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.PseudoAtom;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.PseudoAtom;
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IMolecularFormula;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
 import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
@@ -64,9 +64,9 @@ import static org.hamcrest.MatcherAssert.assertThat;
  */
 class CDKHydrogenAdderTest extends CDKTestCase {
 
-    private final static CDKHydrogenAdder   adder   = CDKHydrogenAdder.getInstance(SilentChemObjectBuilder
+    private final static CDKHydrogenAdder   adder   = CDKHydrogenAdder.getInstance(ChemObjectBuilder
                                                             .getInstance());
-    private final static CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(SilentChemObjectBuilder
+    private final static CDKAtomTypeMatcher matcher = CDKAtomTypeMatcher.getInstance(ChemObjectBuilder
                                                             .getInstance());
 
     @Test
@@ -76,7 +76,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testMethane() throws Exception {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom newAtom = new Atom(Elements.CARBON);
         molecule.addAtom(newAtom);
         IAtomType type = matcher.findMatchingAtomType(molecule, newAtom);
@@ -91,7 +91,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testFormaldehyde() throws Exception {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom newAtom = new Atom(Elements.CARBON);
         IAtom newAtom2 = new Atom(Elements.OXYGEN);
         molecule.addAtom(newAtom);
@@ -114,7 +114,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testMethanol() throws Exception {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom newAtom = new Atom(Elements.CARBON);
         IAtom newAtom2 = new Atom(Elements.OXYGEN);
         molecule.addAtom(newAtom);
@@ -137,7 +137,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testHCN() throws Exception {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom newAtom = new Atom(Elements.CARBON);
         IAtom newAtom2 = new Atom(Elements.NITROGEN);
         molecule.addAtom(newAtom);
@@ -160,7 +160,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testMethylAmine() throws Exception {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom newAtom = new Atom(Elements.CARBON);
         IAtom newAtom2 = new Atom(Elements.NITROGEN);
         molecule.addAtom(newAtom);
@@ -183,7 +183,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testMethyleneImine() throws Exception {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         IAtom newAtom = new Atom(Elements.CARBON);
         IAtom newAtom2 = new Atom(Elements.NITROGEN);
         molecule.addAtom(newAtom);
@@ -206,7 +206,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testSulphur() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("S");
         mol.addAtom(atom);
         IAtomType type = matcher.findMatchingAtomType(mol, atom);
@@ -222,7 +222,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testSulfurTrioxide() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer molecule = parser.parseSmiles("O=S(=O)=O");
         IAtom sulfur = molecule.getAtom(1);
         sulfur.setImplicitHydrogenCount(null);
@@ -235,7 +235,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testProton() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom proton = new Atom("H");
         proton.setFormalCharge(+1);
         mol.addAtom(proton);
@@ -255,7 +255,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testHydrogen() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom proton = new Atom("H");
         mol.addAtom(proton);
         IAtomType type = matcher.findMatchingAtomType(mol, proton);
@@ -274,7 +274,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testAmmonia() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom nitrogen = new Atom("N");
         mol.addAtom(nitrogen);
         IAtomType type = matcher.findMatchingAtomType(mol, nitrogen);
@@ -288,7 +288,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testAmmonium() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom nitrogen = new Atom("N");
         nitrogen.setFormalCharge(+1);
         mol.addAtom(nitrogen);
@@ -303,7 +303,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testWater() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom oxygen = new Atom("O");
         mol.addAtom(oxygen);
         IAtomType type = matcher.findMatchingAtomType(mol, oxygen);
@@ -317,7 +317,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testHydroxonium() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom oxygen = new Atom("O");
         oxygen.setFormalCharge(+1);
         mol.addAtom(oxygen);
@@ -332,7 +332,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testHydroxyl() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom oxygen = new Atom("O");
         oxygen.setFormalCharge(-1);
         mol.addAtom(oxygen);
@@ -362,7 +362,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
     }
 
     private void halogenTest(String halogen) throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom(halogen);
         mol.addAtom(atom);
         IAtomType type = matcher.findMatchingAtomType(mol, atom);
@@ -376,7 +376,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
     }
 
     private void negativeHalogenTest(String halogen) throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom(halogen);
         atom.setFormalCharge(-1);
         mol.addAtom(atom);
@@ -392,7 +392,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testSulfite() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom s = new Atom("S");
         Atom o1 = new Atom("O");
         Atom o2 = new Atom("O");
@@ -437,7 +437,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testAceticAcid() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom carbonylOxygen = new Atom("O");
         Atom hydroxylOxygen = new Atom("O");
         Atom methylCarbon = new Atom("C");
@@ -465,7 +465,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testEthane() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom carbon1 = new Atom("C");
         Atom carbon2 = new Atom("C");
         Bond b = new Bond(carbon1, carbon2, IBond.Order.SINGLE);
@@ -483,7 +483,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testEthaneWithPresetImplicitHCount() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom carbon1 = new Atom("C");
         Atom carbon2 = new Atom("C");
         Bond b = new Bond(carbon1, carbon2, IBond.Order.SINGLE);
@@ -504,7 +504,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testEthene() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom carbon1 = new Atom("C");
         Atom carbon2 = new Atom("C");
         Bond b = new Bond(carbon1, carbon2, IBond.Order.DOUBLE);
@@ -522,7 +522,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testEthyne() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom carbon1 = new Atom("C");
         Atom carbon2 = new Atom("C");
         Bond b = new Bond(carbon1, carbon2, IBond.Order.TRIPLE);
@@ -540,7 +540,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testAromaticSaturation() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -571,7 +571,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testaddImplicitHydrogensToSatisfyValency_OldValue() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
         Atom oxygen = new Atom("O");
         mol.addAtom(oxygen);
@@ -589,7 +589,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testAdenine() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer(); // Adenine
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer(); // Adenine
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "C");
         a1.setPoint2d(new Point2d(21.0223, -17.2946));
         mol.addAtom(a1);
@@ -658,7 +658,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
         String filename = "carbocations.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         findAndConfigureAtomTypesForAllAtoms(molecule);
         adder.addImplicitHydrogens(molecule);
         Assertions.assertEquals(2, molecule.getAtom(0).getImplicitHydrogenCount().intValue());
@@ -675,7 +675,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
         String filename = "furan.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         findAndConfigureAtomTypesForAllAtoms(molecule);
         adder.addImplicitHydrogens(molecule);
         Assertions.assertEquals(1, molecule.getAtom(0).getImplicitHydrogenCount().intValue());
@@ -689,7 +689,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
         String filename = "furan.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins);
-        IAtomContainer molecule = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+        IAtomContainer molecule = reader.read(ChemObjectBuilder.getInstance().newAtomContainer());
         findAndConfigureAtomTypesForAllAtoms(molecule);
         for (IAtom atom : molecule.atoms()) {
             adder.addImplicitHydrogens(molecule, atom);
@@ -702,7 +702,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testPseudoAtom() throws Exception {
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new PseudoAtom("Waterium"));
         findAndConfigureAtomTypesForAllAtoms(molecule);
         Assertions.assertNull(molecule.getAtom(0).getImplicitHydrogenCount());
@@ -710,7 +710,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testNaCl() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom cl = new Atom("Cl");
         cl.setFormalCharge(-1);
         mol.addAtom(cl);
@@ -762,7 +762,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
      */
     @Test
     void testBug1627763() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "O"));
         mol.addBond(mol.getBuilder().newInstance(IBond.class, mol.getAtom(0), mol.getAtom(1),
@@ -784,7 +784,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void testMercaptan() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
         mol.addAtom(mol.getBuilder().newInstance(IAtom.class, "C"));
@@ -824,7 +824,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void unknownAtomTypeLeavesHydrogenCountAlone() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         CDKHydrogenAdder hydrogenAdder = CDKHydrogenAdder.getInstance(bldr);
         IAtomContainer container = bldr.newInstance(IAtomContainer.class);
         IAtom atom = bldr.newInstance(IAtom.class, "C");
@@ -837,7 +837,7 @@ class CDKHydrogenAdderTest extends CDKTestCase {
 
     @Test
     void unknownAtomTypeLeavesHydrogenCountAloneUnlessNull() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         CDKHydrogenAdder hydrogenAdder = CDKHydrogenAdder.getInstance(bldr);
         IAtomContainer container = bldr.newInstance(IAtomContainer.class);
         IAtom atom = bldr.newInstance(IAtom.class, "C");

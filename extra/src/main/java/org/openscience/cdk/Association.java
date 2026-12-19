@@ -24,11 +24,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.IElectronContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.Atom;
 
 /**
  * Base class for storing interactions like hydrogen bonds and ionic interactions.
@@ -63,7 +65,7 @@ public class Association implements IElectronContainer, java.io.Serializable, Cl
      *
      * @param atom1 An atom to be associated with another atom
      * @param atom2 An atom to be associated with another atom
-     * @see org.openscience.cdk.Atom
+     * @see Atom
      */
     public Association(IAtom atom1, IAtom atom2) {
         atoms = new IAtom[2];
@@ -75,7 +77,7 @@ public class Association implements IElectronContainer, java.io.Serializable, Cl
     /**
      * Constructs an empty association.
      *
-     * @see org.openscience.cdk.Atom
+     * @see Atom
      */
     public Association() {
         atoms = new IAtom[2];

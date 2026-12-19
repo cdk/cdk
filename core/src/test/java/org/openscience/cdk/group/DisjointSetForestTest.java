@@ -26,6 +26,7 @@ import java.util.Arrays;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.tools.DisjointSetForest;
 
 /**
  * @author maclean

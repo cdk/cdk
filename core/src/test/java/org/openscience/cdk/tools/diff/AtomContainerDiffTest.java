@@ -26,9 +26,9 @@ import java.io.IOException;
 
 import org.hamcrest.MatcherAssert;
 import org.junit.jupiter.api.Assertions;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;

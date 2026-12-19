@@ -19,7 +19,7 @@
 package org.openscience.cdk.rinchi;
 
 import io.github.dan2097.jnainchi.InchiStatus;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.inchi.InChIGenerator;
 
 /**

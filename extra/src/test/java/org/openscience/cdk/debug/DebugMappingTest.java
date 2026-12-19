@@ -23,8 +23,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractMappingTest;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IMapping;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IMapping;
 import org.openscience.cdk.test.interfaces.ITestObjectBuilder;
 
 /**

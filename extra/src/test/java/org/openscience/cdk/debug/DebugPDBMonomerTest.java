@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractPDBMonomerTest;
-import org.openscience.cdk.interfaces.IPDBMonomer;
+import org.openscience.cdk.api.IPDBMonomer;
 
 /**
  * Checks the functionality of the {@link DebugPDBMonomer}.

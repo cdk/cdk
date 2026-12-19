@@ -22,8 +22,8 @@
  */
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 
 /**
  * This class allows the user to iterate through the set of all possible

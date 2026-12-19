@@ -32,11 +32,11 @@ package org.openscience.cdk.fingerprint.model;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Tag;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.fingerprint.CircularFingerprinter;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.io.iterator.IteratingSDFReader;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.io.IteratingSDFReader;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -219,7 +219,7 @@ class BayesianTest {
         String strType = classType == CircularFingerprinter.CLASS_ECFP6 ? "ECFP6" : "FCFP6";
         writeln("Comparing hash codes for " + strType + "/folding=" + folding);
 
-        IAtomContainer mol = new IteratingSDFReader(new StringReader(molstr), DefaultChemObjectBuilder.getInstance())
+        IAtomContainer mol = new IteratingSDFReader(new StringReader(molstr), NotifyChemObjectBuilder.getInstance())
                 .next();
         Bayesian model = new Bayesian(classType, folding);
         model.addMolecule(mol, false);
@@ -279,7 +279,7 @@ class BayesianTest {
 
         try {
             InputStream in = this.getClass().getClassLoader().getResourceAsStream("data/cdd/" + sdfile);
-            IteratingSDFReader rdr = new IteratingSDFReader(in, DefaultChemObjectBuilder.getInstance());
+            IteratingSDFReader rdr = new IteratingSDFReader(in, NotifyChemObjectBuilder.getInstance());
 
             int row = 0, numActives = 0;
             while (rdr.hasNext()) {
@@ -334,7 +334,7 @@ class BayesianTest {
         boolean failed = false;
         try {
             InputStream in = this.getClass().getClassLoader().getResourceAsStream("data/cdd/" + sdfile);
-            IteratingSDFReader rdr = new IteratingSDFReader(in, DefaultChemObjectBuilder.getInstance());
+            IteratingSDFReader rdr = new IteratingSDFReader(in, NotifyChemObjectBuilder.getInstance());
 
             int row = 0, numActives = 0;
             while (rdr.hasNext()) {
@@ -380,7 +380,7 @@ class BayesianTest {
 
         try {
             InputStream in = this.getClass().getClassLoader().getResourceAsStream("data/cdd/" + sdfile);
-            IteratingSDFReader rdr = new IteratingSDFReader(in, DefaultChemObjectBuilder.getInstance());
+            IteratingSDFReader rdr = new IteratingSDFReader(in, NotifyChemObjectBuilder.getInstance());
             Bayesian model = new Bayesian(classType, folding);
             model.setPerceiveStereo(perceiveStereo);
 

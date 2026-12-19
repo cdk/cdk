@@ -28,14 +28,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Assertions;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -60,7 +60,7 @@ class InChIGeneratorFactoryTest {
      */
     @Test
     void testGetInChIGenerator_IAtomContainer() throws Exception {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a = new Atom("Cl");
         a.setImplicitHydrogenCount(1);
         ac.addAtom(a);
@@ -74,7 +74,7 @@ class InChIGeneratorFactoryTest {
      */
     @Test
     void testGetInChIGenerator_IAtomContainer_String() throws Exception {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a = new Atom("Cl");
         a.setImplicitHydrogenCount(1);
         ac.addAtom(a);
@@ -88,7 +88,7 @@ class InChIGeneratorFactoryTest {
      */
     @Test
     void testGetInChIGenerator_IAtomContainer_NullString() throws Exception {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a = new Atom("Cl");
         a.setImplicitHydrogenCount(1);
         ac.addAtom(a);
@@ -102,7 +102,7 @@ class InChIGeneratorFactoryTest {
      */
     @Test
     void testGetInChIGenerator_IAtomContainer_StringSeparators() throws Exception {
-    	SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+    	SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
     	IAtomContainer ac = sp.parseSmiles("C[C@H](Cl)N");
         String spaceSeparated = "";
         String commaSeparated = "";
@@ -131,7 +131,7 @@ class InChIGeneratorFactoryTest {
      */
     @Test
     void testGetInChIGenerator_IAtomContainer_List() throws Exception {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a = new Atom("Cl");
         a.setImplicitHydrogenCount(1);
         ac.addAtom(a);
@@ -148,7 +148,7 @@ class InChIGeneratorFactoryTest {
     @Test
     void testGetInChIGenerator_IAtomContainer_NullList() throws Exception {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
             IAtom a = new Atom("Cl");
             a.setImplicitHydrogenCount(1);
             ac.addAtom(a);
@@ -159,7 +159,7 @@ class InChIGeneratorFactoryTest {
     @Test
     void testGetInChIToStructure_String_IChemObjectBuilder() throws CDKException {
         InChIToStructure parser = InChIGeneratorFactory.getInstance().getInChIToStructure("InChI=1/ClH/h1H",
-                DefaultChemObjectBuilder.getInstance());
+                                                                                          NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(parser);
     }
 
@@ -168,7 +168,7 @@ class InChIGeneratorFactoryTest {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             String opts = null;
             InChIGeneratorFactory.getInstance().getInChIToStructure("InChI=1/ClH/h1H",
-                                                                    DefaultChemObjectBuilder.getInstance(),
+                                                                    NotifyChemObjectBuilder.getInstance(),
                                                                     opts);
         });
     }
@@ -178,7 +178,7 @@ class InChIGeneratorFactoryTest {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             List<String> opts = null;
             InChIGeneratorFactory.getInstance().getInChIToStructure("InChI=1/ClH/h1H",
-                                                                    DefaultChemObjectBuilder.getInstance(),
+                                                                    NotifyChemObjectBuilder.getInstance(),
                                                                     opts);
         });
     }
@@ -189,7 +189,7 @@ class InChIGeneratorFactoryTest {
     @Test
     void testGetInChIToStructure_String_IChemObjectBuilder_List() throws CDKException {
         InChIToStructure parser = InChIGeneratorFactory.getInstance().getInChIToStructure("InChI=1/ClH/h1H",
-                DefaultChemObjectBuilder.getInstance(), new ArrayList<>());
+                                                                                          NotifyChemObjectBuilder.getInstance(), new ArrayList<>());
         Assertions.assertNotNull(parser);
     }
 
@@ -197,7 +197,7 @@ class InChIGeneratorFactoryTest {
     void testSMILESConversion_TopologicalCentre() throws CDKException {
 
         // (2R,3R,4S,5R,6S)-3,5-dimethylheptane-2,4,6-triol
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer container = parser.parseSmiles("C[C@@H](O)[C@@H](C)[C@@H](O)[C@H](C)[C@H](C)O");
 
         InChIGenerator generator = InChIGeneratorFactory.getInstance().getInChIGenerator(container);
@@ -211,7 +211,7 @@ class InChIGeneratorFactoryTest {
 
     @Test
     void dontIgnoreMajorIsotopes() throws CDKException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         InChIGeneratorFactory inchifact = InChIGeneratorFactory.getInstance();
         assertThat(inchifact.getInChIGenerator(smipar.parseSmiles("[12CH4]")).getInchi(),
                    containsString("/i"));
@@ -223,7 +223,7 @@ class InChIGeneratorFactoryTest {
     // (C/C=C=C=C/C) - longer ones should be ignored
     @Test
     void longerExtendedTetrahedralsIgnored() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol  = smipar.parseSmiles("CC=C=C=[C@]=C=C=CC");
         InChIGenerator gen = InChIGeneratorFactory.getInstance().getInChIGenerator(mol);
         Assertions.assertEquals(gen.getReturnStatus(), INCHI_RET.OKAY);

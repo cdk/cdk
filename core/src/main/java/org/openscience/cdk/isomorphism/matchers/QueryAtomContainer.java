@@ -29,20 +29,20 @@ import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Set;
 
-import org.openscience.cdk.AtomRef;
-import org.openscience.cdk.BondRef;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IElectronContainer;
-import org.openscience.cdk.interfaces.ILonePair;
-import org.openscience.cdk.interfaces.ISingleElectron;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.AtomRef;
+import org.openscience.cdk.api.BondRef;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.api.ISingleElectron;
+import org.openscience.cdk.api.IStereoElement;
 
 import static org.openscience.cdk.isomorphism.matchers.Expr.Type.*;
 
@@ -1510,7 +1510,7 @@ public class QueryAtomContainer extends QueryChemObject implements IQueryAtomCon
      * Clones this AtomContainer object and its content.
      *
      * @return    The cloned object
-     * @see       #QueryAtomContainer(org.openscience.cdk.interfaces.IAtomContainer, org.openscience.cdk.interfaces.IChemObjectBuilder)
+     * @see       #QueryAtomContainer(org.openscience.cdk.api.IAtomContainer, org.openscience.cdk.api.IChemObjectBuilder)
      */
     @Override
     public IQueryAtomContainer clone() throws CloneNotSupportedException {

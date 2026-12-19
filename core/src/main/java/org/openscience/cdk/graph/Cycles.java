@@ -24,17 +24,16 @@
 
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.exception.Intractable;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObjectListener;
-import org.openscience.cdk.interfaces.ILonePair;
-import org.openscience.cdk.interfaces.IRing;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.interfaces.ISingleElectron;
-import org.openscience.cdk.ringsearch.RingSearch;
+import org.openscience.cdk.api.Intractable;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IChemObjectListener;
+import org.openscience.cdk.api.ILonePair;
+import org.openscience.cdk.api.IRing;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.api.ISingleElectron;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
 import java.util.ArrayDeque;
@@ -164,7 +163,7 @@ public final class Cycles {
      * The threshold values can not be tuned and is set at a value which will
      * complete in reasonable time for most molecules. To change the threshold
      * values please use the stand-alone {@link AllCycles} or {@link
-     * org.openscience.cdk.ringsearch.AllRingsFinder}. All cycles is every
+     * AllRingsFinder}. All cycles is every
      * possible simple cycle (i.e. non-repeating vertices) in the chemical
      * graph. As an example - all simple cycles of anthracene includes, 3 cycles
      * of length 6, 2 of length 10 and 1 of length 14.
@@ -185,9 +184,9 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for all simple cycles
-     * @see #all(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #all(org.openscience.cdk.api.IAtomContainer)
      * @see AllCycles
-     * @see org.openscience.cdk.ringsearch.AllRingsFinder
+     * @see AllRingsFinder
      */
     public static CycleFinder all() {
         return CycleComputation.ALL;
@@ -224,7 +223,7 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for all simple cycles
-     * @see #mcb(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #mcb(org.openscience.cdk.api.IAtomContainer)
      * @see MinimumCycleBasis
      */
     public static CycleFinder mcb() {
@@ -251,7 +250,7 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for relevant cycles
-     * @see #relevant(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #relevant(org.openscience.cdk.api.IAtomContainer)
      * @see RelevantCycles
      */
     public static CycleFinder relevant() {
@@ -277,7 +276,7 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for essential cycles
-     * @see #relevant(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #relevant(org.openscience.cdk.api.IAtomContainer)
      * @see RelevantCycles
      */
     public static CycleFinder essential() {
@@ -307,7 +306,7 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for triplet short cycles
-     * @see #tripletShort(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #tripletShort(org.openscience.cdk.api.IAtomContainer)
      * @see TripletShortCycles
      */
     public static CycleFinder tripletShort() {
@@ -336,7 +335,7 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for vertex short cycles
-     * @see #vertexShort(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #vertexShort(org.openscience.cdk.api.IAtomContainer)
      */
     public static CycleFinder vertexShort() {
         return CycleComputation.VERTEX_SHORT;
@@ -364,7 +363,7 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for edge short cycles
-     * @see #edgeShort(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #edgeShort(org.openscience.cdk.api.IAtomContainer)
      */
     public static CycleFinder edgeShort() {
         return CycleComputation.EDGE_SHORT;
@@ -398,7 +397,7 @@ public final class Cycles {
      * </blockquote>
      *
      * @return finder for cdk aromatic cycles
-     * @see #edgeShort(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #edgeShort(org.openscience.cdk.api.IAtomContainer)
      */
     public static CycleFinder cdkAromaticSet() {
         return CycleComputation.CDK_AROMATIC;
@@ -755,7 +754,7 @@ public final class Cycles {
      * @see IAtom#isInRing()
      * @return Number of rings found (circuit rank)
      * @see <a href="https://en.wikipedia.org/wiki/Circuit_rank">Circuit Rank</a>
-     * @deprecated Use {@link #markRingAtomsAndBonds(org.openscience.cdk.interfaces.IAtomContainer)}
+     * @deprecated Use {@link #markRingAtomsAndBonds(org.openscience.cdk.api.IAtomContainer)}
      */
     @Deprecated
     public static int markRingAtomsAndBonds(IAtomContainer mol, int[][] adjList, EdgeToBondMap bondMap) {
@@ -791,7 +790,7 @@ public final class Cycles {
      * Find all simple cycles in a molecule. The threshold values can not be
      * tuned and is set at a value which will complete in reasonable time for
      * most molecules. To change the threshold values please use the stand-alone
-     * {@link AllCycles} or {@link org.openscience.cdk.ringsearch.AllRingsFinder}.
+     * {@link AllCycles} or {@link AllRingsFinder}.
      * All cycles is every possible simple cycle (i.e. non-repeating vertices)
      * in the chemical graph. As an example - all simple cycles of anthracene
      * includes, 3 cycles of length 6, 2 of length 10 and 1 of length 14.
@@ -815,7 +814,7 @@ public final class Cycles {
      *                     abort in reasonable time
      * @see #all()
      * @see AllCycles
-     * @see org.openscience.cdk.ringsearch.AllRingsFinder
+     * @see AllRingsFinder
      */
     public static Cycles all(IAtomContainer container) throws Intractable {
         return all().find(container, container.getAtomCount());
@@ -868,7 +867,7 @@ public final class Cycles {
      *
      * @return cycles belonging to the minimum cycle basis
      * @see #mcb()
-     * @see #mcb(org.openscience.cdk.interfaces.IAtomContainer)
+     * @see #mcb(org.openscience.cdk.api.IAtomContainer)
      * @see MinimumCycleBasis
      */
     public static Cycles sssr(IAtomContainer container) {

@@ -30,18 +30,18 @@ import java.util.StringTokenizer;
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.ICrystal;
-import org.openscience.cdk.interfaces.IPDBAtom;
-import org.openscience.cdk.interfaces.IPDBMonomer;
-import org.openscience.cdk.interfaces.IPDBPolymer;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.ISingleElectron;
-import org.openscience.cdk.interfaces.IStrand;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.ICrystal;
+import org.openscience.cdk.api.IPDBAtom;
+import org.openscience.cdk.api.IPDBMonomer;
+import org.openscience.cdk.api.IPDBPolymer;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.ISingleElectron;
+import org.openscience.cdk.api.IStrand;
 import org.xml.sax.Attributes;
 
 /**

@@ -40,14 +40,14 @@ import java.util.zip.ZipInputStream;
 import java.util.Arrays;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.io.MDLV2000Writer;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.IntegerArrayResult;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -97,7 +97,7 @@ class SmallRingDescriptorTest extends MolecularDescriptorTest {
     }
 
     private int ringCount(String smiles, String name) throws Exception {
-        IAtomContainer mol = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles(smiles);
+        IAtomContainer mol = new SmilesParser(NotifyChemObjectBuilder.getInstance()).parseSmiles(smiles);
         DescriptorValue value = descriptor.calculate(mol);
         return ((IntegerArrayResult) value.getValue()).get(Arrays.asList(value.getNames()).indexOf(name));
     }
@@ -132,7 +132,7 @@ class SmallRingDescriptorTest extends MolecularDescriptorTest {
             if (molBytes == null)
                 break;
 
-            IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
             MDLV2000Reader mdl = new MDLV2000Reader(new ByteArrayInputStream(molBytes));
             mdl.read(mol);
             mdl.close();

@@ -19,9 +19,9 @@ package org.openscience.cdk.qsar.descriptors.substance;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.Substance;
-import org.openscience.cdk.interfaces.ISubstance;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.Substance;
+import org.openscience.cdk.api.ISubstance;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.result.IDescriptorResult;
 import org.openscience.cdk.qsar.result.IntegerResult;
@@ -39,7 +39,7 @@ class OxygenAtomCountDescriptorTest extends SubstanceDescriptorTest {
         ISubstance material = new Substance();
         material.addAtomContainer(
             MolecularFormulaManipulator.getAtomContainer(
-                "ZnO", DefaultChemObjectBuilder.getInstance()
+                "ZnO", NotifyChemObjectBuilder.getInstance()
             )
         );
         DescriptorValue value = descriptor.calculate(material);
@@ -54,7 +54,7 @@ class OxygenAtomCountDescriptorTest extends SubstanceDescriptorTest {
         ISubstance material = new Substance();
         material.addAtomContainer(
             MolecularFormulaManipulator.getAtomContainer(
-                "Fe3O4", DefaultChemObjectBuilder.getInstance()
+                "Fe3O4", NotifyChemObjectBuilder.getInstance()
             )
         );
         DescriptorValue value = descriptor.calculate(material);

@@ -24,8 +24,8 @@ import java.util.Comparator;
 
 import javax.vecmath.Point2d;
 
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * Compares two IAtomContainers based on their 2D position.

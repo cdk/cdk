@@ -22,29 +22,29 @@ import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.AtomType;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.AtomType;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.*;
+import org.openscience.cdk.api.*;
 import org.openscience.cdk.stereo.Octahedral;
 import org.openscience.cdk.stereo.SquarePlanar;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IBond.Order;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.isomorphism.UniversalIsomorphismTester;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.silent.PseudoAtom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.impl.PseudoAtom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.stereo.TetrahedralChirality;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
@@ -82,7 +82,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_completeCopy_sourceAtomContainer2_destinationAtomContainer() {
         // arrange
-        IAtomContainer atomContainerSource = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = ChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)CC(=O)O
         atomContainerSource.addAtom(new Atom("C"));
         atomContainerSource.addAtom(new Atom("C"));
@@ -99,7 +99,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(4, 6, Order.SINGLE);
         assertThat(atomContainerSource.getAtomCount(), is(7));
         assertThat(atomContainerSource.getBondCount(), is(6));
-        IAtomContainer atomContainerDestination = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         // act
         AtomContainerManipulator.copy(atomContainerDestination, atomContainerSource, x -> true, x -> true);
@@ -125,7 +125,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_completeCopy_sourceAtomContainer2_destinationAtomContainer2() {
         // arrange
-        IAtomContainer atomContainerSource = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = ChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)CC(=O)O
         atomContainerSource.addAtom(new Atom("C"));
         atomContainerSource.addAtom(new Atom("C"));
@@ -142,7 +142,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(4, 6, Order.SINGLE);
         assertThat(atomContainerSource.getAtomCount(), is(7));
         assertThat(atomContainerSource.getBondCount(), is(6));
-        IAtomContainer atomContainerDestination = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // act
         AtomContainerManipulator.copy(atomContainerDestination, atomContainerSource, x -> true, x -> true);
@@ -168,7 +168,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_completeCopy_sourceAtomContainer_destinationAtomContainer2() {
         // arrange
-        IAtomContainer atomContainerSource = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)CC(=O)O
         atomContainerSource.addAtom(new Atom("C"));
         atomContainerSource.addAtom(new Atom("C"));
@@ -185,7 +185,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(4, 6, Order.SINGLE);
         assertThat(atomContainerSource.getAtomCount(), is(7));
         assertThat(atomContainerSource.getBondCount(), is(6));
-        IAtomContainer atomContainerDestination = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // act
         AtomContainerManipulator.copy(atomContainerDestination, atomContainerSource, x -> true, x -> true);
@@ -211,7 +211,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_completeCopy_sourceAtomContainer_destinationAtomContainer() {
         // arrange
-        IAtomContainer atomContainerSource = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)CC(=O)O
         atomContainerSource.addAtom(new Atom("C"));
         atomContainerSource.addAtom(new Atom("C"));
@@ -228,7 +228,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(4, 6, Order.SINGLE);
         assertThat(atomContainerSource.getAtomCount(), is(7));
         assertThat(atomContainerSource.getBondCount(), is(6));
-        IAtomContainer atomContainerDestination = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         // act
         AtomContainerManipulator.copy(atomContainerDestination, atomContainerSource, x -> true, x -> true);
@@ -254,7 +254,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_partialDisconnectedCopy_atomPredicate() {
         // arrange
-        IAtomContainer atomContainerSource = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = ChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)C=CC(=O)N
         atomContainerSource.addAtom(new Atom("C")); // #0
         atomContainerSource.addAtom(new Atom("C")); // #1
@@ -273,7 +273,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(5, 7, Order.SINGLE); // #6
         assertThat(atomContainerSource.getAtomCount(), is(8));
         assertThat(atomContainerSource.getBondCount(), is(7));
-        IAtomContainer atomContainerDestination = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = ChemObjectBuilder.getInstance().newAtomContainer();
         Set<IAtom> atomsToInclude = IntStream.of(1,2,3,5,7).mapToObj(atomContainerSource::getAtom).collect(Collectors.toSet());
 
         // act
@@ -295,7 +295,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_partialDisconnectedCopy_atomCollection() {
         // arrange
-        IAtomContainer atomContainerSource = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = ChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)C=CC(=O)N
         atomContainerSource.addAtom(new Atom("C")); // #0
         atomContainerSource.addAtom(new Atom("C")); // #1
@@ -314,7 +314,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(5, 7, Order.SINGLE); // #6
         assertThat(atomContainerSource.getAtomCount(), is(8));
         assertThat(atomContainerSource.getBondCount(), is(7));
-        IAtomContainer atomContainerDestination = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = ChemObjectBuilder.getInstance().newAtomContainer();
         Set<IAtom> atomsToInclude = IntStream.of(1,2,3,5,7).mapToObj(atomContainerSource::getAtom).collect(Collectors.toSet());
 
         // act
@@ -336,7 +336,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testExtractSubstructure_partialDisconnectedCopy() {
         // arrange
-        IAtomContainer atomContainerSource = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = ChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)C=CC(=O)N
         atomContainerSource.addAtom(new Atom("C")); // #0
         atomContainerSource.addAtom(new Atom("C")); // #1
@@ -376,7 +376,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_partialDisconnectedCopy_bondPredicate(){
         // arrange
-        IAtomContainer atomContainerSource = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = ChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)C=CC(=O)N
         atomContainerSource.addAtom(new Atom("C")); // #0
         atomContainerSource.addAtom(new Atom("C")); // #1
@@ -395,7 +395,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(5, 7, Order.SINGLE); // #6
         assertThat(atomContainerSource.getAtomCount(), is(8));
         assertThat(atomContainerSource.getBondCount(), is(7));
-        IAtomContainer atomContainerDestination = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = ChemObjectBuilder.getInstance().newAtomContainer();
         Set<IBond> bondsToInclude = IntStream.of(1,4,5,6).mapToObj(atomContainerSource::getBond).collect(Collectors.toSet());
 
         // act
@@ -421,7 +421,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCopy_partialDisconnectedCopy_atomPredicate_bondPredicate(){
         // arrange
-        IAtomContainer atomContainerSource = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerSource = ChemObjectBuilder.getInstance().newAtomContainer();
         // CC(=O)C=CC(=O)N
         atomContainerSource.addAtom(new Atom("C")); // #0
         atomContainerSource.addAtom(new Atom("C")); // #1
@@ -440,7 +440,7 @@ class AtomContainerManipulatorTest {
         atomContainerSource.addBond(5, 7, Order.SINGLE); // #6
         assertThat(atomContainerSource.getAtomCount(), is(8));
         assertThat(atomContainerSource.getBondCount(), is(7));
-        IAtomContainer atomContainerDestination = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer atomContainerDestination = ChemObjectBuilder.getInstance().newAtomContainer();
         Set<IAtom> atomsToInclude = IntStream.of(0,1,2,4,5,7).mapToObj(atomContainerSource::getAtom).collect(Collectors.toSet());
         Set<IBond> bondsToInclude = IntStream.of(1,4,5,6).mapToObj(atomContainerSource::getBond).collect(Collectors.toSet());
 
@@ -466,7 +466,7 @@ class AtomContainerManipulatorTest {
      */
     @Test
     void testGetTotalHydrogenCount_IAtomContainer() throws IOException, ClassNotFoundException, CDKException {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
@@ -486,7 +486,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testConvertImplicitToExplicitHydrogens_IAtomContainer() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(2);
         mol.addAtom(new Atom("C"));
@@ -502,7 +502,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testConvertImplicitToExplicitHydrogens_IAtomContainer2() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethane
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethane
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
@@ -519,7 +519,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testGetTotalHydrogenCount_IAtomContainer_zeroImplicit() throws IOException, ClassNotFoundException,
             CDKException {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(0);
         mol.addAtom(new Atom("C"));
@@ -544,7 +544,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testGetTotalHydrogenCount_IAtomContainer_nullImplicit() throws IOException, ClassNotFoundException,
             CDKException {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setImplicitHydrogenCount(null);
         mol.addAtom(new Atom("C"));
@@ -568,7 +568,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetTotalHydrogenCount_ImplicitHydrogens() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom carbon = new Atom("C");
         carbon.setImplicitHydrogenCount(4);
         mol.addAtom(carbon);
@@ -577,7 +577,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testRemoveHydrogens_IAtomContainer() throws IOException, ClassNotFoundException, CDKException {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
@@ -601,7 +601,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void dontSuppressHydrogensOnPseudoAtoms() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // *[H]
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // *[H]
         mol.addAtom(new PseudoAtom("*"));
         mol.addAtom(new Atom("H"));
         mol.getAtom(0).setImplicitHydrogenCount(0);
@@ -614,7 +614,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void suppressHydrogensKeepsRadicals() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // *[H]
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // *[H]
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("H"));
@@ -635,7 +635,7 @@ class AtomContainerManipulatorTest {
     }
 
     private IAtomContainer getChiralMolTemplate() {
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("Cl"));
         molecule.addAtom(new Atom("C"));
         molecule.addAtom(new Atom("Br"));
@@ -732,7 +732,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testRemoveHydrogensZeroHydrogenCounts() throws IOException, ClassNotFoundException, CDKException {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("Br"));
@@ -767,7 +767,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetAllIDs_IAtomContainer() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setID("a1");
         mol.addAtom(new Atom("C"));
@@ -793,7 +793,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetAtomArray_IAtomContainer() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
@@ -813,7 +813,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetAtomArray_List() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
@@ -836,7 +836,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetBondArray_List() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
@@ -859,7 +859,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetBondArray_IAtomContainer() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("H"));
@@ -884,7 +884,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetAtomById_IAtomContainer_String() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // ethene
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // ethene
         mol.addAtom(new Atom("C"));
         mol.getAtom(0).setID("a1");
         mol.addAtom(new Atom("C"));
@@ -919,7 +919,7 @@ class AtomContainerManipulatorTest {
      */
     @Test
     void testRemoveHydrogensBorane() throws Exception {
-        IAtomContainer borane = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer borane = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         borane.addAtom(borane.getBuilder().newInstance(IAtom.class, "H"));
         borane.addAtom(borane.getBuilder().newInstance(IAtom.class, "H"));
         borane.addAtom(borane.getBuilder().newInstance(IAtom.class, "B"));
@@ -955,7 +955,7 @@ class AtomContainerManipulatorTest {
      */
     @Test
     void testGetTotalFormalCharge_IAtomContainer() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("[O-]C([N+])C([N+])C");
         int totalCharge = AtomContainerManipulator.getTotalFormalCharge(mol);
 
@@ -964,7 +964,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void totalFormalChargesIgnoreUnsetAtoms() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("[Mg+2].[Cl-].O");
         mol.getAtom(2).setFormalCharge(null);
 
@@ -981,7 +981,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testGetTotalExactMass_IAtomContainer() throws Exception {
 
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("CCl");
         mol.getAtom(0).setExactMass(12.00);
         mol.getAtom(1).setExactMass(34.96885268);
@@ -993,7 +993,7 @@ class AtomContainerManipulatorTest {
     @Test
     void getNaturalExactMassNeedsHydrogens() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
             IAtom atom = new Atom("C");
             atom.setImplicitHydrogenCount(null);
             mol.addAtom(atom);
@@ -1004,7 +1004,7 @@ class AtomContainerManipulatorTest {
     @Test
     void getNaturalExactMassNeedsAtomicNumber() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
             mol.addAtom(new Atom("C"));
             mol.getAtom(0).setAtomicNumber(null);
             AtomContainerManipulator.getNaturalExactMass(mol);
@@ -1013,7 +1013,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetNaturalExactMass_IAtomContainer() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer mol = builder.newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C"));
         mol.addAtom(new Atom("Cl"));
@@ -1038,7 +1038,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testGetTotalNaturalAbundance_IAtomContainer() throws Exception {
 
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("CCl");
         mol.getAtom(0).setNaturalAbundance(98.93);
         mol.getAtom(1).setNaturalAbundance(75.78);
@@ -1053,7 +1053,7 @@ class AtomContainerManipulatorTest {
      */
     @Test
     void testGetTotalPositiveFormalCharge_IAtomContainer() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("[O-]C([N+])C([N+])C");
         int totalCharge = AtomContainerManipulator.getTotalPositiveFormalCharge(mol);
 
@@ -1066,7 +1066,7 @@ class AtomContainerManipulatorTest {
      */
     @Test
     void testGetTotalNegativeFormalCharge_IAtomContainer() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("[O-]C([N+])C([N+])C");
         int totalCharge = AtomContainerManipulator.getTotalNegativeFormalCharge(mol);
 
@@ -1075,7 +1075,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetIntersection_IAtomContainer_IAtomContainer() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtom c1 = builder.newInstance(IAtom.class, "C");
         IAtom o = builder.newInstance(IAtom.class, "O");
         IAtom c2 = builder.newInstance(IAtom.class, "C");
@@ -1085,13 +1085,13 @@ class AtomContainerManipulatorTest {
         IBond b2 = builder.newInstance(IBond.class, o, c2);
         IBond b3 = builder.newInstance(IBond.class, c2, c3);
 
-        IAtomContainer container1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         container1.addAtom(c1);
         container1.addAtom(o);
         container1.addAtom(c2);
         container1.addBond(b1);
         container1.addBond(b2);
-        IAtomContainer container2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         container2.addAtom(o);
         container2.addAtom(c3);
         container2.addAtom(c2);
@@ -1108,7 +1108,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testPerceiveAtomTypesAndConfigureAtoms() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         container.addAtom(new Atom("R"));
 
         // the next should not throw an exception
@@ -1121,7 +1121,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testPerceiveAtomTypesAndConfigureUnsetProperties() throws Exception {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom = new Atom("C");
         atom.setExactMass(13.0);
         container.addAtom(atom);
@@ -1138,10 +1138,10 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testClearConfig() throws Exception {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom atom3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom atom3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         container.addAtom(atom1);
         container.addAtom(atom2);
         container.addAtom(atom3);
@@ -1163,10 +1163,10 @@ class AtomContainerManipulatorTest {
 
     @Test
     void atomicNumberIsNotCleared() throws Exception {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
-        IAtom atom3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "O");
+        IAtom atom3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         container.addAtom(atom1);
         container.addAtom(atom2);
         container.addAtom(atom3);
@@ -1191,10 +1191,10 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetTotalCharge() throws IOException, ClassNotFoundException, CDKException {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setCharge(1.0);
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
 
         container.addAtom(atom1);
         container.addAtom(atom2);
@@ -1212,8 +1212,8 @@ class AtomContainerManipulatorTest {
     void testCountExplicitH_Null_IAtom() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             AtomContainerManipulator.countExplicitHydrogens(null,
-                                                            DefaultChemObjectBuilder.getInstance()
-                                                                                    .newInstance(IAtom.class));
+                                                            NotifyChemObjectBuilder.getInstance()
+                                                                                   .newInstance(IAtom.class));
         });
     }
 
@@ -1224,16 +1224,16 @@ class AtomContainerManipulatorTest {
     void testCountExplicitH_IAtomContainer_Null() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             AtomContainerManipulator.countExplicitHydrogens(
-                    DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class), null);
+                NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class), null);
         });
     }
 
     @Test
     void testCountExplicitH() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setCharge(1.0);
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
 
         container.addAtom(atom1);
         container.addAtom(atom2);
@@ -1243,7 +1243,7 @@ class AtomContainerManipulatorTest {
         Assertions.assertEquals(0, countExplicitHydrogens(container, atom2));
 
         for (int i = 0; i < 3; i++) {
-            IAtom h = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+            IAtom h = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
             container.addAtom(h);
             container.addBond(new Bond(atom1, h, Order.SINGLE));
         }
@@ -1252,10 +1252,10 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testCountH() throws Exception {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setCharge(1.0);
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
 
         container.addAtom(atom1);
         container.addAtom(atom2);
@@ -1266,14 +1266,14 @@ class AtomContainerManipulatorTest {
         Assertions.assertEquals(0, countHydrogens(container, atom2));
 
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(container);
-        CDKHydrogenAdder ha = CDKHydrogenAdder.getInstance(DefaultChemObjectBuilder.getInstance());
+        CDKHydrogenAdder ha = CDKHydrogenAdder.getInstance(NotifyChemObjectBuilder.getInstance());
         ha.addImplicitHydrogens(container);
 
         Assertions.assertEquals(3, countHydrogens(container, atom1));
         Assertions.assertEquals(2, countHydrogens(container, atom2));
 
         for (int i = 0; i < 3; i++) {
-            IAtom h = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
+            IAtom h = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "H");
             container.addAtom(h);
             container.addBond(new Bond(atom1, h, Order.SINGLE));
         }
@@ -1307,23 +1307,23 @@ class AtomContainerManipulatorTest {
     void testGetImplicitHydrogenCount_adenine() throws Exception {
         IAtomContainer container = TestMoleculeFactory.makeAdenine();
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(container);
-        CDKHydrogenAdder.getInstance(DefaultChemObjectBuilder.getInstance()).addImplicitHydrogens(container);
+        CDKHydrogenAdder.getInstance(NotifyChemObjectBuilder.getInstance()).addImplicitHydrogens(container);
         Assertions.assertEquals(5, getImplicitHydrogenCount(container), "Adenine should have 5 implicit hydrogens");
 
     }
 
     @Test
     void testReplaceAtom() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setCharge(1.0);
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
 
         container.addAtom(atom1);
         container.addAtom(atom2);
         container.addBond(new Bond(atom1, atom2, Order.SINGLE));
 
-        IAtom atom3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
+        IAtom atom3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
 
         AtomContainerManipulator.replaceAtomByAtom(container, atom2, atom3);
         Assertions.assertEquals(atom3, container.getAtom(1));
@@ -1331,17 +1331,17 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testReplaceAtom_lonePair() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setCharge(1.0);
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
 
         container.addAtom(atom1);
         container.addAtom(atom2);
         container.addBond(new Bond(atom1, atom2, Order.SINGLE));
         container.addLonePair(1);
 
-        IAtom atom3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
+        IAtom atom3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
 
         AtomContainerManipulator.replaceAtomByAtom(container, atom2, atom3);
         Assertions.assertEquals(atom3, container.getLonePair(0).getAtom());
@@ -1349,17 +1349,17 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testReplaceAtom_singleElectron() {
-        IAtomContainer container = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
-        IAtom atom1 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
+        IAtomContainer container = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtom atom1 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "C");
         atom1.setCharge(1.0);
-        IAtom atom2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
+        IAtom atom2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "N");
 
         container.addAtom(atom1);
         container.addAtom(atom2);
         container.addBond(new Bond(atom1, atom2, Order.SINGLE));
         container.addSingleElectron(1);
 
-        IAtom atom3 = DefaultChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
+        IAtom atom3 = NotifyChemObjectBuilder.getInstance().newInstance(IAtom.class, "Br");
 
         AtomContainerManipulator.replaceAtomByAtom(container, atom2, atom3);
         Assertions.assertEquals(atom3, container.getSingleElectron(0).getAtom());
@@ -1367,7 +1367,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testReplaceAtom_stereochemistry() throws Exception {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
         IAtomContainer mol = smipar.parseSmiles("N[C@H](CC)O");
         IAtom newAtom = bldr.newInstance(IAtom.class, "Cl");
@@ -1378,7 +1378,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testGetHeavyAtoms_IAtomContainer() {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer container = builder.newInstance(IAtomContainer.class);
         container.addAtom(builder.newInstance(IAtom.class, "C"));
         for (int i = 0; i < 4; i++)
@@ -1393,7 +1393,7 @@ class AtomContainerManipulatorTest {
      */
     @Test
     void testRemoveHydrogensPreserveMultiplyBonded() throws Exception {
-        IAtomContainer borane = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer borane = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         borane.addAtom(borane.getBuilder().newInstance(IAtom.class, "H"));
         borane.addAtom(borane.getBuilder().newInstance(IAtom.class, "H"));
         borane.addAtom(borane.getBuilder().newInstance(IAtom.class, "B"));
@@ -1421,7 +1421,7 @@ class AtomContainerManipulatorTest {
         int b = 0;
         int h = 0;
         for (int i = 0; i < ac.getAtomCount(); i++) {
-            final org.openscience.cdk.interfaces.IAtom atom = ac.getAtom(i);
+            final org.openscience.cdk.api.IAtom atom = ac.getAtom(i);
             String sym = atom.getSymbol();
             if (sym.equals("B")) {
                 // Each B has two explicit and two implicit H.
@@ -1442,7 +1442,7 @@ class AtomContainerManipulatorTest {
     @Test
     void testCreateAnyAtomAnyBondAtomContainer_IAtomContainer() throws Exception {
         String smiles = "c1ccccc1";
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles(smiles);
         mol = AtomContainerManipulator.createAllCarbonAllSingleNonAromaticBondAtomContainer(mol);
         String smiles2 = "C1CCCCC1";
@@ -1558,7 +1558,7 @@ class AtomContainerManipulatorTest {
      */
     @Test
     void testRemoveHydrogensFromMolecularHydrogen() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer(); // molecular hydrogen
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer(); // molecular hydrogen
         mol.addAtom(new Atom("H"));
         mol.addAtom(new Atom("H"));
         mol.addBond(0, 1, IBond.Order.SINGLE);
@@ -1570,7 +1570,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testBondOrderSum() throws InvalidSmilesException {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = parser.parseSmiles("C=CC");
         double bosum = AtomContainerManipulator.getBondOrderSum(mol, mol.getAtom(0));
         Assertions.assertEquals(2.0, bosum, 0.001);
@@ -1583,7 +1583,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void convertExplicitHydrogen_chiralCarbon() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer m = smipar.parseSmiles("C[C@H](CC)O");
 
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(m);
@@ -1593,7 +1593,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void convertExplicitHydrogen_sulfoxide() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer m = smipar.parseSmiles("[S@](=O)(C)CC");
 
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(m);
@@ -1679,7 +1679,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void testSgroupSuppressionSRUUpdated() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("CCC([H])CC |Sg:n:1,2,3,4:n:ht|");
         AtomContainerManipulator.suppressHydrogens(mol);
         Collection<Sgroup> sgroups = Sgroup.get(mol);
@@ -1715,7 +1715,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void molecularWeight() throws InvalidSmilesException, IOException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("[13CH4]CO");
         double molecularWeight = AtomContainerManipulator.getMolecularWeight(mol);
         double naturalExactMass = AtomContainerManipulator.getNaturalExactMass(mol);
@@ -1735,7 +1735,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void removeBondStereo() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("[2H]/C=C/[H]");
         AtomContainerManipulator.suppressHydrogens(mol);
         assertThat(mol.stereoElements().iterator().hasNext(),
@@ -1744,7 +1744,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void removeBondStereo2() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("[2H]/C=C=C=C/[H]");
         AtomContainerManipulator.suppressHydrogens(mol);
         assertThat(mol.stereoElements().iterator().hasNext(),
@@ -1753,7 +1753,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void keep1Hisotopes() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("[2H]/C=C/[1H]");
         AtomContainerManipulator.suppressHydrogens(mol);
         assertThat(mol.getAtomCount(), is(4));
@@ -1761,7 +1761,7 @@ class AtomContainerManipulatorTest {
 
     // util for testing hydrogen removal using SMILES
     static void assertRemoveH(String smiIn, String smiExp) throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer m = smipar.parseSmiles(smiIn);
 
         String smiAct = new SmilesGenerator(SmiFlavor.Default).create(AtomContainerManipulator.removeHydrogens(m));
@@ -1770,7 +1770,7 @@ class AtomContainerManipulatorTest {
     }
 
     static void assertAddH(String smiIn, String smiExp) throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer m = smipar.parseSmiles(smiIn);
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(m);
         String smiAct = new SmilesGenerator(SmiFlavor.Default).create(m);
@@ -1780,7 +1780,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void getMassC6Br6() throws InvalidSmilesException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(bldr);
         IAtomContainer mol = smipar.parseSmiles("Brc1c(Br)c(Br)c(Br)c(Br)c1Br");
         assertThat(AtomContainerManipulator.getMass(mol, MolWeight),
@@ -1795,7 +1795,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void getMassCranbin() {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IAtomContainer mol =
                 MolecularFormulaManipulator.getAtomContainer("C202H315N55O64S6",
                                                               bldr);
@@ -1811,7 +1811,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void getMassBadIsotopes() throws InvalidSmilesException {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IAtomContainer mol = new SmilesParser(bldr).parseSmiles("[24cH]1[24cH][24cH][24cH][24cH][24cH]1");
         assertThat(AtomContainerManipulator.getMass(mol, MolWeight),
                 closeTo(150.0476, 0.001));
@@ -1825,7 +1825,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void getMassCranbinSpecIsotopes() {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IAtomContainer mol =
                 MolecularFormulaManipulator.getAtomContainer("[12]C200[13]C2[1]H315[14]N55[16]O64[32]S6",
                                                              bldr);
@@ -1841,7 +1841,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void getMassCranbinMixedSpecIsotopes() {
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         IAtomContainer mol =
                 MolecularFormulaManipulator.getAtomContainer("C200[13]C2H315N55O64S6",
                                                              bldr);
@@ -1859,7 +1859,7 @@ class AtomContainerManipulatorTest {
     // to construct the molecules as needed
     @Test
     void getFormulaMultiattach() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("[Ru]([P](CCC1=CC=CC=C1)(C2CCCCC2)C3CCCCC3)(Cl)(Cl)*.C1(=CC=C(C=C1)C(C)C)C |m:24:25.26.27.28.29.30|");
         String mf = MolecularFormulaManipulator.getString(MolecularFormulaManipulator.getMolecularFormula(mol));
         assertThat(mf, CoreMatchers.is("C30H45Cl2PRu"));
@@ -1867,7 +1867,7 @@ class AtomContainerManipulatorTest {
 
     @Test
     void getFormulaAttach() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("*c1cc(*)ccc1 |$_AP1;;;;R;$|");
         String mf = MolecularFormulaManipulator.getString(MolecularFormulaManipulator.getMolecularFormula(mol));
         assertThat(mf, CoreMatchers.is("C6H4R"));
@@ -1876,7 +1876,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressInorganicHydrogens() throws CDKException {
         String smi = "C[Pt@SP3](F)(Cl)[H]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         SquarePlanar sp = null;
@@ -1896,7 +1896,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressInorganicHydrogensMultipleH() throws CDKException {
         String smi = "C[Co@OH1H](F)(Cl)([H])[H]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         Octahedral oc = null;
@@ -1920,7 +1920,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressInorganicHydrogens2() throws CDKException {
         String smi = "C[Pt@SP3](F)(Cl)[H]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -1930,7 +1930,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressInorganicHydrogens3() throws CDKException {
         String smi = "C[Pt@OH1]([H])([H])([H])([H])C";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -1940,7 +1940,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressInorganicHydrogens4() throws CDKException {
         String smi = "C[Pt@OH1](Cl)(Cl)(Cl)(Cl)[H]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -1950,7 +1950,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressInorganicHydrogens5() throws CDKException {
         String smi = "C[Pt@TB1](Cl)(Cl)(Cl)[H]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -1960,7 +1960,7 @@ class AtomContainerManipulatorTest {
     @Test
     void convertImplicitToExplicit() throws CDKException {
         String smi = "C[Pt@OH25H2](Cl)(Cl)Cl";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -1970,7 +1970,7 @@ class AtomContainerManipulatorTest {
     @Test
     void convertImplicitToExplicit2() throws CDKException {
         String smi = "C[Pt@OH25H2](Cl)Cl"; // also a lone pair!
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -1980,7 +1980,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressExtendedTetrahedral() throws CDKException {
         String smi = "CC([H])=[C@]=C([H])C";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -1990,7 +1990,7 @@ class AtomContainerManipulatorTest {
     @Test
     void suppressExtendedTetrahedral2() throws CDKException {
         String smi = "CC([H])=[C@]=C(C)[H]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.suppressHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -2000,7 +2000,7 @@ class AtomContainerManipulatorTest {
     @Test
     void explExtendedTetrahedral() throws CDKException {
         String smi = "[C]C=[C@]=C[C]";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
         SmilesGenerator smigen = new SmilesGenerator(SmiFlavor.Default);
@@ -2008,7 +2008,7 @@ class AtomContainerManipulatorTest {
     }
 
     public static void assertHydrogenConversion(String input, String expected, HydrogenState type) throws CDKException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(input);
         Cycles.markRingAtomsAndBonds(mol);
         AtomContainerManipulator.normalizeHydrogens(mol, type);

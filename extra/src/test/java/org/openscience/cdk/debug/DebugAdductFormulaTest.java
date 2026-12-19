@@ -23,8 +23,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractAdductFormulaTest;
-import org.openscience.cdk.interfaces.IAdductFormula;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.api.IAdductFormula;
+import org.openscience.cdk.api.IMolecularFormula;
 
 /**
  * Checks the functionality of the {@link DebugAdductFormula}.

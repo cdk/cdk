@@ -22,11 +22,11 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IBond.Order;
 
 /**
  * Test suite for testing deduce-bond-order implementations.
@@ -51,7 +51,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Test
     void testAcetylene() throws Exception {
-        IAtomContainer keto = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer keto = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = keto.newAtom(6);
@@ -77,7 +77,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Test
     void testKeto() throws Exception {
-        IAtomContainer keto = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer keto = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = keto.newAtom(6);
@@ -108,7 +108,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Test
     void testEnol() throws Exception {
-        IAtomContainer enol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer enol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = enol.newAtom(6);
@@ -140,7 +140,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Test
     void testButadiene() throws Exception {
-        IAtomContainer enol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer enol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = enol.newAtom(6);
@@ -179,7 +179,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Test
     void testQuinone() throws Exception {
-        IAtomContainer enol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer enol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = enol.newAtom(6);
@@ -241,7 +241,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Test
     void testBenzene() throws Exception {
-        IAtomContainer enol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer enol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = enol.newAtom(6);
@@ -301,7 +301,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Test
     void testPyrrole() throws Exception {
-        IAtomContainer enol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer enol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = enol.newAtom(6);
@@ -349,7 +349,7 @@ class DeduceBondOrderTestFromExplicitHydrogensTest {
      */
     @Disabled("previously disabled 'xtest'")
     void xtestPyridine() throws Exception {
-        IAtomContainer enol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer enol = ChemObjectBuilder.getInstance().newAtomContainer();
 
         // atom block
         IAtom atom1 = enol.newAtom(6);

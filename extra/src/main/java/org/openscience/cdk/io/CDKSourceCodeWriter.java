@@ -32,12 +32,12 @@ import java.io.Writer;
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IPseudoAtom;
 import org.openscience.cdk.io.formats.CDKSourceCodeFormat;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.setting.BooleanIOSetting;
@@ -238,7 +238,7 @@ public class CDKSourceCodeWriter extends DefaultChemObjectWriter {
                 "Should 3D coordinates be added?", true));
 
         builder = addSetting(new StringIOSetting("builder", IOSetting.Importance.LOW,
-                "Which IChemObjectBuilder should be used?", "DefaultChemObjectBuilder"));
+                "Which IChemObjectBuilder should be used?", "NotifyChemObjectBuilder"));
     }
 
     private void customizeJob() {

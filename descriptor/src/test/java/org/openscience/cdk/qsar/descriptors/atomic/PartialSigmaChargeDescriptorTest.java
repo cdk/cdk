@@ -21,16 +21,16 @@ package org.openscience.cdk.qsar.descriptors.atomic;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.qsar.result.DoubleResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.LonePairElectronChecker;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -40,7 +40,7 @@ import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
  */
 class PartialSigmaChargeDescriptorTest extends AtomicDescriptorTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
     private final LonePairElectronChecker                 lpcheck = new LonePairElectronChecker();
 
     /**
@@ -378,7 +378,7 @@ class PartialSigmaChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                       * phtml
                                                                                       */
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C(C)(C)CCI");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         addExplicitHydrogens(mol);
@@ -537,7 +537,7 @@ class PartialSigmaChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                  * .
                                                                                  * phtml
                                                                                  */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[F+]=C([H])[C-]([H])[H]");
 
         for (int i = 0; i < mol.getAtomCount(); i++) {
@@ -578,7 +578,7 @@ class PartialSigmaChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                       * .
                                                                                       * phtml
                                                                                       */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("O=C([H])[C-]([H])[H]");
         Integer[] object = {6};
         descriptor.setParameters(object);
@@ -620,7 +620,7 @@ class PartialSigmaChargeDescriptorTest extends AtomicDescriptorTest {
                                                                                       * .
                                                                                       * phtml
                                                                                       */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[O-]C([H])=C([H])[H]");
 
         for (int i = 0; i < mol.getAtomCount(); i++) {
@@ -761,7 +761,7 @@ class PartialSigmaChargeDescriptorTest extends AtomicDescriptorTest {
                                                                            * .
                                                                            * phtml
                                                                            */
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[O-]C([H])([H])[H]");
         Integer[] object = {6};
         descriptor.setParameters(object);
@@ -781,7 +781,7 @@ class PartialSigmaChargeDescriptorTest extends AtomicDescriptorTest {
          * from Petra online: http://www2.chemi.uni.erlange.de/services/petra/smiles.pthml
          */
         double[] testResult = {0.0835, 0.0265, -0.2622, 0.0265, 0.0835, -0.0444, 0.064, -0.0596, 0.0626, -0.0444, 0.064};
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[H]c1[n-][c+]([H])c([H])c([H])c1([H])");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol);
         Aromaticity.cdkLegacy().apply(mol);

@@ -5,15 +5,16 @@ import java.io.Reader;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-import org.openscience.cdk.ConformerContainer;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.impl.ConformerContainer;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.io.IteratingSDFReader;
 
 /**
  * Iterate over conformers of a collection of molecules stored in SDF format.
  * 
- * This class is analogous to the {@link org.openscience.cdk.io.iterator.IteratingSDFReader} except that
- * rather than return a single {@link org.openscience.cdk.interfaces.IAtomContainer} at each iteration this
+ * This class is analogous to the {@link IteratingSDFReader} except that
+ * rather than return a single {@link org.openscience.cdk.api.IAtomContainer} at each iteration this
  * class will return all the conformers for a given molecule at each iteration.
  * 
  * The class assumes that the molecules are stored in SDF format and that all conformers for a given
@@ -29,7 +30,7 @@ import org.openscience.cdk.interfaces.IChemObjectBuilder;
  * <pre>
  * String filename = "/Users/rguha/conf2.sdf";
  * IteratingMDLConformerReader2 reader = new IteratingMDLConformerReader2(
- *         new FileReader(new File(filename)), DefaultChemObjectBuilder.getInstance());
+ *         new FileReader(new File(filename)), NotifyChemObjectBuilder.getInstance());
  * while (reader.hasNext()) {
  *      ConformerContainer2 cc = (ConformerContainer2) reader.next();
  * }
@@ -39,7 +40,7 @@ import org.openscience.cdk.interfaces.IChemObjectBuilder;
  * </pre>
  *
  * @author Rajarshi Guha
- * @see org.openscience.cdk.ConformerContainer
+ * @see ConformerContainer
  * @cdk.keyword file format SDF
  * @cdk.keyword conformer conformation
  */

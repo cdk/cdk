@@ -22,10 +22,11 @@ package org.openscience.cdk.formula;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.AdductFormula;
 import org.openscience.cdk.test.interfaces.AbstractAdductFormulaTest;
-import org.openscience.cdk.interfaces.IAdductFormula;
-import org.openscience.cdk.interfaces.IMolecularFormula;
+import org.openscience.cdk.api.IAdductFormula;
+import org.openscience.cdk.api.IMolecularFormula;
 
 /**
  * Checks the functionality of the AdductFormula.
@@ -37,7 +38,7 @@ class AdductFormulaTest extends AbstractAdductFormulaTest {
 
     @BeforeAll
     static void setUp() {
-        setBuilder(DefaultChemObjectBuilder.getInstance());
+        setBuilder(NotifyChemObjectBuilder.getInstance());
     }
 
     /**

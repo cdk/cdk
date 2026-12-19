@@ -30,16 +30,16 @@ import java.util.BitSet;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
 import org.openscience.cdk.graph.AtomContainerAtomPermutor;
 import org.openscience.cdk.graph.AtomContainerBondPermutor;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -88,7 +88,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     void testGenerateFingerprint() throws InvalidSmilesException, CDKException {
 
         String smiles = "CCCCC1C(=O)N(N(C1=O)C1=CC=CC=C1)C1=CC=CC=C1";
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer molecule = smilesParser.parseSmiles(smiles);
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         Aromaticity.cdkLegacy().apply(molecule);
@@ -110,7 +110,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
 
         String smilesT = "NC(=O)C1=C2C=CC(Br)=CC2=C(Cl)C=C1";
         String smilesQ = "CC1=C2C=CC(Br)=CC2=C(Cl)C=C1";
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer moleculeQ = smilesParser.parseSmiles(smilesQ);
         IAtomContainer moleculeT = smilesParser.parseSmiles(smilesT);
 
@@ -139,7 +139,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
 
         String smilesT = "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@H](O)[C@@H]1O";
         String smilesQ = "OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)C(O)=O";
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         smilesParser.kekulise(false);
         IAtomContainer moleculeQ = smilesParser.parseSmiles(smilesQ);
 
@@ -160,7 +160,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     void testGenerateFingerprintAnthracene() throws Exception {
 
         String smiles = "C1=CC2=CC3=CC=CC=C3C=C2C=C1";
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer molecule = smilesParser.parseSmiles(smiles);
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         Aromaticity.cdkLegacy().apply(molecule);
@@ -174,7 +174,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     void testGenerateFingerprintNaphthalene() throws Exception {
 
         String smiles = "C1=CC2=CC=CC=C2C=C1";
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer molecule = smilesParser.parseSmiles(smiles);
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         Aromaticity.cdkLegacy().apply(molecule);
@@ -188,7 +188,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     void testGenerateFingerprintMultiphtalene() throws Exception {
 
         String smiles = "C1=CC2=CC=C3C4=CC5=CC6=CC=CC=C6C=C5C=C4C=CC3=C2C=C1";
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer molecule = smilesParser.parseSmiles(smiles);
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
 
@@ -266,7 +266,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     /**
      * @cdk.bug 2819557
      *
-     * @throws org.openscience.cdk.exception.CDKException
+     * @throws CDKException
      */
     @Test
     void testBug2819557() throws CDKException {
@@ -339,7 +339,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     }
 
     static IAtomContainer makeFragment1() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -358,7 +358,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     }
 
     static IAtomContainer makeFragment4() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
 
@@ -367,7 +367,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     }
 
     static IAtomContainer makeFragment2() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -387,7 +387,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     }
 
     static IAtomContainer makeFragment3() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 0
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
@@ -406,7 +406,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     }
 
     static IAtomContainer makeButane() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         Atom atom = new Atom("C");
         atom.setID("0");
         mol.addAtom(atom); // 0
@@ -431,7 +431,7 @@ class ShortestPathFingerprinterTest extends AbstractFixedLengthFingerprinterTest
     }
 
     static IAtomContainer makePropylAmine() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         Atom atom = new Atom("C");
         atom.setID("0");
         mol.addAtom(atom); // 0

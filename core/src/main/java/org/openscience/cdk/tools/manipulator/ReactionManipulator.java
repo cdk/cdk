@@ -22,11 +22,11 @@
  *  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.ReactionRole;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.ReactionRole;
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.*;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.*;
 import org.openscience.cdk.stereo.ExtendedTetrahedral;
 
 import java.util.ArrayList;
@@ -585,16 +585,16 @@ public class ReactionManipulator {
      * This method will reset all atom properties related to atom configuration to the value {@link CDKConstants#UNSET}.
      * <br>
      * This method reverses most of the effects of
-     * {@link #perceiveAtomTypesAndConfigureAtoms(org.openscience.cdk.interfaces.IReaction)}
+     * {@link #perceiveAtomTypesAndConfigureAtoms(org.openscience.cdk.api.IReaction)}
      * and after a call to this method all atoms will be "unconfigured".
      * <br>
-     * Note that this method is not a complete reversal of {@link #perceiveAtomTypesAndConfigureAtoms(org.openscience.cdk.interfaces.IReaction)}
+     * Note that this method is not a complete reversal of {@link #perceiveAtomTypesAndConfigureAtoms(org.openscience.cdk.api.IReaction)}
      * since the atomic symbol of the atoms remain unchanged. Also, all flags that were set
-     * by the configuration method (such as {@link org.openscience.cdk.interfaces.IChemObject#HYDROGEN_BOND_ACCEPTOR} or
-     * {@link org.openscience.cdk.interfaces.IChemObject#AROMATIC}) will be set to False.
+     * by the configuration method (such as {@link org.openscience.cdk.api.IChemObject#HYDROGEN_BOND_ACCEPTOR} or
+     * {@link org.openscience.cdk.api.IChemObject#AROMATIC}) will be set to False.
      *
      * @param reaction the reaction whose atoms confiuration properties are to be cleared
-     * @see #perceiveAtomTypesAndConfigureAtoms(org.openscience.cdk.interfaces.IReaction)
+     * @see #perceiveAtomTypesAndConfigureAtoms(org.openscience.cdk.api.IReaction)
      */
     public static void clearAtomConfigurations(IReaction reaction) {
         if (reaction == null) {

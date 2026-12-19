@@ -18,8 +18,8 @@
  */
 package org.openscience.cdk.debug;
 
-import org.openscience.cdk.interfaces.IPDBMonomer;
-import org.openscience.cdk.protein.data.PDBMonomer;
+import org.openscience.cdk.api.IPDBMonomer;
+import org.openscience.cdk.notify.PDBMonomer;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 

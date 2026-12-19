@@ -1,7 +1,7 @@
 package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 
 import java.util.Arrays;

@@ -27,7 +27,7 @@ package org.openscience.cdk.io;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ChemFile;
+import org.openscience.cdk.notify.ChemFile;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 
 /**

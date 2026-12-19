@@ -19,10 +19,10 @@
  */
 package org.openscience.cdk.isomorphism;
 
-import org.openscience.cdk.exception.NoSuchAtomException;
-import org.openscience.cdk.graph.invariant.MorganNumbersTools;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.NoSuchAtomException;
+import org.openscience.cdk.graph.MorganNumbersTools;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.Arrays;
 import java.util.Objects;
@@ -41,7 +41,7 @@ import java.util.Objects;
  *
  * @cdk.keyword    isomorphism
  *
- * @see        org.openscience.cdk.graph.invariant.MorganNumbersTools
+ * @see        MorganNumbersTools
  * @see        org.openscience.cdk.isomorphism.UniversalIsomorphismTester
  */
 public class IsomorphismTester implements java.io.Serializable {

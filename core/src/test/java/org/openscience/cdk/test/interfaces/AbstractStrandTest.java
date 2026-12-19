@@ -10,12 +10,12 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IStrand;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IStrand;
 
 /**
- * Tests the functionality of {@link org.openscience.cdk.interfaces.IStrand} implementations.
+ * Tests the functionality of {@link org.openscience.cdk.api.IStrand} implementations.
  *
  * @author Martin Eklund &lt;martin.eklund@farmbio.uu.se&gt;
  */

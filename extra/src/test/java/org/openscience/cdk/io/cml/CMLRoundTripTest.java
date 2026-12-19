@@ -35,31 +35,31 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.AtomContainerSet;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.AtomContainerSet;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IChemObject;
 import org.openscience.cdk.test.CDKTestCase;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.PseudoAtom;
-import org.openscience.cdk.Reaction;
-import org.openscience.cdk.SingleElectron;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IPseudoAtom;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.PseudoAtom;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.notify.SingleElectron;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
 import org.openscience.cdk.io.CMLReader;
 import org.openscience.cdk.io.CMLWriter;
 import org.openscience.cdk.libio.cml.Convertor;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -85,7 +85,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtom() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         mol.addAtom(atom);
 
@@ -98,7 +98,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtomId() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         atom.setID("N1");
         mol.addAtom(atom);
@@ -112,7 +112,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtom2D() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         Point2d p2d = new Point2d(1.3, 1.4);
         atom.setPoint2d(p2d);
@@ -127,7 +127,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtom3D() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         Point3d p3d = new Point3d(1.3, 1.4, 0.9);
         atom.setPoint3d(p3d);
@@ -142,7 +142,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtom2DAnd3D() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         Point2d p2d = new Point2d(1.3, 1.4);
         atom.setPoint2d(p2d);
@@ -160,7 +160,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtomFract3D() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         Point3d p3d = new Point3d(0.3, 0.4, 0.9);
         atom.setFractionalPoint3d(p3d);
@@ -175,7 +175,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testPseudoAtom() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         PseudoAtom atom = new PseudoAtom("N");
         atom.setLabel("Glu55");
         mol.addAtom(atom);
@@ -196,7 +196,7 @@ class CMLRoundTripTest extends CDKTestCase {
     void testChemModel() throws Exception {
         ChemModel model = new ChemModel();
         IAtomContainerSet moleculeSet = new AtomContainerSet();
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         PseudoAtom atom = new PseudoAtom("N");
         mol.addAtom(atom);
         moleculeSet.addAtomContainer(mol);
@@ -214,7 +214,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtomFormalCharge() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         int formalCharge = +1;
         atom.setFormalCharge(formalCharge);
@@ -232,7 +232,7 @@ class CMLRoundTripTest extends CDKTestCase {
      */
     @Test
     void testHydrogenCount() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         atom.setImplicitHydrogenCount(3);
         mol.addAtom(atom);
@@ -249,7 +249,7 @@ class CMLRoundTripTest extends CDKTestCase {
      */
     @Test
     void testHydrogenCount_UNSET() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         atom.setImplicitHydrogenCount((Integer) CDKConstants.UNSET);
         mol.addAtom(atom);
@@ -263,7 +263,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Disabled("Have to figure out how to store partial charges in CML2")
     void testAtomPartialCharge() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("N");
         double partialCharge = 0.5;
         atom.setCharge(partialCharge);
@@ -278,7 +278,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Disabled("Have to figure out how to store atom parity in CML2")
     void testAtomStereoParity() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         int stereo = CDKConstants.STEREO_ATOM_PARITY_PLUS;
         atom.setStereoParity(stereo);
@@ -293,7 +293,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testIsotope() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setMassNumber(13);
         mol.addAtom(atom);
@@ -309,7 +309,7 @@ class CMLRoundTripTest extends CDKTestCase {
      */
     @Disabled("Functionality not yet implemented - exact mass can not be written/read")
     void testIsotope_ExactMass() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setExactMass(13.0);
         mol.addAtom(atom);
@@ -327,7 +327,7 @@ class CMLRoundTripTest extends CDKTestCase {
      */
     @Disabled("Functionality not yet implemented - natural abundance can not be written/read")
     void testIsotope_Abundance() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setNaturalAbundance(1.0);
         mol.addAtom(atom);
@@ -346,7 +346,7 @@ class CMLRoundTripTest extends CDKTestCase {
      */
     @Test
     void testMassNumber() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setMassNumber(12);
         mol.addAtom(atom);
@@ -361,7 +361,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testBond() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         Atom atom2 = new Atom("O");
         mol.addAtom(atom);
@@ -382,7 +382,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testBondID() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         Atom atom2 = new Atom("O");
         mol.addAtom(atom);
@@ -398,7 +398,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testBondStereo() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         Atom atom2 = new Atom("O");
         mol.addAtom(atom);
@@ -418,7 +418,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testTetrahedralStereoAlanineEnantiomers() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         ITetrahedralChirality.Stereo lStereo = assertTetrahedralRoundTrip(parser.parseSmiles("C[C@H](N)C(=O)O"));
         ITetrahedralChirality.Stereo dStereo = assertTetrahedralRoundTrip(parser.parseSmiles("C[C@@H](N)C(=O)O"));
         Assertions.assertEquals(lStereo.invert(), dStereo);
@@ -426,13 +426,13 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testTetrahedralStereoWithFourExplicitLigands() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         assertTetrahedralRoundTrip(parser.parseSmiles("F[C@](Cl)(Br)I"));
     }
 
     @Test
     void testNoAtomParityWithoutAbsoluteStereo() throws Exception {
-        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         assertNoAtomParity(parser.parseSmiles("CC(N)C(=O)O"));
         assertNoAtomParity(parser.parseSmiles("C[C@H](N)C(=O)O |&1:1|"));
         assertNoAtomParity(parser.parseSmiles("C[C@H](N)C(=O)O |o1:1|"));
@@ -474,7 +474,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testBondAromatic() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // surely, this bond is not aromatic... but fortunately, file formats do not care about chemistry
         Atom atom = new Atom("C");
         Atom atom2 = new Atom("C");
@@ -498,7 +498,7 @@ class CMLRoundTripTest extends CDKTestCase {
      */
     @Test
     void testBondAromatic_Double() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         // surely, this bond is not aromatic... but fortunately, file formats do not care about chemistry
         Atom atom = new Atom("C");
         Atom atom2 = new Atom("C");
@@ -519,7 +519,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testPartialCharge() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         mol.addAtom(atom);
         double charge = -0.267;
@@ -534,7 +534,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testInChI() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         String inchi = "InChI=1/CH2O2/c2-1-3/h1H,(H,2,3)";
         mol.setProperty(CDKConstants.INCHI, inchi);
 
@@ -546,7 +546,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testSpinMultiplicity() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         mol.addAtom(atom);
         mol.addSingleElectron(new SingleElectron(atom));
@@ -692,7 +692,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testAtomAtomMapping() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom1 = new Atom("C");
         atom1.setImplicitHydrogenCount(3);
         atom1.setMapIdx(7);
@@ -713,7 +713,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testUnmappedAtom() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol.addAtom(new Atom("C"));
 
         IAtomContainer roundTrippedMol = CMLRoundTripTool.roundTripMolecule(convertor, mol);
@@ -726,7 +726,7 @@ class CMLRoundTripTest extends CDKTestCase {
 
     @Test
     void testNumericAtomPropertyRemainsString() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setProperty("customAtomProperty", "007");
         mol.addAtom(atom);
@@ -795,8 +795,8 @@ class CMLRoundTripTest extends CDKTestCase {
     @Test
     void testMoleculeSet() throws Exception {
         IAtomContainerSet list = new AtomContainerSet();
-        list.addAtomContainer(DefaultChemObjectBuilder.getInstance().newAtomContainer());
-        list.addAtomContainer(DefaultChemObjectBuilder.getInstance().newAtomContainer());
+        list.addAtomContainer(NotifyChemObjectBuilder.getInstance().newAtomContainer());
+        list.addAtomContainer(NotifyChemObjectBuilder.getInstance().newAtomContainer());
         IChemModel model = new ChemModel();
         model.setMoleculeSet(list);
 
@@ -831,7 +831,7 @@ class CMLRoundTripTest extends CDKTestCase {
      */
     @Test
     void testUnsetHydrogenCount() throws Exception {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setImplicitHydrogenCount(null);
         Assertions.assertNull(atom.getImplicitHydrogenCount());

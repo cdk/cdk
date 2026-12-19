@@ -7,11 +7,11 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionScheme;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionScheme;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IReactionScheme} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IReactionScheme} implementations.
  *
  */
 public abstract class AbstractReactionSchemeTest extends AbstractReactionSetTest {

@@ -7,15 +7,15 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IPseudoAtom;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Point3d;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.IPseudoAtom} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.IPseudoAtom} implementations.
  *
  */
 public abstract class AbstractPseudoAtomTest extends AbstractAtomTest {

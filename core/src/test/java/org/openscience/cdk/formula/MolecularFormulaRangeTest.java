@@ -23,9 +23,10 @@ import java.util.Iterator;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.notify.MolecularFormula;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  * Checks the functionality of the MolecularFormulaRange.
@@ -35,7 +36,7 @@ import org.openscience.cdk.silent.SilentChemObjectBuilder;
  */
 class MolecularFormulaRangeTest {
 
-    private final static IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final static IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     /**
      *  Constructor for the MolecularFormulaRangeTest object.

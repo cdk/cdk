@@ -20,9 +20,9 @@ package org.openscience.cdk.charges;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 import org.openscience.cdk.tools.manipulator.HydrogenState;
 
@@ -45,7 +45,7 @@ class MMFF94PartialChargesTest {
     @Test
     void testMMFF94PartialCharges() throws Exception {
         double[] testResult = {-0.99, 0.314, 0.66, -0.57, -0.65, 0.36, 0.36, 0, 0, 0.5};
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer ac = sp.parseSmiles("NCC(=O)O");
         AtomContainerManipulator.normalizeHydrogens(ac, HydrogenState.Explicit);
         MMFF94PartialCharges mmff = new MMFF94PartialCharges();

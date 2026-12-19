@@ -23,12 +23,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IBioPolymer;
+import org.openscience.cdk.api.IBioPolymer;
 import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IMolecularDescriptor;
 import org.openscience.cdk.qsar.descriptors.molecular.MolecularDescriptorTest;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.tools.ProteinBuilderTool;
 
 /**
@@ -52,7 +52,7 @@ class TaeAminoAcidDescriptorTest extends MolecularDescriptorTest {
 
     @Test
     void testTaeAminoAcidDescriptor() throws Exception {
-        IBioPolymer pepseq = ProteinBuilderTool.createProtein("ACDEFGH", SilentChemObjectBuilder.getInstance());
+        IBioPolymer pepseq = ProteinBuilderTool.createProtein("ACDEFGH", ChemObjectBuilder.getInstance());
         DescriptorValue result = descriptor.calculate(pepseq);
 
         DoubleArrayResult dar = (DoubleArrayResult) result.getValue();

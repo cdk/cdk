@@ -22,11 +22,11 @@
  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IPseudoAtom;
 
 /**
  * Class with utilities for the {@link IAtomType} class.

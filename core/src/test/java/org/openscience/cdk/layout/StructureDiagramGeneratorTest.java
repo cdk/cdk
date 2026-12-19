@@ -22,32 +22,32 @@ package org.openscience.cdk.layout;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.GeometryUtil;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.GeometryUtil;
 import org.openscience.cdk.graph.Cycles;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IElement;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IRingSet;
-import org.openscience.cdk.interfaces.IStereoElement;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IElement;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IRingSet;
+import org.openscience.cdk.api.IStereoElement;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.io.MDLReader;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.isomorphism.Pattern;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupBracket;
-import org.openscience.cdk.sgroup.SgroupKey;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupBracket;
+import org.openscience.cdk.api.SgroupKey;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.stereo.StereoElementFactory;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -85,7 +85,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void bridgedCageSubstituentsPointOutwards() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         for (String input : new String[]{"CC12COC(OC1)(OC2)C3CC3", "CC12CO[B-](OC1)(OC2)C3CC3",
                                          "CC12CCC(CC1)(CC2)C3CC3"}) {
             IAtomContainer mol = parser.parseSmiles(input);
@@ -104,7 +104,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void epoxideOnFusedRingJunction() throws Exception {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         // The two six-membered rings and the epoxide share the same bond.
         String[] inputs = {
             "C123OC1(CCCC2)CCCC3",
@@ -150,7 +150,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBugLecture2007() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
-            SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+            SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
             //IAtomContainer mol = sp.parseSmiles("Oc1nc(nc2c(nn(c12)C)CCC)c3cc(ccc3(OCC))S(=O)(=O)N4CCN(C)CC4");
             IAtomContainer mol = sp.parseSmiles("O=C(N1CCN(CC1)CCCN(C)C)C3(C=2C=CC(=CC=2)C)(CCCCC3)");
 
@@ -177,7 +177,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBridgedHydrogen() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
-            IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
             IAtom carbon1 = new Atom("C");
             IAtom carbon2 = new Atom("C");
             IAtom bridgingHydrogen = new Atom("H");
@@ -284,7 +284,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBug1670871() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
-            SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+            SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
             IAtomContainer mol = sp.parseSmiles("CC(=O)OC1C=CC(SC23CC4CC(CC(C4)C2)C3)N(C1SC56CC7CC(CC(C7)C5)C6)C(C)=O");
             IAtomContainer ac = layout(mol);
             //MoleculeViewer2D.display(new AtomContainer(ac), false);
@@ -320,7 +320,7 @@ class StructureDiagramGeneratorTest {
      *  A unit test for JUnit
      */
     IAtomContainer makeJhao3() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("C=C1C2=CC13(CC23)");
         return mol;
     }
@@ -329,7 +329,7 @@ class StructureDiagramGeneratorTest {
      *  A unit test for JUnit
      */
     IAtomContainer makeJhao4() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCC3C1CC23(CC12)");
         return mol;
     }
@@ -340,7 +340,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBenzene() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
-            SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+            SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
             IAtomContainer mol = sp.parseSmiles("c1ccccc1");
             IAtomContainer ac = layout(mol);
             Assertions.assertTrue(GeometryUtil.has2DCoordinates(ac));
@@ -353,7 +353,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBug780545() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
-            IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
             mol.addAtom(new Atom("C"));
             IAtomContainer ac = layout(mol);
             Assertions.assertTrue(GeometryUtil.has2DCoordinates(ac));
@@ -367,7 +367,7 @@ class StructureDiagramGeneratorTest {
     void testBug1598409() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
             String smiles = "c1(:c(:c2-C(-c3:c(-C(=O)-c:2:c(:c:1-[H])-[H]):c(:c(:c(:c:3-[H])-[H])-N(-[H])-[H])-[H])=O)-[H])-[H]";
-            SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+            SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
             IAtomContainer cdkMol = parser.parseSmiles(smiles);
             layout(cdkMol);
         });
@@ -386,7 +386,7 @@ class StructureDiagramGeneratorTest {
             ISimpleChemObjectReader molReader = new MDLV2000Reader(ins, Mode.STRICT);
 
             //		read molecule
-            IAtomContainer molecule = molReader.read(DefaultChemObjectBuilder.getInstance().newInstance(
+            IAtomContainer molecule = molReader.read(NotifyChemObjectBuilder.getInstance().newInstance(
                     IAtomContainer.class));
 
             //		rebuild 2D coordinates
@@ -400,7 +400,7 @@ class StructureDiagramGeneratorTest {
      * @cdk.bug 884993
      */
     void testBug884993() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[N+](=O)([O-])C1=C(O)C(=CC(=C1)[N+](=O)[O-])[N+](=O)[O-].C23N(CCCC2)CCCC3");
         IAtomContainer ac = layout(mol);
         Assertions.assertTrue(GeometryUtil.has2DCoordinates(ac));
@@ -416,7 +416,7 @@ class StructureDiagramGeneratorTest {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
             // Parse the SMILES
             String smiles = "[NH](-[CH]1-[CH]2-[CH2]-[CH]3-[CH2]-[CH]-1-[CH2]-[CH](-[CH2]-2)-[CH2]-3)-C(=O)-C(=O)-[CH2]-c1:n:c(:c(:[cH]:c:1-C(=O)-O-[CH3])-C(=O)-O-[CH3])-[CH2]-C(=O)-C(=O)-[NH]-[CH]1-[CH]2-[CH2]-[CH]3-[CH2]-[CH]-1-[CH2]-[CH](-[CH2]-2)-[CH2]-3";
-            SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+            SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
             IAtomContainer molecule = smilesParser.parseSmiles(smiles);
 
             // Generate 2D coordinates
@@ -432,7 +432,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBug1714794() throws Exception {
         String smiles = "N1c2c(c3c(c4c(c(c3O)C)OC(OC=CC(C(C(C(C(C(C(C(C=CC=C(C1=O)C)C)O)C)O)C)OC(=O)C)C)OC)(C4=O)C)c(c2C=NN(C12CC3CC(C1)CC(C2)C3)C)O)O";
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer cdkMol = parser.parseSmiles(smiles);
         StructureDiagramGenerator.generate(cdkMol);
         Assertions.assertTrue(GeometryUtil.has2DCoordinates(cdkMol));
@@ -443,7 +443,7 @@ class StructureDiagramGeneratorTest {
     }
 
     IAtomContainer makeTetraMethylCycloButane() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
         mol.addAtom(new Atom("C")); // 3
@@ -465,7 +465,7 @@ class StructureDiagramGeneratorTest {
     }
 
     IAtomContainer makeJhao1() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
         mol.addAtom(new Atom("C")); // 3
@@ -492,7 +492,7 @@ class StructureDiagramGeneratorTest {
     }
 
     IAtomContainer makeJhao2() {
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class);
         mol.addAtom(new Atom("C")); // 1
         mol.addAtom(new Atom("C")); // 2
         mol.addAtom(new Atom("C")); // 3
@@ -529,7 +529,7 @@ class StructureDiagramGeneratorTest {
         ISimpleChemObjectReader molReader = new MDLReader(ins, Mode.STRICT);
 
         //		read molecule
-        return molReader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        return molReader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
     }
 
     /**
@@ -560,7 +560,7 @@ class StructureDiagramGeneratorTest {
             ISimpleChemObjectReader molReader = new MDLV2000Reader(ins, Mode.STRICT);
 
             // read molecule
-            IAtomContainer molecule = molReader.read(SilentChemObjectBuilder.getInstance().newInstance(
+            IAtomContainer molecule = molReader.read(ChemObjectBuilder.getInstance().newInstance(
                     IAtomContainer.class));
 
             // rebuild 2D coordinates
@@ -594,7 +594,7 @@ class StructureDiagramGeneratorTest {
             ISimpleChemObjectReader molReader = new MDLV2000Reader(ins, Mode.STRICT);
 
             // read molecule
-            IAtomContainer molecule = molReader.read(DefaultChemObjectBuilder.getInstance().newInstance(
+            IAtomContainer molecule = molReader.read(NotifyChemObjectBuilder.getInstance().newInstance(
                     IAtomContainer.class));
 
             // rebuild 2D coordinates
@@ -614,7 +614,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBug2843445NaNCoords() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2000), () -> {
-            SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+            SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
             String smiles = "CCCC[C@H](NC(=O)[C@H](CCC(O)=O)NC(=O)[C@@H](NC(=O)[C@@H](CCCC)NC"
                     + "(=O)[C@H](CC(N)=O)NC(=O)[C@H](CCC\\N=C(\\N)N)NC(=O)[C@H](CC(C)C)NC"
                     + "(=O)[C@H](CC(C)C)NC(=O)[C@H](CC1=CNC=N1)NC(=O)[C@H](CC1=CC=CC=C1"
@@ -651,7 +651,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBug1234() throws Exception {
         Assertions.assertThrows(CDKException.class, () -> {
-            SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+            SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
             String smiles = "C1C1";
 
             IAtomContainer mol = sp.parseSmiles(smiles);
@@ -675,7 +675,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBug1269() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
-            SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+            SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
             String smiles = "O=C(O)[C@H](N)C"; // L-alanine, but any [C@H] will do
             IAtomContainer mol = sp.parseSmiles(smiles);
 
@@ -692,7 +692,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testBug1279() throws Exception {
         Assertions.assertTimeout(Duration.ofMillis(2500), () -> {
-            SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+            SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
             String smiles = "[NH4+].CP(=O)(O)CCC(N)C(=O)[O-]";
 
             IAtomContainer mol = sp.parseSmiles(smiles);
@@ -706,7 +706,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void alleneWithImplHDoesNotCauseNPE() throws Exception {
 
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         String smiles = "CC=[C@]=CC";
 
         IAtomContainer mol = sp.parseSmiles(smiles);
@@ -717,7 +717,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void pyrroleWithIdentityTemplate() throws Exception {
 
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         String smiles = "C1=CNC=C1";
 
         StructureDiagramGenerator generator = new StructureDiagramGenerator();
@@ -740,7 +740,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void pyrroleWithoutIdentityTemplate() throws Exception {
 
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         String smiles = "C1=CNC=C1";
 
         StructureDiagramGenerator generator = new StructureDiagramGenerator();
@@ -770,7 +770,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void handleFragments() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("CCOCC.o1cccc1");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -779,7 +779,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void ionicBondsInAlCl3() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[Al+3].[Cl-].[Cl-].[Cl-]");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -794,7 +794,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void ionicBondsInK2CO3() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[K+].[O-]C(=O)[O-].[K+]");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -808,7 +808,7 @@ class StructureDiagramGeneratorTest {
     // subjective... since the real structure is lattice but looks better than a grid
     @Test
     void ionicBondsInLiAlH4() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[Li+].[Al+3].[Cl-].[Cl-].[Cl-].[Cl-]");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -825,7 +825,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void ionicBondsInSodiumBenzoate() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[Na+].[O-]C(=O)c1ccccc1");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -838,7 +838,7 @@ class StructureDiagramGeneratorTest {
     // get it right by chance
     @Test
     void chembl12276() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[Cl-].C(C1=CC=CC2=C(C=CC=C12)[N+](=O)[O-])[N+](C)(CCCl)CCCl");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -853,7 +853,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void calciumOxide() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[Ca+2].[O-2]");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -864,7 +864,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void ethaneHCL() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("Cl.CC");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -874,7 +874,7 @@ class StructureDiagramGeneratorTest {
     // An extreme test case suggest by Roger Sayle showing Humpty Dumpty reassembly
     @Test
     void multipleSalts() throws Exception {
-        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[K+].[Al+3].[Cl-].[Cl-].[K+].[Cl-].[Cl-].[Al+3].[Cl-].[Pt+2]([NH3])[NH3].[Cl-].[Cl-].[Cl-].[O-][C+]([O-])[O-]");
         layout(mol);
         for (IAtom atom : mol.atoms())
@@ -937,11 +937,11 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void placeCrossingSgroupBrackets() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("O"));
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("O"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.getAtom(1).setImplicitHydrogenCount(2);
         mol.getAtom(2).setImplicitHydrogenCount(2);
@@ -968,11 +968,11 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void placeNonCrossingSgroupBrackets() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("O"));
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("O"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.getAtom(1).setImplicitHydrogenCount(2);
         mol.getAtom(2).setImplicitHydrogenCount(2);
@@ -997,12 +997,12 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void placeOverlappingCrossingSgroupBrackets() throws Exception {
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("C"));
-        mol.addAtom(new org.openscience.cdk.silent.Atom("O"));
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("C"));
+        mol.addAtom(new org.openscience.cdk.impl.Atom("O"));
         mol.getAtom(0).setImplicitHydrogenCount(3);
         mol.getAtom(1).setImplicitHydrogenCount(2);
         mol.getAtom(2).setImplicitHydrogenCount(2);
@@ -1052,7 +1052,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void positionalVariation() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("c1ccccc1CCCC.*[R1].*C(=O)O");
 
         Sgroup sgroup1 = new Sgroup();
@@ -1095,7 +1095,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void disconnectedMultigroupPlacement() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("c1ccccc1.c1ccccc1.c1ccccc1");
 
         // build multiple group Sgroup
@@ -1128,7 +1128,7 @@ class StructureDiagramGeneratorTest {
      */
     @Test
     void dihydroazine() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("N=N.N=N");
         layout(mol);
         assertThat(mol.getAtom(2).getPoint2d().x - mol.getAtom(1).getPoint2d().x,
@@ -1138,7 +1138,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void NH4OH() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("[NH4+].[OH-]");
         layout(mol);
         assertThat(mol.getAtom(1).getPoint2d().x - mol.getAtom(0).getPoint2d().x,
@@ -1148,7 +1148,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void fragmentDoubleBondConfiguration() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("C(\\C)=C/C.C(\\C)=C\\C.C(\\C)=C/C.C(\\C)=C\\C");
         layout(mol);
         List<IStereoElement> elements = StereoElementFactory.using2DCoordinates(mol).createAll();
@@ -1182,7 +1182,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void alignReactionBondBrokenAndMade() throws CDKException {
         String smiles = "[CH3:18][NH:19][CH3:20].[cH:14]1[cH:13][cH:12][c:11]([cH:16][cH:15]1)[CH2:10][O:9][C:1](=[O:17])[NH:2][C@H:3]2[CH2:8][C:6](=[O:7])[O:5][CH2:4]2>C1CCOC1>[CH3:18][N:19]([CH3:20])[C:6](=[O:7])[CH2:8][C@H:3]([CH2:4][OH:5])[NH:2][C:1](=[O:17])[O:9][CH2:10][c:11]1[cH:12][cH:13][cH:14][cH:15][cH:16]1";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IReaction reaction =  smipar.parseReactionSmiles(smiles);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.setAlignMappedReaction(true);
@@ -1194,7 +1194,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void alignReactionBondBrokenAndMade2() throws CDKException {
         String smiles = "[CH2:2]1[CH2:3][CH:4]2[CH2:5][CH2:6][CH:1]1[O:7]2.[IH:8]>>[OH:7][C@H:1]1[CH2:6][CH2:5][C@H:4]([I:8])[CH2:3][CH2:2]1";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IReaction reaction =  smipar.parseReactionSmiles(smiles);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.setAlignMappedReaction(true);
@@ -1215,7 +1215,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testFixConcaveRingsInMacroCycles() throws CDKException {
         String smiles = "c12c(C=Cc(ccc3)cc3Oc4ccc(cc4)C=Cc(cc5O1)ccc5)cccc2";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smiles);
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         sdg.generateCoordinates(mol);
@@ -1228,7 +1228,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void testAlignedCoordinatesWithoutReference() throws CDKException {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         Pattern pattern = Pattern.findSubstructure(parser.parseSmiles("c1ccccc1"));
         StructureDiagramGenerator sdg = new StructureDiagramGenerator();
         IAtomContainer first = parser.parseSmiles("CCc1ccccc1");
@@ -1259,7 +1259,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void testAssignWedges() throws CDKException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(builder);
         IAtomContainer mol = smipar.parseSmiles("C[C@H](O)Cl |(0.97,0.56,;-0.32,1.31,;-1.62,0.56,;-0.32,2.81,)|");
         assertWedges(mol, 0);
@@ -1269,7 +1269,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void testAssignWedgesReaction() throws CDKException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(builder);
         IReaction reaction = smipar.parseReactionSmiles("C[C@H](Cl)[CH3]C(=O)O.CCO>[H+]>CCOC(=O)[CH3][C@@H](Cl)C.O |(-4.55,1.13,;-3.25,1.88,;-1.95,1.12,;-3.25,3.38,;-1.95,4.12,;-1.95,5.62,;-0.65,3.37,;0.65,1.12,;-0.65,1.87,;-1.95,1.13,;,,;1.95,3.37,;0.65,4.12,;-0.65,3.37,;-1.95,4.12,;-1.95,5.62,;-3.25,3.38,;-4.55,4.13,;-4.55,5.63,;-5.85,3.38,;,,)|\n");
         assertWedges(reaction, 0);
@@ -1305,7 +1305,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void testEffectiveChargePolarBond() throws CDKException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(builder);
         IAtomContainer mol = smipar.parseSmiles("[O-][S+]1CCC([S-])C1.[Na+]");
         Map<IAtom,Integer> charges = StructureDiagramGenerator.calculateEffectiveCharges(mol);
@@ -1316,7 +1316,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void testEffectiveChargeMulticenter() throws CDKException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(builder);
         IAtomContainer mol = smipar.parseSmiles("*[Fe++]*.[cH-]1cccc1.[cH-]1cccc1[O-].[Na+] |m:0:3.4.5.6.7,2:8.9.10.11.12|");
         Map<IAtom,Integer> charges = StructureDiagramGenerator.calculateEffectiveCharges(mol);
@@ -1327,7 +1327,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void testEffectiveChargeMulticenter2() throws CDKException {
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
         SmilesParser smipar = new SmilesParser(builder);
         IAtomContainer mol = smipar.parseSmiles("*[Mn+]([C-]#[O+])([C-]#[O+])[C-]#[O+].C[c-]1cccc1 |m:0:9.10.11.12.13|");
         Map<IAtom,Integer> charges = StructureDiagramGenerator.calculateEffectiveCharges(mol);
@@ -1336,7 +1336,7 @@ class StructureDiagramGeneratorTest {
 
     @Test
     void noOverlappingAtoms() throws Exception {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("COC(=O)C=C(C(=O)O)C(CC1=C(Br)C(O)=C(O)C(Br)=C1Br)C(=O)O");
         layout(mol);
         for (int i = 0; i < mol.getAtomCount(); i++) {
@@ -1350,7 +1350,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testGenerateMissing() throws CDKException {
         String smi = "C1=CC=CC=C1C(=O)O |(7.374,-7.546,;;8.708,-9.856,;10.041,-9.086,;10.041,-7.546,;8.708,-6.776,;;;)|";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         int acount = mol.getAtomCount();
         Point2d[] before = new Point2d[acount];
@@ -1375,7 +1375,7 @@ class StructureDiagramGeneratorTest {
     @Test
     void testTerminalAlignment() throws CDKException {
         String smi = "O=C1C=C2[C@](C)(CC1)[C@H]3CC[C@]4(C)[C@H](CC[C@H]4[C@@H]3CC2)O";
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles(smi);
         AtomContainerManipulator.normalizeHydrogens(mol, HydrogenState.Depiction);
         StructureDiagramGenerator.generate(mol);

@@ -34,12 +34,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.config.CDKConstants;
 import org.openscience.cdk.dict.DictRef;
 import org.openscience.cdk.dict.DictionaryDatabase;
-import org.openscience.cdk.geometry.CrystalGeometryTools;
-import org.openscience.cdk.interfaces.*;
-import org.openscience.cdk.interfaces.IBond.Order;
+import org.openscience.cdk.tools.CrystalGeometryTools;
+import org.openscience.cdk.api.*;
+import org.openscience.cdk.api.IBond.Order;
 import org.openscience.cdk.tools.IDCreator;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;

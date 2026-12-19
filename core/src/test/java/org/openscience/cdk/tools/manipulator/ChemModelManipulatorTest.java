@@ -26,21 +26,21 @@ import java.util.Set;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.ChemObject;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.Reaction;
-import org.openscience.cdk.ReactionSet;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionSet;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.ChemObject;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.Reaction;
+import org.openscience.cdk.notify.ReactionSet;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionSet;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLRXNV2000Reader;
 import org.openscience.cdk.io.MDLV2000Reader;
@@ -71,7 +71,7 @@ class ChemModelManipulatorTest {
 
     @BeforeEach
     void setUp() {
-        molecule1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomInMol1 = new Atom("Cl");
         atomInMol1.setCharge(-1.0);
         atomInMol1.setFormalCharge(-1);
@@ -80,11 +80,11 @@ class ChemModelManipulatorTest {
         molecule1.addAtom(new Atom("Cl"));
         bondInMol1 = new Bond(atomInMol1, molecule1.getAtom(1));
         molecule1.addBond(bondInMol1);
-        molecule2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         atomInMol2 = new Atom("O");
         atomInMol2.setImplicitHydrogenCount(2);
         molecule2.addAtom(atomInMol2);
-        moleculeSet = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        moleculeSet = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         moleculeSet.addAtomContainer(molecule1);
         moleculeSet.addAtomContainer(molecule2);
         reaction = new Reaction();
@@ -126,7 +126,7 @@ class ChemModelManipulatorTest {
 
     @Test
     void testNewChemModel_IAtomContainer() {
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac.addAtom(new Atom("C"));
         IChemModel model = ChemModelManipulator.newChemModel(ac);
         IAtomContainer mol = model.getMoleculeSet().getAtomContainer(0);
@@ -148,17 +148,17 @@ class ChemModelManipulatorTest {
 
     @Test
     void testRemoveElectronContainer_IChemModel_IElectronContainer() {
-        IAtomContainer mol1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol1.addAtom(new Atom("Cl"));
         mol1.addAtom(new Atom("Cl"));
         IBond bond1 = new Bond(mol1.getAtom(0), mol1.getAtom(1));
         mol1.addBond(bond1);
-        IAtomContainer mol2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         mol2.addAtom(new Atom("I"));
         mol2.addAtom(new Atom("I"));
         IBond bond2 = new Bond(mol2.getAtom(0), mol2.getAtom(1));
         mol2.addBond(bond2);
-        IAtomContainerSet molSet = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet molSet = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         molSet.addAtomContainer(mol1);
         IReaction r = new Reaction();
         r.addProduct(mol2);
@@ -179,19 +179,19 @@ class ChemModelManipulatorTest {
 
     @Test
     void testRemoveAtomAndConnectedElectronContainers_IChemModel_IAtom() {
-        IAtomContainer mol1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom1 = new Atom("Cl");
         mol1.addAtom(atom1);
         mol1.addAtom(new Atom("Cl"));
         IBond bond1 = new Bond(mol1.getAtom(0), mol1.getAtom(1));
         mol1.addBond(bond1);
-        IAtomContainer mol2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom atom2 = new Atom("I");
         mol2.addAtom(atom2);
         mol2.addAtom(new Atom("I"));
         IBond bond2 = new Bond(mol2.getAtom(0), mol2.getAtom(1));
         mol2.addBond(bond2);
-        IAtomContainerSet molSet = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
+        IAtomContainerSet molSet = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainerSet.class);
         molSet.addAtomContainer(mol1);
         IReaction r = new Reaction();
         r.addProduct(mol2);
@@ -299,9 +299,9 @@ class ChemModelManipulatorTest {
      */
     @Test
     void testGetRelevantAtomContainer_NonExistentAtom() {
-        IChemModel model = new org.openscience.cdk.silent.ChemModel();
+        IChemModel model = new org.openscience.cdk.impl.ChemModel();
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            ChemModelManipulator.getRelevantAtomContainer(model, new org.openscience.cdk.silent.Atom());
+            ChemModelManipulator.getRelevantAtomContainer(model, new org.openscience.cdk.impl.Atom());
         });
     }
 

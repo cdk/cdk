@@ -22,12 +22,13 @@ package org.openscience.cdk.exception;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * Checks the functionality of the CDKException class.
  *
  *
- * @see org.openscience.cdk.exception.CDKException
+ * @see CDKException
  */
 class CDKExceptionTest {
 

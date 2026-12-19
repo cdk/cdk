@@ -22,8 +22,9 @@
  */
 package org.openscience.cdk;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IPseudoAtom;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IPseudoAtom;
+import org.openscience.cdk.notify.PseudoAtom;
 
 /**
  * Atom that represents part of an residue in an enzyme, like Arg255.

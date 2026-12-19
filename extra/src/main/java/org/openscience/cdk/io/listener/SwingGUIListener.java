@@ -24,7 +24,9 @@ import java.util.List;
 
 import javax.swing.JOptionPane;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.io.IReaderListener;
+import org.openscience.cdk.io.IWriterListener;
 import org.openscience.cdk.io.ReaderEvent;
 import org.openscience.cdk.io.setting.BooleanIOSetting;
 import org.openscience.cdk.io.setting.IOSetting;

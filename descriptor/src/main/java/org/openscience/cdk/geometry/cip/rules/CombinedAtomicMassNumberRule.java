@@ -23,7 +23,7 @@
 package org.openscience.cdk.geometry.cip.rules;
 
 import org.openscience.cdk.geometry.cip.ILigand;
-import org.openscience.cdk.interfaces.IElement;
+import org.openscience.cdk.api.IElement;
 
 /**
  * Compares to {@link ILigand}s based on CIP sequences sub rules. The used CIP sub rules are:

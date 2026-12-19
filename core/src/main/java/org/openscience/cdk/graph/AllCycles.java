@@ -69,7 +69,7 @@ import java.util.List;
  * @author John May
  * @see RegularPathGraph
  * @see JumboPathGraph
- * @see org.openscience.cdk.ringsearch.RingSearch
+ * @see RingSearch
  * @see GraphUtil
  * @see <a href="http://efficientbits.blogspot.co.uk/2013/06/allringsfinder-sport-edition.html">Performance
  *      Analysis (Blog Post)</a>

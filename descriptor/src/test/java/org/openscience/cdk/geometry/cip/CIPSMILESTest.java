@@ -25,14 +25,14 @@ package org.openscience.cdk.geometry.cip;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.geometry.cip.CIPTool.CIP_CHIRALITY;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IDoubleBondStereochemistry;
-import org.openscience.cdk.interfaces.IStereoElement;
-import org.openscience.cdk.interfaces.ITetrahedralChirality;
-import org.openscience.cdk.interfaces.ITetrahedralChirality.Stereo;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IDoubleBondStereochemistry;
+import org.openscience.cdk.api.IStereoElement;
+import org.openscience.cdk.api.ITetrahedralChirality;
+import org.openscience.cdk.api.ITetrahedralChirality.Stereo;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -45,7 +45,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
  */
 class CIPSMILESTest {
 
-    private static final SmilesParser smiles = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    private static final SmilesParser smiles = new SmilesParser(ChemObjectBuilder.getInstance());
 
     @Test
     void test() throws Exception {
@@ -233,7 +233,7 @@ class CIPSMILESTest {
         assertThat(label("CC/C(CC)=C(/CC)CO"), is(CIP_CHIRALITY.NONE));
     }
 
-    private final IChemObjectBuilder bldr   = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder bldr   = ChemObjectBuilder.getInstance();
     private final SmilesParser       smipar = new SmilesParser(bldr);
 
     /**

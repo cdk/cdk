@@ -21,7 +21,7 @@
  */
 package org.openscience.cdk.tools.manipulator;
 
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAtom;
 
 /**
  * This set of constants controls how hydrogens are stored in chemical graphs.

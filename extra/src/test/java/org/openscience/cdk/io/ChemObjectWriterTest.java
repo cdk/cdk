@@ -23,13 +23,13 @@ package org.openscience.cdk.io;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.silent.AtomContainerSet;
-import org.openscience.cdk.silent.ChemFile;
-import org.openscience.cdk.silent.ChemModel;
-import org.openscience.cdk.silent.Reaction;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.impl.AtomContainerSet;
+import org.openscience.cdk.impl.ChemFile;
+import org.openscience.cdk.impl.ChemModel;
+import org.openscience.cdk.impl.Reaction;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 import org.openscience.cdk.test.io.ChemObjectIOTest;
 
 import java.io.ByteArrayOutputStream;
@@ -49,7 +49,7 @@ abstract class ChemObjectWriterTest extends org.openscience.cdk.test.io.ChemObje
     }
 
     private static final IChemObject[] allChemObjectsTypes = {new ChemFile(), new ChemModel(), new Reaction(),
-            new AtomContainerSet(), SilentChemObjectBuilder.getInstance().newAtomContainer()};
+                                                              new AtomContainerSet(), ChemObjectBuilder.getInstance().newAtomContainer()};
 
     /**
      * Unit tests that iterates over all common objects that can be

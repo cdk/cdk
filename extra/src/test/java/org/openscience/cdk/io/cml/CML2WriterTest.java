@@ -36,33 +36,33 @@ import nu.xom.Element;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.ReactionScheme;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.ReactionScheme;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.formula.MolecularFormula;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond.Order;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.ICrystal;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IReaction;
-import org.openscience.cdk.interfaces.IReactionScheme;
+import org.openscience.cdk.notify.MolecularFormula;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond.Order;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.ICrystal;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IReaction;
+import org.openscience.cdk.api.IReactionScheme;
 import org.openscience.cdk.io.CMLReader;
 import org.openscience.cdk.io.CMLWriter;
 import org.openscience.cdk.libio.cml.Convertor;
-import org.openscience.cdk.silent.AtomContainerSet;
-import org.openscience.cdk.silent.ChemFile;
-import org.openscience.cdk.silent.ChemModel;
-import org.openscience.cdk.silent.Crystal;
-import org.openscience.cdk.silent.Reaction;
+import org.openscience.cdk.impl.AtomContainerSet;
+import org.openscience.cdk.impl.ChemFile;
+import org.openscience.cdk.impl.ChemModel;
+import org.openscience.cdk.impl.Crystal;
+import org.openscience.cdk.impl.Reaction;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -102,7 +102,7 @@ class CML2WriterTest {
     @Test
     void testHydrogenCount() throws Exception {
         StringWriter writer = new StringWriter();
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer(); // methane
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer(); // methane
         molecule.addAtom(molecule.getBuilder().newInstance(IAtom.class, Elements.CARBON));
         molecule.getAtom(0).setImplicitHydrogenCount(4);
         CMLWriter cmlWriter = new CMLWriter(writer);
@@ -118,7 +118,7 @@ class CML2WriterTest {
     @Test
     void testNullFormalCharge() throws Exception {
         StringWriter writer = new StringWriter();
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer(); // methane
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer(); // methane
         molecule.addAtom(molecule.getBuilder().newInstance(IAtom.class, Elements.CARBON));
         molecule.getAtom(0).setFormalCharge(null);
         CMLWriter cmlWriter = new CMLWriter(writer);
@@ -138,7 +138,7 @@ class CML2WriterTest {
     @Test
     void testMassNumber() throws Exception {
         StringWriter writer = new StringWriter();
-        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = ChemObjectBuilder.getInstance().newAtomContainer();
         Atom atom = new Atom("C");
         atom.setMassNumber(12);
         mol.addAtom(atom);
@@ -160,7 +160,7 @@ class CML2WriterTest {
     @Test
     void testHydrogenCount_2() throws Exception {
         StringWriter writer = new StringWriter();
-        IAtomContainer molecule = SilentChemObjectBuilder.getInstance().newAtomContainer(); // methane
+        IAtomContainer molecule = ChemObjectBuilder.getInstance().newAtomContainer(); // methane
         molecule.addAtom(molecule.getBuilder().newInstance(IAtom.class, Elements.CARBON));
         molecule.addAtom(molecule.getBuilder().newInstance(IAtom.class, Elements.HYDROGEN));
         molecule.getAtom(0).setImplicitHydrogenCount(3);
@@ -271,7 +271,7 @@ class CML2WriterTest {
     @Test
     void testReactionScheme1() throws Exception {
         StringWriter writer = new StringWriter();
-        IReactionScheme scheme1 = DefaultChemObjectBuilder.getInstance().newInstance(IReactionScheme.class);
+        IReactionScheme scheme1 = NotifyChemObjectBuilder.getInstance().newInstance(IReactionScheme.class);
         scheme1.setID("rs0");
         IReactionScheme scheme2 = scheme1.getBuilder().newInstance(IReactionScheme.class);
         scheme2.setID("rs1");
@@ -319,7 +319,7 @@ class CML2WriterTest {
         ReactionScheme scheme1 = new ReactionScheme();
         scheme1.setID("rs0");
 
-        IReaction reaction = DefaultChemObjectBuilder.getInstance().newInstance(IReaction.class);
+        IReaction reaction = NotifyChemObjectBuilder.getInstance().newInstance(IReaction.class);
         reaction.setID("r1");
         IAtomContainer moleculeA = reaction.getBuilder().newInstance(IAtomContainer.class);
         moleculeA.setID("A");
@@ -360,7 +360,7 @@ class CML2WriterTest {
         ReactionScheme scheme1 = new ReactionScheme();
         scheme1.setID("rs0");
 
-        IReaction reaction = DefaultChemObjectBuilder.getInstance().newInstance(IReaction.class);
+        IReaction reaction = NotifyChemObjectBuilder.getInstance().newInstance(IReaction.class);
         reaction.setID("r1");
         IAtomContainer moleculeA = reaction.getBuilder().newInstance(IAtomContainer.class);
         moleculeA.setID("A");
@@ -409,7 +409,7 @@ class CML2WriterTest {
         ReactionScheme scheme1 = new ReactionScheme();
         scheme1.setID("rs0");
 
-        IReaction reaction = DefaultChemObjectBuilder.getInstance().newInstance(IReaction.class);
+        IReaction reaction = NotifyChemObjectBuilder.getInstance().newInstance(IReaction.class);
         reaction.setID("r1");
         IAtomContainer moleculeA = reaction.getBuilder().newInstance(IAtomContainer.class);
         moleculeA.setID("A");
@@ -481,7 +481,7 @@ class CML2WriterTest {
     @Test
     void testReactionProperty() throws Exception {
         StringWriter writer = new StringWriter();
-        IReaction reaction = DefaultChemObjectBuilder.getInstance().newInstance(IReaction.class);
+        IReaction reaction = NotifyChemObjectBuilder.getInstance().newInstance(IReaction.class);
         reaction.setID("r1");
         reaction.setProperty("blabla", "blabla2");
         CMLWriter cmlWriter = new CMLWriter(writer);
@@ -503,7 +503,7 @@ class CML2WriterTest {
     //    	chain.setID("rsl1");
     //
     //
-    //        IReaction reaction = DefaultChemObjectBuilder.getInstance().newInstance(IReaction.class);
+    //        IReaction reaction = NotifyChemObjectBuilder.getInstance().newInstance(IReaction.class);
     //        reaction.setID("r1");
     //        IAtomContainer moleculeA = reaction.getNewBuilder().newInstance(IAtomContainer.class);
     //        moleculeA.setID("A");
@@ -546,7 +546,7 @@ class CML2WriterTest {
     //        scheme1.add(scheme2);
     //
     //
-    //        IReaction reaction1 = DefaultChemObjectBuilder.getInstance().newInstance(IReaction.class);
+    //        IReaction reaction1 = NotifyChemObjectBuilder.getInstance().newInstance(IReaction.class);
     //        reaction1.setID("r1.1");
     //        IAtomContainer moleculeA = reaction1.getNewBuilder().newInstance(IAtomContainer.class);
     //        moleculeA.setID("A");

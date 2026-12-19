@@ -22,13 +22,13 @@ package org.openscience.cdk.fragment;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmiFlavor;
-import org.openscience.cdk.smiles.SmilesGenerator;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmiFlavor;
+import org.openscience.cdk.io.SmilesGenerator;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.Arrays;
@@ -56,7 +56,7 @@ class ExhaustiveFragmenterTest {
 
     @BeforeAll
     static void setup() {
-        smilesParser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        smilesParser = new SmilesParser(ChemObjectBuilder.getInstance());
     }
 
     // --- Unsaturated Fragments Tests ---
@@ -763,7 +763,7 @@ class ExhaustiveFragmenterTest {
      */
     @Test
     void testBigMolecule1() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CC1=C(C(=CC=C1)NC2=CC=CC=C2C" +
                 "(=O)NC(CCS(=O)C)C(=O)NC(C)C3=CC=C(C=C3)F)C"); //PubChem CID 118705975
 
@@ -789,7 +789,7 @@ class ExhaustiveFragmenterTest {
      */
     // @Test
     void testMaxSplittableBonds() throws Exception {
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("C[C@]12CC[C@](CC1C3=CC(=O)C4[C@]5(CCC(C(C5CC[C@]4([C@@]3(CC2)C)C)(C)C)" +
                 "OC6C(C(C(C(O6)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)OC7C(C(C(C(O7)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)O)C)(C)C" +
                 "(=O)N[C@H](CCC(=O)OC)C(=O)OC"); // Pubchem CID 16396833
@@ -819,7 +819,7 @@ class ExhaustiveFragmenterTest {
     void testExampleUsage() throws Exception {
 
         // test with default settings
-        SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smiPar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("C1CCCC1C1=CC=CC=C1");
         ExhaustiveFragmenter localDefaultFragmenter = new ExhaustiveFragmenter();
         localDefaultFragmenter.generateFragments(mol.clone());

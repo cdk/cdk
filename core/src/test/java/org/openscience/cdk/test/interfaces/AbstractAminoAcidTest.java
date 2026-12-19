@@ -7,11 +7,11 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAminoAcid;
-import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.api.IAminoAcid;
+import org.openscience.cdk.api.IAtom;
 
 /**
- * TestCase for {@link org.openscience.cdk.interfaces.IAminoAcid} implementations.
+ * TestCase for {@link org.openscience.cdk.api.IAminoAcid} implementations.
  *
  *
  * @author Edgar Luttman &lt;edgar@uni-paderborn.de&gt;

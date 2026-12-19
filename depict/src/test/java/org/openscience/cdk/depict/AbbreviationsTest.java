@@ -26,12 +26,12 @@ package org.openscience.cdk.depict;
 import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.sgroup.Sgroup;
-import org.openscience.cdk.sgroup.SgroupType;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.Sgroup;
+import org.openscience.cdk.api.SgroupType;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import java.util.Collections;
 import java.util.Comparator;
@@ -45,7 +45,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class AbbreviationsTest {
 
-    private static final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+    private static final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
 
     static IAtomContainer smi(String smi) throws Exception {
         return smipar.parseSmiles(smi);

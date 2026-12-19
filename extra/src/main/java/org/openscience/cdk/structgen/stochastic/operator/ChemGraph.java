@@ -22,8 +22,8 @@
  */
 package org.openscience.cdk.structgen.stochastic.operator;
 
-import org.openscience.cdk.graph.matrix.ConnectionMatrix;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.graph.ConnectionMatrix;
+import org.openscience.cdk.api.IAtomContainer;
 
 import java.util.ArrayList;
 import java.util.Collections;

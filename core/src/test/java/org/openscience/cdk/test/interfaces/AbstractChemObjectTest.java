@@ -11,15 +11,15 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IChemObjectChangeEvent;
-import org.openscience.cdk.interfaces.IChemObjectListener;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IChemObjectChangeEvent;
+import org.openscience.cdk.api.IChemObjectListener;
 import org.openscience.cdk.tools.diff.ChemObjectDiff;
 
 /**
- * Tests the functionality of {@link org.openscience.cdk.interfaces.IChemObject} implementations.
+ * Tests the functionality of {@link org.openscience.cdk.api.IChemObject} implementations.
  *
  * @author Edgar Luttmann &lt;edgar@uni-paderborn.de&gt;
  * @cdk.created 2001-08-09

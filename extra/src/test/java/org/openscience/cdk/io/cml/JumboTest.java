@@ -26,12 +26,13 @@ import java.io.InputStream;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.geometry.GeometryUtil;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemModel;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.tools.GeometryUtil;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemModel;
+import org.openscience.cdk.api.IChemSequence;
 import org.openscience.cdk.io.CMLReader;
+import org.openscience.cdk.notify.ChemFile;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -60,7 +61,7 @@ class JumboTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         CMLReader reader = new CMLReader(ins);
-        IChemFile chemFile = reader.read(new org.openscience.cdk.ChemFile());
+        IChemFile chemFile = reader.read(new ChemFile());
         reader.close();
 
         // test the resulting ChemFile content
@@ -93,7 +94,7 @@ class JumboTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         CMLReader reader = new CMLReader(ins);
-        IChemFile chemFile = reader.read(new org.openscience.cdk.ChemFile());
+        IChemFile chemFile = reader.read(new ChemFile());
         reader.close();
 
         // test the resulting ChemFile content
@@ -127,7 +128,7 @@ class JumboTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         CMLReader reader = new CMLReader(ins);
-        IChemFile chemFile = reader.read(new org.openscience.cdk.ChemFile());
+        IChemFile chemFile = reader.read(new ChemFile());
         reader.close();
 
         // test the resulting ChemFile content

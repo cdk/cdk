@@ -6,7 +6,7 @@
 package org.openscience.cdk.test.interfaces;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.ISubstance} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.ISubstance} implementations.
  *
  */
 public abstract class AbstractSubstanceTest extends AbstractAtomContainerSetTest {

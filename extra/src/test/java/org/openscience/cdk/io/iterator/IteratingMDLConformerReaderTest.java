@@ -4,8 +4,8 @@ import java.io.InputStream;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.ConformerContainer;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.impl.ConformerContainer;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -25,7 +25,7 @@ class IteratingMDLConformerReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         IteratingMDLConformerReader reader = new IteratingMDLConformerReader(ins,
-                DefaultChemObjectBuilder.getInstance());
+                                                                             NotifyChemObjectBuilder.getInstance());
 
         int molCount = 0;
         int[] nconfs = new int[3];
@@ -50,7 +50,7 @@ class IteratingMDLConformerReaderTest {
         logger.info("Testing: " + filename);
         InputStream ins = this.getClass().getResourceAsStream(filename);
         IteratingMDLConformerReader reader = new IteratingMDLConformerReader(ins,
-                DefaultChemObjectBuilder.getInstance());
+                                                                             NotifyChemObjectBuilder.getInstance());
 
         reader.hasNext();
         reader.next();

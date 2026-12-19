@@ -24,7 +24,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.vecmath.Vector2d;
 
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainer;
 import org.openscience.cdk.layout.StructureDiagramGenerator;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.manipulator.MolecularFormulaManipulator;
@@ -68,7 +68,7 @@ class SingleStructureRandomGeneratorTest {
          * configurator
          */
         double bondCount;
-        org.openscience.cdk.interfaces.IAtom atom;
+        org.openscience.cdk.api.IAtom atom;
         for (int f = 0; f < mol.getAtomCount(); f++) {
             atom = mol.getAtom(f);
             bondCount = mol.getBondOrderSum(atom);

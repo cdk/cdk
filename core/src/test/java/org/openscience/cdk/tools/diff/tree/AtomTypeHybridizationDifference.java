@@ -18,10 +18,10 @@
  */
 package org.openscience.cdk.tools.diff.tree;
 
-import org.openscience.cdk.interfaces.IAtomType;
+import org.openscience.cdk.api.IAtomType;
 
 /**
- * {@link org.openscience.cdk.tools.diff.tree.IDifference} between two {@link org.openscience.cdk.interfaces.IAtomType.Hybridization}s.
+ * {@link org.openscience.cdk.tools.diff.tree.IDifference} between two {@link org.openscience.cdk.api.IAtomType.Hybridization}s.
  *
  * @author     egonw
  */

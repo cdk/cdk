@@ -26,12 +26,12 @@ package org.openscience.cdk.renderer.generators.standard;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 
 import javax.vecmath.Point2d;
 import javax.vecmath.Tuple2d;
@@ -269,7 +269,7 @@ class VecmathUtilTest {
 
     @Test
     void testDbRefTrivial() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("C=CC |(4.02,-2.7,;5.52,-2.7,;6.27,-4,)|");
         IBond db = mol.getBond(0);
         Vector2d expected = VecmathUtil.newUnitVector(mol.getAtom(1).getPoint2d(),
@@ -280,7 +280,7 @@ class VecmathUtilTest {
 
     @Test
     void testDbRef() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("C(C)(C)=CC |(7.59,-6.9,;6.84,-8.2,;6.84,-5.6,;9.09,-6.9,;9.84,-5.6,)|");
         IBond db = mol.getBond(2);
         Assertions.assertEquals(IBond.Order.DOUBLE, db.getOrder());
@@ -300,7 +300,7 @@ class VecmathUtilTest {
     // both bonds on same side
     @Test
     void testDbRefCornerCase() throws InvalidSmilesException {
-        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         IAtomContainer mol = smipar.parseSmiles("C(C)=C(C)C |(7.59,-6.9,;6.53,-7.96,;9.09,-6.9,;8.03,-7.96,;9.47,-8.35,)|");
         IBond db = mol.getBond(1);
         Assertions.assertEquals(IBond.Order.DOUBLE, db.getOrder());

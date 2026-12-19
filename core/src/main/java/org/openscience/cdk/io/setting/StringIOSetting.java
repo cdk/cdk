@@ -18,7 +18,7 @@
  */
 package org.openscience.cdk.io.setting;
 
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 
 /**
  * An class for a reader setting which must be of type String.

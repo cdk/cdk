@@ -23,10 +23,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openscience.cdk.test.interfaces.AbstractPDBPolymerTest;
-import org.openscience.cdk.interfaces.IMonomer;
-import org.openscience.cdk.interfaces.IPDBAtom;
-import org.openscience.cdk.interfaces.IPDBPolymer;
-import org.openscience.cdk.interfaces.IStrand;
+import org.openscience.cdk.api.IMonomer;
+import org.openscience.cdk.api.IPDBAtom;
+import org.openscience.cdk.api.IPDBPolymer;
+import org.openscience.cdk.api.IStrand;
 
 /**
  * Checks the functionality of the {@link DebugPDBPolymer}.

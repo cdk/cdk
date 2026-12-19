@@ -20,7 +20,7 @@ package org.openscience.cdk.qsar;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 
 /**
  * TestSuite that runs all tests for the DescriptorEngine.
@@ -33,14 +33,14 @@ class DescriptorEngineTest {
     @Test
     void testConstructor() {
         DescriptorEngine engine = new DescriptorEngine(IMolecularDescriptor.class,
-                DefaultChemObjectBuilder.getInstance());
+                                                       NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(engine);
     }
 
     @Test
     void testLoadingOfMolecularDescriptors() {
         DescriptorEngine engine = new DescriptorEngine(IMolecularDescriptor.class,
-                DefaultChemObjectBuilder.getInstance());
+                                                       NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(engine);
         int loadedDescriptors = engine.getDescriptorInstances().size();
         Assertions.assertTrue(0 != loadedDescriptors, "Could not load any descriptors");
@@ -50,7 +50,7 @@ class DescriptorEngineTest {
 
     @Test
     void testLoadingOfAtomicDescriptors() {
-        DescriptorEngine engine = new DescriptorEngine(IAtomicDescriptor.class, DefaultChemObjectBuilder.getInstance());
+        DescriptorEngine engine = new DescriptorEngine(IAtomicDescriptor.class, NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(engine);
         int loadedDescriptors = engine.getDescriptorInstances().size();
         Assertions.assertNotSame(0, loadedDescriptors);
@@ -60,7 +60,7 @@ class DescriptorEngineTest {
 
     @Test
     void testLoadingOfBondDescriptors() {
-        DescriptorEngine engine = new DescriptorEngine(IBondDescriptor.class, DefaultChemObjectBuilder.getInstance());
+        DescriptorEngine engine = new DescriptorEngine(IBondDescriptor.class, NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(engine);
         int loadedDescriptors = engine.getDescriptorInstances().size();
         Assertions.assertNotSame(0, loadedDescriptors);
@@ -71,7 +71,7 @@ class DescriptorEngineTest {
     @Test
     void testDictionaryType() {
         DescriptorEngine engine = new DescriptorEngine(IMolecularDescriptor.class,
-                DefaultChemObjectBuilder.getInstance());
+                                                       NotifyChemObjectBuilder.getInstance());
 
         String className = "org.openscience.cdk.qsar.descriptors.molecular.ZagrebIndexDescriptor";
         DescriptorSpecification specRef = new DescriptorSpecification(
@@ -85,7 +85,7 @@ class DescriptorEngineTest {
     @Test
     void testDictionaryClass() {
         DescriptorEngine engine = new DescriptorEngine(IMolecularDescriptor.class,
-                DefaultChemObjectBuilder.getInstance());
+                                                       NotifyChemObjectBuilder.getInstance());
 
         String className = "org.openscience.cdk.qsar.descriptors.molecular.TPSADescriptor";
         DescriptorSpecification specRef = new DescriptorSpecification(
@@ -106,14 +106,14 @@ class DescriptorEngineTest {
     @Test
     void testAvailableClass() {
         DescriptorEngine engine = new DescriptorEngine(IMolecularDescriptor.class,
-                DefaultChemObjectBuilder.getInstance());
+                                                       NotifyChemObjectBuilder.getInstance());
         String[] availClasses = engine.getAvailableDictionaryClasses();
         Assertions.assertEquals(5, availClasses.length);
     }
 
     @Test
     void testLoadingOfAtomPairDescriptors() {
-        DescriptorEngine engine = new DescriptorEngine(IAtomicDescriptor.class, DefaultChemObjectBuilder.getInstance());
+        DescriptorEngine engine = new DescriptorEngine(IAtomicDescriptor.class, NotifyChemObjectBuilder.getInstance());
         Assertions.assertNotNull(engine);
         int loadedDescriptors = engine.getDescriptorInstances().size();
         Assertions.assertNotSame(0, loadedDescriptors);

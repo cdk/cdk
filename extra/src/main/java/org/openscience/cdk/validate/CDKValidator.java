@@ -19,8 +19,8 @@
  */
 package org.openscience.cdk.validate;
 
-import org.openscience.cdk.interfaces.IChemFile;
-import org.openscience.cdk.interfaces.IChemSequence;
+import org.openscience.cdk.api.IChemFile;
+import org.openscience.cdk.api.IChemSequence;
 
 /**
  * This Validator tests the internal data structures, and

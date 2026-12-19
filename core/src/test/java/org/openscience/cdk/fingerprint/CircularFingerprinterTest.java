@@ -45,19 +45,19 @@ import java.util.zip.ZipInputStream;
 
 import org.hamcrest.CoreMatchers;
 import org.junit.jupiter.api.Assertions;
-import org.openscience.cdk.CDK;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.exception.InvalidSmilesException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.config.CDK;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.InvalidSmilesException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.io.MDLV2000Writer;
-import org.openscience.cdk.silent.Atom;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.impl.Atom;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
 
@@ -75,7 +75,7 @@ class CircularFingerprinterTest {
 
     private static IAtomContainer trivialMol = null;
     static {
-        SmilesParser parser = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesParser parser = new SmilesParser(ChemObjectBuilder.getInstance());
         try {
             trivialMol = parser.parseSmiles("CCC(=O)N");
         } catch (InvalidSmilesException ex) {
@@ -114,7 +114,7 @@ class CircularFingerprinterTest {
                              + "  3  4  1  0  0  0  0\n"
                              + "  3  5  1  1  0  0  0\n"
                              + "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         MDLV2000Reader mdlr = new MDLV2000Reader(new StringReader(molfile));
         SmilesParser smipar = new SmilesParser(bldr);
 
@@ -211,7 +211,7 @@ class CircularFingerprinterTest {
             byte[] molBytes = content.get(basefn + ".mol");
             if (molBytes == null) break;
 
-            IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+            IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
             MDLV2000Reader mdl = new MDLV2000Reader(new ByteArrayInputStream(molBytes));
             mdl.read(mol);
             mdl.close();
@@ -318,7 +318,7 @@ class CircularFingerprinterTest {
 
     @Test
     void protonsDontCauseNPE() throws Exception {
-        IAtomContainer proton = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer proton = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         proton.addAtom(atom("H", +1, 0));
         CircularFingerprinter circ = new CircularFingerprinter(CircularFingerprinter.CLASS_FCFP2);
         assertThat(circ.getBitFingerprint(proton).cardinality(), is(0));
@@ -326,7 +326,7 @@ class CircularFingerprinterTest {
 
     @Test
     void iminesDetectionDoesntCauseNPE() throws Exception {
-        IAtomContainer pyrazole = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer pyrazole = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         pyrazole.addAtom(atom("H", 0, 0));
         pyrazole.addAtom(atom("N", 0, 0));
         pyrazole.addAtom(atom("C", 0, 1));
@@ -348,7 +348,7 @@ class CircularFingerprinterTest {
      */
     @Test
     void partialCoordinatesDontCauseNPE() throws Exception {
-        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer m = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         m.addAtom(atom("C", 3, 0.000, 0.000));
         m.addAtom(atom("C", 0, 1.299, -0.750));
         m.addAtom(atom("H", 0, 0));
@@ -366,7 +366,7 @@ class CircularFingerprinterTest {
 
 	@Test
     void testNonZZeroPlaner() throws Exception {
-	    IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+	    IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 	    Atom[] atoms = new Atom[] {
 	        new Atom("C"),
 	        new Atom("F"),

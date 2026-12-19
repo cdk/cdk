@@ -24,9 +24,9 @@
 
 package org.openscience.cdk.hash;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
 
 /**
  * Enumeration of atom encoders for seeding atomic hash codes. Generally these

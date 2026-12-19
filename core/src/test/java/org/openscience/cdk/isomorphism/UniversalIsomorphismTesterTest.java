@@ -26,29 +26,28 @@ package org.openscience.cdk.isomorphism;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.Bond;
-import org.openscience.cdk.smarts.SmartsResult;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.Bond;
+import org.openscience.cdk.io.SmartsResult;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
 import org.openscience.cdk.atomtype.CDKAtomTypeMatcher;
-import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.api.CDKException;
 import org.openscience.cdk.graph.AtomContainerAtomPermutor;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomType;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomType;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.ISimpleChemObjectReader;
 import org.openscience.cdk.io.MDLV2000Reader;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtomContainerCreator;
-import org.openscience.cdk.isomorphism.mcss.RMap;
-import org.openscience.cdk.smarts.Smarts;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.Smarts;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
@@ -94,14 +93,14 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testSFBug1708336() throws Exception {
-        IChemObjectBuilder builder = DefaultChemObjectBuilder.getInstance();
+        IChemObjectBuilder builder = NotifyChemObjectBuilder.getInstance();
         IAtomContainer atomContainer = builder.newInstance(IAtomContainer.class);
         atomContainer.addAtom(builder.newInstance(IAtom.class, "C"));
         atomContainer.addAtom(builder.newInstance(IAtom.class, "C"));
         atomContainer.addAtom(builder.newInstance(IAtom.class, "N"));
         atomContainer.addBond(0, 1, IBond.Order.SINGLE);
         atomContainer.addBond(1, 2, IBond.Order.SINGLE);
-        IQueryAtomContainer query = new QueryAtomContainer(DefaultChemObjectBuilder.getInstance());
+        IQueryAtomContainer query = new QueryAtomContainer(NotifyChemObjectBuilder.getInstance());
         SmartsResult result = Smarts.parseToResult(query, "C*C");
         if (!result.ok())
             Assertions.fail(result.getMessage());
@@ -145,7 +144,7 @@ class UniversalIsomorphismTesterTest {
 
     @Test
     void testBasicQueryAtomContainer() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer atomContainer = sp.parseSmiles("CC(=O)OC(=O)C"); // acetic acid anhydride
         IAtomContainer SMILESquery = sp.parseSmiles("CC"); // acetic acid anhydride
         QueryAtomContainer query = QueryAtomContainerCreator.createBasicQueryContainer(SMILESquery);
@@ -178,8 +177,8 @@ class UniversalIsomorphismTesterTest {
     void testGetSubgraphMap_IAtomContainer_IAtomContainer() throws Exception {
         String molfile = "decalin.mol";
         String queryfile = "decalin.mol";
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtomContainer temp = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer temp = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         QueryAtomContainer query1;
         QueryAtomContainer query2;
 
@@ -191,7 +190,7 @@ class UniversalIsomorphismTesterTest {
         reader.read(temp);
         query1 = QueryAtomContainerCreator.createBasicQueryContainer(temp);
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer atomContainer = sp.parseSmiles("C1CCCCC1");
         query2 = QueryAtomContainerCreator.createBasicQueryContainer(atomContainer);
 
@@ -210,8 +209,8 @@ class UniversalIsomorphismTesterTest {
     void testGetOverlaps_IAtomContainer_IAtomContainer() throws Exception {
         String file1 = "5SD.mol";
         String file2 = "ADN.mol";
-        IAtomContainer mol1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtomContainer mol2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         InputStream ins1 = this.getClass().getResourceAsStream(file1);
         new MDLV2000Reader(ins1, Mode.STRICT).read(mol1);
@@ -232,7 +231,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testBug2944080() throws Exception {
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smilesParser.parseSmiles("CCC(CC)(C(=O)NC(=O)NC(C)=O)Br");
         IAtomContainer mol2 = smilesParser.parseSmiles("CCC(=CC)C(=O)NC(N)=O");
 
@@ -250,7 +249,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testGetSubgraphAtomsMap_2944080() throws Exception {
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smilesParser.parseSmiles("CCC(CC)(C(=O)NC(=O)NC(C)=O)Br");
         IAtomContainer mol2 = smilesParser.parseSmiles("CCCC(=O)NC(N)=O");
 
@@ -265,7 +264,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testGetSubgraphMap_2944080() throws Exception {
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smilesParser.parseSmiles("CCC(CC)(C(=O)NC(=O)NC(C)=O)Br");
         IAtomContainer mol2 = smilesParser.parseSmiles("CCCC(=O)NC(N)=O");
 
@@ -280,7 +279,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testSearchNoConditions_2944080() throws Exception {
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smilesParser.parseSmiles("CCC(CC)(C(=O)NC(=O)NC(C)=O)Br");
         IAtomContainer mol2 = smilesParser.parseSmiles("CCCC(=O)NC(N)=O");
 
@@ -296,7 +295,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testSearch_2944080() throws Exception {
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smilesParser.parseSmiles("CCC(CC)(C(=O)NC(=O)NC(C)=O)Br");
         IAtomContainer mol2 = smilesParser.parseSmiles("CCC(=CC)C(=O)NC(N)=O");
 
@@ -319,7 +318,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testGetSubgraphAtomsMaps_2944080() throws Exception {
-        SmilesParser smilesParser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser smilesParser = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer mol1 = smilesParser.parseSmiles("CCC(CC)(C(=O)NC(=O)NC(C)=O)Br");
         IAtomContainer mol2 = smilesParser.parseSmiles("CCCC(=O)NC(N)=O");
 
@@ -368,15 +367,15 @@ class UniversalIsomorphismTesterTest {
     void testSFBug999330() throws Exception {
         String file1 = "5SD.mol";
         String file2 = "ADN.mol";
-        IAtomContainer mol1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
-        IAtomContainer mol2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
 
         InputStream ins1 = this.getClass().getResourceAsStream(file1);
         new MDLV2000Reader(ins1, Mode.STRICT).read(mol1);
         InputStream ins2 = this.getClass().getResourceAsStream(file2);
         new MDLV2000Reader(ins2, Mode.STRICT).read(mol2);
         AtomContainerAtomPermutor permutor = new AtomContainerAtomPermutor(mol2);
-        mol2 = DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, permutor.next());
+        mol2 = NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class, permutor.next());
 
         List<IAtomContainer> list1 = uiTester.getOverlaps(mol1, mol2);
         List<IAtomContainer> list2 = uiTester.getOverlaps(mol2, mol1);
@@ -389,8 +388,8 @@ class UniversalIsomorphismTesterTest {
     void testItself() throws Exception {
         String smiles = "C1CCCCCCC1CC";
         QueryAtomContainer query = QueryAtomContainerCreator.createAnyAtomContainer(new SmilesParser(
-                DefaultChemObjectBuilder.getInstance()).parseSmiles(smiles), true);
-        IAtomContainer ac = new SmilesParser(DefaultChemObjectBuilder.getInstance()).parseSmiles(smiles);
+            NotifyChemObjectBuilder.getInstance()).parseSmiles(smiles), true);
+        IAtomContainer ac = new SmilesParser(NotifyChemObjectBuilder.getInstance()).parseSmiles(smiles);
         if (standAlone) {
             System.out.println("AtomCount of query: " + query.getAtomCount());
             System.out.println("AtomCount of target: " + ac.getAtomCount());
@@ -404,9 +403,9 @@ class UniversalIsomorphismTesterTest {
 
     @Test
     void testIsIsomorph_IAtomContainer_IAtomContainer() throws Exception {
-        IAtomContainer ac1 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac1 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac1.addAtom(new Atom("C"));
-        IAtomContainer ac2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac2.addAtom(new Atom("C"));
         Assertions.assertTrue(uiTester.isIsomorph(ac1, ac2));
         Assertions.assertTrue(uiTester.isSubgraph(ac1, ac2));
@@ -414,7 +413,7 @@ class UniversalIsomorphismTesterTest {
 
     @Test
     void testAnyAtomAnyBondCase() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer target = sp.parseSmiles("O1C=CC=C1");
         IAtomContainer queryac = sp.parseSmiles("C1CCCC1");
         QueryAtomContainer query = QueryAtomContainerCreator.createAnyAtomAnyBondContainer(queryac, false);
@@ -428,7 +427,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testFirstArgumentMustNotBeAnQueryAtomContainer() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer target = sp.parseSmiles("O1C=CC=C1");
         IAtomContainer queryac = sp.parseSmiles("C1CCCC1");
         QueryAtomContainer query = QueryAtomContainerCreator.createAnyAtomAnyBondContainer(queryac, false);
@@ -444,7 +443,7 @@ class UniversalIsomorphismTesterTest {
     @Test
     void testSingleAtomMatching() throws Exception {
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
 
         IAtomContainer target = sp.parseSmiles("C");
         IAtomContainer query = sp.parseSmiles("C");
@@ -457,7 +456,7 @@ class UniversalIsomorphismTesterTest {
     @Test
     void testSingleAtomMismatching() throws Exception {
 
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
 
         IAtomContainer target = sp.parseSmiles("C");
         IAtomContainer query = sp.parseSmiles("N");
@@ -473,7 +472,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testSingleAtomMatching1() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer target = sp.parseSmiles("[H]");
         IAtomContainer queryac = sp.parseSmiles("[H]");
         QueryAtomContainer query = QueryAtomContainerCreator.createSymbolAndBondOrderQueryContainer(queryac);
@@ -494,7 +493,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testSingleAtomMatching2() throws Exception {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer target = sp.parseSmiles("CNC");
         IAtomContainer queryac = sp.parseSmiles("C");
         QueryAtomContainer query = QueryAtomContainerCreator.createSymbolAndBondOrderQueryContainer(queryac);
@@ -521,7 +520,7 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testSingleAtomMatching3() throws CDKException {
-        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        SmilesParser sp = new SmilesParser(NotifyChemObjectBuilder.getInstance());
         IAtomContainer target = sp.parseSmiles("CNC");
         IAtomContainer queryac = sp.parseSmiles("C");
 
@@ -580,13 +579,13 @@ class UniversalIsomorphismTesterTest {
      */
     @Test
     void testUITSymmetricMatch() throws Exception {
-        QueryAtomContainer q = new QueryAtomContainer(DefaultChemObjectBuilder.getInstance());
+        QueryAtomContainer q = new QueryAtomContainer(NotifyChemObjectBuilder.getInstance());
         SmartsResult result = Smarts.parseToResult(q, "C**C");
         if (!result.ok())
             Assertions.fail(result.getMessage());
 
         //Creating 'SCCS' target molecule
-        IAtomContainer target = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer target = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         //atoms
         IAtom ta0 = new Atom("S");
         target.addAtom(ta0);

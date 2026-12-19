@@ -7,15 +7,16 @@ package org.openscience.cdk.test.interfaces;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObject;
-import org.openscience.cdk.interfaces.IElectronContainer;
-import org.openscience.cdk.interfaces.ISingleElectron;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObject;
+import org.openscience.cdk.api.IElectronContainer;
+import org.openscience.cdk.api.ISingleElectron;
+import org.openscience.cdk.notify.SingleElectron;
 
 /**
- * Checks the functionality of {@link org.openscience.cdk.interfaces.ISingleElectron} implementations.
+ * Checks the functionality of {@link org.openscience.cdk.api.ISingleElectron} implementations.
  *
- * @see org.openscience.cdk.SingleElectron
+ * @see SingleElectron
  *
  */
 public abstract class AbstractSingleElectronTest extends AbstractElectronContainerTest {

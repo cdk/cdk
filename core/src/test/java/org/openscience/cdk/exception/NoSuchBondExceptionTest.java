@@ -21,12 +21,13 @@ package org.openscience.cdk.exception;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.api.NoSuchBondException;
 
 /**
  * Checks the functionality of the NoSuchBondException class.
  *
  *
- * @see org.openscience.cdk.exception.NoSuchBondException
+ * @see NoSuchBondException
  */
 class NoSuchBondExceptionTest {
 

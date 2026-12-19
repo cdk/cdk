@@ -1,10 +1,10 @@
 package org.openscience.cdk.formula;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.interfaces.IIsotope;
-import org.openscience.cdk.interfaces.IMolecularFormula;
-import org.openscience.cdk.interfaces.IMolecularFormulaSet;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.api.IIsotope;
+import org.openscience.cdk.api.IMolecularFormula;
+import org.openscience.cdk.api.IMolecularFormulaSet;
 
 import java.util.ArrayList;
 import java.util.Arrays;

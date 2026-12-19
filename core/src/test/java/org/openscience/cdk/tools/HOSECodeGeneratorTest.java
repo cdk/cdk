@@ -30,14 +30,14 @@ import javax.vecmath.Point2d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
 import org.openscience.cdk.aromaticity.Aromaticity;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLV2000Reader;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.test.CDKTestCase;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
@@ -56,7 +56,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
         String filename = "hosesecondspherewronglyordered.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol1 = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol1 = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         reader.close();
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol1);
         Aromaticity.cdkLegacy().apply(mol1);
@@ -69,7 +69,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
         String filename = "hosesecondspherewronglyordered.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol1 = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol1 = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         reader.close();
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol1);
         Aromaticity.cdkLegacy().apply(mol1);
@@ -85,7 +85,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
         String filename = "2,5-dimethyl-furan.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol1 = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol1 = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(mol1);
         Aromaticity.cdkLegacy().apply(mol1);
         Assertions.assertEquals(new HOSECodeGenerator().getHOSECode(mol1, mol1.getAtom(2), 6),
@@ -102,12 +102,12 @@ class HOSECodeGeneratorTest extends CDKTestCase {
         String filename = "isopropylacetate.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer mol1 = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol1 = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         String code1 = new HOSECodeGenerator().getHOSECode(mol1, mol1.getAtom(0), 6);
         filename = "testisopropylacetate.mol";
         InputStream ins2 = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader2 = new MDLV2000Reader(ins2, Mode.STRICT);
-        IAtomContainer mol2 = reader2.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer mol2 = reader2.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         String code2 = new HOSECodeGenerator().getHOSECode(mol2, mol2.getAtom(2), 6);
         Assertions.assertNotSame(code2, code1);
     }
@@ -124,7 +124,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
                 "C-3;*C*C(//)", "C-3;*C*CO(//)", "O-2;CC(//)", "C-3;*C*CO(//)", "C-3;*C*CO(//)", "O-2;CC(//)",
                 "C-4;O(//)", "C-3;*C*C(//)", "C-3;*C*CC(//)", "C-3;*C*C*C(//)", "C-3;*C*C*C(//)"};
 
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "O");
         a1.setPoint2d(new Point2d(502.88457268119913, 730.4999999999999));
         mol.addAtom(a1);
@@ -315,7 +315,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
                 "C-3;*C*C*C(*C*C,*CC,*CC/*CO,*CC,*&,=OC,*&,=&/*&O,C,*&,*&*C,,=&)",
                 "C-3;*C*C*C(*C*C,*CO,*CC/*CC,*CC,*&O,C,*&,*&*C/*&,=OC,*&,=&,C,*C*&,*C)"};
 
-        IAtomContainer mol = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer mol = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         IAtom a1 = mol.getBuilder().newInstance(IAtom.class, "O");
         a1.setPoint2d(new Point2d(502.88457268119913, 730.4999999999999));
         mol.addAtom(a1);
@@ -468,7 +468,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
                 "C-3;*C*C(*C,*C/*C*N,*&/*C*&,*C)", "C-3;*C*C(*C,*C/*C*C,*&/*N*&,*C)",
                 "C-3;*C*C(*C*C,*C/*C*N,*C,*&/*&,*&,*&)"};
 
-        IAtomContainer molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance()))
+        IAtomContainer molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance()))
                 .parseSmiles("C1(C=CN2)=C2C=CC=C1");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         Aromaticity.cdkLegacy().apply(molecule);
@@ -492,7 +492,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
         HOSECodeGenerator hcg = null;
         String[] result = {"C-4;C(=C/Y/)", "C-3;=CC(Y,//)", "C-3;=CY(C,//)", "Br-1;C(=C/C/)"};
 
-        molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CC=CBr");
+        molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CC=CBr");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         Aromaticity.cdkLegacy().apply(molecule);
         hcg = new HOSECodeGenerator();
@@ -532,7 +532,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
         HOSECodeGenerator hcg = null;
         String[] result = {"C-4-;C(=C/Y'+4'/)", "C-3;=CC-(Y'+4',//)", "C-3;=CY'+4'(C-,//)", "Br-1'+4';C(=C/C-/)"};
 
-        molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CC=CBr");
+        molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CC=CBr");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         boolean isAromatic = Aromaticity.cdkLegacy().apply(molecule);
         Assertions.assertFalse(isAromatic);
@@ -550,7 +550,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
 
     @Test
     void testGetAtomsOfSphere() throws Exception {
-        IAtomContainer molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance())).parseSmiles("CC=CBr");
+        IAtomContainer molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance())).parseSmiles("CC=CBr");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         Aromaticity.cdkLegacy().apply(molecule);
         HOSECodeGenerator hcg = new HOSECodeGenerator();
@@ -564,7 +564,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
 
     @Test
     void testGetAtomsOfSphereWithHydr() throws Exception {
-        IAtomContainer molecule = (new SmilesParser(DefaultChemObjectBuilder.getInstance()))
+        IAtomContainer molecule = (new SmilesParser(NotifyChemObjectBuilder.getInstance()))
                 .parseSmiles("C([H])([H])([H])C([H])=C([H])Br");
         AtomContainerManipulator.percieveAtomTypesAndConfigureAtoms(molecule);
         Aromaticity.cdkLegacy().apply(molecule);
@@ -584,7 +584,7 @@ class HOSECodeGeneratorTest extends CDKTestCase {
         String filename = "symmetryandstopinhose.mol";
         InputStream ins = this.getClass().getResourceAsStream(filename);
         MDLV2000Reader reader = new MDLV2000Reader(ins, Mode.STRICT);
-        IAtomContainer molecule = reader.read(DefaultChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
+        IAtomContainer molecule = reader.read(NotifyChemObjectBuilder.getInstance().newInstance(IAtomContainer.class));
         reader.close();
         HOSECodeGenerator hcg = new HOSECodeGenerator();
         //Note that those two atoms are symmetrical

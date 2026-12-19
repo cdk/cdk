@@ -24,9 +24,9 @@
 package org.openscience.cdk.io;
 
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.geometry.CrystalGeometryTools;
-import org.openscience.cdk.interfaces.*;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.tools.CrystalGeometryTools;
+import org.openscience.cdk.api.*;
 import org.openscience.cdk.io.formats.CIFFormat;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.tools.ILoggingTool;

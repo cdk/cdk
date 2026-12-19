@@ -31,11 +31,11 @@ import static org.hamcrest.number.IsCloseTo.closeTo;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.CDKConstants;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.config.CDKConstants;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
 
 /**
  * @author John May
@@ -43,7 +43,7 @@ import org.openscience.cdk.silent.SilentChemObjectBuilder;
 class MDLV2000AtomBlockTest {
 
     private final MDLV2000Reader     reader  = new MDLV2000Reader();
-    private final IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+    private final IChemObjectBuilder builder = ChemObjectBuilder.getInstance();
 
     @Test
     void lineLength_excessSpace() throws Exception {

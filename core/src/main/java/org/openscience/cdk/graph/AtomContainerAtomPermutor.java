@@ -23,8 +23,8 @@
  */
 package org.openscience.cdk.graph;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
 
 /**
  * An atom container atom permutor that uses ranking and unranking to calculate

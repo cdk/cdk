@@ -24,10 +24,10 @@ package org.openscience.cdk.fingerprint;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.SmilesParser;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.io.SmilesParser;
 import org.openscience.cdk.test.fingerprint.AbstractFingerprinterTest;
 
 import java.util.BitSet;
@@ -46,7 +46,7 @@ class HybridizationFingerprinterTest extends AbstractFingerprinterTest {
 
     @Test
     public void testGetRawFingerprint() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         HybridizationFingerprinter fpr = new HybridizationFingerprinter(1024, 7); // 7 bonds
         fpr.setPathLimit(2000);
         final String smi  = "CC(=O)OC1=CC=CC=C1C(=O)O";
@@ -119,7 +119,7 @@ class HybridizationFingerprinterTest extends AbstractFingerprinterTest {
     }
 
     @Test public void testGetCountFingerprint() throws CDKException {
-        final SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        final SmilesParser smipar = new SmilesParser(ChemObjectBuilder.getInstance());
         HybridizationFingerprinter fpr = new HybridizationFingerprinter(1024, 7); // 7 bonds
         fpr.setPathLimit(2000);
         final String smi  = "CC(=O)OC1=CC=CC=C1C(=O)O";

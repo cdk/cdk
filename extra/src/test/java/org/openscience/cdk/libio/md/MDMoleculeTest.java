@@ -30,13 +30,13 @@ import java.util.List;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemFile;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemFile;
 import org.openscience.cdk.io.CMLReader;
 import org.openscience.cdk.io.CMLWriter;
 import org.openscience.cdk.io.cml.MDMoleculeConvention;
@@ -102,7 +102,7 @@ class MDMoleculeTest {
         mol.addBond(5, 0, IBond.Order.DOUBLE); // 6
 
         //Create 2 residues
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac.addAtom(mol.getAtom(0));
         ac.addAtom(mol.getAtom(1));
         ac.addAtom(mol.getAtom(2));
@@ -110,7 +110,7 @@ class MDMoleculeTest {
         res1.setName("myResidue1");
         mol.addResidue(res1);
 
-        IAtomContainer ac2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac2.addAtom(mol.getAtom(3));
         ac2.addAtom(mol.getAtom(4));
         ac2.addAtom(mol.getAtom(5));
@@ -131,13 +131,13 @@ class MDMoleculeTest {
         Assertions.assertEquals(mol.getResidues().get(1), res2);
 
         //Create 2 chargegroups
-        IAtomContainer ac3 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac3 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac3.addAtom(mol.getAtom(0));
         ac3.addAtom(mol.getAtom(1));
         ChargeGroup chg1 = new ChargeGroup(ac3, 0, mol);
         mol.addChargeGroup(chg1);
 
-        IAtomContainer ac4 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac4 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac4.addAtom(mol.getAtom(2));
         ac4.addAtom(mol.getAtom(3));
         ac4.addAtom(mol.getAtom(4));
@@ -283,7 +283,7 @@ class MDMoleculeTest {
         mol.addBond(5, 0, IBond.Order.DOUBLE); // 6
 
         //Create 2 residues
-        IAtomContainer ac = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac.addAtom(mol.getAtom(0));
         ac.addAtom(mol.getAtom(1));
         ac.addAtom(mol.getAtom(2));
@@ -291,7 +291,7 @@ class MDMoleculeTest {
         res1.setName("myResidue1");
         mol.addResidue(res1);
 
-        IAtomContainer ac2 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac2 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac2.addAtom(mol.getAtom(3));
         ac2.addAtom(mol.getAtom(4));
         ac2.addAtom(mol.getAtom(5));
@@ -300,14 +300,14 @@ class MDMoleculeTest {
         mol.addResidue(res2);
 
         //Create 2 chargegroups
-        IAtomContainer ac3 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac3 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac3.addAtom(mol.getAtom(0));
         ac3.addAtom(mol.getAtom(1));
         ChargeGroup chg1 = new ChargeGroup(ac3, 2, mol);
         chg1.setSwitchingAtom(mol.getAtom(1));
         mol.addChargeGroup(chg1);
 
-        IAtomContainer ac4 = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer ac4 = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         ac4.addAtom(mol.getAtom(2));
         ac4.addAtom(mol.getAtom(3));
         ac4.addAtom(mol.getAtom(4));

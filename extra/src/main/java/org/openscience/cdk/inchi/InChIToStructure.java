@@ -21,8 +21,8 @@ package org.openscience.cdk.inchi;
 import io.github.dan2097.jnainchi.*;
 import net.sf.jniinchi.INCHI_RET;
 import org.openscience.cdk.config.Elements;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.*;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.*;
 import org.openscience.cdk.stereo.DoubleBondStereochemistry;
 import org.openscience.cdk.stereo.ExtendedCisTrans;
 import org.openscience.cdk.stereo.ExtendedTetrahedral;
@@ -60,7 +60,7 @@ import java.util.Optional;
  *
  * <pre>{@code
  * String inchi = "InChI=1S/CH4/h1H4";
- * InChIToStructure parser = InInChIToStructure.fromInChI(inchi, SilentChemObjectBuilder.getInstance);
+ * InChIToStructure parser = InInChIToStructure.fromInChI(inchi, ChemObjectBuilder.getInstance);
  *
  * if (InChIStatus.SUCCESS.equals(parser.getStatus())
  *  IAtomContainer structure = parser.getAtomContainer();
@@ -70,7 +70,7 @@ import java.util.Optional;
  * --------
  * 
  * String auxInfo = "AuxInfo=1/0/N:1/rA:1nC/rB:/rC:10.425,-3.075,0;";
- * InChIToStructure parser = InInChIToStructure.fromAuxInfo(auxInfo, SilentChemObjectBuilder.getInstance);
+ * InChIToStructure parser = InInChIToStructure.fromAuxInfo(auxInfo, ChemObjectBuilder.getInstance);
  *
  * if (InChIStatus.SUCCESS.equals(parser.getStatus())
  *  IAtomContainer structure = parser.getAtomContainer();

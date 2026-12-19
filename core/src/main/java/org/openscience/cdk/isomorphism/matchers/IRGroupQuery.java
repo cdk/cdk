@@ -27,10 +27,10 @@ package org.openscience.cdk.isomorphism.matchers;
 import java.util.List;
 import java.util.Map;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObject;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObject;
 
 /**
  * Interface definition for Rgroup query classes. These must provide a root

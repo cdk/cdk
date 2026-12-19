@@ -26,9 +26,9 @@ import io.github.dan2097.jnainchi.InchiFlag;
 import io.github.dan2097.jnainchi.InchiOptions;
 import net.sf.jniinchi.INCHI_OPTION;
 
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IChemObjectBuilder;
 
 /**
  * <p>Factory providing access to {@link InChIGenerator} and {@link InChIToStructure}.
@@ -160,7 +160,7 @@ public class InChIGeneratorFactory {
      * @param options   List of options (net.sf.jniinchi.INCHI_OPTION) for InChI generation.
      * @return the InChI generator object
      * @throws CDKException if the generator cannot be instantiated
-     * @deprecated use {@link #getInChIGenerator(org.openscience.cdk.interfaces.IAtomContainer, io.github.dan2097.jnainchi.InchiOptions)}
+     * @deprecated use {@link #getInChIGenerator(org.openscience.cdk.api.IAtomContainer, io.github.dan2097.jnainchi.InchiOptions)}
      */
     @Deprecated
     public InChIGenerator getInChIGenerator(IAtomContainer container, List<INCHI_OPTION> options) throws CDKException {
@@ -177,7 +177,7 @@ public class InChIGeneratorFactory {
      * @param flags the option flags
      * @return the InChI generator
      * @throws CDKException something went wrong
-     * @see #getInChIGenerator(org.openscience.cdk.interfaces.IAtomContainer, io.github.dan2097.jnainchi.InchiOptions)
+     * @see #getInChIGenerator(org.openscience.cdk.api.IAtomContainer, io.github.dan2097.jnainchi.InchiOptions)
      */
     public InChIGenerator getInChIGenerator(IAtomContainer container, InchiFlag ... flags) throws CDKException {
         if (flags == null) throw new IllegalArgumentException("Null flags");

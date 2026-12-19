@@ -33,20 +33,19 @@ import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.openscience.cdk.Atom;
-import org.openscience.cdk.AtomContainerSet;
-import org.openscience.cdk.ChemFile;
-import org.openscience.cdk.ChemModel;
-import org.openscience.cdk.DefaultChemObjectBuilder;
-import org.openscience.cdk.exception.CDKException;
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
-import org.openscience.cdk.interfaces.IAtomContainerSet;
-import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.interfaces.IChemObjectBuilder;
-import org.openscience.cdk.io.listener.PropertiesListener;
-import org.openscience.cdk.silent.SilentChemObjectBuilder;
-import org.openscience.cdk.smiles.InvPair;
+import org.openscience.cdk.notify.Atom;
+import org.openscience.cdk.notify.AtomContainerSet;
+import org.openscience.cdk.notify.ChemFile;
+import org.openscience.cdk.notify.ChemModel;
+import org.openscience.cdk.notify.NotifyChemObjectBuilder;
+import org.openscience.cdk.api.CDKException;
+import org.openscience.cdk.api.IAtom;
+import org.openscience.cdk.api.IAtomContainer;
+import org.openscience.cdk.api.IAtomContainerSet;
+import org.openscience.cdk.api.IBond;
+import org.openscience.cdk.api.IChemObjectBuilder;
+import org.openscience.cdk.impl.ChemObjectBuilder;
+import org.openscience.cdk.graph.InvPair;
 import org.openscience.cdk.templates.TestMoleculeFactory;
 import org.openscience.cdk.test.io.ChemObjectWriterTest;
 import org.openscience.cdk.tools.LoggingToolFactory;
@@ -54,7 +53,7 @@ import org.openscience.cdk.tools.LoggingToolFactory;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.openscience.cdk.interfaces.IChemObject.AROMATIC;
+import static org.openscience.cdk.api.IChemObject.AROMATIC;
 
 /**
  * TestCase for the writer MDL SD file writer.
@@ -68,7 +67,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
 
     @BeforeAll
     static void setup() {
-        builder = DefaultChemObjectBuilder.getInstance();
+        builder = NotifyChemObjectBuilder.getInstance();
         setChemObjectWriter(new SDFWriter());
     }
 
@@ -84,7 +83,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
     void testWrite_IAtomContainerSet_Properties_Off() throws Exception {
         StringWriter writer = new StringWriter();
         IAtomContainerSet molSet = new AtomContainerSet();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.setProperty("foo", "bar");
         molSet.addAtomContainer(molecule);
@@ -121,7 +120,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
     void testWrite_IAtomContainerSet_Properties() throws Exception {
         StringWriter writer = new StringWriter();
         IAtomContainerSet molSet = new AtomContainerSet();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.setProperty("foo", "bar");
         molSet.addAtomContainer(molecule);
@@ -137,7 +136,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
     void testWrite_IAtomContainerSet_CDKProperties() throws Exception {
         StringWriter writer = new StringWriter();
         IAtomContainerSet molSet = new AtomContainerSet();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.setProperty(InvPair.CANONICAL_LABEL, "bar");
         molSet.addAtomContainer(molecule);
@@ -152,7 +151,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
     void testWrite_IAtomContainerSet_SingleMolecule() throws Exception {
         StringWriter writer = new StringWriter();
         IAtomContainerSet molSet = new AtomContainerSet();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molSet.addAtomContainer(molecule);
 
@@ -166,10 +165,10 @@ class SDFWriterTest extends ChemObjectWriterTest {
     void testWrite_IAtomContainerSet_MultIAtomContainer() throws Exception {
         StringWriter writer = new StringWriter();
         IAtomContainerSet molSet = new AtomContainerSet();
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molSet.addAtomContainer(molecule);
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molSet.addAtomContainer(molecule);
 
@@ -184,12 +183,12 @@ class SDFWriterTest extends ChemObjectWriterTest {
         StringWriter writer = new StringWriter();
         SDFWriter sdfWriter = new SDFWriter(writer);
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.setProperty("foo", "bar");
         sdfWriter.write(molecule);
 
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.setProperty("toys", "r-us");
         sdfWriter.write(molecule);
@@ -207,7 +206,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
         StringWriter writer = new StringWriter();
         SDFWriter sdfWriter = new SDFWriter(writer);
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("C"));
         molecule.setProperty("http://not-valid.com", "URL");
         sdfWriter.write(molecule);
@@ -221,16 +220,16 @@ class SDFWriterTest extends ChemObjectWriterTest {
         StringWriter writer = new StringWriter();
         SDFWriter sdfWriter = new SDFWriter(writer);
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("CH4"));
         sdfWriter.write(molecule);
 
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         for (int i = 0; i < 1000; i++)
             molecule.addAtom(new Atom("CH4"));
         sdfWriter.write(molecule);
 
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("CH4"));
         sdfWriter.write(molecule);
 
@@ -246,16 +245,16 @@ class SDFWriterTest extends ChemObjectWriterTest {
         SDFWriter sdfWriter = new SDFWriter(writer);
         sdfWriter.setAlwaysV3000(true);
 
-        IAtomContainer molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        IAtomContainer molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("CH4"));
         sdfWriter.write(molecule);
 
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         for (int i = 0; i < 1000; i++)
             molecule.addAtom(new Atom("CH4"));
         sdfWriter.write(molecule);
 
-        molecule = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        molecule = NotifyChemObjectBuilder.getInstance().newAtomContainer();
         molecule.addAtom(new Atom("CH4"));
         sdfWriter.write(molecule);
 
@@ -495,7 +494,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
                 "M  V30 END BOND\n" +
                 "M  V30 END CTAB\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              SDFWriter mdlw = new SDFWriter(sw)) {
@@ -535,7 +534,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
                 "M  V30 END BOND\n" +
                 "M  V30 END CTAB\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              SDFWriter mdlw = new SDFWriter(sw)) {
@@ -575,7 +574,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
                 "M  V30 END COLLECTION\n" +
                 "M  V30 END CTAB\n" +
                 "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              SDFWriter mdlw = new SDFWriter(sw)) {
@@ -615,7 +614,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
                 "M  V30 END COLLECTION\n" +
                 "M  V30 END CTAB\n" +
                 "M  END";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              SDFWriter mdlw = new SDFWriter(sw)) {
@@ -666,7 +665,7 @@ class SDFWriterTest extends ChemObjectWriterTest {
                 "M  V30 END COLLECTION\n" +
                 "M  V30 END CTAB\n" +
                 "M  END\n";
-        IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
+        IChemObjectBuilder bldr = ChemObjectBuilder.getInstance();
         StringWriter sw = new StringWriter();
         try (MDLV3000Reader mdlr = new MDLV3000Reader(new StringReader(input));
              SDFWriter mdlw = new SDFWriter(sw)) {
