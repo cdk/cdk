@@ -206,7 +206,8 @@ public class AtomTetrahedralLigandPlacer3D {
                 angle = SP_ANGLE;
             }
             newPoints[0] = get3DCoordinatesForSPLigands(refAtom, withCoords, length, angle);
-        } else if (refAtom.getFormalNeighbourCount() == 3 || (refMaxBondOrder == IBond.Order.DOUBLE)) {
+        } else if (refAtom.getFormalNeighbourCount() == 3
+                || (refMaxBondOrder == IBond.Order.DOUBLE && refAtom.getFormalNeighbourCount() != 4)) {
             //sp2
             if (angle == -1) {
                 angle = SP2_ANGLE;
