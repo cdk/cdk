@@ -1556,6 +1556,46 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
         assertThat(m.getAtom(0).getImplicitHydrogenCount(), is(0));
     }
 
+    @Test
+    void radicalHydrogensWithExplicitValence() throws Exception {
+        String molfile = "\n     RDKit          2D\n\n" +
+                         "  2  1  0  0  0  0  0  0  0  0999 V2000\n" +
+                         "    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n" +
+                         "    1.2990    0.7500    0.0000 C   0  0  0  0  0  2  0  0  0  0  0  0\n" +
+                         "  1  2  1  0\n" +
+                         "M  RAD  1   2   3\n" +
+                         "M  END\n";
+        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile))) {
+            IAtomContainer mol = reader.read(SilentChemObjectBuilder.getInstance().newAtomContainer());
+            IAtom radical = mol.getAtom(1);
+            assertThat(mol.getConnectedSingleElectronsCount(radical), is(2));
+            assertThat(radical.getImplicitHydrogenCount(), is(1));
+        }
+    }
+
+    @Test
+    void roundTripRadicalWithExplicitValence() throws Exception {
+        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IAtomContainer mol = builder.newAtomContainer();
+        mol.newAtom(IElement.C, 3);
+        mol.newAtom(IElement.C, 1).setValency(2);
+        mol.addBond(0, 1, Order.SINGLE);
+        mol.addSingleElectron(1);
+        mol.addSingleElectron(1);
+
+        StringWriter output = new StringWriter();
+        try (MDLV2000Writer writer = new MDLV2000Writer(output)) {
+            writer.write(mol);
+        }
+        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(output.toString()))) {
+            IAtomContainer roundTrip = reader.read(builder.newAtomContainer());
+            IAtom radical = roundTrip.getAtom(1);
+            assertThat(radical.getValency(), is(2));
+            assertThat(roundTrip.getConnectedSingleElectronsCount(radical), is(2));
+            assertThat(radical.getImplicitHydrogenCount(), is(1));
+        }
+    }
+
     /**
      * @cdk.bug 1326
      */
