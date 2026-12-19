@@ -7,19 +7,15 @@
     <artifactId>cdk</artifactId>
     <name>cdk</name>
     <description>Modular library for Cheminformatics</description>
-    <version>2.15-SNAPSHOT</version>
+    <version>3.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <url>http://sourceforge.net/projects/cdk/</url>
     <modules>
+        <module>depict</module>
+        <module>extra</module>
+        <module>core</module>
         <module>bundle</module>
-        <module>base</module>
         <module>descriptor</module>
-        <module>display</module>
-        <module>misc</module>
-        <module>storage</module>
-        <module>tool</module>
-        <module>legacy</module>
-        <module>app</module>
     </modules>
     <properties>
         <argLine></argLine>
@@ -40,7 +36,8 @@
         <maven-pmd.version>3.28.0</maven-pmd.version>
         <jacoco.version>0.8.14</jacoco.version>
         <junit.version>5.14.3</junit.version>
-        <mockito.version>4.11.0</mockito.version> <!-- Mockito 5 needs Java 17 -->
+        <mockito.version>4.11.0</mockito.version>
+        <!-- Mockito 5 needs Java 17 -->
         <log4j.version>2.26.1</log4j.version>
         <cmlxom.version>4.21</cmlxom.version>
     </properties>
