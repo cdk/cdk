@@ -228,14 +228,13 @@ public class PDBWriter extends DefaultChemObjectWriter {
             buffer.append("  1.00  0.00          ") // occupancy + temperature factor
                   .append(String.format("%2s", atom.getSymbol().toUpperCase(Locale.ROOT)));
             Integer formalCharge = atom.getFormalCharge();
-            if (formalCharge == CDKConstants.UNSET) {
-                buffer.append("+0");
+            if (formalCharge == CDKConstants.UNSET || formalCharge == 0) {
+                buffer.append("  ");
+            } else if (formalCharge < -9 || formalCharge > 9) {
+                throw new IOException("Atom " + atomNumber + " has formal charge " + formalCharge
+                        + " outside the PDB range -9 to 9");
             } else {
-                if (formalCharge < 0) {
-                    buffer.append(formalCharge);
-                } else {
-                    buffer.append('+').append(formalCharge);
-                }
+                buffer.append(Math.abs(formalCharge)).append(formalCharge < 0 ? '-' : '+');
             }
 
             if (connectRecords != null && writeCONECTRecords.isSet()) {

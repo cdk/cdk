@@ -240,11 +240,34 @@ class PDBWriterTest extends ChemObjectIOTest {
         Assertions.assertTrue(getAsString(mol).contains("MOL"));
     }
 
+    private String chargeField(Integer charge) throws CDKException, IOException {
+        IAtomContainer mol = singleAtomMolecule();
+        mol.getAtom(0).setFormalCharge(charge);
+        return getAsStringArray(mol)[1].substring(78);
+    }
+
     @Test
-    void writeChargedAtom() throws CDKException, IOException {
-        IAtomContainer mol = singleAtomMolecule("", 1);
-        String[] lines = getAsStringArray(mol);
-        Assertions.assertTrue(lines[lines.length - 2].endsWith("+1"));
+    void writeChargedAtom() {
+        Assertions.assertAll(
+                () -> Assertions.assertEquals("1+", chargeField(1)),
+                () -> Assertions.assertEquals("1-", chargeField(-1)),
+                () -> Assertions.assertEquals("9+", chargeField(9)),
+                () -> Assertions.assertEquals("9-", chargeField(-9)),
+                () -> Assertions.assertEquals("  ", chargeField(0), "neutral atom"),
+                () -> Assertions.assertEquals("  ", chargeField(null), "unset charge"));
+    }
+
+    @Test
+    void writeOutOfRangeCharge() throws IOException {
+        for (int charge : new int[]{10, -10}) {
+            try (PDBWriter writer = new PDBWriter()) {
+                CDKException exception = Assertions.assertThrows(CDKException.class,
+                        () -> writer.write(singleAtomMolecule("", charge)));
+                Assertions.assertEquals("Error while writing file: Atom 1 has formal charge " + charge
+                        + " outside the PDB range -9 to 9", exception.getMessage());
+                Assertions.assertInstanceOf(IOException.class, exception.getCause());
+            }
+        }
     }
 
     @Test
