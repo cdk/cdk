@@ -399,6 +399,7 @@ class StructureDiagramGeneratorTest {
     /**
      * @cdk.bug 884993
      */
+    @Test
     void testBug884993() throws Exception {
         SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
         IAtomContainer mol = sp.parseSmiles("[N+](=O)([O-])C1=C(O)C(=CC(=C1)[N+](=O)[O-])[N+](=O)[O-].C23N(CCCC2)CCCC3");

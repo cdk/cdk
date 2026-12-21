@@ -60,6 +60,7 @@ class HanserRingFinderTest {
         finder = new HanserRingFinder();
     }
 
+    @Test
     void testItShoudFindOneRingInBenzene() throws CDKException {
         IAtomContainer benzene = Molecules.createBenzene();
         Collection<List<IAtom>> rings = finder.findRings(benzene);
@@ -67,6 +68,7 @@ class HanserRingFinderTest {
         Assertions.assertEquals(1, rings.size());
     }
 
+    @Test
     void testItShouldFindThreeRingsInNaphthalene() throws CDKException {
         IAtomContainer naphthalene = Molecules.createNaphthalene();
         Collection rings = finder.findRings(naphthalene);
@@ -74,6 +76,7 @@ class HanserRingFinderTest {
         Assertions.assertEquals(3, rings.size());
     }
 
+    @Test
     void testItShouldFind28RingsInCubane() throws CDKException {
         IAtomContainer cubane = Molecules.createCubane();
         Collection rings = finder.findRings(cubane);
