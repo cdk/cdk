@@ -1,5 +1,6 @@
-/* Copyright (C) 2025  Rajarshi Guha <rajarshi.guha@gmail.com>
+/* Copyright (C) 2026  Rajarshi Guha <rajarshi.guha@gmail.com>
  *                     Tom Weiß <tom.weiss@uni-jena.de>
+ *                     Jonas Schaub <jonas.schaub@uni-jena.de>
  *
  * Contact: cdk-devel@lists.sourceforge.net
  *
@@ -156,7 +157,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests a complex molecule with unsaturated fragments.
      * Expected fragments include phenyl and various complex radical fragments.
-     * Note: The number of fragments (26) is higher than the saturated version (25)
+     * Note: The number of fragments (26) is higher than the saturated version below (25)
      * because unsaturated fragments explicitly show radical centers, which can lead to
      * unique SMILES for fragments that would be canonicalized identically when saturated
      * due to differences in hydrogen counts or explicit radical representation.
@@ -216,7 +217,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Tests fragmentation of methylcyclohexane with hydrogen-saturated fragments.
+     * Tests fragmentation of ethylcyclohexane with hydrogen-saturated fragments.
      * Expects "C1CCCCC1" as a fragment, representing cyclohexane.
      */
     @Test
@@ -283,7 +284,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests a complex molecule with hydrogen-saturated fragments.
      * Expected fragments include benzene and various complex saturated fragments.
-     * Compared to the unsaturated version, some fragments might canonicalize to the same SMILES
+     * Compared to the unsaturated version above, some fragments might canonicalize to the same SMILES
      * after saturation, resulting in a slightly lower count (25 vs 26).
      */
     @Test
@@ -324,7 +325,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Tests fragmentation of toluene with R-group saturated fragments.
+     * Tests fragmentation of diphenylmethane with R-group saturated fragments.
      * Expects "*c1ccccc1" (phenyl with R-atom) and "*Cc1ccccc1" (benzyl with R-atom).
      */
     @Test
@@ -360,7 +361,7 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Tests a complex molecule with R-group saturated fragments.
-     * The number of fragments can differ from hydrogen-saturated or unsaturated versions
+     * The number of fragments can differ from hydrogen-saturated or unsaturated versions above
      * due to the R-group affecting the size of the fragments.
      */
     @Test
@@ -482,12 +483,22 @@ class ExhaustiveFragmenterTest {
         Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
+    /**
+     * Tests that the internal bonds of octane are splittable both with
+     * implicit and with explicit hydrogen atoms, because hydrogen atoms do
+     * not make a bond non-terminal.
+     */
     @Test
     void testGetSplittableBondsOctaneWithExplicitHydrogens() throws Exception {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCCCCCCC"),
                 "1-2", "2-3", "3-4", "4-5", "5-6");
     }
 
+    /**
+     * Tests that ethanol has no splittable bonds both with implicit and with
+     * explicit hydrogen atoms, because both of its bonds are terminal if
+     * hydrogen atoms are ignored.
+     */
     @Test
     void testGetSplittableBondsEthanolWithExplicitHydrogens() throws Exception {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCO"));
@@ -500,6 +511,12 @@ class ExhaustiveFragmenterTest {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(mol, "1-2", "2-3");
     }
 
+    /**
+     * Tests that bonds to a bridging hydrogen atom, here deuterium between
+     * two boron atoms, are not split, and that the hydrogen atom does not
+     * make the boron atoms non-terminal, so the B-C bonds are not split
+     * either.
+     */
     @Test
     void testGetSplittableBondsWithBridgingDeuterium() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("CB[2H]BC");
@@ -525,7 +542,7 @@ class ExhaustiveFragmenterTest {
      */
     @Test
     void testGenerateSubset() {
-        int[] nums = new int[]{10, 20, 30, 40};
+        int[] nums = {10, 20, 30, 40};
 
         // index = 1 (0001) -> {nums[0]}
         Assertions.assertArrayEquals(
