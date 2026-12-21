@@ -125,7 +125,7 @@ class ExhaustiveFragmenterTest {
         unsaturatedFragmenter.generateFragments(mol);
         String[] frags = unsaturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "[CH2]c1ccccc1",
                         "[c]1ccccc1"
@@ -245,7 +245,6 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests fragmentation of diphenylmethane with hydrogen-saturated fragments.
      * Expects "c1ccc(cc1)C" (toluene) and "c1ccccc1" (benzene).
-     * Note: "c1ccc(cc1)C" might also be canonicalized as "Cc1ccccc1".
      */
     @Test
     void testEF5Saturated() throws Exception {
@@ -254,7 +253,7 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccccc1"
@@ -335,7 +334,7 @@ class ExhaustiveFragmenterTest {
         rSaturatedFragmenter.generateFragments(mol);
         String[] frags = rSaturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "*c1ccccc1",
                         "*Cc1ccccc1"
@@ -413,8 +412,7 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        Assertions.assertEquals(2, frags.length);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C1CCCCC1",
                         "C1CCCC1"
@@ -424,7 +422,8 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Verifies that the SMILES representations obtained from fragments match
-     * the SMILES generated directly from their corresponding {@link IAtomContainer} objects.
+     * the SMILES generated directly from their corresponding {@link IAtomContainer} objects,
+     * which are returned at the same indices.
      */
     @Test
     void testEqualityOfSmilesAndContainers() throws Exception {
@@ -434,12 +433,10 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] smilesFrags = saturatedFragmenter.getFragments();
         IAtomContainer[] containerFrags = saturatedFragmenter.getFragmentsAsContainers();
-        for (IAtomContainer frag : containerFrags) {
-            assertFragsContain(
-                    new String[]{
-                            smilesGenerator.create(frag)
-                    }, smilesFrags
-            );
+        Assertions.assertNotEquals(0, smilesFrags.length);
+        Assertions.assertEquals(smilesFrags.length, containerFrags.length);
+        for (int i = 0; i < containerFrags.length; i++) {
+            Assertions.assertEquals(smilesFrags[i], smilesGenerator.create(containerFrags[i]));
         }
     }
 
@@ -472,8 +469,7 @@ class ExhaustiveFragmenterTest {
     @Test
     void testGetSplittableBondsBenzeneWithSideChain() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1CC"); // Ethylbenzene
-        IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
-        Assertions.assertEquals(1, splittableBonds.length);
+        Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
     /**
@@ -483,8 +479,7 @@ class ExhaustiveFragmenterTest {
     @Test
     void testGetSplittableBondsBiphenyl() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1c1ccccc1"); // Biphenyl
-        IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
-        Assertions.assertEquals(1, splittableBonds.length);
+        Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
     @Test
@@ -594,13 +589,12 @@ class ExhaustiveFragmenterTest {
         String[] frags = customFragmenter.getFragments();
 
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C=1C=CC=CC1",
                         "C=1C=CC(=CC1)C"
                 }, frags
         );
-        Assertions.assertEquals(2, frags.length);
     }
 
     /**
@@ -614,8 +608,9 @@ class ExhaustiveFragmenterTest {
      *
      * Expected fragments for different inclusiveMaxTreeDepth settings:
      *
-     * 1.  inclusiveMaxTreeDepth = 1 (allows 1 simultaneous cuts):
-     * - Expected fragments: 4:
+     * 1.  inclusiveMaxTreeDepth = 1 (allows 1 simultaneous cut):
+     * - Expected fragments: 4: butane, butylbenzene, 1-butyl-4-methylbenzene,
+     *   and 1-butyl-4-ethylbenzene
      *
      * 2.  inclusiveMaxTreeDepth = 2 (allows up to 2 simultaneous cut):
      * - Considers all subsets of splittable bonds of size 1 and 2
@@ -649,9 +644,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(1);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth1 = localFragmenter.getFragments();
-        Assertions.assertEquals(4, fragsDepth1.length,
-                "Expected 4 fragments when inclusiveMaxTreeDepth is 1 (allows 1 cuts) for 1,4-dibutylbenzene");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                     "c1cc(ccc1C)CCCC",
                     "c1ccc(cc1)CCCC",
@@ -670,9 +663,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(2);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth2 = localFragmenter.getFragments();
-        Assertions.assertEquals(10, fragsDepth2.length,
-                "Expected 10 fragments when inclusiveMaxTreeDepth is 2 (allows up to 2 cut)");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccc(cc1)CC",
@@ -697,9 +688,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(3);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth3 = localFragmenter.getFragments();
-        Assertions.assertEquals(10, fragsDepth3.length,
-                "Expected 10 fragments when inclusiveMaxTreeDepth is 3 (allows up to 3 cuts), same as max 2 cuts");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccc(cc1)CC",
@@ -724,7 +713,8 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
-        assertFragsContain(
+        // only the bond between the double bond and the ethyl group is split
+        assertFragsEqual(
                 new String[]{
                         "C=C1CCCCC1",
                 }, frags
@@ -745,6 +735,8 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
+        // the sodium ions are below the minimum fragment size
+        Assertions.assertEquals(25, frags.length);
         assertFragsContain(
                 new String[]{
                         "O=C([O-])CNCCNCC(=O)[O-]",
@@ -757,7 +749,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing a bigger molecule
+     * Testing a bigger molecule (12 splittable bonds).
      *
      * @throws Exception if anything goes wrong
      */
@@ -766,12 +758,12 @@ class ExhaustiveFragmenterTest {
         SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CC1=C(C(=CC=C1)NC2=CC=CC=C2C" +
                 "(=O)NC(CCS(=O)C)C(=O)NC(C)C3=CC=C(C=C3)F)C"); //PubChem CID 118705975
-
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS
         );
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
+        Assertions.assertEquals(118, frags.length);
         assertFragsContain(
                 new String[]{
                         "O=C(NCC)CCC",
@@ -810,7 +802,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing the test molecule of the Java doc comment for the
+     * Testing the test molecule of the Javadoc comment for the
      * {@link ExhaustiveFragmenter}
      *
      * @throws Exception if anything goes wrong
@@ -824,7 +816,7 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter localDefaultFragmenter = new ExhaustiveFragmenter();
         localDefaultFragmenter.generateFragments(mol.clone());
         String[] fragsDefault = localDefaultFragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "[C]1=CC=CC=C1"
                 }, fragsDefault
@@ -838,7 +830,7 @@ class ExhaustiveFragmenterTest {
         );
         localCustomFragmenter.generateFragments(mol.clone());
         String[] fragsCustom = localCustomFragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C1CCCC1",
                         "C1=CC=CC=C1",
@@ -954,6 +946,24 @@ class ExhaustiveFragmenterTest {
                         "CC[C@@H](Cl)CC"
                 }, smilesFrags
         );
+    }
+
+    /**
+     * Asserts that an array of strings contains exactly the expected
+     * elements, in any order.
+     *
+     * @param expected the elements that are expected in {@code actual}.
+     * @param actual the elements to be tested.
+     */
+    private static void assertFragsEqual(
+            String[] expected,
+            String[] actual
+    ) {
+        Assertions.assertEquals(
+                new HashSet<>(Arrays.asList(expected)),
+                new HashSet<>(Arrays.asList(actual)));
+        Assertions.assertEquals(expected.length, actual.length,
+                "Duplicates in " + Arrays.toString(actual));
     }
 
     // --utility --
