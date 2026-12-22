@@ -292,6 +292,35 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         assertMonomerContainsAllThreeAtoms(secondModel, "A");
     }
 
+    @Test
+    void insertionCodesSeparateResidues() throws Exception {
+        String data = "SEQRES   1 A    3  TYR TYR TYR\n"
+                + "ATOM      1  N   TYR A 100       0.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      2  CA  TYR A 100       1.400   0.000   0.000  1.00 10.00           C\n"
+                + "ATOM      3  N   TYR A 100A      3.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      4  CA  TYR A 100A      4.400   0.000   0.000  1.00 10.00           C\n"
+                + "ATOM      5  N   TYR A 100B      6.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      6  CA  TYR A 100B      7.400   0.000   0.000  1.00 10.00           C\n"
+                + "TER\n"
+                + "END\n";
+
+        IChemFile chemFile = getChemFileFromString(data);
+        IBioPolymer polymer = (IBioPolymer) getFirstAtomContainer(chemFile, 1, 1, 1);
+        Assertions.assertEquals(3, polymer.getMonomerCount());
+
+        String[] names = {"TYRA100", "TYRA100_A", "TYRA100_B"};
+        String[] codes = {"", "A", "B"};
+        for (int i = 0; i < names.length; i++) {
+            PDBMonomer monomer = (PDBMonomer) polymer.getMonomer(names[i], "A");
+            Assertions.assertNotNull(monomer, names[i]);
+            Assertions.assertEquals(codes[i], monomer.getICode());
+            Assertions.assertEquals(2, monomer.getAtomCount());
+            for (IAtom atom : monomer.atoms()) {
+                Assertions.assertEquals(codes[i], ((IPDBAtom) AtomRef.deref(atom)).getICode());
+            }
+        }
+    }
+
     private static void assertMonomerContainsAllThreeAtoms(IBioPolymer polymer, String strandName) {
         Assertions.assertEquals(3, polymer.getAtomCount());
         IStrand strand = polymer.getStrand(strandName);
