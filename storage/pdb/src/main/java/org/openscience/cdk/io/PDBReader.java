@@ -32,7 +32,6 @@ import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Hashtable;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -221,7 +220,7 @@ public class PDBReader extends DefaultChemObjectReader {
 
         boolean isProteinStructure = false;
 
-        Map<Integer, IAtom> atomNumberMap = new Hashtable<>();
+        Map<Integer, IAtom> atomNumberMap = new HashMap<>();
         Map<IAtomContainer, Map<Integer, IAtom>> previousModels = new IdentityHashMap<>();
         boolean inModel = false;
 
@@ -356,7 +355,7 @@ public class PDBReader extends DefaultChemObjectReader {
                             oModel.setMoleculeSet(oSet);
                             oSeq.addChemModel(oModel);
                             if (readConnect.isSet()) previousModels.put(molecule, atomNumberMap);
-                            atomNumberMap = new Hashtable<>();
+                            atomNumberMap = new HashMap<>();
 
                             if (isProteinStructure) {
                                 oBP = new PDBPolymer();
