@@ -22,6 +22,7 @@ package org.openscience.cdk.fragment;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.openscience.cdk.exception.CDKException;
@@ -37,6 +38,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.fail;
@@ -540,9 +542,12 @@ class ExhaustiveFragmenterTest {
      * Tests that a molecule with more than {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
      * splittable bonds is rejected instead of being enumerated with an
      * overflowing counter (which never terminated for 31 splittable bonds).
+     * The timeout of 200 ms and the minimum fragment size of 100 passed in the
+     * ExhaustiveFragmenter constructor ensure that if the test fails, the very time-consuming
+     * enumeration of all 2^31, 2^32, and 2^33 bond combinations is not executed.
      */
     @Test
-    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    @Timeout(value = 200, unit = TimeUnit.MILLISECONDS, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void testGenerateFragmentsRejectsTooManySplittableBonds() throws Exception {
         for (int splittableBonds = ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1;
              splittableBonds <= ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 3;
@@ -551,7 +556,7 @@ class ExhaustiveFragmenterTest {
             IAtomContainer mol = smilesParser.parseSmiles(
                     String.join("", Collections.nCopies(splittableBonds + 3, "C")));
             Assertions.assertEquals(splittableBonds, ExhaustiveFragmenter.getSplittableBonds(mol).length);
-            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(100);
             Assertions.assertThrows(CDKException.class, () -> fragmenter.generateFragments(mol));
             Assertions.assertEquals(0, fragmenter.getFragments().length);
         }
@@ -563,7 +568,8 @@ class ExhaustiveFragmenterTest {
      * fragmentations small, although all bond combinations are enumerated.
      */
     @Test
-    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    @Tag("SlowTest")
+    @Timeout(value = 1, unit = TimeUnit.SECONDS, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void testGenerateFragmentsAcceptsMaxSplittableBonds() throws Exception {
         // a linear alkane with 33 carbon atoms has 30 splittable bonds
         IAtomContainer mol = smilesParser.parseSmiles(String.join("", Collections.nCopies(33, "C")));
@@ -589,10 +595,12 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests that a molecule with more than {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
      * splittable bonds is rejected even if it is smaller than the minimum
-     * fragment size.
+     * fragment size. The timeout of 200 ms and the minimum fragment size of 100 passed in the
+     * ExhaustiveFragmenter constructor ensure that if the test fails, the very time-consuming
+     * enumeration of all 2^31 bond combinations is not executed.
      */
     @Test
-    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    @Timeout(value = 200, unit = TimeUnit.MILLISECONDS, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void testTooManySplittableBondsAreRejectedBelowMinimumFragmentSize() throws Exception {
         // a linear alkane with 34 carbon atoms has 31 splittable bonds
         IAtomContainer mol = smilesParser.parseSmiles(String.join("", Collections.nCopies(34, "C")));
