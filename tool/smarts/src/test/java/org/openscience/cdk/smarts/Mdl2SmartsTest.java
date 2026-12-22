@@ -44,7 +44,7 @@ class Mdl2SmartsTest {
       //            expressing double bond, = means "double aliphatic" and will
       //            not match benzene (for example) where as the MDL query would
       assertThat(Smarts.generate(mol),
-                 is("[F,#7,#8]-[#6]1-[#6h0]=[#6h1]-[#6]=[#6]-[#6]=1"));
+                 is("[F,#7,#8]-[#6]1-[#6h0]=[#6H0]-[#6]=[#6]-[#6]=1"));
     }
   }
 }
