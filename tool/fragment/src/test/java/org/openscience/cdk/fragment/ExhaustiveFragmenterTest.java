@@ -558,6 +558,35 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Tests that a molecule with exactly {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
+     * splittable bonds is fragmented. A tree depth of 1 keeps the number of
+     * fragmentations small, although all bond combinations are enumerated.
+     */
+    @Test
+    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    void testGenerateFragmentsAcceptsMaxSplittableBonds() throws Exception {
+        // a linear alkane with 33 carbon atoms has 30 splittable bonds
+        IAtomContainer mol = smilesParser.parseSmiles(String.join("", Collections.nCopies(33, "C")));
+        Assertions.assertEquals(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
+                ExhaustiveFragmenter.getSplittableBonds(mol).length);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                new SmilesGenerator(SmiFlavor.Unique),
+                6,
+                ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
+                1,
+                false
+        );
+        fragmenter.generateFragments(mol);
+        // each single cut yields two alkanes with 2 to 31 carbon atoms in
+        // total, of which those with at least 6 carbon atoms are kept
+        String[] expected = new String[26];
+        for (int i = 0; i < expected.length; i++) {
+            expected[i] = String.join("", Collections.nCopies(i + 6, "C"));
+        }
+        assertFragsEqual(expected, fragmenter.getFragments());
+    }
+
+    /**
      * Tests that a molecule with more than {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
      * splittable bonds is rejected even if it is smaller than the minimum
      * fragment size.
