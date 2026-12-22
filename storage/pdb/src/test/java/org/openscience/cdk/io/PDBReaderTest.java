@@ -128,6 +128,20 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         assertConnectRecordsInEveryModel("SEQRES   1 A    1  GLY\n", atoms + "TER\n", true);
     }
 
+    /** 1HUA lists the CONECT records once, after two NMR models of the same 60 atoms. */
+    @Test
+    void connectRecords1HUA() throws Exception {
+        try (PDBReader reader = new PDBReader(getClass().getResourceAsStream("1HUA.pdb"))) {
+            IChemSequence sequence = reader.read(new ChemFile()).getChemSequence(0);
+            Assertions.assertEquals(2, sequence.getChemModelCount());
+            for (IChemModel model : sequence.chemModels()) {
+                IAtomContainer molecule = model.getMoleculeSet().getAtomContainer(0);
+                Assertions.assertEquals(60, molecule.getAtomCount());
+                Assertions.assertEquals(62, molecule.getBondCount());
+            }
+        }
+    }
+
     private void assertConnectRecordsInEveryModel(String header, String atoms, boolean isPolymer) throws Exception {
         String data = header
                 + "MODEL        1\n" + atoms + "ENDMDL\n"
