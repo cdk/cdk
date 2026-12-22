@@ -376,6 +376,7 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
 
             final IAtom[] atoms = new IAtom[nAtoms];
             final IBond[] bonds = new IBond[nBonds];
+            final int[] queryHydrogenCounts = isQuery ? new int[nAtoms] : null;
 
             // used for applying the MDL valence model
             int[] explicitValence = new int[nAtoms];
@@ -389,6 +390,8 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
                 final IAtom atom = readAtomFast(line, molecule.getBuilder(), parities, linecount, isQuery);
 
                 atoms[i] = atom;
+                if (queryHydrogenCounts != null && line.length() >= 45)
+                    queryHydrogenCounts[i] = readMolfileInt(line, 42);
 
                 Point3d p = atom.getPoint3d();
                 hasX = hasX || p.x != 0d;
@@ -467,6 +470,10 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
             // read PROPERTY block
             readPropertiesFast(input, outputContainer, nAtoms);
 
+            // Apply the counts after atom lists have set the element expressions.
+            if (queryHydrogenCounts != null)
+                applyQueryHydrogenCounts(outputContainer, queryHydrogenCounts);
+
             // read potential SD file data between M  END and $$$$
             readNonStructuralData(input, outputContainer);
 
@@ -528,6 +535,37 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
         }
 
         return outputContainer;
+    }
+
+    private static void applyQueryHydrogenCounts(IAtomContainer query, int[] hydrogenCounts) {
+        // Count first since a drawn H can have its own hydrogen constraint.
+        Expr hydrogen = new Expr(Expr.Type.ELEMENT, IElement.H);
+        Map<IAtom, Integer> drawn = new HashMap<>();
+        for (IBond bond : query.bonds()) {
+            for (IAtom atom : bond.atoms()) {
+                if (atom instanceof QueryAtom && hydrogen.equals(((QueryAtom) atom).getExpression()))
+                    drawn.merge(bond.getOther(atom), 1, Integer::sum);
+            }
+        }
+
+        for (int i = 0; i < hydrogenCounts.length; i++) {
+            int count = hydrogenCounts[i];
+            IAtom atom = query.getAtom(i);
+            if (count == 0 || !(atom instanceof QueryAtom))
+                continue;
+            Expr expr = ((QueryAtom) atom).getExpression();
+            int explicit = drawn.getOrDefault(atom, 0);
+            if (count < 0) {
+                // Preserve the implicit H0 fallback for -1 in mdlquery.mol.
+                expr.and(new Expr(Expr.Type.IMPL_H_COUNT, 0));
+            } else if (count == 1) {
+                expr.and(new Expr(Expr.Type.TOTAL_H_COUNT, explicit));
+            } else {
+                // Hn excludes every total below the drawn count plus n.
+                for (int h = 0; h < explicit + count - 1; h++)
+                    expr.and(new Expr(Expr.Type.TOTAL_H_COUNT, h).negate());
+            }
+        }
     }
 
     static IStereoElement<IAtom, IAtom> createStereo0d(IAtomContainer mol, IAtom focus, int parity) {
@@ -655,7 +693,7 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
      * where: <ul> <li>x: x coordinate</li> <li>y: y coordinate</li> <li>z: z
      * coordinate</li> <li>a: atom symbol</li> <li>d: mass difference</li>
      * <li>c: charge</li> <li>s: stereo parity</li> <li>h: hydrogen count + 1
-     * (not read - query)</li> <li>b: stereo care (not read - query)</li> <li>v:
+     * (handled by the query container reader)</li> <li>b: stereo care (not read - query)</li> <li>v:
      * valence</li> <li>H: H0 designator (not read - query)</li> <li>r: not
      * used</li> <li>i: not used</li> <li>m: atom reaction mapping</li> <li>n:
      * inversion/retention flag</li> <li>e: exact change flag</li> </ul>
@@ -680,7 +718,7 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
 
         String symbol;
         double x, y, z;
-        int massDiff = 0, charge = 0, parity = 0, valence = 0, mapping = 0, hcount = 0;
+        int massDiff = 0, charge = 0, parity = 0, valence = 0, mapping = 0;
 
         int length = length(line);
         if (length > 69) // excess data we should check all fields
@@ -699,8 +737,7 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
             case 51: // vvv: valence
                 valence = readMolfileInt(line, 48);
             case 48: // bbb: stereo care [query]
-            case 45: // hhh: hydrogen count + 1 [query]
-                hcount = readMolfileInt(line, 42);
+            case 45: // hhh: hydrogen count + 1 [handled by readAtomContainer]
             case 42: // sss: stereo parity
                 parity = toInt(line.charAt(41));
             // case 40: SAChem: I don't think this can happen in a valid molfile, maybe with a trailing tab?
@@ -725,11 +762,6 @@ public class MDLV2000Reader extends DefaultChemObjectReader {
 
         if (isQuery) {
             Expr expr = new Expr(Expr.Type.ELEMENT, atom.getAtomicNumber());
-            if (hcount != 0) {
-                if (hcount < 0)
-                    hcount = 0;
-                expr.and(new Expr(Expr.Type.IMPL_H_COUNT, hcount));
-            }
             atom = new QueryAtom(builder);
             ((QueryAtom)atom).setExpression(expr);
         }

@@ -50,6 +50,7 @@ import org.openscience.cdk.interfaces.ITetrahedralChirality;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.iterator.IteratingSDFReader;
 import org.openscience.cdk.io.listener.PropertiesListener;
+import org.openscience.cdk.isomorphism.Pattern;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtom;
@@ -75,6 +76,7 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
@@ -2123,6 +2125,71 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                     .or(new Expr(Expr.Type.ELEMENT, 8)); // O
             expected.negate();
             assertThat(expr, is(expected));
+        }
+    }
+
+    @Test
+    void queryHydrogenCounts() throws Exception {
+        assertQueryHydrogenCount(0, false, true, true, true, true, true);
+        assertQueryHydrogenCount(1, false, true, false, false, false, false);
+        assertQueryHydrogenCount(2, false, false, true, true, true, true);
+        assertQueryHydrogenCount(3, false, false, false, true, true, true);
+    }
+
+    @Test
+    void queryHydrogenCountsWithDrawnHydrogen() throws Exception {
+        assertQueryHydrogenCount(1, true, false, true, false, false, false);
+        assertQueryHydrogenCount(2, true, false, false, true, true, true);
+        assertQueryHydrogenCount(3, true, false, false, false, true, true);
+    }
+
+    @Test
+    void queryHydrogenCountOnAtomList() throws Exception {
+        String molfile = "\n\n\n  2  1  1  0  0  0  0  0  0  0999 V2000\n" +
+                         "    0.0000    0.0000    0.0000 H   0  0  0  1  0  0\n" +
+                         "    1.0000    0.0000    0.0000 L   0  0  0  1  0  0\n" +
+                         "  1  2  1  0  0  0  0\nM  ALS   2  2 F N   O\nM  END\n";
+        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile))) {
+            Pattern pattern = Pattern.findSubstructure(reader.read(new QueryAtomContainer(builder)));
+            IAtomContainer target = builder.newAtomContainer();
+            // HOF with implicit H, explicit H, then water with one H too many.
+            target.newBond(target.newAtom(IElement.O, 1), target.newAtom(IElement.F));
+            Assertions.assertFalse(pattern.matches(target));
+            AtomContainerManipulator.convertImplicitToExplicitHydrogens(target);
+            Assertions.assertTrue(pattern.matches(target));
+            target.getAtom(1).setAtomicNumber(IElement.H);
+            Assertions.assertFalse(pattern.matches(target));
+        }
+    }
+
+    private void assertQueryHydrogenCount(int hhh, boolean drawnHydrogen, boolean... expected) throws Exception {
+        String molfile = String.format(Locale.ROOT, "\n\n\n%3d%3d  0  0  0  0  0  0  0  0999 V2000\n" +
+                                       "    0.0000    0.0000    0.0000 C   0  0  0%3d  0  0\n",
+                                       drawnHydrogen ? 2 : 1, drawnHydrogen ? 1 : 0, hhh);
+        if (drawnHydrogen)
+            molfile += "    1.0000    0.0000    0.0000 H   0  0  0  0  0  0\n" +
+                       "  1  2  1  0  0  0  0\n";
+        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile + "M  END\n"))) {
+            Pattern pattern = Pattern.findSubstructure(reader.read(new QueryAtomContainer(builder)));
+            boolean[] implicit = new boolean[5];
+            boolean[] explicit = new boolean[5];
+            for (int h = 0; h <= 4; h++) {
+                IAtomContainer target = builder.newAtomContainer();
+                boolean keepDrawnHydrogen = drawnHydrogen && h > 0;
+                IAtom carbon = target.newAtom(IElement.C, keepDrawnHydrogen ? h - 1 : h);
+                for (int f = h; f < 4; f++)
+                    target.newBond(carbon, target.newAtom(IElement.F));
+                if (keepDrawnHydrogen)
+                    target.newBond(carbon, target.newAtom(IElement.H));
+                implicit[h] = pattern.matches(target);
+                AtomContainerManipulator.convertImplicitToExplicitHydrogens(target);
+                explicit[h] = pattern.matches(target);
+            }
+            Assertions.assertAll(
+                    () -> Assertions.assertArrayEquals(expected, implicit, "Implicit hydrogens beyond the drawn atom"),
+                    () -> Assertions.assertArrayEquals(expected, explicit, "Explicit target hydrogens"));
         }
     }
 
