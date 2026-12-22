@@ -23,6 +23,7 @@ package org.openscience.cdk.fragment;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
@@ -33,6 +34,7 @@ import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -534,6 +536,44 @@ class ExhaustiveFragmenterTest {
         Assertions.assertArrayEquals(new String[0], splittableBondAtomIndices(mol));
     }
 
+    /**
+     * Tests that a molecule with more than {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
+     * splittable bonds is rejected instead of being enumerated with an
+     * overflowing counter (which never terminated for 31 splittable bonds).
+     */
+    @Test
+    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    void testGenerateFragmentsRejectsTooManySplittableBonds() throws Exception {
+        for (int splittableBonds = ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1;
+             splittableBonds <= ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 3;
+             splittableBonds++) {
+            // a linear alkane with n + 3 carbon atoms has n splittable bonds
+            IAtomContainer mol = smilesParser.parseSmiles(
+                    String.join("", Collections.nCopies(splittableBonds + 3, "C")));
+            Assertions.assertEquals(splittableBonds, ExhaustiveFragmenter.getSplittableBonds(mol).length);
+            ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+            Assertions.assertThrows(CDKException.class, () -> fragmenter.generateFragments(mol));
+            Assertions.assertEquals(0, fragmenter.getFragments().length);
+        }
+    }
+
+    /**
+     * Tests that a molecule with more than {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}
+     * splittable bonds is rejected even if it is smaller than the minimum
+     * fragment size.
+     */
+    @Test
+    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    void testTooManySplittableBondsAreRejectedBelowMinimumFragmentSize() throws Exception {
+        // a linear alkane with 34 carbon atoms has 31 splittable bonds
+        IAtomContainer mol = smilesParser.parseSmiles(String.join("", Collections.nCopies(34, "C")));
+        Assertions.assertEquals(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1,
+                ExhaustiveFragmenter.getSplittableBonds(mol).length);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(100);
+        Assertions.assertThrows(CDKException.class, () -> fragmenter.generateFragments(mol));
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+    }
+
     private static void assertSplittableBondsBeforeAndAfterHydrogenExpansion(IAtomContainer mol, String... expected) {
         Assertions.assertArrayEquals(expected, splittableBondAtomIndices(mol), "before hydrogen expansion");
         AtomContainerManipulator.convertImplicitToExplicitHydrogens(mol);
@@ -892,30 +932,24 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing a molecule with 31 splittable bonds (takes extremely long, maybe days)
+     * Tests that a natural product with 31 splittable bonds, one more than
+     * {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}, is rejected right
+     * away instead of enumerating 2^31 - 1 bond combinations.
      *
      * @throws Exception if anything goes wrong
      */
-    // @Test
+    @Test
+    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void testMaxSplittableBonds() throws Exception {
         SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("C[C@]12CC[C@](CC1C3=CC(=O)C4[C@]5(CCC(C(C5CC[C@]4([C@@]3(CC2)C)C)(C)C)" +
                 "OC6C(C(C(C(O6)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)OC7C(C(C(C(O7)C(=O)N[C@H](CCC(=O)OC)C(=O)OC)O)O)O)C)(C)C" +
-                "(=O)N[C@H](CCC(=O)OC)C(=O)OC"); // Pubchem CID 16396833
+                "(=O)N[C@H](CCC(=O)OC)C(=O)OC"); // PubChem CID 16396833 - Tanedioate
+        Assertions.assertEquals(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1,
+                ExhaustiveFragmenter.getSplittableBonds(mol).length);
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
-        saturatedFragmenter.generateFragments(mol);
-        String[] frags = saturatedFragmenter.getFragments();
-        assertFragsContain(
-                new String[]{
-                        "O=CCNC(=O)c1ccccc1",
-                        "O=C(N)CNC(=O)c1ccccc1N",
-                        "O=C(NC)c1ccccc1N",
-                        "O=C(NCCC)c1ccccc1N",
-                        "O=CCNC(=O)c1ccccc1Nc2cccc(c2C)C",
-                        "O=C(N)CCCS(=O)C",
-                        "O=C(N)C(NC(=O)c1ccccc1)CCS(=O)C"
-                }, frags
-        );
+        Assertions.assertThrows(CDKException.class, () -> saturatedFragmenter.generateFragments(mol));
+        Assertions.assertEquals(0, saturatedFragmenter.getFragments().length);
     }
 
     /**

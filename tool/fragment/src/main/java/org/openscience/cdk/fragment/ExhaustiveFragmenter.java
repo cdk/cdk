@@ -53,6 +53,14 @@ import java.util.Set;
  * fragments, an empty list is returned. Non-terminal bonds are those connected
  * to heavy atoms that respectively have another bond to a heavy atom.
  * <p>
+ * <strong>Limit on splittable bonds:</strong> All 2^n - 1 combinations of
+ * the n splittable bonds of a molecule are enumerated. Therefore, molecules
+ * with more than {@link #MAX_SPLITTABLE_BONDS} (30) splittable bonds cannot
+ * be fragmented and {@link #generateFragments(IAtomContainer)} throws a
+ * {@link CDKException} for them. Use {@link #getSplittableBonds(IAtomContainer)}
+ * to check a molecule beforehand. Note that molecules well below this limit
+ * can already take very long to fragment.
+ * <p>
  * By default:
  * <ul>
  * <li>Fragments smaller than 6 atoms (excluding implicit hydrogen) are not
@@ -174,6 +182,15 @@ public class ExhaustiveFragmenter implements IFragmenter {
         UNSATURATED_FRAGMENTS
     }
 
+    /**
+     * The maximum number of splittable bonds a molecule may have to be
+     * fragmented. All 2^n - 1 combinations of the n splittable bonds are
+     * enumerated with an {@code int} counter, which overflows for n &gt; 30.
+     * Molecules with more splittable bonds are rejected by
+     * {@link #generateFragments(IAtomContainer)}.
+     */
+    public static final int MAX_SPLITTABLE_BONDS = 30;
+
     private static final int DEFAULT_MIN_FRAG_SIZE = 6;
     private static final Saturation DEFAULT_SATURATION =
             Saturation.UNSATURATED_FRAGMENTS;
@@ -181,9 +198,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
             new SmilesGenerator(
                     SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols
             );
-    // assuming each fragment is unique (as if there was no deduplication)
-    // 27 would be the maximum tree depth to hold all fragments in the
-    // hashmap.
+    // the tree depth limits how many bonds are split at once, not how many
+    // bond combinations are enumerated (see MAX_SPLITTABLE_BONDS)
     private static final int DEFAULT_INCLUSIVE_MAX_TREE_DEPTH = 27;
     private static final boolean DEFAULT_COPY_STEREO_INFO = false;
 
@@ -417,13 +433,14 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * - {@link #getFragmentsAsContainers()} (IAtomContainer representation)
      *
      * @param atomContainer the input molecule.
-     * @throws CDKException if fragmentation encounters an error.
+     * @throws CDKException if the molecule has more than
+     *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds or
+     *                      if fragmentation encounters an error.
      */
     @Override
     public void generateFragments(IAtomContainer atomContainer) throws CDKException {
-        if (this.fragMap != null) {
-            this.fragMap.clear();
-        }
+        // discard the fragments of an earlier call before anything can fail
+        this.fragMap = new HashMap<>(0);
         run(atomContainer);
     }
 
@@ -434,8 +451,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * non-terminal single bonds are considered for splitting.
      *
      * @param atomContainer the molecule to be split.
-     * @throws CDKException if an error occurs during hydrogen addition or atom
-     *                      type perception.
+     * @throws CDKException if the molecule has more than
+     *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds or
+     *                      if the SMILES code of a fragment cannot be generated.
      */
     private void run(IAtomContainer atomContainer) throws CDKException {
         if (atomContainer == null) {
@@ -443,10 +461,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
         }
 
         // Return early if the molecule has fewer than 3 bonds
-        // (no meaningful splits possible)
-        if (atomContainer.getBondCount() < 3 ||
-                atomContainer.getAtomCount() < this.minFragSize ||
-                atomContainer.isEmpty()) {
+        // (no meaningful splits possible); this includes empty molecules
+        if (atomContainer.getBondCount() < 3) {
             this.fragMap = new HashMap<>(0);
             return;
         }
@@ -457,6 +473,22 @@ public class ExhaustiveFragmenter implements IFragmenter {
         // If no splittable bonds are found, return early
         if (splittableBonds.length == 0) {
             logger.debug("no splittable bonds found");
+            this.fragMap = new HashMap<>(0);
+            return;
+        }
+        // Larger numbers of bond combinations overflow the int counter below
+        if (splittableBonds.length > MAX_SPLITTABLE_BONDS) {
+            throw new CDKException(
+                    "The molecule has " + splittableBonds.length +
+                    " splittable bonds, but at most " + MAX_SPLITTABLE_BONDS +
+                    " are supported because all combinations of them are" +
+                    " enumerated"
+            );
+        }
+        // Return early if no fragment can reach the minimum size; this is
+        // checked after the limit, so that every molecule with too many
+        // splittable bonds is rejected
+        if (atomContainer.getAtomCount() < this.minFragSize) {
             this.fragMap = new HashMap<>(0);
             return;
         }
@@ -536,23 +568,20 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
     /**
      * Detects and returns the bonds, which will be split by an exhaustive
-     * fragmentation. This method is especially useful to determine if it is
-     * even possible to split a specific molecule exhaustively. The number of
-     * fragments is 2^n - 1 with n being the number of splittable bonds.
-     * It is impossible to generate all possible fragment combinations for a molecule
-     * with more than 31 splittable bonds, as this would exceed the maximum tree depth
-     * of 31 due to the combinatorial explosion. For molecules with more than 31
-     * splittable bonds, the fragmentation will still occur, but it will be limited
-     * to a maximum of {@code inclusiveMaxTreeDepth} bonds per fragmentation step.
-     * To mitigate this one can check this with this function, for example:
-     * <pre>
-     *     {@code
-     *     ExhaustiveFragmenter exhFragmenter = new Exhaustive Fragmenter;
-     *     if (exhFragmenter.getSplittableBonds(mol) > Integer.SIZE - 1) {
-     *         // handle the case, where it is impossible to entirely split the
-     *         // molecule
-     *     }}
-     * </pre>
+     * fragmentation.
+     * <p>
+     * An exhaustive fragmentation enumerates all 2^n - 1 combinations of the
+     * n splittable bonds, so this method is useful to check beforehand whether
+     * a molecule can be fragmented in reasonable time. Molecules with more
+     * than {@link #MAX_SPLITTABLE_BONDS} splittable bonds are rejected by
+     * {@link #generateFragments(IAtomContainer)}. Such a check can look
+     * like this:
+     * <pre>{@code
+     * IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
+     * if (splittableBonds.length > ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS) {
+     *     // handle molecules that cannot be fragmented exhaustively
+     * }
+     * }</pre>
      *
      * @param atomContainer the container which contains the molecule in question.
      * @return the bonds which would be split by the exhaustive fragmentation.
