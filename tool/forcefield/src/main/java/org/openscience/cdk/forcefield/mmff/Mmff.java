@@ -252,6 +252,34 @@ public class Mmff {
             if (fc != null) {
                 atom.setCharge(fc.doubleValue());
             }
+            // SM and S2CM are terminal. A C(=S)[S-] pair shares the charge.
+            else if (symbType.equals("SM") || symbType.equals("S2CM")) {
+                int focus = adjList[v][0];
+                IAtom carbon = mol.getAtom(focus);
+                if (carbon.getAtomicNumber() != Elements.Carbon.number() || fCharge(carbon) != 0)
+                    continue;
+
+                boolean thiolate = symbType.equals("SM");
+                if ((thiolate && edgeMap.get(v, focus).getOrder() != IBond.Order.SINGLE) ||
+                    (!thiolate && !carbon.getAtomTypeName().equals("CS2M")))
+                    continue;
+
+                int nTerm = 0;
+                double qSum = 0;
+                for (int w : adjList[focus]) {
+                    IAtom terminal = mol.getAtom(w);
+                    if (terminal.getAtomTypeName().equals(symbType)) {
+                        nTerm++;
+                        qSum += fCharge(terminal);
+                    } else if (adjList[w].length == 1 &&
+                               (fCharge(terminal) != 0 || edgeMap.get(focus, w).getOrder() != IBond.Order.SINGLE)) {
+                        nTerm = 0; // mixed terminal group
+                        break;
+                    }
+                }
+                if (qSum == -1 && nTerm == (thiolate ? 1 : 2))
+                    atom.setCharge(qSum / nTerm);
+            }
             // charge sharing between equivalent terminal oxygens
             else if (symbType.equals("O2S") || symbType.equals("O3S") || symbType.equals("O2P") || symbType.equals("O3P") || symbType.equals("O4P")) {
 
