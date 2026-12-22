@@ -39,6 +39,7 @@ import org.openscience.cdk.tools.LoggingToolFactory;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -445,7 +446,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     @Override
     public void generateFragments(IAtomContainer atomContainer) throws CDKException {
         // discard the fragments of an earlier call before anything can fail
-        this.fragMap = new HashMap<>(0);
+        this.fragMap = Collections.emptyMap();
         run(atomContainer);
     }
 
@@ -494,7 +495,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
         // checked after the limit, so that every molecule with too many
         // splittable bonds is rejected
         if (atomContainer.getAtomCount() < this.minFragSize) {
-            this.fragMap = new HashMap<>(0);
+            this.fragMap = Collections.emptyMap();
             return;
         }
         if (splittableBonds.length > this.inclusiveMaxTreeDepth) {
