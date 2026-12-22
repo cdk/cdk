@@ -30,11 +30,10 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Hashtable;
-import java.util.List;
+import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -94,15 +93,6 @@ public class PDBReader extends DefaultChemObjectReader {
     private BooleanIOSetting       useRebondTool;
     private BooleanIOSetting       readConnect;
     private BooleanIOSetting       useHetDictionary;
-
-    private Map<Integer, IAtom>    atomNumberMap;
-
-    /*
-     * This is a temporary store for bonds from CONNECT records. As CONNECT is
-     * deliberately fully redundant (a->b and b->a) we need to use this to weed
-     * out the duplicates.
-     */
-    private List<IBond>            bondsFromConnectRecords;
 
     /**
      * A mapping between HETATM 3-letter codes + atomNames to CDK atom type
@@ -206,7 +196,7 @@ public class PDBReader extends DefaultChemObjectReader {
      * and advancing at each TER, and the residue sequence number. A nonblank
      * insertion code adds an underscore followed by the code.
      *
-     * <p>Connectivity information is not currently read.
+     * <p>When enabled, CONECT records after the last ENDMDL apply to each model.
      *
      * @return The ChemFile that was read from the PDB file.
      */
@@ -231,10 +221,9 @@ public class PDBReader extends DefaultChemObjectReader {
 
         boolean isProteinStructure = false;
 
-        atomNumberMap = new Hashtable<>();
-        if (readConnect.isSet()) {
-            bondsFromConnectRecords = new ArrayList<>();
-        }
+        Map<Integer, IAtom> atomNumberMap = new Hashtable<>();
+        Map<IAtomContainer, Map<Integer, IAtom>> previousModels = new IdentityHashMap<>();
+        boolean inModel = false;
 
         // do the reading of the Input
         try {
@@ -335,6 +324,7 @@ public class PDBReader extends DefaultChemObjectReader {
                         logger.debug("Added new STRAND");
                     } else if ("END   ".equalsIgnoreCase(cCol)) {
                         atomNumberMap.clear();
+                        previousModels.clear();
                         if (isProteinStructure) {
                             // create bonds and finish the molecule
                             oSet.addAtomContainer(oBP);
@@ -355,32 +345,26 @@ public class PDBReader extends DefaultChemObjectReader {
                             oSet.addAtomContainer(molecularStructure);
                         }
 
+                    } else if ("ENDMDL".equalsIgnoreCase(cCol)) {
+                        inModel = false;
                     } else if (cCol.equals("MODEL ")) {
+                        inModel = true;
                         // OK, start a new model and save the current one first *if* it contains atoms
-                        if (isProteinStructure) {
-                            if (oBP.getAtomCount() > 0) {
-                                // save the model
-                                oSet.addAtomContainer(oBP);
-                                oModel.setMoleculeSet(oSet);
-                                oSeq.addChemModel(oModel);
-                                // setup a new one
+                        IAtomContainer molecule = isProteinStructure ? oBP : molecularStructure;
+                        if (molecule.getAtomCount() > 0) {
+                            oSet.addAtomContainer(molecule);
+                            oModel.setMoleculeSet(oSet);
+                            oSeq.addChemModel(oModel);
+                            if (readConnect.isSet()) previousModels.put(molecule, atomNumberMap);
+                            atomNumberMap = new Hashtable<>();
+
+                            if (isProteinStructure) {
                                 oBP = new PDBPolymer();
-                                oModel = oFile.getBuilder().newInstance(IChemModel.class);
-                                oSet = oFile.getBuilder().newInstance(IAtomContainerSet.class);
-                                // avoid duplicate atom warnings
-                                atomNumberMap.clear();
-                            }
-                        } else {
-                            if (molecularStructure.getAtomCount() > 0) {
-                                //								 save the model
-                                oSet.addAtomContainer(molecularStructure);
-                                oModel.setMoleculeSet(oSet);
-                                oSeq.addChemModel(oModel);
-                                // setup a new one
+                            } else {
                                 molecularStructure = oFile.getBuilder().newInstance(IAtomContainer.class);
-                                oModel = oFile.getBuilder().newInstance(IChemModel.class);
-                                oSet = oFile.getBuilder().newInstance(IAtomContainerSet.class);
                             }
+                            oModel = oFile.getBuilder().newInstance(IChemModel.class);
+                            oSet = oFile.getBuilder().newInstance(IAtomContainerSet.class);
                         }
                     } else if ("REMARK".equalsIgnoreCase(cCol)) {
                         Object comment = oFile.getProperty(CDKConstants.COMMENT);
@@ -430,7 +414,13 @@ public class PDBReader extends DefaultChemObjectReader {
                                         atomToNumber = -1;
                                     }
                                     if (atomToNumber != -1) {
-                                        addBond(molecule, atomFromNumber, atomToNumber);
+                                        addBond(molecule, atomNumberMap, atomFromNumber, atomToNumber);
+                                        if (!inModel) {
+                                            for (Map.Entry<IAtomContainer, Map<Integer, IAtom>> model
+                                                    : previousModels.entrySet()) {
+                                                addBond(model.getKey(), model.getValue(), atomFromNumber, atomToNumber);
+                                            }
+                                        }
                                         logger.debug("Bonded " + atomFromNumber + " with " + atomToNumber);
                                     }
                                 }
@@ -500,24 +490,16 @@ public class PDBReader extends DefaultChemObjectReader {
         return oFile;
     }
 
-    private void addBond(IAtomContainer molecule, int bondAtomNo, int bondedAtomNo) {
+    private static void addBond(IAtomContainer molecule, Map<Integer, IAtom> atomNumberMap, int bondAtomNo,
+                                int bondedAtomNo) {
         IAtom firstAtom = atomNumberMap.get(bondAtomNo);
         IAtom secondAtom = atomNumberMap.get(bondedAtomNo);
         if (firstAtom == null) {
             logger.error("Could not find bond start atom in map with serial id: ", bondAtomNo);
         } else if (secondAtom == null) {
             logger.error("Could not find bond target atom in map with serial id: ", bondAtomNo);
-        } else {
+        } else if (molecule.getBond(firstAtom, secondAtom) == null) {
             IBond bond = firstAtom.getBuilder().newInstance(IBond.class, firstAtom, secondAtom, IBond.Order.SINGLE);
-            for (IBond bondsFromConnectRecord : bondsFromConnectRecords) {
-                IAtom a = bondsFromConnectRecord.getBegin();
-                IAtom b = bondsFromConnectRecord.getEnd();
-                if ((a.equals(firstAtom) && b.equals(secondAtom)) || (b.equals(firstAtom) && a.equals(secondAtom))) {
-                    // already stored
-                    return;
-                }
-            }
-            bondsFromConnectRecords.add(bond);
             molecule.addBond(bond);
         }
     }

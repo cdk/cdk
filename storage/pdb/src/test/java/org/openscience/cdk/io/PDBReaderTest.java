@@ -104,6 +104,47 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
     }
 
     @Test
+    void connectRecordsBondEveryMolecule() throws Exception {
+        String atoms = "HETATM    1  C1  LIG A   1       0.000   0.000   0.000  1.00 10.00           C\n"
+                + "HETATM    2  C2  LIG A   1       1.500   0.000   0.000  1.00 10.00           C\n";
+        assertConnectRecordsInEveryModel("", atoms, false);
+    }
+
+    @Test
+    void connectRecordsInsideModelStayLocal() throws Exception {
+        String atoms = "HETATM    1  C1  LIG A   1       0.000   0.000   0.000  1.00 10.00           C\n"
+                + "HETATM    2  C2  LIG A   1       1.500   0.000   0.000  1.00 10.00           C\n";
+        String data = "MODEL        1\n" + atoms + "ENDMDL\n"
+                + "MODEL        2\n" + atoms + "CONECT    1    2\nENDMDL\nEND\n";
+        IChemSequence sequence = getChemFileFromString(data).getChemSequence(0);
+        Assertions.assertEquals(0, sequence.getChemModel(0).getMoleculeSet().getAtomContainer(0).getBondCount());
+        Assertions.assertEquals(1, sequence.getChemModel(1).getMoleculeSet().getAtomContainer(0).getBondCount());
+    }
+
+    @Test
+    void connectRecordsBondEveryPolymer() throws Exception {
+        String atoms = "ATOM      1  N   GLY A   1       0.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      2  CA  GLY A   1       1.400   0.000   0.000  1.00 10.00           C\n";
+        assertConnectRecordsInEveryModel("SEQRES   1 A    1  GLY\n", atoms + "TER\n", true);
+    }
+
+    private void assertConnectRecordsInEveryModel(String header, String atoms, boolean isPolymer) throws Exception {
+        String data = header
+                + "MODEL        1\n" + atoms + "ENDMDL\n"
+                + "MODEL        2\n" + atoms + "ENDMDL\n"
+                + "CONECT    1    2\nCONECT    2    1\nEND\n";
+        IChemSequence sequence = getChemFileFromString(data).getChemSequence(0);
+        Assertions.assertEquals(2, sequence.getChemModelCount());
+        for (IChemModel model : sequence.chemModels()) {
+            IAtomContainer molecule = model.getMoleculeSet().getAtomContainer(0);
+            Assertions.assertEquals(isPolymer, molecule instanceof IBioPolymer);
+            Assertions.assertEquals(1, molecule.getBondCount());
+            Assertions.assertSame(molecule.getAtom(0), molecule.getBond(0).getBegin());
+            Assertions.assertSame(molecule.getAtom(1), molecule.getBond(0).getEnd());
+        }
+    }
+
+    @Test
     void readCharge() throws Exception {
         String data = "HETATM 3486 MG    MG A 302      24.885  14.008  59.194  1.00 29.42          MG+2\n" + "END";
         IChemFile chemFile = getChemFileFromString(data);
