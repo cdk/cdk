@@ -72,9 +72,8 @@ import java.util.Set;
  *     and {@link SmiFlavor#UseAromaticSymbols}.</li>
  * <li>Stereo information is disregarded</li>
  * </ul>
- * However, users can modify these settings, with the exception, that the
- * maximum tree depth can not be higher than 31 (Java's limitation caused by
- * integer indexing).
+ * However, users can modify these settings, with the exception that the
+ * maximum tree depth must be between 1 and {@link #MAX_SPLITTABLE_BONDS} (30).
  * <p>
  * <strong>Warning on preservation of stereo information:</strong> This process
  * is not reliable and can lead to incorrect stereochemistry in the resulting
@@ -311,7 +310,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @param saturationSetting determines whether fragments should be saturated
      *                          (with hydrogens or R-atoms) or unsaturated.
      * @param inclusiveMaxTreeDepth represents the maximum number of bonds that
-     *                              will be split for a fragmentation.
+     *                              will be split for a fragmentation; must be
+     *                              between 1 and {@link #MAX_SPLITTABLE_BONDS}.
      * @param preserveStereo signals whether to attempt to copy stereochemical
      *                       information from the original molecule to the
      *                       generated fragments. <strong>Warning:</strong> This
@@ -376,21 +376,26 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * Sets the maximum number of bonds that can be simultaneously split in a
      * single fragmentation event.
      * <p>
-     * Must be within the range {@code 0 < inclusiveMaxTreeDepth < 32}. This
-     * limit is important due to the combinatorial explosion of fragments
-     * (which scales with 2^n, where n is the number of splittable bonds) and
-     * Java's use of 32-bit integers for indexing. Setting a lower limit can
-     * help manage computational resources for larger molecules.
+     * Must be within the range
+     * {@code 0 < inclusiveMaxTreeDepth <= MAX_SPLITTABLE_BONDS}, because
+     * molecules with more than {@link #MAX_SPLITTABLE_BONDS} splittable bonds
+     * are rejected anyway. A lower depth reduces the number of fragmentations
+     * and fragments, but all 2^n - 1 combinations of the n splittable bonds
+     * are still enumerated, so it does not make molecules with many
+     * splittable bonds feasible.
      * </p>
      *
-     * @param inclusiveMaxTreeDepth the exclusive maximum number of bonds that
-     *                              can be split in one atom container.
+     * @param inclusiveMaxTreeDepth the inclusive maximum number of bonds that
+     *                              can be split in one fragmentation.
+     * @throws IllegalArgumentException if the depth is not between 1 and
+     *                                  {@link #MAX_SPLITTABLE_BONDS}
      */
     public void setInclusiveMaxTreeDepth(int inclusiveMaxTreeDepth) {
-        if (inclusiveMaxTreeDepth <= 0 || inclusiveMaxTreeDepth >= 32) {
+        if (inclusiveMaxTreeDepth <= 0 || inclusiveMaxTreeDepth > MAX_SPLITTABLE_BONDS) {
             throw new IllegalArgumentException(
-                    "Inclusive max tree depth must be grater then zero and " +
-                    "smaller then 32. Provided: " + inclusiveMaxTreeDepth
+                    "Inclusive max tree depth must be greater than zero and " +
+                    "at most " + MAX_SPLITTABLE_BONDS + ". Provided: " +
+                    inclusiveMaxTreeDepth
             );
         }
         this.inclusiveMaxTreeDepth = inclusiveMaxTreeDepth;
