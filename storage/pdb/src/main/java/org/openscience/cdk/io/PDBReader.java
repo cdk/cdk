@@ -189,12 +189,11 @@ public class PDBReader extends DefaultChemObjectReader {
     }
 
     /**
-     * Read a <code>ChemFile</code> from a file in PDB format. The molecules
-     * in the file are stored as <code>BioPolymer</code>s in the
-     * <code>ChemFile</code>. The residues are the monomers of the
-     * <code>BioPolymer</code>, and their names are the concatenation of the
-     * residue, chain id, and the sequence number. Separate chains (denoted by
-     * TER records) are stored as separate <code>BioPolymer</code> molecules.
+     * Read a <code>ChemFile</code> from a file in PDB format. With SEQRES
+     * records, each model stores its strands in one <code>BioPolymer</code>.
+     * Monomer names combine the residue name, a chain letter starting at A
+     * and advancing at each TER, and the residue sequence number. A nonblank
+     * insertion code adds an underscore followed by the code.
      *
      * <p>When enabled, CONECT records after the last ENDMDL apply to each model.
      *
@@ -261,6 +260,11 @@ public class PDBReader extends DefaultChemObjectReader {
                             if (oObj != null) {
                                 cResidue = cResidue.append(oObj.trim());
                             }
+                            String insertionCode = oAtom.getICode();
+                            if (!insertionCode.isEmpty()) {
+                                // Keep numeric insertion codes separate from the residue number.
+                                cResidue.append('_').append(insertionCode);
+                            }
 
                             // search for an existing strand or create a new one.
                             String strandName = oAtom.getChainID();
@@ -281,7 +285,7 @@ public class PDBReader extends DefaultChemObjectReader {
                                 monomer.setMonomerName(cResidue.toString());
                                 monomer.setMonomerType(oAtom.getResName());
                                 monomer.setChainID(oAtom.getChainID());
-                                monomer.setICode(oAtom.getICode());
+                                monomer.setICode(insertionCode);
                                 monomer.setResSeq(oAtom.getResSeq());
                                 oMonomer = monomer;
                             }

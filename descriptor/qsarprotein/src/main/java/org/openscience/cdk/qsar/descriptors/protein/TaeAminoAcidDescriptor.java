@@ -26,6 +26,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -116,6 +117,7 @@ public class TaeAminoAcidDescriptor extends AbstractMolecularDescriptor implemen
     private final int                   ndesc     = 147;
 
     private final Map<String, String> nametrans = new HashMap<>();
+    private final Map<String, String> typeToCode = new HashMap<>();
 
     private List<IMonomer> getMonomers(IBioPolymer iBioPolymer) {
         List<IMonomer> monomList = new ArrayList<>();
@@ -152,7 +154,7 @@ public class TaeAminoAcidDescriptor extends AbstractMolecularDescriptor implemen
                 String[] components = line.split(",");
                 if (components.length != (ndesc + 1))
                     throw new CDKException("TAE peptide data table seems to be corrupt");
-                String key = components[0].toLowerCase().trim();
+                String key = components[0].toLowerCase(Locale.ROOT).trim();
 
                 Double[] data = new Double[ndesc];
                 for (int j = 1; j < components.length; j++)
@@ -191,6 +193,7 @@ public class TaeAminoAcidDescriptor extends AbstractMolecularDescriptor implemen
         nametrans.put("v", "val");
         nametrans.put("w", "trp");
         nametrans.put("y", "tyr");
+        nametrans.forEach((code, type) -> typeToCode.put(type.toUpperCase(Locale.ROOT), code));
 
         loadTAEParams();
     }
@@ -278,9 +281,6 @@ public class TaeAminoAcidDescriptor extends AbstractMolecularDescriptor implemen
 
         IBioPolymer peptide = (IBioPolymer) container;
 
-        // I assume that we get single letter names
-        //Collection aas = peptide.getMonomerNames();
-
         double[] desc = new double[ndesc];
         for (int i = 0; i < ndesc; i++)
             desc[i] = 0.0;
@@ -288,17 +288,19 @@ public class TaeAminoAcidDescriptor extends AbstractMolecularDescriptor implemen
         List<IMonomer> monomers = getMonomers(peptide);
 
         for (IMonomer monomer : monomers) {
-            String o = monomer.getMonomerName();
+            String type = monomer.getMonomerType();
+            String code = type == null ? null : typeToCode.get(type.toUpperCase(Locale.ROOT));
+            if (code == null) {
+                String name = monomer.getMonomerName();
+                if (name.isEmpty()) continue;
+                code = String.valueOf(name.toLowerCase(Locale.ROOT).charAt(0));
+            }
+            String key = nametrans.get(code);
 
-            if (o.length() == 0) continue;
-
-            String olc = String.valueOf(o.toLowerCase().charAt(0));
-            String tlc = nametrans.get(olc);
-
-            logger.debug("Converted " + olc + " to " + tlc);
+            logger.debug("Converted " + code + " to " + key);
 
             // get the params for this AA
-            Double[] params = taeParams.get(tlc);
+            Double[] params = taeParams.get(key);
 
             for (int i = 0; i < ndesc; i++)
                 desc[i] += params[i];

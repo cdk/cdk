@@ -1,5 +1,6 @@
-/* Copyright (C) 2025  Rajarshi Guha <rajarshi.guha@gmail.com>
+/* Copyright (C) 2026  Rajarshi Guha <rajarshi.guha@gmail.com>
  *                     Tom Weiß <tom.weiss@uni-jena.de>
+ *                     Jonas Schaub <jonas.schaub@uni-jena.de>
  *
  * Contact: cdk-devel@lists.sourceforge.net
  *
@@ -125,7 +126,7 @@ class ExhaustiveFragmenterTest {
         unsaturatedFragmenter.generateFragments(mol);
         String[] frags = unsaturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "[CH2]c1ccccc1",
                         "[c]1ccccc1"
@@ -156,7 +157,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests a complex molecule with unsaturated fragments.
      * Expected fragments include phenyl and various complex radical fragments.
-     * Note: The number of fragments (26) is higher than the saturated version (25)
+     * Note: The number of fragments (26) is higher than the saturated version below (25)
      * because unsaturated fragments explicitly show radical centers, which can lead to
      * unique SMILES for fragments that would be canonicalized identically when saturated
      * due to differences in hydrogen counts or explicit radical representation.
@@ -216,7 +217,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Tests fragmentation of methylcyclohexane with hydrogen-saturated fragments.
+     * Tests fragmentation of ethylcyclohexane with hydrogen-saturated fragments.
      * Expects "C1CCCCC1" as a fragment, representing cyclohexane.
      */
     @Test
@@ -245,7 +246,6 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests fragmentation of diphenylmethane with hydrogen-saturated fragments.
      * Expects "c1ccc(cc1)C" (toluene) and "c1ccccc1" (benzene).
-     * Note: "c1ccc(cc1)C" might also be canonicalized as "Cc1ccccc1".
      */
     @Test
     void testEF5Saturated() throws Exception {
@@ -254,7 +254,7 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccccc1"
@@ -284,7 +284,7 @@ class ExhaustiveFragmenterTest {
     /**
      * Tests a complex molecule with hydrogen-saturated fragments.
      * Expected fragments include benzene and various complex saturated fragments.
-     * Compared to the unsaturated version, some fragments might canonicalize to the same SMILES
+     * Compared to the unsaturated version above, some fragments might canonicalize to the same SMILES
      * after saturation, resulting in a slightly lower count (25 vs 26).
      */
     @Test
@@ -325,7 +325,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Tests fragmentation of toluene with R-group saturated fragments.
+     * Tests fragmentation of diphenylmethane with R-group saturated fragments.
      * Expects "*c1ccccc1" (phenyl with R-atom) and "*Cc1ccccc1" (benzyl with R-atom).
      */
     @Test
@@ -335,7 +335,7 @@ class ExhaustiveFragmenterTest {
         rSaturatedFragmenter.generateFragments(mol);
         String[] frags = rSaturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "*c1ccccc1",
                         "*Cc1ccccc1"
@@ -361,7 +361,7 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Tests a complex molecule with R-group saturated fragments.
-     * The number of fragments can differ from hydrogen-saturated or unsaturated versions
+     * The number of fragments can differ from hydrogen-saturated or unsaturated versions above
      * due to the R-group affecting the size of the fragments.
      */
     @Test
@@ -413,8 +413,7 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
         Assertions.assertNotNull(frags);
-        Assertions.assertEquals(2, frags.length);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C1CCCCC1",
                         "C1CCCC1"
@@ -424,7 +423,8 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Verifies that the SMILES representations obtained from fragments match
-     * the SMILES generated directly from their corresponding {@link IAtomContainer} objects.
+     * the SMILES generated directly from their corresponding {@link IAtomContainer} objects,
+     * which are returned at the same indices.
      */
     @Test
     void testEqualityOfSmilesAndContainers() throws Exception {
@@ -434,12 +434,10 @@ class ExhaustiveFragmenterTest {
         saturatedFragmenter.generateFragments(mol);
         String[] smilesFrags = saturatedFragmenter.getFragments();
         IAtomContainer[] containerFrags = saturatedFragmenter.getFragmentsAsContainers();
-        for (IAtomContainer frag : containerFrags) {
-            assertFragsContain(
-                    new String[]{
-                            smilesGenerator.create(frag)
-                    }, smilesFrags
-            );
+        Assertions.assertNotEquals(0, smilesFrags.length);
+        Assertions.assertEquals(smilesFrags.length, containerFrags.length);
+        for (int i = 0; i < containerFrags.length; i++) {
+            Assertions.assertEquals(smilesFrags[i], smilesGenerator.create(containerFrags[i]));
         }
     }
 
@@ -472,8 +470,7 @@ class ExhaustiveFragmenterTest {
     @Test
     void testGetSplittableBondsBenzeneWithSideChain() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1CC"); // Ethylbenzene
-        IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
-        Assertions.assertEquals(1, splittableBonds.length);
+        Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
     /**
@@ -483,16 +480,25 @@ class ExhaustiveFragmenterTest {
     @Test
     void testGetSplittableBondsBiphenyl() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1c1ccccc1"); // Biphenyl
-        IBond[] splittableBonds = ExhaustiveFragmenter.getSplittableBonds(mol);
-        Assertions.assertEquals(1, splittableBonds.length);
+        Assertions.assertArrayEquals(new String[]{"5-6"}, splittableBondAtomIndices(mol));
     }
 
+    /**
+     * Tests that the internal bonds of octane are splittable both with
+     * implicit and with explicit hydrogen atoms, because hydrogen atoms do
+     * not make a bond non-terminal.
+     */
     @Test
     void testGetSplittableBondsOctaneWithExplicitHydrogens() throws Exception {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCCCCCCC"),
                 "1-2", "2-3", "3-4", "4-5", "5-6");
     }
 
+    /**
+     * Tests that ethanol has no splittable bonds both with implicit and with
+     * explicit hydrogen atoms, because both of its bonds are terminal if
+     * hydrogen atoms are ignored.
+     */
     @Test
     void testGetSplittableBondsEthanolWithExplicitHydrogens() throws Exception {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(smilesParser.parseSmiles("CCO"));
@@ -505,6 +511,23 @@ class ExhaustiveFragmenterTest {
         assertSplittableBondsBeforeAndAfterHydrogenExpansion(mol, "1-2", "2-3");
     }
 
+    /**
+     * Getting fragments before generating any throws a
+     * {@link NullPointerException}.
+     */
+    @Test
+    void testGetFragmentsBeforeGenerationThrows() {
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        Assertions.assertThrows(NullPointerException.class, fragmenter::getFragments);
+        Assertions.assertThrows(NullPointerException.class, fragmenter::getFragmentsAsContainers);
+    }
+
+    /**
+     * Tests that bonds to a bridging hydrogen atom, here deuterium between
+     * two boron atoms, are not split, and that the hydrogen atom does not
+     * make the boron atoms non-terminal, so the B-C bonds are not split
+     * either.
+     */
     @Test
     void testGetSplittableBondsWithBridgingDeuterium() throws Exception {
         IAtomContainer mol = smilesParser.parseSmiles("CB[2H]BC");
@@ -530,7 +553,7 @@ class ExhaustiveFragmenterTest {
      */
     @Test
     void testGenerateSubset() {
-        int[] nums = new int[]{10, 20, 30, 40};
+        int[] nums = {10, 20, 30, 40};
 
         // index = 1 (0001) -> {nums[0]}
         Assertions.assertArrayEquals(
@@ -594,13 +617,101 @@ class ExhaustiveFragmenterTest {
         String[] frags = customFragmenter.getFragments();
 
         Assertions.assertNotNull(frags);
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C=1C=CC=CC1",
                         "C=1C=CC(=CC1)C"
                 }, frags
         );
-        Assertions.assertEquals(2, frags.length);
+    }
+
+    /**
+     * Tests that minimum fragment sizes below 1 are rejected, both by the
+     * setter and by the constructors.
+     */
+    @Test
+    void testInvalidMinimumFragmentSizeIsRejected() {
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        fragmenter.setMinimumFragmentSize(1);
+        for (int size : new int[]{Integer.MIN_VALUE, -1, 0}) {
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> fragmenter.setMinimumFragmentSize(size), "size " + size);
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> new ExhaustiveFragmenter(size), "size " + size);
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> new ExhaustiveFragmenter(size, ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS),
+                    "size " + size);
+        }
+    }
+
+    /**
+     * Tests that a null saturation setting or SMILES generator is rejected,
+     * both by the setter and by the constructors.
+     */
+    @Test
+    void testNullSettingsAreRejected() {
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter(null));
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter(6, null));
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter(null, 6,
+                        ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS, 27, false));
+        Assertions.assertThrows(NullPointerException.class,
+                () -> new ExhaustiveFragmenter(new SmilesGenerator(SmiFlavor.Unique), 6, null, 27, false));
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.setSaturationSetting(null));
+    }
+
+    /**
+     * Tests that {@link ExhaustiveFragmenter#setSaturationSetting} changes how
+     * the fragments of the next fragmentation are saturated.
+     */
+    @Test
+    void testSetSaturationSetting() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("C1CCCCC1CC");
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        fragmenter.generateFragments(mol);
+        Assertions.assertArrayEquals(new String[]{"[CH]1CCCCC1"}, fragmenter.getFragments());
+        fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
+        fragmenter.generateFragments(mol);
+        Assertions.assertArrayEquals(new String[]{"C1CCCCC1"}, fragmenter.getFragments());
+        fragmenter.setSaturationSetting(ExhaustiveFragmenter.Saturation.R_SATURATED_FRAGMENTS);
+        fragmenter.generateFragments(mol);
+        Assertions.assertArrayEquals(new String[]{"*C1CCCCC1"}, fragmenter.getFragments());
+    }
+
+    /**
+     * Tests that {@link ExhaustiveFragmenter#setPreserveStereo} switches the
+     * copying of stereo elements to the fragments on and off.
+     */
+    @Test
+    void testSetPreserveStereo() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("[C@@H](Cl)(O)CCCCCC");
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                new SmilesGenerator(SmiFlavor.Unique | SmiFlavor.Stereo),
+                6,
+                ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
+                31,
+                false
+        );
+        fragmenter.generateFragments(mol);
+        String[] withoutStereo = fragmenter.getFragments();
+        Assertions.assertEquals(3, withoutStereo.length);
+        Assertions.assertTrue(Arrays.stream(withoutStereo).noneMatch(smi -> smi.contains("@")),
+                Arrays.toString(withoutStereo));
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            Assertions.assertFalse(fragment.stereoElements().iterator().hasNext());
+        }
+
+        fragmenter.setPreserveStereo(true);
+        fragmenter.generateFragments(mol);
+        assertFragsEqual(new String[]{"CCCCCC", "CCC[C@H](Cl)O", "CCCC[C@H](Cl)O"},
+                fragmenter.getFragments());
+
+        fragmenter.setPreserveStereo(false);
+        fragmenter.generateFragments(mol);
+        assertFragsEqual(withoutStereo, fragmenter.getFragments());
     }
 
     /**
@@ -614,8 +725,9 @@ class ExhaustiveFragmenterTest {
      *
      * Expected fragments for different inclusiveMaxTreeDepth settings:
      *
-     * 1.  inclusiveMaxTreeDepth = 1 (allows 1 simultaneous cuts):
-     * - Expected fragments: 4:
+     * 1.  inclusiveMaxTreeDepth = 1 (allows 1 simultaneous cut):
+     * - Expected fragments: 4: butane, butylbenzene, 1-butyl-4-methylbenzene,
+     *   and 1-butyl-4-ethylbenzene
      *
      * 2.  inclusiveMaxTreeDepth = 2 (allows up to 2 simultaneous cut):
      * - Considers all subsets of splittable bonds of size 1 and 2
@@ -649,9 +761,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(1);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth1 = localFragmenter.getFragments();
-        Assertions.assertEquals(4, fragsDepth1.length,
-                "Expected 4 fragments when inclusiveMaxTreeDepth is 1 (allows 1 cuts) for 1,4-dibutylbenzene");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                     "c1cc(ccc1C)CCCC",
                     "c1ccc(cc1)CCCC",
@@ -670,9 +780,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(2);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth2 = localFragmenter.getFragments();
-        Assertions.assertEquals(10, fragsDepth2.length,
-                "Expected 10 fragments when inclusiveMaxTreeDepth is 2 (allows up to 2 cut)");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccc(cc1)CC",
@@ -697,9 +805,7 @@ class ExhaustiveFragmenterTest {
         localFragmenter.setInclusiveMaxTreeDepth(3);
         localFragmenter.generateFragments(mol);
         String[] fragsDepth3 = localFragmenter.getFragments();
-        Assertions.assertEquals(10, fragsDepth3.length,
-                "Expected 10 fragments when inclusiveMaxTreeDepth is 3 (allows up to 3 cuts), same as max 2 cuts");
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "c1ccc(cc1)C",
                         "c1ccc(cc1)CC",
@@ -724,7 +830,8 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
-        assertFragsContain(
+        // only the bond between the double bond and the ethyl group is split
+        assertFragsEqual(
                 new String[]{
                         "C=C1CCCCC1",
                 }, frags
@@ -745,6 +852,8 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
+        // the sodium ions are below the minimum fragment size
+        Assertions.assertEquals(25, frags.length);
         assertFragsContain(
                 new String[]{
                         "O=C([O-])CNCCNCC(=O)[O-]",
@@ -757,7 +866,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing a bigger molecule
+     * Testing a bigger molecule (12 splittable bonds).
      *
      * @throws Exception if anything goes wrong
      */
@@ -766,12 +875,12 @@ class ExhaustiveFragmenterTest {
         SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("CC1=C(C(=CC=C1)NC2=CC=CC=C2C" +
                 "(=O)NC(CCS(=O)C)C(=O)NC(C)C3=CC=C(C=C3)F)C"); //PubChem CID 118705975
-
         ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(
                 ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS
         );
         saturatedFragmenter.generateFragments(mol);
         String[] frags = saturatedFragmenter.getFragments();
+        Assertions.assertEquals(118, frags.length);
         assertFragsContain(
                 new String[]{
                         "O=C(NCC)CCC",
@@ -810,7 +919,7 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
-     * Testing the test molecule of the Java doc comment for the
+     * Testing the test molecule of the Javadoc comment for the
      * {@link ExhaustiveFragmenter}
      *
      * @throws Exception if anything goes wrong
@@ -824,7 +933,7 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter localDefaultFragmenter = new ExhaustiveFragmenter();
         localDefaultFragmenter.generateFragments(mol.clone());
         String[] fragsDefault = localDefaultFragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "[C]1=CC=CC=C1"
                 }, fragsDefault
@@ -838,7 +947,7 @@ class ExhaustiveFragmenterTest {
         );
         localCustomFragmenter.generateFragments(mol.clone());
         String[] fragsCustom = localCustomFragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
                         "C1CCCC1",
                         "C1=CC=CC=C1",
@@ -849,13 +958,15 @@ class ExhaustiveFragmenterTest {
 
     /**
      * Ensures that stereochemical information (double-bond E/Z markers '/' or
-     * '\') is preserved when generating fragments.
+     * '\') is preserved when generating fragments. The molecule also has a
+     * chiral center, which is dropped from the fragment {@code C/C=C/CCF}
+     * because the bond to its ethyl group was split.
      */
     @Test
     void testStereoChemistryCopied() throws Exception {
         SmilesGenerator smilesGenerator =
                 new SmilesGenerator(
-                        SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
+                        SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
                 );
         IAtomContainer mol = smilesParser.parseSmiles("CC[C@H](F)C/C=C/C");
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
@@ -880,15 +991,16 @@ class ExhaustiveFragmenterTest {
             containerSmiles[i] = smilesGenerator.create(containerFrags[i]);
         }
 
-        assertFragsContain(
+        // the only fragment with at least 6 atoms
+        assertFragsEqual(
                 new String[]{
-                    "C(F)C/C=C/C"
+                    "C/C=C/CCF"
                 }, smilesFrags
         );
 
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
-                    "C(F)C/C=C/C"
+                    "C/C=C/CCF"
             }, containerSmiles
         );
     }
@@ -898,10 +1010,10 @@ class ExhaustiveFragmenterTest {
      * copied if the fragmentation yields a fragment with the same chiral center.
      */
     @Test
-    void testTetrahdralStereoChemistryCopied() throws Exception {
+    void testTetrahedralStereoChemistryCopied() throws Exception {
         SmilesGenerator smilesGenerator =
                 new SmilesGenerator(
-                        SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
+                        SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
                 );
         IAtomContainer mol = smilesParser.parseSmiles("[C@@H](Cl)(O)CCCCCC");
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
@@ -914,11 +1026,11 @@ class ExhaustiveFragmenterTest {
         fragmenter.generateFragments(mol);
 
         String[] smilesFrags = fragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
-                        "[C@@H](Cl)(O)CCC",
+                        "CCC[C@H](Cl)O",
                         "CCCCCC",
-                        "[C@@H](Cl)(O)CCCC"
+                        "CCCC[C@H](Cl)O"
                 }, smilesFrags
         );
     }
@@ -928,12 +1040,16 @@ class ExhaustiveFragmenterTest {
      * incorrectly copied to fragments where the center is no longer chiral.
      * This occurs when the fragmentation results in two identical substituents,
      * which should, by definition, remove the chirality from the center.
+     * <p>
+     * The expected fragments document the current, incorrect behavior. If
+     * the stereo copying is fixed to drop such centers, this test has to be
+     * updated to expect {@code CCC(CC)Cl}.
      */
     @Test
     void testTetrahedralStereoChemistryFalselyCopied() throws Exception {
         SmilesGenerator smilesGenerator =
                 new SmilesGenerator(
-                        SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
+                        SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols | SmiFlavor.Stereo
                 );
         IAtomContainer mol = smilesParser.parseSmiles("CC[C@@H](Cl)CCCC");
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
@@ -946,14 +1062,32 @@ class ExhaustiveFragmenterTest {
         fragmenter.generateFragments(mol);
 
         String[] smilesFrags = fragmenter.getFragments();
-        assertFragsContain(
+        assertFragsEqual(
                 new String[]{
-                        "C(Cl)CCCC",
-                        // The chemically correct representation would be CCC(Cl)CC
+                        "CCCCCCl",
+                        // The chemically correct representation would be CCC(CC)Cl
                         // instead of:
-                        "CC[C@@H](Cl)CC"
+                        "CC[C@H](CC)Cl"
                 }, smilesFrags
         );
+    }
+
+    /**
+     * Asserts that an array of strings contains exactly the expected
+     * elements, in any order.
+     *
+     * @param expected the elements that are expected in {@code actual}.
+     * @param actual the elements to be tested.
+     */
+    private static void assertFragsEqual(
+            String[] expected,
+            String[] actual
+    ) {
+        Assertions.assertEquals(
+                new HashSet<>(Arrays.asList(expected)),
+                new HashSet<>(Arrays.asList(actual)));
+        Assertions.assertEquals(expected.length, actual.length,
+                "Duplicates in " + Arrays.toString(actual));
     }
 
     // --utility --

@@ -28,7 +28,11 @@ import org.openscience.cdk.qsar.DescriptorValue;
 import org.openscience.cdk.qsar.IMolecularDescriptor;
 import org.openscience.cdk.qsar.descriptors.molecular.MolecularDescriptorTest;
 import org.openscience.cdk.qsar.result.DoubleArrayResult;
+import org.openscience.cdk.silent.Atom;
+import org.openscience.cdk.silent.BioPolymer;
+import org.openscience.cdk.silent.Monomer;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.silent.Strand;
 import org.openscience.cdk.tools.ProteinBuilderTool;
 
 /**
@@ -57,5 +61,39 @@ class TaeAminoAcidDescriptorTest extends MolecularDescriptorTest {
 
         DoubleArrayResult dar = (DoubleArrayResult) result.getValue();
         Assertions.assertEquals(147, dar.length());
+    }
+
+    @Test
+    void testPdbArginine() throws Exception {
+        assertPdbResidueMatchesSequence("ARG", "R");
+    }
+
+    @Test
+    void testPdbAlanine() throws Exception {
+        assertPdbResidueMatchesSequence("ALA", "A");
+    }
+
+    private static void assertPdbResidueMatchesSequence(String residue, String sequence) throws Exception {
+        IBioPolymer pdbPeptide = new BioPolymer();
+        Strand strand = new Strand();
+        strand.setStrandName("A");
+        Monomer monomer = new Monomer();
+        monomer.setMonomerName(residue + "A1");
+        monomer.setMonomerType(residue);
+        pdbPeptide.addAtom(new Atom("C"), monomer, strand);
+
+        IBioPolymer sequencePeptide = ProteinBuilderTool.createProtein(sequence, SilentChemObjectBuilder.getInstance());
+        DescriptorValue expected = descriptor.calculate(sequencePeptide);
+        DescriptorValue actual = descriptor.calculate(pdbPeptide);
+        Assertions.assertNull(expected.getException());
+        Assertions.assertNull(actual.getException());
+
+        DoubleArrayResult expectedValues = (DoubleArrayResult) expected.getValue();
+        DoubleArrayResult actualValues = (DoubleArrayResult) actual.getValue();
+        Assertions.assertEquals(147, expectedValues.length());
+        Assertions.assertEquals(147, actualValues.length());
+        for (int i = 0; i < expectedValues.length(); i++) {
+            Assertions.assertEquals(expectedValues.get(i), actualValues.get(i), "TAE" + i);
+        }
     }
 }

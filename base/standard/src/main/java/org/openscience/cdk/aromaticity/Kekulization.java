@@ -200,6 +200,10 @@ public final class Kekulization {
                 if (charge == -1 && valence <= 3) return true;
                 break;
             case Carbon:
+                if (charge == 0 && valence <= 3) return true;
+                // In the phenyl anion and cation the charged carbon needs a pi bond to reach valence three.
+                if ((charge == 1 || charge == -1) && valence == 2) return true;
+                break;
             case Silicon:
             case Germanium:
             case Tin:

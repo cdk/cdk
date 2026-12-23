@@ -307,6 +307,34 @@ class KekulizationTest {
     }
 
     /**
+     * The charged carbon has no hydrogen. Its lone pair (anion) or vacancy
+     * (cation) is in the plane of the ring, the p electron is in the pi system.
+     */
+    @Test
+    void phenylAnion() throws Exception {
+        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        m.addAtom(atom("C", 0, true));
+        for (int i = 1; i < 6; i++)
+            m.addAtom(atom("C", 1, true));
+        m.getAtom(0).setFormalCharge(-1);
+        for (int i = 0; i < 6; i++)
+            m.addBond(bond(m, i, (i + 1) % 6, UNSET, true));
+        assertBondOrders(m, DOUBLE, SINGLE, DOUBLE, SINGLE, DOUBLE, SINGLE);
+    }
+
+    @Test
+    void phenylCation() throws Exception {
+        IAtomContainer m = DefaultChemObjectBuilder.getInstance().newAtomContainer();
+        m.addAtom(atom("C", 0, true));
+        for (int i = 1; i < 6; i++)
+            m.addAtom(atom("C", 1, true));
+        m.getAtom(0).setFormalCharge(+1);
+        for (int i = 0; i < 6; i++)
+            m.addBond(bond(m, i, (i + 1) % 6, UNSET, true));
+        assertBondOrders(m, DOUBLE, SINGLE, DOUBLE, SINGLE, DOUBLE, SINGLE);
+    }
+
+    /**
      * example seen in: CHEMBL141536
      *
      * @cdk.inchi InChI=1S/C5H5Se/c1-2-4-6-5-3-1/h1-5H/q+1
