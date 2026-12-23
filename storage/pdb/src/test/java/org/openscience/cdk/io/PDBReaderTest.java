@@ -386,6 +386,47 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
     }
 
     @Test
+    void rebondToolBondsEveryModel() throws Exception {
+        assertRebondModelBonds("", "", true, 1);
+    }
+
+    @Test
+    void rebondToolBondsEveryPolymer() throws Exception {
+        assertRebondModelBonds("SEQRES   1 A    1  GLY\n", "", true, 1);
+    }
+
+    @Test
+    void disabledRebondToolLeavesModelsUnbonded() throws Exception {
+        assertRebondModelBonds("", "", false, 0);
+    }
+
+    @Test
+    void rebondToolKeepsSharedConnectRecords() throws Exception {
+        assertRebondModelBonds("", "CONECT    1    2    3\n", true, 2);
+        assertRebondModelBonds("SEQRES   1 A    1  GLY\n", "CONECT    1    3\n", true, 2);
+    }
+
+    private void assertRebondModelBonds(String header, String conect, boolean useRebond, int bondCount) throws Exception {
+        // The third atom is outside the rebonding distance in both models.
+        String atoms = "ATOM      1  N   GLY A   1       0.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      2  CA  GLY A   1       1.400   0.000   0.000  1.00 10.00           C\n"
+                + "HETATM    3  C1  LIG A   2       4.000   0.000   0.000  1.00 10.00           C\n";
+        String data = header + "MODEL        1\n" + atoms + "ENDMDL\n"
+                + "MODEL        2\n" + atoms + "ENDMDL\n" + conect + "END\n";
+        try (PDBReader reader = new PDBReader(new StringReader(data))) {
+            IChemSequence sequence = getChemFile(reader, useRebond, false).getChemSequence(0);
+            Assertions.assertEquals(2, sequence.getChemModelCount());
+            for (IChemModel model : sequence.chemModels()) {
+                IAtomContainer molecule = model.getMoleculeSet().getAtomContainer(0);
+                Assertions.assertEquals(3, molecule.getAtomCount());
+                Assertions.assertEquals(bondCount, molecule.getBondCount());
+                Assertions.assertEquals(useRebond, molecule.getBond(molecule.getAtom(0), molecule.getAtom(1)) != null);
+                Assertions.assertEquals(bondCount == 2, molecule.getBond(molecule.getAtom(0), molecule.getAtom(2)) != null);
+            }
+        }
+    }
+
+    @Test
     void insertionCodesSeparateResidues() throws Exception {
         String data = "SEQRES   1 A    3  TYR TYR TYR\n"
                 + "ATOM      1  N   TYR A 100       0.000   0.000   0.000  1.00 10.00           N\n"
