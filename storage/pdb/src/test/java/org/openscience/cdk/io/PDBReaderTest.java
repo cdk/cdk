@@ -29,6 +29,8 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 
+import javax.vecmath.Point3d;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -527,6 +529,29 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         for (IAtom atom : atomContainer.atoms()) {
             Assertions.assertFalse(atom.getSymbol().equalsIgnoreCase("1h"), "Improper element symbol " + atom.getSymbol());
         }
+    }
+
+    @Test
+    void readUnknownElement() throws Exception {
+        String data = "ATOM      1  CA  ALA A  11       0.000   0.000   0.000  1.00 10.00           C\n"
+                + "HETATM    2  UNK UNX A  12       1.250  -2.500   3.750  1.00 10.00           X\n"
+                + "END\n";
+        IChemFile chemFile = getChemFileFromString(data);
+        Assertions.assertEquals(2, ChemFileManipulator.getAtomCount(chemFile));
+
+        IAtomContainer atoms = getFirstAtomContainer(chemFile, 1, 1, 1);
+        Assertions.assertEquals("C", atoms.getAtom(0).getSymbol());
+        IPDBAtom unknown = (IPDBAtom) AtomRef.deref(atoms.getAtom(1));
+        Assertions.assertEquals("R", unknown.getSymbol());
+        Assertions.assertEquals("UNK", unknown.getName());
+        Assertions.assertEquals("UNX", unknown.getResName());
+        Assertions.assertEquals("A", unknown.getChainID());
+        Assertions.assertEquals("12", unknown.getResSeq());
+        Assertions.assertEquals(2, unknown.getSerial().intValue());
+        Assertions.assertEquals(new Point3d(1.25, -2.5, 3.75), unknown.getPoint3d());
+
+        IChemFile leftAligned = getChemFileFromString(data.replace(" X\n", "X \n"));
+        Assertions.assertEquals("R", getFirstAtomContainer(leftAligned, 1, 1, 1).getAtom(1).getSymbol());
     }
 
     @Test
