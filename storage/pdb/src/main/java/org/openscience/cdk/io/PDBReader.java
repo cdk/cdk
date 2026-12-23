@@ -323,25 +323,7 @@ public class PDBReader extends DefaultChemObjectReader {
                     } else if ("END   ".equalsIgnoreCase(cCol)) {
                         atomNumberMap.clear();
                         previousModels.clear();
-                        if (isProteinStructure) {
-                            // create bonds and finish the molecule
-                            oSet.addAtomContainer(oBP);
-                            if (useRebondTool.isSet()) {
-                                try {
-                                    if (!createBondsWithRebondTool(oBP)) {
-                                        // Get rid of all potentially created bonds.
-                                        logger.info("Bonds could not be created using the RebondTool when PDB file was read.");
-                                        oBP.removeAllBonds();
-                                    }
-                                } catch (Exception exception) {
-                                    logger.info("Bonds could not be created when PDB file was read.");
-                                    logger.debug(exception);
-                                }
-                            }
-                        } else {
-                            if (useRebondTool.isSet()) createBondsWithRebondTool(molecularStructure);
-                            oSet.addAtomContainer(molecularStructure);
-                        }
+                        oSet.addAtomContainer(isProteinStructure ? oBP : molecularStructure);
 
                     } else if ("ENDMDL".equalsIgnoreCase(cCol)) {
                         inModel = false;
@@ -483,6 +465,15 @@ public class PDBReader extends DefaultChemObjectReader {
         // Set all the dependencies
         oModel.setMoleculeSet(oSet);
         oSeq.addChemModel(oModel);
+        if (useRebondTool.isSet()) {
+            for (IChemModel model : oSeq.chemModels()) {
+                for (IAtomContainer molecule : model.getMoleculeSet().atomContainers()) {
+                    if (molecule.getAtomCount() > 0) {
+                        createBondsWithRebondTool(molecule);
+                    }
+                }
+            }
+        }
         oFile.addChemSequence(oSeq);
 
         return oFile;
@@ -502,7 +493,13 @@ public class PDBReader extends DefaultChemObjectReader {
         }
     }
 
-    private boolean createBondsWithRebondTool(IAtomContainer molecule) {
+    private void createBondsWithRebondTool(IAtomContainer molecule) {
+        // RebondTool clears the bonds read from CONECT before inferring new ones.
+        IBond[] conectBonds = new IBond[molecule.getBondCount()];
+        for (int i = 0; i < conectBonds.length; i++) {
+            conectBonds[i] = molecule.getBond(i);
+        }
+
         RebondTool tool = new RebondTool(2.0, 0.5, 0.5);
         try {
             AtomTypeFactory factory = AtomTypeFactory.getInstance("org/openscience/cdk/config/data/jmol_atomtypes.txt",
@@ -526,7 +523,11 @@ public class PDBReader extends DefaultChemObjectReader {
             logger.error("Could not rebond the polymer: " + e.getMessage());
             logger.debug(e);
         }
-        return true;
+        for (IBond bond : conectBonds) {
+            if (molecule.getBond(bond.getBegin(), bond.getEnd()) == null) {
+                molecule.addBond(bond);
+            }
+        }
     }
 
     private static boolean isUpper(char c) {
