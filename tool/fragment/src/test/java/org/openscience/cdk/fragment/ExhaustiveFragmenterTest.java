@@ -998,11 +998,14 @@ class ExhaustiveFragmenterTest {
      * Tests that a natural product with 31 splittable bonds, one more than
      * {@link ExhaustiveFragmenter#MAX_SPLITTABLE_BONDS}, is rejected right
      * away instead of enumerating 2^31 - 1 bond combinations.
+     * The timeout of 200 ms and the minimum fragment size of 100 passed in the
+     * ExhaustiveFragmenter constructor ensure that if the test fails, the very time-consuming
+     * enumeration of all 2^31 bond combinations is not executed.
      *
      * @throws Exception if anything goes wrong
      */
     @Test
-    @Timeout(value = 60, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
+    @Timeout(value = 200, unit = TimeUnit.MILLISECONDS, threadMode = Timeout.ThreadMode.SEPARATE_THREAD)
     void testMaxSplittableBonds() throws Exception {
         SmilesParser smiPar = new SmilesParser(SilentChemObjectBuilder.getInstance());
         IAtomContainer mol = smiPar.parseSmiles("C[C@]12CC[C@](CC1C3=CC(=O)C4[C@]5(CCC(C(C5CC[C@]4([C@@]3(CC2)C)C)(C)C)" +
@@ -1010,7 +1013,9 @@ class ExhaustiveFragmenterTest {
                 "(=O)N[C@H](CCC(=O)OC)C(=O)OC"); // PubChem CID 16396833 - Tanedioate
         Assertions.assertEquals(ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS + 1,
                 ExhaustiveFragmenter.getSplittableBonds(mol).length);
-        ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
+        ExhaustiveFragmenter saturatedFragmenter = new ExhaustiveFragmenter(
+                100,
+                ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS);
         Assertions.assertThrows(CDKException.class, () -> saturatedFragmenter.generateFragments(mol));
         Assertions.assertEquals(0, saturatedFragmenter.getFragments().length);
     }
