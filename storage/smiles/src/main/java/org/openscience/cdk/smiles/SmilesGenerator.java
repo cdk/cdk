@@ -467,7 +467,10 @@ public final class SmilesGenerator {
                     // canonical double-bond stereo, output be C/C=C/C or C\C=C\C
                     // and we need to normalise to one
                     g = Functions.normaliseDirectionalLabels(g);
+                }
 
+                // InChI can exchange labels of equivalent atoms with different bond orders.
+                if (SmiFlavor.isSet(flavour, SmiFlavor.Stereo)) {
                     // visit double bonds first, prefer C1=CC=C1 to C=1C=CC1
                     // visit hydrogens first
                     g.sort(new Graph.VisitHighOrderFirst()).sort(new Graph.VisitHydrogenFirst());
