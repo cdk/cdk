@@ -187,6 +187,8 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         String data = "HETATM    1 ZN    ZN A   1       0.000   0.000   0.000  1.00 10.00          ZN2+\nEND";
         IChemFile file = getChemFile(new PDBReader(new StringReader(data)), true, false);
         IAtomContainer atoms = getFirstAtomContainer(file, 1, 1, 1);
+        Assertions.assertEquals("ZN.ZN", atoms.getAtom(0).getAtomTypeName());
+        Assertions.assertNull(atoms.getAtom(0).getExactMass());
 
         StringWriter output = new StringWriter();
         try (PDBWriter writer = new PDBWriter(output)) {

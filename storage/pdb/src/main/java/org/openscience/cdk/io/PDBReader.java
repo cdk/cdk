@@ -65,7 +65,6 @@ import org.openscience.cdk.protein.data.PDBStrand;
 import org.openscience.cdk.protein.data.PDBStructure;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
-import org.openscience.cdk.tools.manipulator.AtomTypeManipulator;
 
 /**
  * Reads the contents of a PDBFile.
@@ -506,22 +505,19 @@ public class PDBReader extends DefaultChemObjectReader {
     private boolean createBondsWithRebondTool(IAtomContainer molecule) {
         RebondTool tool = new RebondTool(2.0, 0.5, 0.5);
         try {
-            //			 configure atoms
             AtomTypeFactory factory = AtomTypeFactory.getInstance("org/openscience/cdk/config/data/jmol_atomtypes.txt",
                     molecule.getBuilder());
             for (IAtom atom : molecule.atoms()) {
                 try {
                     IAtomType[] types = factory.getAtomTypes(atom.getSymbol());
                     if (types.length > 0) {
-                        // just pick the first one
-                        Integer formalCharge = atom.getFormalCharge();
-                        AtomTypeManipulator.configure(atom, types[0]);
-                        atom.setFormalCharge(formalCharge);
+                        // Configuring the whole type would reset the formal charge.
+                        atom.setCovalentRadius(types[0].getCovalentRadius());
                     } else {
-                        logger.warn("Could not configure atom with symbol: " + atom.getSymbol());
+                        logger.warn("No Jmol atom type for symbol: " + atom.getSymbol());
                     }
                 } catch (Exception e) {
-                    logger.warn("Could not configure atom (but don't care): " + e.getMessage());
+                    logger.warn("Could not set covalent radius: " + e.getMessage());
                     logger.debug(e);
                 }
             }
