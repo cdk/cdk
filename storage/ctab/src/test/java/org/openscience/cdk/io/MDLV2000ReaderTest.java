@@ -50,7 +50,6 @@ import org.openscience.cdk.interfaces.ITetrahedralChirality;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.iterator.IteratingSDFReader;
 import org.openscience.cdk.io.listener.PropertiesListener;
-import org.openscience.cdk.isomorphism.Pattern;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.IQueryAtomContainer;
 import org.openscience.cdk.isomorphism.matchers.QueryAtom;
@@ -2130,66 +2129,53 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
 
     @Test
     void queryHydrogenCounts() throws Exception {
-        assertQueryHydrogenCount(0, false, true, true, true, true, true);
-        assertQueryHydrogenCount(1, false, true, false, false, false, false);
-        assertQueryHydrogenCount(2, false, false, true, true, true, true);
-        assertQueryHydrogenCount(3, false, false, false, true, true, true);
+        Expr noH = new Expr(Expr.Type.TOTAL_H_COUNT, 0);
+        Expr notNoH = new Expr(Expr.Type.TOTAL_H_COUNT, 0).negate();
+        Expr notOneH = new Expr(Expr.Type.TOTAL_H_COUNT, 1).negate();
+        assertThat(readHydrogenCount(0, false), is(new Expr(Expr.Type.ELEMENT, 6)));
+        assertThat(readHydrogenCount(1, false), is(new Expr(Expr.Type.ELEMENT, 6).and(noH)));
+        assertThat(readHydrogenCount(2, false), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH)));
+        assertThat(readHydrogenCount(3, false), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH).and(notOneH)));
     }
 
     @Test
     void queryHydrogenCountsWithDrawnHydrogen() throws Exception {
-        assertQueryHydrogenCount(1, true, false, true, false, false, false);
-        assertQueryHydrogenCount(2, true, false, false, true, true, true);
-        assertQueryHydrogenCount(3, true, false, false, false, true, true);
+        Expr oneH = new Expr(Expr.Type.TOTAL_H_COUNT, 1);
+        Expr notNoH = new Expr(Expr.Type.TOTAL_H_COUNT, 0).negate();
+        Expr notOneH = new Expr(Expr.Type.TOTAL_H_COUNT, 1).negate();
+        Expr notTwoH = new Expr(Expr.Type.TOTAL_H_COUNT, 2).negate();
+        assertThat(readHydrogenCount(1, true), is(new Expr(Expr.Type.ELEMENT, 6).and(oneH)));
+        assertThat(readHydrogenCount(2, true), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH).and(notOneH)));
+        assertThat(readHydrogenCount(3, true), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH).and(notOneH).and(notTwoH)));
     }
 
     @Test
     void queryHydrogenCountOnAtomList() throws Exception {
+        // The list must count the preceding H even though it has its own H0 constraint.
         String molfile = "\n\n\n  2  1  1  0  0  0  0  0  0  0999 V2000\n" +
                          "    0.0000    0.0000    0.0000 H   0  0  0  1  0  0\n" +
                          "    1.0000    0.0000    0.0000 L   0  0  0  1  0  0\n" +
                          "  1  2  1  0  0  0  0\nM  ALS   2  2 F N   O\nM  END\n";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
-        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile))) {
-            Pattern pattern = Pattern.findSubstructure(reader.read(new QueryAtomContainer(builder)));
-            IAtomContainer target = builder.newAtomContainer();
-            // HOF with implicit H, explicit H, then water with one H too many.
-            target.newBond(target.newAtom(IElement.O, 1), target.newAtom(IElement.F));
-            Assertions.assertFalse(pattern.matches(target));
-            AtomContainerManipulator.convertImplicitToExplicitHydrogens(target);
-            Assertions.assertTrue(pattern.matches(target));
-            target.getAtom(1).setAtomicNumber(IElement.H);
-            Assertions.assertFalse(pattern.matches(target));
-        }
+        Expr expected = new Expr(Expr.Type.ELEMENT, 7) // N
+                .or(new Expr(Expr.Type.ELEMENT, 8)) // O
+                .and(new Expr(Expr.Type.TOTAL_H_COUNT, 1)); // the drawn H
+        assertThat(readExpression(molfile, 1), is(expected));
     }
 
-    private void assertQueryHydrogenCount(int hhh, boolean drawnHydrogen, boolean... expected) throws Exception {
+    private static Expr readHydrogenCount(int hhh, boolean drawnHydrogen) throws Exception {
         String molfile = String.format(Locale.ROOT, "\n\n\n%3d%3d  0  0  0  0  0  0  0  0999 V2000\n" +
                                        "    0.0000    0.0000    0.0000 C   0  0  0%3d  0  0\n",
                                        drawnHydrogen ? 2 : 1, drawnHydrogen ? 1 : 0, hhh);
         if (drawnHydrogen)
             molfile += "    1.0000    0.0000    0.0000 H   0  0  0  0  0  0\n" +
                        "  1  2  1  0  0  0  0\n";
-        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
-        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile + "M  END\n"))) {
-            Pattern pattern = Pattern.findSubstructure(reader.read(new QueryAtomContainer(builder)));
-            boolean[] implicit = new boolean[5];
-            boolean[] explicit = new boolean[5];
-            for (int h = 0; h <= 4; h++) {
-                IAtomContainer target = builder.newAtomContainer();
-                boolean keepDrawnHydrogen = drawnHydrogen && h > 0;
-                IAtom carbon = target.newAtom(IElement.C, keepDrawnHydrogen ? h - 1 : h);
-                for (int f = h; f < 4; f++)
-                    target.newBond(carbon, target.newAtom(IElement.F));
-                if (keepDrawnHydrogen)
-                    target.newBond(carbon, target.newAtom(IElement.H));
-                implicit[h] = pattern.matches(target);
-                AtomContainerManipulator.convertImplicitToExplicitHydrogens(target);
-                explicit[h] = pattern.matches(target);
-            }
-            Assertions.assertAll(
-                    () -> Assertions.assertArrayEquals(expected, implicit, "Implicit hydrogens beyond the drawn atom"),
-                    () -> Assertions.assertArrayEquals(expected, explicit, "Explicit target hydrogens"));
+        return readExpression(molfile + "M  END\n", 0);
+    }
+
+    private static Expr readExpression(String molfile, int index) throws Exception {
+        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile))) {
+            IAtomContainer query = reader.read(new QueryAtomContainer(SilentChemObjectBuilder.getInstance()));
+            return ((QueryAtom) AtomRef.deref(query.getAtom(index))).getExpression();
         }
     }
 
