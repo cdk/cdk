@@ -563,6 +563,9 @@ public class PDBReader extends DefaultChemObjectReader {
                 sym.append(str.charAt(77));
         }
 
+        // X is the PDB unknown element. CDK represents it as R.
+        if ("X".contentEquals(sym))
+            return "R";
         if (sym.length() > 0)
             return sym.toString();
 
