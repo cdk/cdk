@@ -514,7 +514,9 @@ public class PDBReader extends DefaultChemObjectReader {
                     IAtomType[] types = factory.getAtomTypes(atom.getSymbol());
                     if (types.length > 0) {
                         // just pick the first one
+                        Integer formalCharge = atom.getFormalCharge();
                         AtomTypeManipulator.configure(atom, types[0]);
+                        atom.setFormalCharge(formalCharge);
                     } else {
                         logger.warn("Could not configure atom with symbol: " + atom.getSymbol());
                     }
@@ -682,11 +684,20 @@ public class PDBReader extends DefaultChemObjectReader {
                 frag = cLine.substring(78);
             }
             if (frag.length() > 0) {
-                // see Format_v33_A4.pdf, p. 178
+                // see Format_v33_A4.pdf, p. 177
                 if (frag.endsWith("-") || frag.endsWith("+")) {
-                    oAtom.setCharge(Double.parseDouble(new StringBuilder(frag).reverse().toString()));
-                } else {
-                    oAtom.setCharge(Double.parseDouble(frag));
+                    frag = new StringBuilder(frag).reverse().toString();
+                }
+                double charge = Double.parseDouble(frag);
+                oAtom.setCharge(charge);
+
+                // Legacy PDB records can have line numbers in this field.
+                if (frag.length() == 2) {
+                    char sign = frag.charAt(0);
+                    char digit = frag.charAt(1);
+                    if ((sign == '+' || sign == '-') && digit >= '0' && digit <= '9') {
+                        oAtom.setFormalCharge((int) charge);
+                    }
                 }
             }
         }

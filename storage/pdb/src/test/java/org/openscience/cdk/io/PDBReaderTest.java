@@ -24,6 +24,7 @@ package org.openscience.cdk.io;
 
 import java.io.InputStream;
 import java.io.StringReader;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -167,6 +168,38 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
     }
 
     @Test
+    void readFormalCharge() throws Exception {
+        String data = "HETATM    1 ZN    ZN A   1       0.000   0.000   0.000  1.00 10.00          ZN2+\n"
+                + "HETATM    2  OP2 PO4 A   2       3.000   0.000   0.000  1.00 10.00           O1-\n"
+                + "HETATM    3 MG    MG A   3       6.000   0.000   0.000  1.00 10.00          MG+2\n"
+                + "END";
+
+        IAtomContainer atoms = getFirstAtomContainer(getChemFileFromString(data), 1, 1, 1);
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(2, atoms.getAtom(0).getFormalCharge(), "ZN 2+"),
+                () -> Assertions.assertEquals(Double.valueOf(2.0), atoms.getAtom(0).getCharge()),
+                () -> Assertions.assertEquals(-1, atoms.getAtom(1).getFormalCharge(), "OP2 1-"),
+                () -> Assertions.assertEquals(2, atoms.getAtom(2).getFormalCharge(), "MG +2"));
+    }
+
+    @Test
+    void roundTripKeepsFormalCharge() throws Exception {
+        String data = "HETATM    1 ZN    ZN A   1       0.000   0.000   0.000  1.00 10.00          ZN2+\nEND";
+        IChemFile file = getChemFile(new PDBReader(new StringReader(data)), true, false);
+        IAtomContainer atoms = getFirstAtomContainer(file, 1, 1, 1);
+
+        StringWriter output = new StringWriter();
+        try (PDBWriter writer = new PDBWriter(output)) {
+            writer.write(atoms);
+        }
+
+        IAtomContainer restored = getFirstAtomContainer(getChemFileFromString(output.toString()), 1, 1, 1);
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(2, restored.getAtom(0).getFormalCharge()),
+                () -> Assertions.assertEquals(Double.valueOf(2.0), restored.getAtom(0).getCharge()));
+    }
+
+    @Test
     void oldFormatNewFormatTest() throws Exception {
         String oldFormat = "ATOM      1 1HA  UNK A   1      20.662  36.632  23.475  1.00 10.00      114D  45\nEND";
         String newFormat = "ATOM      1 1HA  UNK A   1      20.662  36.632  23.475  1.00 10.00           H\nEND";
@@ -177,6 +210,7 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         IAtomContainer acNew = getFirstAtomContainer(newFormatFile, 1, 1, 1);
         Assertions.assertEquals("H", acOld.getAtom(0).getSymbol());
         Assertions.assertEquals("H", acNew.getAtom(0).getSymbol());
+        Assertions.assertEquals(0, acOld.getAtom(0).getFormalCharge());
     }
 
     @Test
