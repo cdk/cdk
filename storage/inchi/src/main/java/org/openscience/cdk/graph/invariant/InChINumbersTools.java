@@ -171,6 +171,12 @@ public class InChINumbersTools {
                         numbers[Integer.parseInt(number) - 1] = label++;
                 }
             }
+        } else if ((index = aux.indexOf("/F:")) >= 0) { // only free protons, there are no standard numbers
+            first = new int[0];
+            int fEnd = aux.indexOf('/', index + 3);
+            if (fEnd < 0) fEnd = aux.length();
+            for (String number : aux.substring(index + 3, fEnd).split("[,;]"))
+                numbers[Integer.parseInt(number) - 1] = label++;
         } else {
             throw new IllegalArgumentException("AuxInfo did not contain extractable base numbers (/N: or /R:).");
         }
