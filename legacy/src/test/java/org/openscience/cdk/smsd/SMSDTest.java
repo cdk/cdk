@@ -518,6 +518,7 @@ class SMSDTest {
         //        Assert.assertFalse(foundMatches);
     }
 
+    @Test
     void testQueryAtomCount() throws CDKException {
         Isomorphism smsd = new Isomorphism(Algorithm.DEFAULT, true);
         SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());

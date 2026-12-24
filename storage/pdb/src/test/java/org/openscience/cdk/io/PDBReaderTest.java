@@ -24,10 +24,13 @@ package org.openscience.cdk.io;
 
 import java.io.InputStream;
 import java.io.StringReader;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
+
+import javax.vecmath.Point3d;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -104,11 +107,100 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
     }
 
     @Test
+    void connectRecordsBondEveryMolecule() throws Exception {
+        String atoms = "HETATM    1  C1  LIG A   1       0.000   0.000   0.000  1.00 10.00           C\n"
+                + "HETATM    2  C2  LIG A   1       1.500   0.000   0.000  1.00 10.00           C\n";
+        assertConnectRecordsInEveryModel("", atoms, false);
+    }
+
+    @Test
+    void connectRecordsInsideModelStayLocal() throws Exception {
+        String atoms = "HETATM    1  C1  LIG A   1       0.000   0.000   0.000  1.00 10.00           C\n"
+                + "HETATM    2  C2  LIG A   1       1.500   0.000   0.000  1.00 10.00           C\n";
+        String data = "MODEL        1\n" + atoms + "ENDMDL\n"
+                + "MODEL        2\n" + atoms + "CONECT    1    2\nENDMDL\nEND\n";
+        IChemSequence sequence = getChemFileFromString(data).getChemSequence(0);
+        Assertions.assertEquals(0, sequence.getChemModel(0).getMoleculeSet().getAtomContainer(0).getBondCount());
+        Assertions.assertEquals(1, sequence.getChemModel(1).getMoleculeSet().getAtomContainer(0).getBondCount());
+    }
+
+    @Test
+    void connectRecordsBondEveryPolymer() throws Exception {
+        String atoms = "ATOM      1  N   GLY A   1       0.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      2  CA  GLY A   1       1.400   0.000   0.000  1.00 10.00           C\n";
+        assertConnectRecordsInEveryModel("SEQRES   1 A    1  GLY\n", atoms + "TER\n", true);
+    }
+
+    /** 1HUA lists the CONECT records once, after two NMR models of the same 60 atoms. */
+    @Test
+    void connectRecords1HUA() throws Exception {
+        try (PDBReader reader = new PDBReader(getClass().getResourceAsStream("1HUA.pdb"))) {
+            IChemSequence sequence = reader.read(new ChemFile()).getChemSequence(0);
+            Assertions.assertEquals(2, sequence.getChemModelCount());
+            for (IChemModel model : sequence.chemModels()) {
+                IAtomContainer molecule = model.getMoleculeSet().getAtomContainer(0);
+                Assertions.assertEquals(60, molecule.getAtomCount());
+                Assertions.assertEquals(62, molecule.getBondCount());
+            }
+        }
+    }
+
+    private void assertConnectRecordsInEveryModel(String header, String atoms, boolean isPolymer) throws Exception {
+        String data = header
+                + "MODEL        1\n" + atoms + "ENDMDL\n"
+                + "MODEL        2\n" + atoms + "ENDMDL\n"
+                + "CONECT    1    2\nCONECT    2    1\nEND\n";
+        IChemSequence sequence = getChemFileFromString(data).getChemSequence(0);
+        Assertions.assertEquals(2, sequence.getChemModelCount());
+        for (IChemModel model : sequence.chemModels()) {
+            IAtomContainer molecule = model.getMoleculeSet().getAtomContainer(0);
+            Assertions.assertEquals(isPolymer, molecule instanceof IBioPolymer);
+            Assertions.assertEquals(1, molecule.getBondCount());
+            Assertions.assertSame(molecule.getAtom(0), molecule.getBond(0).getBegin());
+            Assertions.assertSame(molecule.getAtom(1), molecule.getBond(0).getEnd());
+        }
+    }
+
+    @Test
     void readCharge() throws Exception {
         String data = "HETATM 3486 MG    MG A 302      24.885  14.008  59.194  1.00 29.42          MG+2\n" + "END";
         IChemFile chemFile = getChemFileFromString(data);
         IAtomContainer atomContainer = getFirstAtomContainer(chemFile, 1, 1, 1);
         Assertions.assertEquals(Double.valueOf(2.0), atomContainer.getAtom(0).getCharge());
+    }
+
+    @Test
+    void readFormalCharge() throws Exception {
+        String data = "HETATM    1 ZN    ZN A   1       0.000   0.000   0.000  1.00 10.00          ZN2+\n"
+                + "HETATM    2  OP2 PO4 A   2       3.000   0.000   0.000  1.00 10.00           O1-\n"
+                + "HETATM    3 MG    MG A   3       6.000   0.000   0.000  1.00 10.00          MG+2\n"
+                + "END";
+
+        IAtomContainer atoms = getFirstAtomContainer(getChemFileFromString(data), 1, 1, 1);
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(2, atoms.getAtom(0).getFormalCharge(), "ZN 2+"),
+                () -> Assertions.assertEquals(Double.valueOf(2.0), atoms.getAtom(0).getCharge()),
+                () -> Assertions.assertEquals(-1, atoms.getAtom(1).getFormalCharge(), "OP2 1-"),
+                () -> Assertions.assertEquals(2, atoms.getAtom(2).getFormalCharge(), "MG +2"));
+    }
+
+    @Test
+    void roundTripKeepsFormalCharge() throws Exception {
+        String data = "HETATM    1 ZN    ZN A   1       0.000   0.000   0.000  1.00 10.00          ZN2+\nEND";
+        IChemFile file = getChemFile(new PDBReader(new StringReader(data)), true, false);
+        IAtomContainer atoms = getFirstAtomContainer(file, 1, 1, 1);
+        Assertions.assertEquals("ZN.ZN", atoms.getAtom(0).getAtomTypeName());
+        Assertions.assertNull(atoms.getAtom(0).getExactMass());
+
+        StringWriter output = new StringWriter();
+        try (PDBWriter writer = new PDBWriter(output)) {
+            writer.write(atoms);
+        }
+
+        IAtomContainer restored = getFirstAtomContainer(getChemFileFromString(output.toString()), 1, 1, 1);
+        Assertions.assertAll(
+                () -> Assertions.assertEquals(2, restored.getAtom(0).getFormalCharge()),
+                () -> Assertions.assertEquals(Double.valueOf(2.0), restored.getAtom(0).getCharge()));
     }
 
     @Test
@@ -122,6 +214,7 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         IAtomContainer acNew = getFirstAtomContainer(newFormatFile, 1, 1, 1);
         Assertions.assertEquals("H", acOld.getAtom(0).getSymbol());
         Assertions.assertEquals("H", acNew.getAtom(0).getSymbol());
+        Assertions.assertEquals(0, acOld.getAtom(0).getFormalCharge());
     }
 
     @Test
@@ -292,6 +385,35 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         assertMonomerContainsAllThreeAtoms(secondModel, "A");
     }
 
+    @Test
+    void insertionCodesSeparateResidues() throws Exception {
+        String data = "SEQRES   1 A    3  TYR TYR TYR\n"
+                + "ATOM      1  N   TYR A 100       0.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      2  CA  TYR A 100       1.400   0.000   0.000  1.00 10.00           C\n"
+                + "ATOM      3  N   TYR A 100A      3.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      4  CA  TYR A 100A      4.400   0.000   0.000  1.00 10.00           C\n"
+                + "ATOM      5  N   TYR A 100B      6.000   0.000   0.000  1.00 10.00           N\n"
+                + "ATOM      6  CA  TYR A 100B      7.400   0.000   0.000  1.00 10.00           C\n"
+                + "TER\n"
+                + "END\n";
+
+        IChemFile chemFile = getChemFileFromString(data);
+        IBioPolymer polymer = (IBioPolymer) getFirstAtomContainer(chemFile, 1, 1, 1);
+        Assertions.assertEquals(3, polymer.getMonomerCount());
+
+        String[] names = {"TYRA100", "TYRA100_A", "TYRA100_B"};
+        String[] codes = {"", "A", "B"};
+        for (int i = 0; i < names.length; i++) {
+            PDBMonomer monomer = (PDBMonomer) polymer.getMonomer(names[i], "A");
+            Assertions.assertNotNull(monomer, names[i]);
+            Assertions.assertEquals(codes[i], monomer.getICode());
+            Assertions.assertEquals(2, monomer.getAtomCount());
+            for (IAtom atom : monomer.atoms()) {
+                Assertions.assertEquals(codes[i], ((IPDBAtom) AtomRef.deref(atom)).getICode());
+            }
+        }
+    }
+
     private static void assertMonomerContainsAllThreeAtoms(IBioPolymer polymer, String strandName) {
         Assertions.assertEquals(3, polymer.getAtomCount());
         IStrand strand = polymer.getStrand(strandName);
@@ -443,6 +565,29 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         for (IAtom atom : atomContainer.atoms()) {
             Assertions.assertFalse(atom.getSymbol().equalsIgnoreCase("1h"), "Improper element symbol " + atom.getSymbol());
         }
+    }
+
+    @Test
+    void readUnknownElement() throws Exception {
+        String data = "ATOM      1  CA  ALA A  11       0.000   0.000   0.000  1.00 10.00           C\n"
+                + "HETATM    2  UNK UNX A  12       1.250  -2.500   3.750  1.00 10.00           X\n"
+                + "END\n";
+        IChemFile chemFile = getChemFileFromString(data);
+        Assertions.assertEquals(2, ChemFileManipulator.getAtomCount(chemFile));
+
+        IAtomContainer atoms = getFirstAtomContainer(chemFile, 1, 1, 1);
+        Assertions.assertEquals("C", atoms.getAtom(0).getSymbol());
+        IPDBAtom unknown = (IPDBAtom) AtomRef.deref(atoms.getAtom(1));
+        Assertions.assertEquals("R", unknown.getSymbol());
+        Assertions.assertEquals("UNK", unknown.getName());
+        Assertions.assertEquals("UNX", unknown.getResName());
+        Assertions.assertEquals("A", unknown.getChainID());
+        Assertions.assertEquals("12", unknown.getResSeq());
+        Assertions.assertEquals(2, unknown.getSerial().intValue());
+        Assertions.assertEquals(new Point3d(1.25, -2.5, 3.75), unknown.getPoint3d());
+
+        IChemFile leftAligned = getChemFileFromString(data.replace(" X\n", "X \n"));
+        Assertions.assertEquals("R", getFirstAtomContainer(leftAligned, 1, 1, 1).getAtom(1).getSymbol());
     }
 
     @Test

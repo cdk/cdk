@@ -75,6 +75,7 @@ import java.io.StringWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
@@ -2123,6 +2124,58 @@ class MDLV2000ReaderTest extends SimpleChemObjectReaderTest {
                     .or(new Expr(Expr.Type.ELEMENT, 8)); // O
             expected.negate();
             assertThat(expr, is(expected));
+        }
+    }
+
+    @Test
+    void queryHydrogenCounts() throws Exception {
+        Expr noH = new Expr(Expr.Type.TOTAL_H_COUNT, 0);
+        Expr notNoH = new Expr(Expr.Type.TOTAL_H_COUNT, 0).negate();
+        Expr notOneH = new Expr(Expr.Type.TOTAL_H_COUNT, 1).negate();
+        assertThat(readHydrogenCount(0, false), is(new Expr(Expr.Type.ELEMENT, 6)));
+        assertThat(readHydrogenCount(1, false), is(new Expr(Expr.Type.ELEMENT, 6).and(noH)));
+        assertThat(readHydrogenCount(2, false), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH)));
+        assertThat(readHydrogenCount(3, false), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH).and(notOneH)));
+    }
+
+    @Test
+    void queryHydrogenCountsWithDrawnHydrogen() throws Exception {
+        Expr oneH = new Expr(Expr.Type.TOTAL_H_COUNT, 1);
+        Expr notNoH = new Expr(Expr.Type.TOTAL_H_COUNT, 0).negate();
+        Expr notOneH = new Expr(Expr.Type.TOTAL_H_COUNT, 1).negate();
+        Expr notTwoH = new Expr(Expr.Type.TOTAL_H_COUNT, 2).negate();
+        assertThat(readHydrogenCount(1, true), is(new Expr(Expr.Type.ELEMENT, 6).and(oneH)));
+        assertThat(readHydrogenCount(2, true), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH).and(notOneH)));
+        assertThat(readHydrogenCount(3, true), is(new Expr(Expr.Type.ELEMENT, 6).and(notNoH).and(notOneH).and(notTwoH)));
+    }
+
+    @Test
+    void queryHydrogenCountOnAtomList() throws Exception {
+        // The list must count the preceding H even though it has its own H0 constraint.
+        String molfile = "\n\n\n  2  1  1  0  0  0  0  0  0  0999 V2000\n" +
+                         "    0.0000    0.0000    0.0000 H   0  0  0  1  0  0\n" +
+                         "    1.0000    0.0000    0.0000 L   0  0  0  1  0  0\n" +
+                         "  1  2  1  0  0  0  0\nM  ALS   2  2 F N   O\nM  END\n";
+        Expr expected = new Expr(Expr.Type.ELEMENT, 7) // N
+                .or(new Expr(Expr.Type.ELEMENT, 8)) // O
+                .and(new Expr(Expr.Type.TOTAL_H_COUNT, 1)); // the drawn H
+        assertThat(readExpression(molfile, 1), is(expected));
+    }
+
+    private static Expr readHydrogenCount(int hhh, boolean drawnHydrogen) throws Exception {
+        String molfile = String.format(Locale.ROOT, "\n\n\n%3d%3d  0  0  0  0  0  0  0  0999 V2000\n" +
+                                       "    0.0000    0.0000    0.0000 C   0  0  0%3d  0  0\n",
+                                       drawnHydrogen ? 2 : 1, drawnHydrogen ? 1 : 0, hhh);
+        if (drawnHydrogen)
+            molfile += "    1.0000    0.0000    0.0000 H   0  0  0  0  0  0\n" +
+                       "  1  2  1  0  0  0  0\n";
+        return readExpression(molfile + "M  END\n", 0);
+    }
+
+    private static Expr readExpression(String molfile, int index) throws Exception {
+        try (MDLV2000Reader reader = new MDLV2000Reader(new StringReader(molfile))) {
+            IAtomContainer query = reader.read(new QueryAtomContainer(SilentChemObjectBuilder.getInstance()));
+            return ((QueryAtom) AtomRef.deref(query.getAtom(index))).getExpression();
         }
     }
 

@@ -1,0 +1,302 @@
+HEADER    TEXTURE OF CONNECTIVE TISSUE            31-JAN-94   1HUA              
+TITLE     THE SOLUTION CONFORMATION OF HYALURONAN: A COMBINED NMR AND MOLECULAR 
+TITLE    2 DYNAMICS STUDY                                                       
+CAVEAT     1HUA    NGA A 2 HAS WRONG CHIRALITY AT ATOM C4                       
+COMPND    MOL_ID: 1;                                                            
+COMPND   2 MOLECULE: BETA-D-GLUCOPYRANURONIC ACID-(1-3)-2-ACETAMIDO-2-DEOXY-    
+COMPND   3 BETA-D-GALACTOPYRANOSE-(1-4)-2,6-ANHYDRO-L-GULONIC ACID;             
+COMPND   4 CHAIN: A;                                                            
+COMPND   5 ENGINEERED: YES                                                      
+SOURCE    MOL_ID: 1                                                             
+KEYWDS    TEXTURE OF CONNECTIVE TISSUE                                          
+EXPDTA    SOLUTION NMR                                                          
+NUMMDL    2                                                                     
+AUTHOR    S.M.A.HOLMBECK,P.A.PETILLO,L.E.LERNER                                 
+REVDAT   7   01-MAY-24 1HUA    1       HETSYN                                   
+REVDAT   6   29-JUL-20 1HUA    1       CAVEAT COMPND REMARK DBREF               
+REVDAT   6 2                   1       HETNAM LINK   ATOM                       
+REVDAT   5   13-JUL-11 1HUA    1       VERSN                                    
+REVDAT   4   23-JUN-10 1HUA    1       HETNAM                                   
+REVDAT   3   25-AUG-09 1HUA    1       SOURCE                                   
+REVDAT   2   24-FEB-09 1HUA    1       VERSN                                    
+REVDAT   1   30-NOV-94 1HUA    0                                                
+JRNL        AUTH   S.M.HOLMBECK,P.A.PETILLO,L.E.LERNER                          
+JRNL        TITL   THE SOLUTION CONFORMATION OF HYALURONAN: A COMBINED NMR AND  
+JRNL        TITL 2 MOLECULAR DYNAMICS STUDY.                                    
+JRNL        REF    BIOCHEMISTRY                  V.  33 14246 1994              
+JRNL        REFN                   ISSN 0006-2960                               
+JRNL        PMID   7947836                                                      
+JRNL        DOI    10.1021/BI00251A037                                          
+REMARK   2                                                                      
+REMARK   2 RESOLUTION. NOT APPLICABLE.                                          
+REMARK   3                                                                      
+REMARK   3 REFINEMENT.                                                          
+REMARK   3   PROGRAM     : NULL                                                 
+REMARK   3   AUTHORS     : NULL                                                 
+REMARK   3                                                                      
+REMARK   3  OTHER REFINEMENT REMARKS: NULL                                      
+REMARK   4                                                                      
+REMARK   4 1HUA COMPLIES WITH FORMAT V. 3.15, 01-DEC-08                         
+REMARK 100                                                                      
+REMARK 100 THIS ENTRY HAS BEEN PROCESSED BY BNL.                                
+REMARK 100 THE DEPOSITION ID IS D_1000174022.                                   
+REMARK 210                                                                      
+REMARK 210 EXPERIMENTAL DETAILS                                                 
+REMARK 210  EXPERIMENT TYPE                : NMR                                
+REMARK 210  TEMPERATURE           (KELVIN) : NULL                               
+REMARK 210  PH                             : NULL                               
+REMARK 210  IONIC STRENGTH                 : NULL                               
+REMARK 210  PRESSURE                       : NULL                               
+REMARK 210  SAMPLE CONTENTS                : NULL                               
+REMARK 210                                                                      
+REMARK 210  NMR EXPERIMENTS CONDUCTED      : NULL                               
+REMARK 210  SPECTROMETER FIELD STRENGTH    : NULL                               
+REMARK 210  SPECTROMETER MODEL             : NULL                               
+REMARK 210  SPECTROMETER MANUFACTURER      : NULL                               
+REMARK 210                                                                      
+REMARK 210  STRUCTURE DETERMINATION.                                            
+REMARK 210   SOFTWARE USED                 : NULL                               
+REMARK 210   METHOD USED                   : NULL                               
+REMARK 210                                                                      
+REMARK 210 CONFORMERS, NUMBER CALCULATED   : NULL                               
+REMARK 210 CONFORMERS, NUMBER SUBMITTED    : 2                                  
+REMARK 210 CONFORMERS, SELECTION CRITERIA  : NULL                               
+REMARK 210                                                                      
+REMARK 210 BEST REPRESENTATIVE CONFORMER IN THIS ENSEMBLE : NULL                
+REMARK 210                                                                      
+REMARK 210 REMARK: NULL                                                         
+REMARK 215                                                                      
+REMARK 215 NMR STUDY                                                            
+REMARK 215 THE COORDINATES IN THIS ENTRY WERE GENERATED FROM SOLUTION           
+REMARK 215 NMR DATA.  PROTEIN DATA BANK CONVENTIONS REQUIRE THAT                
+REMARK 215 CRYST1 AND SCALE RECORDS BE INCLUDED, BUT THE VALUES ON              
+REMARK 215 THESE RECORDS ARE MEANINGLESS.                                       
+REMARK 300                                                                      
+REMARK 300 BIOMOLECULE: 1                                                       
+REMARK 300 SEE REMARK 350 FOR THE AUTHOR PROVIDED AND/OR PROGRAM                
+REMARK 300 GENERATED ASSEMBLY INFORMATION FOR THE STRUCTURE IN                  
+REMARK 300 THIS ENTRY. THE REMARK MAY ALSO PROVIDE INFORMATION ON               
+REMARK 300 BURIED SURFACE AREA.                                                 
+REMARK 350                                                                      
+REMARK 350 COORDINATES FOR A COMPLETE MULTIMER REPRESENTING THE KNOWN           
+REMARK 350 BIOLOGICALLY SIGNIFICANT OLIGOMERIZATION STATE OF THE                
+REMARK 350 MOLECULE CAN BE GENERATED BY APPLYING BIOMT TRANSFORMATIONS          
+REMARK 350 GIVEN BELOW.  BOTH NON-CRYSTALLOGRAPHIC AND                          
+REMARK 350 CRYSTALLOGRAPHIC OPERATIONS ARE GIVEN.                               
+REMARK 350                                                                      
+REMARK 350 BIOMOLECULE: 1                                                       
+REMARK 350 AUTHOR DETERMINED BIOLOGICAL UNIT: MONOMERIC                         
+REMARK 350 APPLY THE FOLLOWING TO CHAINS: A                                     
+REMARK 350   BIOMT1   1  1.000000  0.000000  0.000000        0.00000            
+REMARK 350   BIOMT2   1  0.000000  1.000000  0.000000        0.00000            
+REMARK 350   BIOMT3   1  0.000000  0.000000  1.000000        0.00000            
+HET    GC1  A   1      18                                                       
+HET    NGA  A   2      25                                                       
+HET    BDP  A   3      17                                                       
+HETNAM     GC1 2,6-ANHYDRO-L-GULONIC ACID                                       
+HETNAM     NGA 2-ACETAMIDO-2-DEOXY-BETA-D-GALACTOPYRANOSE                       
+HETNAM     BDP BETA-D-GLUCOPYRANURONIC ACID                                     
+HETSYN     GC1 1-DEOXY-D-GLUCURONIC ACID                                        
+HETSYN     NGA N-ACETYL-BETA-D-GALACTOSAMINE; 2-ACETAMIDO-2-DEOXY-              
+HETSYN   2 NGA  BETA-D-GALACTOSE; 2-ACETAMIDO-2-DEOXY-D-GALACTOSE; 2-           
+HETSYN   3 NGA  ACETAMIDO-2-DEOXY-GALACTOSE; N-ACETYL-D-GALACTOSAMINE           
+HETSYN     BDP BETA-D-GLUCURONIC ACID; D-GLUCURONIC ACID; GLUCURONIC            
+HETSYN   2 BDP  ACID                                                            
+FORMUL   1  GC1    C6 H10 O6                                                    
+FORMUL   1  NGA    C8 H15 N O6                                                  
+FORMUL   1  BDP    C6 H10 O7                                                    
+LINK         O4  GC1 A   1                 C1  NGA A   2     1555   1555  1.43  
+LINK         O3  NGA A   2                 C1  BDP A   3     1555   1555  1.43  
+CRYST1    1.000    1.000    1.000  90.00  90.00  90.00 P 1           1          
+ORIGX1      1.000000  0.000000  0.000000        0.00000                         
+ORIGX2      0.000000  1.000000  0.000000        0.00000                         
+ORIGX3      0.000000  0.000000  1.000000        0.00000                         
+SCALE1      1.000000  0.000000  0.000000        0.00000                         
+SCALE2      0.000000  1.000000  0.000000        0.00000                         
+SCALE3      0.000000  0.000000  1.000000        0.00000                         
+MODEL        1                                                                  
+HETATM    1  O4  GC1 A   1      -8.953   3.989   3.877  1.00 -0.34           O  
+HETATM    2  C1  GC1 A   1      -5.295   2.077   3.949  0.17  0.17           C  
+HETATM    3  C2  GC1 A   1      -5.899   2.165   2.546  0.17  0.17           C  
+HETATM    4  C3  GC1 A   1      -7.059   3.182   2.524  0.17  0.17           C  
+HETATM    5  C4  GC1 A   1      -8.044   2.897   3.676  0.17  0.17           C  
+HETATM    6  C5  GC1 A   1      -7.285   2.757   5.008  0.31  0.31           C  
+HETATM    7  C6  GC1 A   1      -8.263   2.401   6.135  0.15  0.15           C  
+HETATM    8  O2  GC1 A   1      -4.864   2.596   1.658  1.00 -0.54           O  
+HETATM    9  O3  GC1 A   1      -7.749   2.999   1.280  1.00 -0.54           O  
+HETATM   10  O5  GC1 A   1      -6.305   1.725   4.886  1.00 -0.34           O  
+HETATM   11  O6B GC1 A   1      -8.520   3.375   7.027  1.00 -0.12           O  
+HETATM   12  O6A GC1 A   1      -8.781   1.310   6.246  1.00 -0.32           O  
+HETATM   13  H1A GC1 A   1      -4.816   3.035   4.245  1.00  0.00           H  
+HETATM   14  H2  GC1 A   1      -6.269   1.156   2.247  1.00  0.00           H  
+HETATM   15  H3  GC1 A   1      -6.660   4.218   2.617  1.00  0.00           H  
+HETATM   16  H4  GC1 A   1      -8.605   1.955   3.478  1.00  0.00           H  
+HETATM   17  H5  GC1 A   1      -6.786   3.719   5.264  1.00  0.00           H  
+HETATM   18  H1  GC1 A   1      -4.502   1.298   3.974  1.00  0.00           H  
+HETATM   19  C1  NGA A   2      -9.946   4.181   2.868  0.34  0.34           C  
+HETATM   20  C2  NGA A   2     -11.235   4.684   3.558  0.24  0.24           C  
+HETATM   21  C3  NGA A   2     -12.245   5.041   2.454  0.17  0.17           C  
+HETATM   22  C4  NGA A   2     -11.630   6.061   1.480  0.17  0.17           C  
+HETATM   23  C5  NGA A   2     -10.313   5.495   0.917  0.17  0.17           C  
+HETATM   24  C6  NGA A   2      -9.611   6.512   0.002  0.17  0.17           C  
+HETATM   25  C7  NGA A   2     -12.086   3.981   5.806  0.07  0.07           C  
+HETATM   26  C8  NGA A   2     -12.643   2.825   6.624  0.14  0.14           C  
+HETATM   27  N2  NGA A   2     -11.783   3.679   4.488  1.00 -0.45           N  
+HETATM   28  O3  NGA A   2     -13.429   5.623   3.022  1.00 -0.34           O  
+HETATM   29  O4  NGA A   2     -11.342   7.291   2.148  1.00 -0.54           O  
+HETATM   30  O5  NGA A   2      -9.436   5.191   2.006  1.00 -0.34           O  
+HETATM   31  O6  NGA A   2      -8.577   5.875  -0.741  1.00 -0.54           O  
+HETATM   32  O7  NGA A   2     -11.926   5.080   6.282  1.00 -0.32           O  
+HETATM   33  H1  NGA A   2     -10.149   3.238   2.315  1.00  0.00           H  
+HETATM   34  H2  NGA A   2     -10.980   5.619   4.110  1.00  0.00           H  
+HETATM   35  H3  NGA A   2     -12.502   4.119   1.885  1.00  0.00           H  
+HETATM   36  H4  NGA A   2     -12.337   6.247   0.638  1.00  0.00           H  
+HETATM   37  H5  NGA A   2     -10.529   4.572   0.332  1.00  0.00           H  
+HETATM   38  H61 NGA A   2     -10.345   6.949  -0.710  1.00  0.00           H  
+HETATM   39  H62 NGA A   2      -9.184   7.349   0.596  1.00  0.00           H  
+HETATM   40  H81 NGA A   2     -12.862   3.143   7.668  1.00  0.00           H  
+HETATM   41  H82 NGA A   2     -13.589   2.445   6.180  1.00  0.00           H  
+HETATM   42  H83 NGA A   2     -11.915   1.985   6.670  1.00  0.00           H  
+HETATM   43  HN2 NGA A   2     -11.940   2.713   4.162  0.32  0.32           H  
+HETATM   44  C1  BDP A   3     -14.568   4.771   2.935  0.34  0.34           C  
+HETATM   45  C2  BDP A   3     -15.674   5.346   3.844  0.17  0.17           C  
+HETATM   46  C3  BDP A   3     -16.999   4.602   3.586  0.17  0.17           C  
+HETATM   47  C4  BDP A   3     -17.316   4.568   2.079  0.17  0.17           C  
+HETATM   48  C5  BDP A   3     -16.106   4.017   1.308  0.31  0.31           C  
+HETATM   49  C6  BDP A   3     -16.388   4.015  -0.200  0.15  0.15           C  
+HETATM   50  O2  BDP A   3     -15.326   5.133   5.219  1.00 -0.54           O  
+HETATM   51  O3  BDP A   3     -18.059   5.307   4.237  1.00 -0.54           O  
+HETATM   52  O4  BDP A   3     -18.425   3.695   1.846  1.00 -0.54           O  
+HETATM   53  O5  BDP A   3     -14.983   4.855   1.578  1.00 -0.34           O  
+HETATM   54  O6A BDP A   3     -16.584   2.810  -0.765  1.00 -0.12           O  
+HETATM   55  O6B BDP A   3     -16.416   5.025  -0.872  1.00 -0.32           O  
+HETATM   56  H1  BDP A   3     -14.313   3.727   3.222  1.00  0.00           H  
+HETATM   57  H2  BDP A   3     -15.809   6.433   3.639  1.00  0.00           H  
+HETATM   58  H3  BDP A   3     -16.932   3.559   3.974  1.00  0.00           H  
+HETATM   59  H4  BDP A   3     -17.553   5.594   1.716  1.00  0.00           H  
+HETATM   60  H5  BDP A   3     -15.886   2.974   1.630  1.00  0.00           H  
+ENDMDL                                                                          
+MODEL        2                                                                  
+HETATM    1  O4  GC1 A   1      -8.868   4.301   3.302  1.00 -0.34           O  
+HETATM    2  C1  GC1 A   1      -5.037   3.144   2.241  0.17  0.17           C  
+HETATM    3  C2  GC1 A   1      -5.314   4.645   2.108  0.17  0.17           C  
+HETATM    4  C3  GC1 A   1      -6.606   5.008   2.865  0.17  0.17           C  
+HETATM    5  C4  GC1 A   1      -7.751   4.076   2.422  0.17  0.17           C  
+HETATM    6  C5  GC1 A   1      -7.314   2.609   2.575  0.31  0.31           C  
+HETATM    7  C6  GC1 A   1      -8.425   1.660   2.107  0.15  0.15           C  
+HETATM    8  O2  GC1 A   1      -4.204   5.340   2.681  1.00 -0.54           O  
+HETATM    9  O3  GC1 A   1      -6.942   6.356   2.522  1.00 -0.54           O  
+HETATM   10  O5  GC1 A   1      -6.152   2.397   1.769  1.00 -0.34           O  
+HETATM   11  O6B GC1 A   1      -9.004   0.908   3.061  1.00 -0.12           O  
+HETATM   12  O6A GC1 A   1      -8.774   1.565   0.950  1.00 -0.32           O  
+HETATM   13  H1A GC1 A   1      -4.813   2.867   3.294  1.00  0.00           H  
+HETATM   14  H2  GC1 A   1      -5.414   4.905   1.029  1.00  0.00           H  
+HETATM   15  H3  GC1 A   1      -6.436   4.913   3.962  1.00  0.00           H  
+HETATM   16  H4  GC1 A   1      -8.014   4.287   1.361  1.00  0.00           H  
+HETATM   17  H5  GC1 A   1      -7.082   2.387   3.641  1.00  0.00           H  
+HETATM   18  H1  GC1 A   1      -4.145   2.868   1.639  1.00  0.00           H  
+HETATM   19  C1  NGA A   2     -10.088   4.598   2.624  0.34  0.34           C  
+HETATM   20  C2  NGA A   2     -11.248   4.555   3.642  0.24  0.24           C  
+HETATM   21  C3  NGA A   2     -12.537   5.046   2.951  0.17  0.17           C  
+HETATM   22  C4  NGA A   2     -12.294   6.409   2.274  0.17  0.17           C  
+HETATM   23  C5  NGA A   2     -11.064   6.336   1.354  0.17  0.17           C  
+HETATM   24  C6  NGA A   2     -10.729   7.714   0.759  0.17  0.17           C  
+HETATM   25  C7  NGA A   2     -11.188   2.949   5.562  0.07  0.07           C  
+HETATM   26  C8  NGA A   2     -11.428   1.511   5.997  0.14  0.14           C  
+HETATM   27  N2  NGA A   2     -11.422   3.211   4.221  1.00 -0.45           N  
+HETATM   28  O3  NGA A   2     -13.541   5.241   3.961  1.00 -0.34           O  
+HETATM   29  O4  NGA A   2     -13.419   6.734   1.455  1.00 -0.54           O  
+HETATM   30  O5  NGA A   2      -9.949   5.929   2.145  1.00 -0.34           O  
+HETATM   31  O6  NGA A   2      -9.693   7.615  -0.213  1.00 -0.54           O  
+HETATM   32  O7  NGA A   2     -10.823   3.797   6.342  1.00 -0.32           O  
+HETATM   33  H1  NGA A   2     -10.269   3.880   1.795  1.00  0.00           H  
+HETATM   34  H2  NGA A   2     -11.007   5.290   4.448  1.00  0.00           H  
+HETATM   35  H3  NGA A   2     -12.867   4.304   2.189  1.00  0.00           H  
+HETATM   36  H4  NGA A   2     -12.136   7.198   3.044  1.00  0.00           H  
+HETATM   37  H5  NGA A   2     -11.241   5.610   0.528  1.00  0.00           H  
+HETATM   38  H61 NGA A   2     -11.625   8.142   0.260  1.00  0.00           H  
+HETATM   39  H62 NGA A   2     -10.433   8.432   1.555  1.00  0.00           H  
+HETATM   40  H81 NGA A   2     -12.481   1.209   5.801  1.00  0.00           H  
+HETATM   41  H82 NGA A   2     -10.756   0.813   5.450  1.00  0.00           H  
+HETATM   42  H83 NGA A   2     -11.236   1.385   7.085  1.00  0.00           H  
+HETATM   43  HN2 NGA A   2     -11.713   2.427   3.616  0.32  0.32           H  
+HETATM   44  C1  BDP A   3     -14.553   4.236   3.954  0.34  0.34           C  
+HETATM   45  C2  BDP A   3     -15.313   4.303   5.294  0.17  0.17           C  
+HETATM   46  C3  BDP A   3     -16.566   3.406   5.227  0.17  0.17           C  
+HETATM   47  C4  BDP A   3     -17.393   3.728   3.969  0.17  0.17           C  
+HETATM   48  C5  BDP A   3     -16.491   3.670   2.726  0.31  0.31           C  
+HETATM   49  C6  BDP A   3     -17.290   4.034   1.468  0.15  0.15           C  
+HETATM   50  O2  BDP A   3     -14.480   3.792   6.345  1.00 -0.54           O  
+HETATM   51  O3  BDP A   3     -17.387   3.674   6.367  1.00 -0.54           O  
+HETATM   52  O4  BDP A   3     -18.424   2.747   3.814  1.00 -0.54           O  
+HETATM   53  O5  BDP A   3     -15.430   4.609   2.899  1.00 -0.34           O  
+HETATM   54  O6A BDP A   3     -17.552   3.023   0.619  1.00 -0.12           O  
+HETATM   55  O6B BDP A   3     -17.660   5.162   1.217  1.00 -0.32           O  
+HETATM   56  H1  BDP A   3     -14.120   3.227   3.787  1.00  0.00           H  
+HETATM   57  H2  BDP A   3     -15.615   5.353   5.511  1.00  0.00           H  
+HETATM   58  H3  BDP A   3     -16.266   2.333   5.209  1.00  0.00           H  
+HETATM   59  H4  BDP A   3     -17.842   4.744   4.056  1.00  0.00           H  
+HETATM   60  H5  BDP A   3     -16.074   2.646   2.599  1.00  0.00           H  
+ENDMDL                                                                          
+CONECT    1    5   19                                                           
+CONECT    2    3   10   13   18                                                 
+CONECT    3    2    4    8   14                                                 
+CONECT    4    3    5    9   15                                                 
+CONECT    5    1    4    6   16                                                 
+CONECT    6    5    7   10   17                                                 
+CONECT    7    6   11   12                                                      
+CONECT    8    3                                                                
+CONECT    9    4                                                                
+CONECT   10    2    6                                                           
+CONECT   11    7                                                                
+CONECT   12    7                                                                
+CONECT   13    2                                                                
+CONECT   14    3                                                                
+CONECT   15    4                                                                
+CONECT   16    5                                                                
+CONECT   17    6                                                                
+CONECT   18    2                                                                
+CONECT   19    1   20   30   33                                                 
+CONECT   20   19   21   27   34                                                 
+CONECT   21   20   22   28   35                                                 
+CONECT   22   21   23   29   36                                                 
+CONECT   23   22   24   30   37                                                 
+CONECT   24   23   31   38   39                                                 
+CONECT   25   26   27   32                                                      
+CONECT   26   25   40   41   42                                                 
+CONECT   27   20   25   43                                                      
+CONECT   28   21   44                                                           
+CONECT   29   22                                                                
+CONECT   30   19   23                                                           
+CONECT   31   24                                                                
+CONECT   32   25                                                                
+CONECT   33   19                                                                
+CONECT   34   20                                                                
+CONECT   35   21                                                                
+CONECT   36   22                                                                
+CONECT   37   23                                                                
+CONECT   38   24                                                                
+CONECT   39   24                                                                
+CONECT   40   26                                                                
+CONECT   41   26                                                                
+CONECT   42   26                                                                
+CONECT   43   27                                                                
+CONECT   44   28   45   53   56                                                 
+CONECT   45   44   46   50   57                                                 
+CONECT   46   45   47   51   58                                                 
+CONECT   47   46   48   52   59                                                 
+CONECT   48   47   49   53   60                                                 
+CONECT   49   48   54   55                                                      
+CONECT   50   45                                                                
+CONECT   51   46                                                                
+CONECT   52   47                                                                
+CONECT   53   44   48                                                           
+CONECT   54   49                                                                
+CONECT   55   49                                                                
+CONECT   56   44                                                                
+CONECT   57   45                                                                
+CONECT   58   46                                                                
+CONECT   59   47                                                                
+CONECT   60   48                                                                
+MASTER       63    0    3    0    0    0    0    6   38    0   60    0          
+END                                                                             

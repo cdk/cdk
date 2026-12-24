@@ -171,6 +171,47 @@ class MmffTest {
         assertPartialChargeSum(mol, 0);
     }
 
+    /* MMFF94 validation suite - AN06A */
+    @Test
+    void methanethiolate() throws InvalidSmilesException {
+        IAtomContainer mol = loadSmi("C[S-]");
+        Assertions.assertTrue(mmff.assignAtomTypes(mol));
+        assertAtomTypes(mol, "CR", "SM", "HC", "HC", "HC");
+        Assertions.assertTrue(mmff.partialCharges(mol));
+        assertPartialCharges(mol, 0.05, -1.05, 0.0, 0.0, 0.0);
+        assertPartialChargeSum(mol, -1);
+    }
+
+    /* MMFF94 validation suite - DOCCIH */
+    @Test
+    void dithiocarboxylate() throws InvalidSmilesException {
+        IAtomContainer mol = loadSmi("S=C([S-])c1ccc(C(=S)[S-])cc1");
+        Assertions.assertTrue(mmff.assignAtomTypes(mol));
+        Assertions.assertTrue(mmff.partialCharges(mol));
+        assertPartialCharges(mol,
+                             -0.75, 0.679, -0.75, -0.179, -0.15, -0.15, -0.179, 0.679,
+                             -0.75, -0.75, -0.15, -0.15, 0.15, 0.15, 0.15, 0.15);
+        assertPartialChargeSum(mol, -2);
+    }
+
+    @Test
+    void dimethylsulfide() throws InvalidSmilesException {
+        IAtomContainer mol = loadSmi("CSC");
+        Assertions.assertTrue(mmff.assignAtomTypes(mol));
+        Assertions.assertTrue(mmff.partialCharges(mol));
+        assertPartialCharges(mol, 0.23, -0.46, 0.23, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
+        assertPartialChargeSum(mol, 0);
+    }
+
+    /* FAPLUD - the sulfur must not take the whole charge of the O/S pair. */
+    @Test
+    void mixedThiophosphateTerminals() throws InvalidSmilesException {
+        IAtomContainer mol = loadSmi("O=P1([S-])NC(=O)NC(=O)N1");
+        Assertions.assertTrue(mmff.assignAtomTypes(mol));
+        Assertions.assertTrue(mmff.effectiveCharges(mol));
+        Assertions.assertEquals(mol.getAtom(0).getCharge(), mol.getAtom(2).getCharge(), 0.001);
+    }
+
     /* TABLE V - CH3Cl */
     @Test
     void chloromethane() throws Exception {
