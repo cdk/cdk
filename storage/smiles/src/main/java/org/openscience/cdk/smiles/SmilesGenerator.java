@@ -469,8 +469,8 @@ public final class SmilesGenerator {
                     g = Functions.normaliseDirectionalLabels(g);
                 }
 
-                // InChI can exchange labels of equivalent atoms with different bond orders.
-                if (SmiFlavor.isSet(flavour, SmiFlavor.Stereo)) {
+                // InChI labelling can swap the labels of equivalent atoms with different bond orders.
+                if (usesInChILabels(flavour)) {
                     // visit double bonds first, prefer C1=CC=C1 to C=1C=CC1
                     // visit hydrogens first
                     g.sort(new Graph.VisitHighOrderFirst()).sort(new Graph.VisitHydrogenFirst());
@@ -693,6 +693,10 @@ public final class SmilesGenerator {
 
     }
 
+    private static boolean usesInChILabels(int flavour) {
+        return SmiFlavor.isSet(flavour, SmiFlavor.Stereo);
+    }
+
     /**
      * Given a molecule (possibly disconnected) compute the labels which
      * would order the atoms by increasing canonical labelling. If the SMILES
@@ -706,7 +710,7 @@ public final class SmilesGenerator {
      */
     private static int[] labels(int flavour, final IAtomContainer molecule) throws CDKException {
         // FIXME: use SmiOpt.InChiLabelling
-        long[] labels = SmiFlavor.isSet(flavour, SmiFlavor.Stereo) ? inchiNumbers(molecule)
+        long[] labels = usesInChILabels(flavour) ? inchiNumbers(molecule)
                 : Canon.label(molecule,
                               GraphUtil.toAdjList(molecule),
                               createComparator(molecule, flavour));
