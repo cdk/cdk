@@ -42,6 +42,7 @@ import org.openscience.cdk.ChemObject;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBioPolymer;
+import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.interfaces.IChemFile;
 import org.openscience.cdk.interfaces.IChemModel;
 import org.openscience.cdk.interfaces.IChemSequence;
@@ -64,6 +65,15 @@ import org.openscience.cdk.tools.manipulator.ChemFileManipulator;
  * @cdk.created 2001-08-09
  */
 class PDBReaderTest extends SimpleChemObjectReaderTest {
+
+    private static final String FIRST_REBOND_ATOMS =
+            "ATOM      1  N   GLY A   1       0.000   0.000   0.000  1.00 10.00           N\n"
+            + "ATOM      2  CA  GLY A   1       1.400   0.000   0.000  1.00 10.00           C\n"
+            + "HETATM    3  O1  AFO A   2       4.000   0.000   0.000  1.00 10.00           O\n";
+    private static final String LATER_REBOND_ATOMS =
+            "ATOM      4  N   GLY A   1       0.000   0.000   0.000  1.00 10.00           N\n"
+            + "ATOM      5  CA  GLY A   1       8.000   0.000   0.000  1.00 10.00           C\n"
+            + "HETATM    6  O1  AFO A   2       1.400   0.000   0.000  1.00 10.00           O\n";
 
     @BeforeAll
     static void setup() throws Exception {
@@ -386,13 +396,44 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
     }
 
     @Test
-    void rebondToolBondsEveryModel() throws Exception {
+    void rebondToolReusesFirstModelBonds() throws Exception {
         assertRebondModelBonds("", "", true, 1);
+        assertRebondModelBonds("SEQRES   1 A    1  GLY\n", "", true, 1);
     }
 
     @Test
-    void rebondToolBondsEveryPolymer() throws Exception {
-        assertRebondModelBonds("SEQRES   1 A    1  GLY\n", "", true, 1);
+    void rebondToolInfersBondsForDifferentAtoms() throws Exception {
+        assertIndependentRebonding(LATER_REBOND_ATOMS.replace("CA  GLY A   1 ", "CA  GLY A   1A"), false);
+        // The dictionary assigns oxygen to AFO.O1 even when the record says nitrogen.
+        assertIndependentRebonding(LATER_REBOND_ATOMS.replace(" O\n", " N\n"), true);
+    }
+
+    private void assertIndependentRebonding(String laterAtoms, boolean useHetDictionary) throws Exception {
+        String data = rebondModels(FIRST_REBOND_ATOMS, laterAtoms) + "END\n";
+        try (PDBReader reader = new PDBReader(new StringReader(data))) {
+            IChemSequence sequence = getChemFile(reader, true, useHetDictionary).getChemSequence(0);
+            IAtomContainer second = sequence.getChemModel(1).getMoleculeSet().getAtomContainer(0);
+            Assertions.assertEquals(1, second.getBondCount());
+            Assertions.assertNotNull(second.getBond(second.getAtom(0), second.getAtom(2)));
+        }
+    }
+
+    @Test
+    void rebondToolInfersSameBondsIn1HUA() throws Exception {
+        try (PDBReader reader = new PDBReader(getClass().getResourceAsStream("1HUA.pdb"))) {
+            reader.getSetting("ReadConnectSection").setSetting("false");
+            IChemSequence sequence = getChemFile(reader, true, false).getChemSequence(0);
+            Assertions.assertEquals(2, sequence.getChemModelCount());
+            IAtomContainer first = sequence.getChemModel(0).getMoleculeSet().getAtomContainer(0);
+            IAtomContainer second = sequence.getChemModel(1).getMoleculeSet().getAtomContainer(0);
+            Assertions.assertEquals(62, first.getBondCount());
+            Assertions.assertEquals(first.getBondCount(), second.getBondCount());
+            for (IBond bond : first.bonds()) {
+                IAtom begin = second.getAtom(first.indexOf(bond.getBegin()));
+                IAtom end = second.getAtom(first.indexOf(bond.getEnd()));
+                Assertions.assertNotNull(second.getBond(begin, end));
+            }
+        }
     }
 
     @Test
@@ -406,14 +447,35 @@ class PDBReaderTest extends SimpleChemObjectReaderTest {
         assertRebondModelBonds("SEQRES   1 A    1  GLY\n", "CONECT    1    3\n", true, 2);
     }
 
+    @Test
+    void rebondToolKeepsModelConnectRecords() throws Exception {
+        String first = FIRST_REBOND_ATOMS + "CONECT    1    2    3\n";
+        String second = LATER_REBOND_ATOMS + "CONECT    5    4    6\n";
+        try (PDBReader reader = new PDBReader(new StringReader(rebondModels(first, second) + "END\n"))) {
+            IChemSequence sequence = getChemFile(reader, true, false).getChemSequence(0);
+            assertRebondAndConnectBonds(sequence.getChemModel(0).getMoleculeSet().getAtomContainer(0), 0);
+            assertRebondAndConnectBonds(sequence.getChemModel(1).getMoleculeSet().getAtomContainer(0), 1);
+        }
+        try (PDBReader reader = new PDBReader(new StringReader(first + "END\n"))) {
+            assertRebondAndConnectBonds(getFirstAtomContainer(getChemFile(reader, true, false), 1, 1, 1), 0);
+        }
+    }
+
+    private static void assertRebondAndConnectBonds(IAtomContainer molecule, int conectStart) {
+        Assertions.assertEquals(2, molecule.getBondCount());
+        Assertions.assertNotNull(molecule.getBond(molecule.getAtom(0), molecule.getAtom(1)));
+        Assertions.assertNotNull(molecule.getBond(molecule.getAtom(conectStart), molecule.getAtom(2)));
+    }
+
+    private static String rebondModels(String first, String second) {
+        return "MODEL        1\n" + first + "ENDMDL\nMODEL        2\n" + second + "ENDMDL\n";
+    }
+
     private void assertRebondModelBonds(String header, String conect, boolean useRebond, int bondCount) throws Exception {
-        // The third atom is outside the rebonding distance in both models.
-        String atoms = "ATOM      1  N   GLY A   1       0.000   0.000   0.000  1.00 10.00           N\n"
-                + "ATOM      2  CA  GLY A   1       1.400   0.000   0.000  1.00 10.00           C\n"
-                + "HETATM    3  C1  LIG A   2       4.000   0.000   0.000  1.00 10.00           C\n";
-        String data = header + "MODEL        1\n" + atoms + "ENDMDL\n"
-                + "MODEL        2\n" + atoms + "ENDMDL\n" + conect + "END\n";
+        String laterAtoms = conect.isEmpty() ? LATER_REBOND_ATOMS : FIRST_REBOND_ATOMS;
+        String data = header + rebondModels(FIRST_REBOND_ATOMS, laterAtoms) + conect + "END\n";
         try (PDBReader reader = new PDBReader(new StringReader(data))) {
+            reader.getSetting("ReadConnectSection").setSetting(String.valueOf(!conect.isEmpty()));
             IChemSequence sequence = getChemFile(reader, useRebond, false).getChemSequence(0);
             Assertions.assertEquals(2, sequence.getChemModelCount());
             for (IChemModel model : sequence.chemModels()) {

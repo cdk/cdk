@@ -34,10 +34,12 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import javax.vecmath.Point3d;
 
+import org.openscience.cdk.AtomRef;
 import org.openscience.cdk.CDKConstants;
 import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.config.AtomTypeFactory;
@@ -53,6 +55,7 @@ import org.openscience.cdk.interfaces.IChemModel;
 import org.openscience.cdk.interfaces.IChemObject;
 import org.openscience.cdk.interfaces.IChemSequence;
 import org.openscience.cdk.interfaces.IMonomer;
+import org.openscience.cdk.interfaces.IPDBAtom;
 import org.openscience.cdk.interfaces.IStrand;
 import org.openscience.cdk.io.formats.IResourceFormat;
 import org.openscience.cdk.io.formats.PDBFormat;
@@ -65,6 +68,7 @@ import org.openscience.cdk.protein.data.PDBStrand;
 import org.openscience.cdk.protein.data.PDBStructure;
 import org.openscience.cdk.tools.ILoggingTool;
 import org.openscience.cdk.tools.LoggingToolFactory;
+import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 /**
  * Reads the contents of a PDBFile.
@@ -466,10 +470,17 @@ public class PDBReader extends DefaultChemObjectReader {
         oModel.setMoleculeSet(oSet);
         oSeq.addChemModel(oModel);
         if (useRebondTool.isSet()) {
+            IAtomContainer first = null;
+            int firstInferredBondCount = -1;
             for (IChemModel model : oSeq.chemModels()) {
                 for (IAtomContainer molecule : model.getMoleculeSet().atomContainers()) {
-                    if (molecule.getAtomCount() > 0) {
-                        createBondsWithRebondTool(molecule);
+                    if (molecule.getAtomCount() == 0 || molecule == first) continue;
+                    IAtomContainer reference = firstInferredBondCount >= 0 && haveSameAtoms(first, molecule)
+                            ? first : null;
+                    int inferredBondCount = addInferredBonds(molecule, reference, firstInferredBondCount);
+                    if (first == null) {
+                        first = molecule;
+                        firstInferredBondCount = inferredBondCount;
                     }
                 }
             }
@@ -493,13 +504,57 @@ public class PDBReader extends DefaultChemObjectReader {
         }
     }
 
-    private void createBondsWithRebondTool(IAtomContainer molecule) {
-        // RebondTool clears the bonds read from CONECT before inferring new ones.
-        IBond[] conectBonds = new IBond[molecule.getBondCount()];
-        for (int i = 0; i < conectBonds.length; i++) {
-            conectBonds[i] = molecule.getBond(i);
+    private boolean haveSameAtoms(IAtomContainer first, IAtomContainer second) {
+        if (first.getAtomCount() != second.getAtomCount()) return false;
+        for (int i = 0; i < first.getAtomCount(); i++) {
+            IPDBAtom a = (IPDBAtom) AtomRef.deref(first.getAtom(i));
+            IPDBAtom b = (IPDBAtom) AtomRef.deref(second.getAtom(i));
+            if (!Objects.equals(a.getSymbol(), b.getSymbol())
+                    || !a.getName().equals(b.getName())
+                    || !a.getResName().equals(b.getResName())
+                    || !a.getChainID().equals(b.getChainID())
+                    || !a.getResSeq().equals(b.getResSeq())
+                    || !a.getICode().equals(b.getICode())
+                    || !a.getAltLoc().equals(b.getAltLoc())) {
+                return false;
+            }
+            // Dictionary typing can replace the element from the HETATM record.
+            if (useHetDictionary.isSet() && (a.getHetAtom() || b.getHetAtom())
+                    && !Objects.equals(parseAtomSymbol(a.getRecord()), parseAtomSymbol(b.getRecord()))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private int addInferredBonds(IAtomContainer molecule, IAtomContainer reference, int referenceBondCount) {
+        IBond[] conectBonds = AtomContainerManipulator.getBondArray(molecule);
+
+        int inferredBondCount = -1;
+        if (reference != null) {
+            molecule.removeAllBonds();
+            for (int i = 0; i < molecule.getAtomCount(); i++) {
+                molecule.getAtom(i).setCovalentRadius(reference.getAtom(i).getCovalentRadius());
+            }
+            for (int i = 0; i < referenceBondCount; i++) {
+                IBond bond = reference.getBond(i);
+                molecule.addBond(reference.indexOf(bond.getBegin()), reference.indexOf(bond.getEnd()), bond.getOrder());
+            }
+            inferredBondCount = referenceBondCount;
+        } else if (createBondsWithRebondTool(molecule)) {
+            inferredBondCount = molecule.getBondCount();
         }
 
+        // The inferred bonds stay at the start of the bond list for reuse.
+        for (IBond bond : conectBonds) {
+            if (molecule.getBond(bond.getBegin(), bond.getEnd()) == null) {
+                molecule.addBond(bond);
+            }
+        }
+        return inferredBondCount;
+    }
+
+    private boolean createBondsWithRebondTool(IAtomContainer molecule) {
         RebondTool tool = new RebondTool(2.0, 0.5, 0.5);
         try {
             AtomTypeFactory factory = AtomTypeFactory.getInstance("org/openscience/cdk/config/data/jmol_atomtypes.txt",
@@ -519,14 +574,11 @@ public class PDBReader extends DefaultChemObjectReader {
                 }
             }
             tool.rebond(molecule);
+            return true;
         } catch (Exception e) {
             logger.error("Could not rebond the polymer: " + e.getMessage());
             logger.debug(e);
-        }
-        for (IBond bond : conectBonds) {
-            if (molecule.getBond(bond.getBegin(), bond.getEnd()) == null) {
-                molecule.addBond(bond);
-            }
+            return false;
         }
     }
 
