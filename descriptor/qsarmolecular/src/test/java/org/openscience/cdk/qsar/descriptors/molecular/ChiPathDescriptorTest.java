@@ -310,4 +310,18 @@ class ChiPathDescriptorTest extends MolecularDescriptorTest {
     //        Assert.assertEquals(0.489996, ret.get(8), 0.00001);
     //    }
 
+    /**
+     * The charge changes the number of valence electrons (N+ 4, O- 7, S+ 5) but not the number of core electrons.
+     */
+    @Test
+    void chargedAtoms() throws Exception {
+        SmilesParser sp = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+
+        DoubleArrayResult nitromethane = (DoubleArrayResult) descriptor.calculate(sp.parseSmiles("C[N+](=O)[O-]")).getValue();
+        Assertions.assertEquals(1 + 1 / Math.sqrt(4) + 1 / Math.sqrt(6) + 1 / Math.sqrt(7), nitromethane.get(8), 0.0001);
+        Assertions.assertEquals(1 / Math.sqrt(4) + 1 / Math.sqrt(4 * 6) + 1 / Math.sqrt(4 * 7), nitromethane.get(9), 0.0001);
+
+        DoubleArrayResult sulfonium = (DoubleArrayResult) descriptor.calculate(sp.parseSmiles("C[S+](C)C")).getValue();
+        Assertions.assertEquals(3 / Math.sqrt(5 / 9d), sulfonium.get(9), 0.0001);
+    }
 }

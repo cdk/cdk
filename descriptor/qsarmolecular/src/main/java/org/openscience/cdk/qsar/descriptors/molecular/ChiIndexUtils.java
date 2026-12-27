@@ -144,7 +144,9 @@ class ChiIndexUtils {
                 int zv = getValenceElectronCount(atom);
 
                 int hsupp = atom.getImplicitHydrogenCount();
-                double deltav = (double) (zv - hsupp) / (double) (z - zv - 1);
+                // the charge changes the number of valence electrons but not the number of core electrons
+                int core = z - (zv + atom.getFormalCharge());
+                double deltav = (double) (zv - hsupp) / (double) (core - 1);
 
                 prod = prod * deltav;
             }
