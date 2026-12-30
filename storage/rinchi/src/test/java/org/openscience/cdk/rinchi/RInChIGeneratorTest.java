@@ -26,6 +26,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.Mockito;
 import org.openscience.cdk.Bond;
 import org.openscience.cdk.CDKConstants;
+import org.openscience.cdk.exception.InvalidSmilesException;
 import org.openscience.cdk.interfaces.*;
 import org.openscience.cdk.io.IChemObjectReader.Mode;
 import org.openscience.cdk.io.MDLRXNV2000Reader;
@@ -544,6 +545,22 @@ class RInChIGeneratorTest {
         assertThat(generator1.getLongRInChIKey().charAt(18)).isEqualTo('F');
         assertThat(generatorEquilibrium.getLongRInChIKey().charAt(18)).isEqualTo('E');
         assertThat(generator2.getLongRInChIKey().charAt(18)).isEqualTo('B');
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @CsvSource({
+            "CC(=O)O[2H]>>CCO, Short-RInChIKey=SA-FUHFF-QTBSBXVTEA-LFQSCWFLJH-UHFFFADPSC-NBIRI-NUHFF-NUHFF-ZZZ, "
+                    + "Web-RInChIKey=JJFIATRHOHEHANLZS-NRLEKZMBSTIRUSA",
+            "CC(=O)O>>CCO, Short-RInChIKey=SA-FUHFF-QTBSBXVTEA-LFQSCWFLJH-UHFFFADPSC-NUHFF-NUHFF-NUHFF-ZZZ, "
+                    + "Web-RInChIKey=JJFIATRHOHEHANLZS-NUHFFFADPSCTJSA"
+    })
+    void generateKeys_mobileHydrogen_test(final String smiles, final String shortKey, final String webKey)
+            throws InvalidSmilesException {
+        final IReaction reaction = new SmilesParser(BUILDER).parseReactionSmiles(smiles);
+        final RInChIGenerator generator = new RInChIGenerator().generate(reaction);
+        Assertions.assertAll(
+                () -> assertThat(generator.getShortRInChIKey()).isEqualTo(shortKey),
+                () -> assertThat(generator.getWebRInChIKey()).isEqualTo(webKey));
     }
 
     @Test

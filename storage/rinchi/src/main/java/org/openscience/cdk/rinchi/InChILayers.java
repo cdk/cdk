@@ -100,6 +100,7 @@ final class InChILayers {
             throw new RInChIException("InChI string must start with " + RInChIConstants.INCHI_STD_HEADER.substring(0, 6) + ".");
 
         boolean isEmpiricalFormula = true;
+        boolean inMinorLayers = false;
         final StringBuilder majorLayers = new StringBuilder();
         final StringBuilder minorLayers = new StringBuilder();
 
@@ -121,10 +122,14 @@ final class InChILayers {
                     case 'c': // skeletal connections
                     case 'h': // hydrogen layer
                     case 'q': // charge layer (net charge of core parent structure)
-                        majorLayers.append(layer);
+                        (inMinorLayers ? minorLayers : majorLayers).append(layer);
                         break;
                     case 'p': // protonation/deprotonation layer
-                        protonCount += Integer.parseInt(layer.substring(2));
+                        if (inMinorLayers) {
+                            minorLayers.append(layer);
+                        } else {
+                            protonCount += Integer.parseInt(layer.substring(2));
+                        }
                         break;
                     case 't': // stereochemistry layer, tetrahedral center
                     case 'm': // stereochemistry, indicator
@@ -133,6 +138,7 @@ final class InChILayers {
                     case 'i': // isotopic layer
                     case 'f': // fixed hydrogens layer (fixed position of tautomeric hydrogens)
                     case 'r': // reconnected layer
+                        inMinorLayers = true;
                         minorLayers.append(layer);
                         break;
                     default:
