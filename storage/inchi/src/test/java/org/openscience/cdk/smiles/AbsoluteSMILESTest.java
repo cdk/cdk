@@ -42,6 +42,27 @@ import static org.hamcrest.CoreMatchers.is;
  */
 class AbsoluteSMILESTest {
 
+    private static final int CANONICAL_TETRAHEDRAL = SmiFlavor.Canonical | SmiFlavor.StereoTetrahedral;
+
+    @Test
+    void canonicalTetrahedralNitromethane() throws Exception {
+        test(new SmilesGenerator(CANONICAL_TETRAHEDRAL), "C[N+](=O)[O-]", "C[N+]([O-])=O");
+    }
+
+    @Test
+    void canonicalTetrahedralNitrobenzene() throws Exception {
+        test(new SmilesGenerator(CANONICAL_TETRAHEDRAL), "c1ccccc1[N+](=O)[O-]", "c1ccccc1[N+]([O-])=O");
+    }
+
+    @Test
+    void canonicalTetrahedralKeepsStereo() throws Exception {
+        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        SmilesGenerator sg = new SmilesGenerator(CANONICAL_TETRAHEDRAL);
+        String smiles = sg.create(sp.parseSmiles("F[C@](Cl)(Br)I"));
+        Assertions.assertEquals(smiles, sg.create(sp.parseSmiles("Cl[C@@](F)(Br)I")));
+        Assertions.assertNotEquals(smiles, sg.create(sp.parseSmiles("F[C@@](Cl)(Br)I")));
+    }
+
     @Test
     void myo_inositol() throws Exception {
         test("O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@H](O)[C@@H]1O", "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@@H](O)[C@H]1O",
@@ -152,9 +173,11 @@ class AbsoluteSMILESTest {
     }
 
     static void test(String... inputs) throws Exception {
+        test(SmilesGenerator.absolute(), inputs);
+    }
 
+    private static void test(SmilesGenerator sg, String... inputs) throws Exception {
         SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
-        SmilesGenerator sg = SmilesGenerator.absolute();
 
         Set<String> output = new HashSet<>();
 
