@@ -151,6 +151,24 @@ class AbsoluteSMILESTest {
         });
     }
 
+    @Test
+    void protons() throws Exception {
+        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        for (int flavour : new int[]{SmiFlavor.Absolute, SmiFlavor.UniversalSmiles}) {
+            SmilesGenerator sg = new SmilesGenerator(flavour);
+            Assertions.assertEquals("[H+]", sg.create(sp.parseSmiles("[H+]")));
+            Assertions.assertEquals("[H+].[H+]", sg.create(sp.parseSmiles("[H+].[H+]")));
+            Assertions.assertEquals("[2H+].[H+]", sg.create(sp.parseSmiles("[2H+].[H+]")));
+            Assertions.assertEquals("[2H+].[H+]", sg.create(sp.parseSmiles("[H+].[2H+]")));
+        }
+    }
+
+    @Test
+    void protonAgent() throws Exception {
+        SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        Assertions.assertEquals("C=C>[H+]>CCO", SmilesGenerator.absolute().create(sp.parseReactionSmiles("C=C>[H+]>CCO")));
+    }
+
     static void test(String... inputs) throws Exception {
 
         SmilesParser sp = new SmilesParser(SilentChemObjectBuilder.getInstance());
