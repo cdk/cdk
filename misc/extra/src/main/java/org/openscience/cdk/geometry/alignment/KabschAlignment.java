@@ -22,6 +22,7 @@ package org.openscience.cdk.geometry.alignment;
 
 import Jama.EigenvalueDecomposition;
 import Jama.Matrix;
+import Jama.SingularValueDecomposition;
 import org.openscience.cdk.config.Isotopes;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.interfaces.IAtom;
@@ -330,35 +331,33 @@ public class KabschAlignment {
             a[i][0] = tmp2;
         }
 
-        // make sure that the a3 = a1 x a2
-        a[0][2] = (a[1][0] * a[2][1]) - (a[1][1] * a[2][0]);
-        a[1][2] = (a[0][1] * a[2][0]) - (a[0][0] * a[2][1]);
-        a[2][2] = (a[0][0] * a[1][1]) - (a[0][1] * a[1][0]);
-
-        // lets work out the b vectors
-        double[][] b = new double[3][3];
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                for (int k = 0; k < 3; k++) {
-                    b[i][j] += R[i][k] * a[k][j];
+        double[][] b;
+        if (mu[1] < Double.MIN_NORMAL || mu[1] <= Math.sqrt(Math.ulp(1.0)) * mu[0]) {
+            // R'R squares the singular values. Recover both bases directly from
+            // the covariance when the second direction is poorly resolved.
+            SingularValueDecomposition svd = new Matrix(tR).svd();
+            a = svd.getU().getArray();
+            b = svd.getV().getArray();
+        } else {
+            b = new double[3][3];
+            for (int j = 0; j < 2; j++) {
+                double norm = 0;
+                for (int i = 0; i < 3; i++) {
+                    for (int k = 0; k < 3; k++)
+                        b[i][j] += R[i][k] * a[k][j];
+                    b[i][j] /= Math.sqrt(mu[j]);
+                    norm += b[i][j] * b[i][j];
                 }
-                b[i][j] = b[i][j] / Math.sqrt(mu[j]);
+                norm = Math.sqrt(norm);
+                for (int i = 0; i < 3; i++)
+                    b[i][j] /= norm;
             }
         }
 
-        // normalize and set b3 = b1 x b2
-        double norm1 = 0.;
-        double norm2 = 0.;
-        for (int i = 0; i < 3; i++) {
-            norm1 += b[i][0] * b[i][0];
-            norm2 += b[i][1] * b[i][1];
-        }
-        norm1 = Math.sqrt(norm1);
-        norm2 = Math.sqrt(norm2);
-        for (int i = 0; i < 3; i++) {
-            b[i][0] = b[i][0] / norm1;
-            b[i][1] = b[i][1] / norm2;
-        }
+        // Complete both bases with a cross product so the rotation is proper.
+        a[0][2] = (a[1][0] * a[2][1]) - (a[1][1] * a[2][0]);
+        a[1][2] = (a[0][1] * a[2][0]) - (a[0][0] * a[2][1]);
+        a[2][2] = (a[0][0] * a[1][1]) - (a[0][1] * a[1][0]);
         b[0][2] = (b[1][0] * b[2][1]) - (b[1][1] * b[2][0]);
         b[1][2] = (b[0][1] * b[2][0]) - (b[0][0] * b[2][1]);
         b[2][2] = (b[0][0] * b[1][1]) - (b[0][1] * b[1][0]);
