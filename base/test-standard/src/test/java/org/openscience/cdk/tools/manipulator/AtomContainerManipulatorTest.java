@@ -1047,6 +1047,16 @@ class AtomContainerManipulatorTest {
         Assertions.assertEquals(0.749432, totalAbudance, 0.000001);
     }
 
+    @Test
+    void testGetTotalNaturalAbundance_LongChainWithImplicitHydrogens() throws Exception {
+        SmilesParser parser = new SmilesParser(DefaultChemObjectBuilder.getInstance());
+        IAtomContainer mol = parser.parseSmiles(String.join("", Collections.nCopies(51, "C")));
+        for (IAtom atom : mol.atoms())
+            atom.setNaturalAbundance(98.93);
+
+        Assertions.assertEquals(0.570865769, AtomContainerManipulator.getTotalNaturalAbundance(mol), 0.000001);
+    }
+
     /**
      * Test total positive formal charge.
      *

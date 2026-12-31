@@ -502,6 +502,22 @@ class MolecularFormulaManipulatorTest {
         Assertions.assertEquals(0.25694761, totalAbudance, 0.000001);
     }
 
+    @Test
+    void testGetTotalNaturalAbundance_Triolein() {
+        IMolecularFormula formula = new MolecularFormula();
+        IIsotope carbon = builder.newInstance(IIsotope.class, "C");
+        IIsotope hydrogen = builder.newInstance(IIsotope.class, "H");
+        IIsotope oxygen = builder.newInstance(IIsotope.class, "O");
+        carbon.setNaturalAbundance(98.93);
+        hydrogen.setNaturalAbundance(99.9885);
+        oxygen.setNaturalAbundance(99.757);
+        formula.addIsotope(carbon, 57);
+        formula.addIsotope(hydrogen, 104);
+        formula.addIsotope(oxygen, 6);
+
+        Assertions.assertEquals(0.527426974, MolecularFormulaManipulator.getTotalNaturalAbundance(formula), 0.000001);
+    }
+
     /** Test Double-Bond-Equivalent (DBE) calculation */
     @Test
     void testGetDBE_IMolecularFormula() throws Exception {
