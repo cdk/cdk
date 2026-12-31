@@ -1794,6 +1794,17 @@ class AtomContainerManipulatorTest {
     }
 
     @Test
+    void getMassMostAbundantSelenomethionine() throws InvalidSmilesException {
+        SmilesParser smipar = new SmilesParser(SilentChemObjectBuilder.getInstance());
+        IAtomContainer mol = smipar.parseSmiles("C[Se]CCC(N)C(=O)O");
+        // 80Se is the most abundant isotope (49.6%)
+        assertThat(AtomContainerManipulator.getMass(mol, MostAbundant),
+                   closeTo(197.0, 0.01));
+        assertThat(AtomContainerManipulator.getMass(mol, MostAbundant),
+                   closeTo(AtomContainerManipulator.getMass(mol, MonoIsotopic), 0.001));
+    }
+
+    @Test
     void getMassCranbin() {
         IChemObjectBuilder bldr = SilentChemObjectBuilder.getInstance();
         IAtomContainer mol =

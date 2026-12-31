@@ -353,22 +353,49 @@ public class AtomContainerManipulator {
         }
     };
 
-    private static double getDistMass(List<IIsotope> isos, int idx, int count) {
-        if (count == 0)
+    /**
+     * Find the most probable number of each isotope when 'count' atoms are
+     * drawn from the natural abundances, i.e. the mode of the multinomial
+     * distribution. Each isotope occurs at least floor(count * p) times, the
+     * remaining atoms are added one by one to the isotope that gives the
+     * largest increase in probability: p / (n + 1).
+     *
+     * @param isotopes the isotopes of an element
+     * @param count    the number of atoms
+     * @return the number of each isotope, null if none has a natural abundance
+     */
+    private static int[] getMostAbundantCounts(List<IIsotope> isotopes, int count) {
+        double total = 0;
+        for (IIsotope isotope : isotopes)
+            total += isotope.getNaturalAbundance();
+        if (total <= 0)
+            return null;
+        int[] counts = new int[isotopes.size()];
+        int   remain = count;
+        for (int i = 0; i < counts.length; i++) {
+            counts[i] = (int) (count * (isotopes.get(i).getNaturalAbundance() / total));
+            remain -= counts[i];
+        }
+        for (; remain > 0; remain--) {
+            int best = 0;
+            for (int i = 1; i < counts.length; i++) {
+                if (isotopes.get(i).getNaturalAbundance() * (counts[best] + 1) >
+                    isotopes.get(best).getNaturalAbundance() * (counts[i] + 1))
+                    best = i;
+            }
+            counts[best]++;
+        }
+        return counts;
+    }
+
+    private static double getDistMass(List<IIsotope> isos, int count) {
+        int[] counts = getMostAbundantCounts(isos, count);
+        if (counts == null)
             return 0;
-        double frac = 100d;
-        double res  = 0;
-        for (int i = 0; i < idx; i++)
-            frac -= isos.get(i).getNaturalAbundance();
-        double p    = isos.get(idx).getNaturalAbundance() / frac;
-        if (p >= 1.0)
-            return count * isos.get(idx).getExactMass();
-        double kMin = (count + 1) * (1 - p) - 1;
-        double kMax = (count + 1) * (1 - p);
-        if ((int) Math.ceil(kMin) == (int) Math.floor(kMax)) {
-            int k = (int) kMax;
-            res = (count - k) * getExactMass(isos.get(idx));
-            res += getDistMass(isos, idx + 1, k);
+        double res = 0;
+        for (int i = 0; i < counts.length; i++) {
+            if (counts[i] > 0)
+                res += counts[i] * getExactMass(isos.get(i));
         }
         return res;
     }
@@ -461,7 +488,7 @@ public class AtomContainerManipulator {
                         continue;
                     List<IIsotope> isotopes = new ArrayList<>(Isotopes.get(atno));
                     isotopes.sort(NAT_ABUN_COMP);
-                    mass += getDistMass(isotopes, 0, mf[atno]);
+                    mass += getDistMass(isotopes, mf[atno]);
                 }
                 break;
         }

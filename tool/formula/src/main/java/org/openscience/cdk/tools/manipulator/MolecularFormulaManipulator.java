@@ -1567,43 +1567,68 @@ public class MolecularFormulaManipulator {
     }
 
     /**
-     * Helper method for adding isotope distributions to a MF. The method adds
-     * a distribution of isotopes by splitting the set of isotopes in two,
-     * the one under consideration (specified by 'idx') and the remaining to be
-     * considered ('&gt;idx'). The inflection point is calculate as 'k'
-     * &le 'count' isotopes added. If there are remaining isotopes the method
-     * calls it's self with 'idx+1' and 'count := k'.
+     * Find the most probable number of each isotope when 'count' atoms are
+     * drawn from the natural abundances, i.e. the mode of the multinomial
+     * distribution. Each isotope occurs at least floor(count * p) times, the
+     * remaining atoms are added one by one to the isotope that gives the
+     * largest increase in probability: p / (n + 1).
+     *
+     * @param isotopes the isotopes of an element
+     * @param count    the number of atoms
+     * @return the number of each isotope, null if none has a natural abundance
+     */
+    private static int[] getMostAbundantCounts(List<IIsotope> isotopes, int count) {
+        double total = 0;
+        for (IIsotope isotope : isotopes)
+            total += isotope.getNaturalAbundance();
+        if (total <= 0)
+            return null;
+        int[] counts = new int[isotopes.size()];
+        int   remain = count;
+        for (int i = 0; i < counts.length; i++) {
+            counts[i] = (int) (count * (isotopes.get(i).getNaturalAbundance() / total));
+            remain -= counts[i];
+        }
+        for (; remain > 0; remain--) {
+            int best = 0;
+            for (int i = 1; i < counts.length; i++) {
+                if (isotopes.get(i).getNaturalAbundance() * (counts[best] + 1) >
+                    isotopes.get(best).getNaturalAbundance() * (counts[i] + 1))
+                    best = i;
+            }
+            counts[best]++;
+        }
+        return counts;
+    }
+
+    /**
+     * Helper method for adding the most abundant isotope distribution of an
+     * element to a MF.
      *
      * @param mf       the molecular formula to update
      * @param isotopes the isotopes, sorted most abundance to least
-     * @param idx      which isotope we're currently considering
-     * @param count    the number of isotopes remaining to select from
+     * @param count    the number of atoms
      * @return the distribution is unique (or not)
      */
     private static boolean addIsotopeDist(IMolecularFormula mf,
                                           List<IIsotope> isotopes,
-                                          int idx, int count) {
-        if (count == 0)
-            return true;
-        double frac = 100d;
-        for (int i = 0; i < idx; i++)
-            frac -= isotopes.get(i).getNaturalAbundance();
-        double p = isotopes.get(idx).getNaturalAbundance() / frac;
-
-        if (p >= 1.0) {
-            mf.addIsotope(isotopes.get(idx), count);
-            return true;
+                                          int count) {
+        int[] counts = getMostAbundantCounts(isotopes, count);
+        if (counts == null)
+            return false;
+        for (int i = 0; i < counts.length; i++) {
+            if (counts[i] == 0)
+                continue;
+            // equally probable if one atom can be changed to another isotope
+            for (int j = 0; j < counts.length; j++) {
+                double pi = isotopes.get(i).getNaturalAbundance() * (counts[j] + 1);
+                double pj = isotopes.get(j).getNaturalAbundance() * counts[i];
+                if (i != j && Math.abs(pi - pj) < 1e-9 * pi)
+                    return false; // multiple are most abundant
+            }
+            mf.addIsotope(isotopes.get(i), counts[i]);
         }
-
-        double kMin = (count + 1) * (1 - p) - 1;
-        double kMax = (count + 1) * (1 - p);
-        if ((int) Math.ceil(kMin) == (int) Math.floor(kMax)) {
-            int k = (int) kMax;
-            mf.addIsotope(isotopes.get(idx), count - k);
-            // recurse with remaining
-            return addIsotopeDist(mf, isotopes, idx + 1, k);
-        }
-        return false; // multiple are most abundant
+        return true;
     }
 
     /**
@@ -1623,7 +1648,7 @@ public class MolecularFormulaManipulator {
             if (iso.getMassNumber() == null || iso.getMassNumber() == 0) {
                 List<IIsotope> isotopes = new ArrayList<>(Isotopes.get(iso.getAtomicNumber()));
                 isotopes.sort(NAT_ABUN_COMP);
-                if (!addIsotopeDist(res, isotopes, 0, count))
+                if (!addIsotopeDist(res, isotopes, count))
                     return null;
             } else
                 res.addIsotope(iso, count);

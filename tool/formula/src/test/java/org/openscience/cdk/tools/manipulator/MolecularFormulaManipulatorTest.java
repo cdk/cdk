@@ -1406,13 +1406,39 @@ class MolecularFormulaManipulatorTest {
 
     // Iron has 4 stable isotopes, 54 @ 5.85%, 56 @ 91.57%, 57 @ 2.12%, and
     // 58 @ 0.28%. Given 100 iron's we expected ~6 @ 54, ~92 @ 56 and 2 @ 57
+    // on average, the single most probable combination is 5, 93 and 2 (p=0.03442)
+    // just ahead of 6, 92 and 2 (p=0.03399)
     @Test
     void getMostAbundantFe100() {
         IMolecularFormula mf = new MolecularFormula();
         mf.addIsotope(new Atom("Fe"), 100);
         IMolecularFormula mamf = MolecularFormulaManipulator.getMostAbundant(mf);
         assertThat(MolecularFormulaManipulator.getString(mamf, false, true),
-                   is("[54]Fe6[56]Fe92[57]Fe2"));
+                   is("[54]Fe5[56]Fe93[57]Fe2"));
+    }
+
+    private static void assertMostAbundant(String str, String expected) {
+        IMolecularFormula mf = MolecularFormulaManipulator.getMolecularFormula(str,
+                                                                               SilentChemObjectBuilder.getInstance());
+        IMolecularFormula mamf = MolecularFormulaManipulator.getMostAbundant(mf);
+        assertThat(MolecularFormulaManipulator.getString(mamf, false, true), is(expected));
+    }
+
+    // the most abundant isotope of these elements is less than 50%
+    @Test
+    void getMostAbundantSingleAtom() {
+        assertMostAbundant("Se", "[80]Se");
+        assertMostAbundant("Sn", "[120]Sn");
+        assertMostAbundant("Pt", "[195]Pt");
+        assertMostAbundant("Hg", "[202]Hg");
+    }
+
+    @Test
+    void getMostAbundantMultipleAtoms() {
+        assertMostAbundant("Se2", "[80]Se2");
+        assertMostAbundant("Se3", "[78]Se[80]Se2");
+        assertMostAbundant("Sn2", "[118]Sn[120]Sn");
+        assertMostAbundant("S19", "[32]S19");
     }
 
     @Test
