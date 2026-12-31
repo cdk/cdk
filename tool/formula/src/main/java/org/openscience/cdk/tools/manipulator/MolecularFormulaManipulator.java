@@ -1017,9 +1017,9 @@ public class MolecularFormulaManipulator {
         double abundance = 1.0;
         for (IIsotope isotope : formula.isotopes()) {
             if (isotope.getNaturalAbundance() == null) return 0.0;
-            abundance = abundance * Math.pow(isotope.getNaturalAbundance(), formula.getIsotopeCount(isotope));
+            abundance *= Math.pow(isotope.getNaturalAbundance() / 100.0, formula.getIsotopeCount(isotope));
         }
-        return abundance / Math.pow(100, getAtomCount(formula));
+        return abundance;
     }
 
     /**

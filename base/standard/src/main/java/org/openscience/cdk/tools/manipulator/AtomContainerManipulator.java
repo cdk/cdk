@@ -536,20 +536,16 @@ public class AtomContainerManipulator {
      */
     public static double getTotalNaturalAbundance(IAtomContainer atomContainer) {
         double abundance = 1.0;
-        double hAbundance = Isotopes.major(IElement.H).getNaturalAbundance();
-        int nImplH = 0;
+        double hAbundance = Isotopes.major(IElement.H).getNaturalAbundance() / 100.0;
 
         for (IAtom atom : atomContainer.atoms()) {
             if (atom.getImplicitHydrogenCount() == null)
                 throw new IllegalArgumentException("an atom had with unknown (null) implicit hydrogens");
-            abundance *= atom.getNaturalAbundance();
+            abundance *= atom.getNaturalAbundance() / 100.0;
             for (int h = 0; h < atom.getImplicitHydrogenCount(); h++)
                 abundance *= hAbundance;
-            nImplH += atom.getImplicitHydrogenCount();
         }
-        int acount = atomContainer.getAtomCount();
-        return abundance / Math.pow(100, (double)nImplH + acount);
-
+        return abundance;
     }
 
     /**
