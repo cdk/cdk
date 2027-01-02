@@ -1,5 +1,6 @@
-/* Copyright (C) 2025  Rajarshi Guha <rajarshi.guha@gmail.com>
+/* Copyright (C) 2026  Rajarshi Guha <rajarshi.guha@gmail.com>
  *                     Tom Weiß <tom.weiss@uni-jena.de>
+ *                     Jonas Schaub <jonas.schaub@uni-jena.de>
  *
  * Contact: cdk-devel@lists.sourceforge.net
  *
@@ -49,10 +50,19 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * Performs exhaustive fragmentation of molecules by breaking single non-ring,
- * non-terminal bonds in all combinations. If it is not possible to generate
- * fragments, an empty list is returned. Non-terminal bonds are those connected
- * to heavy atoms that respectively have another bond to a heavy atom.
+ * Performs exhaustive fragmentation of molecules by breaking all single, non-ring,
+ * non-terminal bonds in all possible combinations.
+ * <p>
+ * <strong>Splittable bonds:</strong> A bond is split only if it is (1) a single
+ * bond, (2) is not part of a ring, and (3) each of its two atoms is not a hydrogen
+ * atom and is bonded to at least one further atom besides the other atom of
+ * that bond that is not a hydrogen atom (see
+ * {@link #getSplittableBonds(IAtomContainer)}), i.e. the bond is non-terminal
+ * with regard to the heavy atoms in the molecule.
+ * <p>
+ * If it is not possible to generate
+ * fragments, {@link #getFragments()} and {@link #getFragmentsAsContainers()}
+ * return empty arrays.
  * <p>
  * <strong>Limit on splittable bonds:</strong> All 2^n - 1 combinations of
  * the n splittable bonds of a molecule are enumerated. Therefore, molecules
@@ -68,10 +78,16 @@ import java.util.Set;
  *     returned.</li>
  * <li>Fragments are returned with open valences, where a bond has been split.</li>
  * <li>The fragmentation splits at a maximum tree depth of 27, meaning that
- *     maximum 27 bonds are split in one run.</li>
- * <li>The SMILES code of the fragments is generated with {@link SmiFlavor#Unique}
- *     and {@link SmiFlavor#UseAromaticSymbols}.</li>
- * <li>Stereo information is disregarded</li>
+ *     maximum 27 bonds are split in one run. I.e. a molecule with 28 or more splittable
+ *     bonds will not generate those fragments that require all its bonds being split
+ *     simultaneously.</li>
+ * <li>The SMILES codes of the fragments, which are used for internal deduplication and
+ *     as a possible return value format, are generated with {@link SmiFlavor#Unique}
+ *     and {@link SmiFlavor#UseAromaticSymbols}. These SMILES codes contain <strong>no</strong>
+ *     mass numbers, so fragments that differ only in isotopes are
+ *     deduplicated. Note that this also means that aromaticity detection done prior to
+ *     the fragmentation influences the results.</li>
+ * <li>Stereo information is disregarded.</li>
  * </ul>
  * However, users can modify these settings, with the exception that the
  * maximum tree depth must be between 1 and {@link #MAX_SPLITTABLE_BONDS} (30).
@@ -82,43 +98,48 @@ import java.util.Set;
  * fragment may be incorrectly assigned as chiral even if it is not
  * anymore because some of its substituents are now equal.
  * <p>
- * <strong>Example:</strong>the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
+ * <strong>Example:</strong> the chiral molecule {@code CC[C@@H](Cl)CCCC} will, i.a.,
  * produce the fragment {@code CC[C@@H](Cl)CC} where the stereo configuration is
  * preserved but the structure is actually not chiral anymore.
  * </p>
- * </p>
+ * <p>
  * <strong>Note on Stereochemistry and SMILES:</strong>
  * For stereochemical information to be included in the SMILES strings
- * returned by {@link #getFragments()}, the `smilesGenerator` used by this
+ * returned by {@link #getFragments()}, the {@link SmilesGenerator} used by this
  * fragmenter must be configured with the {@link SmiFlavor#Stereo} flag.
  * If the flag is not set, the SMILES will not contain stereochemistry,
- * even if this setting is enabled and the underlying {@code IAtomContainer}
+ * even if the preserve stereo setting is enabled and the underlying {@code IAtomContainer}
  * objects have stereo elements.
  * </p>
  * <p>
  * <strong>Fragment Deduplication:</strong>
- * The `ExhaustiveFragmenter` uses unique SMILES strings for internal
+ * The {@code ExhaustiveFragmenter} uses unique SMILES strings for internal
  * deduplication of generated fragments. This means that after a fragment is
  * generated, its unique SMILES representation is computed (using the default or
- * user specified {@link SmilesGenerator}). Be aware that stereo information is
- * only copied and checked for deduplication if
- * {@link ExhaustiveFragmenter#setPreserveStereo} is set to true and the
- * specified {@link SmilesGenerator} has {@link SmiFlavor#Stereo}. If a fragment
- * with the same canonical SMILES has already been generated and stored, the new
- * fragment is considered a duplicate and is not added to the results.
+ * user specified {@link SmilesGenerator}). If a fragment with the same
+ * canonical SMILES has already been generated and stored, the new fragment is
+ * considered a duplicate and is not added to the results. Be aware that stereo
+ * elements are copied to the fragments only if
+ * {@link ExhaustiveFragmenter#setPreserveStereo} is set to true, independent of
+ * the {@link SmilesGenerator}. They are written to the SMILES codes, and are
+ * thereby considered in the deduplication, only if, in addition, the
+ * {@link SmilesGenerator} given to the constructor has {@link SmiFlavor#Stereo}.
+ * Otherwise, fragments that differ only in their stereo configuration are
+ * deduplicated.
  * <p>
  * This deduplication strategy is particularly important when considering the
  * {@link Saturation} setting:
  * <ul>
- * <li>If fragments are {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS}, the
- * saturation process might lead to a canonical SMILES that is identical to a
- * fragment obtained via a different bond cleavage, or a fragment that appears
- * different due to explicit hydrogen representation but becomes identical when
- * canonicalized.</li>
- * <li>For example, an unsaturated fragment like `[CH]1CCCCC1` (cyclohexyl
- * radical) might deduplicate with a saturated `C1CCCCC1` (cyclohexane) if
- * `HYDROGEN_SATURATED_FRAGMENTS` is enabled and both forms canonicalize to the
- * same SMILES depending on the exact SMILES generator and atom properties.</li>
+ * <li>Unsaturated fragments that have the same atoms but were cut at
+ * different bonds have open valences at different atoms, so they get
+ * different SMILES codes and are all returned. With
+ * {@link Saturation#HYDROGEN_SATURATED_FRAGMENTS}, the open valences are
+ * filled with hydrogen atoms, so such fragments can become the same molecule
+ * and are returned only once.</li>
+ * <li>For example, the unsaturated fragments {@code [C]1CCC([CH2])C1} and
+ * {@code [CH2][C]1C[CH]CC1}, cut from different bonds of the same molecule,
+ * both become methylcyclopentane ({@code CC1CCCC1}) when saturated with
+ * hydrogen atoms.</li>
  * <li>It is crucial to understand that the uniqueness is based solely on the
  * canonical SMILES string, not on the exact atom-by-atom identity or origin
  * within the original molecule.</li>
@@ -127,6 +148,9 @@ import java.util.Set;
  * in isotopes are deduplicated. Use a {@link SmilesGenerator} with
  * {@link SmiFlavor#AtomicMass} to distinguish them.</li>
  * </ul>
+ * <p>
+ * The returned fragments are built from copies of atoms and bonds of the given atom containers.
+ * Many properties are copied, but 2D/3D coordinates, hybridization, and property maps are not copied.
  * <p>
  * <strong>Example Usage:</strong>
  * <pre>{@code
@@ -157,14 +181,15 @@ import java.util.Set;
  *
  * @author Rajarshi Guha
  * @author Tom Weiß
+ * @author Jonas Schaub
  * @cdk.module  fragment
  * @cdk.keyword fragment
  */
 public class ExhaustiveFragmenter implements IFragmenter {
 
     /**
-     * Specifies whether generated fragments should be saturated (hydrogens added)
-     * or unsaturated.
+     * Specifies whether generated fragments should be saturated (hydrogens or
+     * pseudo atoms added) or unsaturated.
      */
     public enum Saturation {
         /**
@@ -174,7 +199,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
         HYDROGEN_SATURATED_FRAGMENTS,
 
         /**
-         * Fragments will be saturated with R atoms.
+         * Fragments will be saturated with R atoms, i.e. {@link IPseudoAtom}
+         * instances labeled "R" with attachment point number 1. They do not
+         * count for the minimum fragment size.
          */
         R_SATURATED_FRAGMENTS,
 
@@ -198,6 +225,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     private static final int DEFAULT_MIN_FRAG_SIZE = 6;
     private static final Saturation DEFAULT_SATURATION =
             Saturation.UNSATURATED_FRAGMENTS;
+    // excludes stereo information
     private static final SmilesGenerator DEFAULT_SMILES_GENERATOR =
             new SmilesGenerator(
                     SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols
@@ -206,15 +234,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
     // bond combinations are enumerated (see MAX_SPLITTABLE_BONDS)
     private static final int DEFAULT_INCLUSIVE_MAX_TREE_DEPTH = 27;
     private static final boolean DEFAULT_COPY_STEREO_INFO = false;
+    private static final ILoggingTool logger =
+            LoggingToolFactory.createLoggingTool(ExhaustiveFragmenter.class);
+
+    private final SmilesGenerator smilesGenerator;
 
     private Map<String, IAtomContainer> fragMap;
-    private final SmilesGenerator smilesGenerator;
     private int inclusiveMaxTreeDepth;
     private int minFragSize;
     private Saturation saturationSetting;
     private boolean preserveStereo;
-    private static final ILoggingTool logger =
-            LoggingToolFactory.createLoggingTool(ExhaustiveFragmenter.class);
 
     /**
      * Constructs an ExhaustiveFragmenter with the default settings:
@@ -305,23 +334,35 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <li>inclusive max tree depth</li>
      * <li>saturation setting</li>
      * <li>preservation of stereochemistry information</li>
-     * <ul/>
+     * </ul>
      *
      * @param smilesGenerator the {@link SmilesGenerator} instance to use for
      *                        creating SMILES strings
      *                        for fragment deduplication and retrieval.
+     *                        Fragments that get the same SMILES string are
+     *                        deduplicated, so e.g. isotopes are only
+     *                        distinguished if the generator has
+     *                        {@link SmiFlavor#AtomicMass}. Use
+     *                        <code>new SmilesGenerator(SmiFlavor.Unique | SmiFlavor.UseAromaticSymbols)</code>
+     *                        to match the default behavior.
      * @param minFragSize minimum number of atoms in a valid fragment
-     *                    (excluding implicit hydrogen).
+     *                    (excluding implicit hydrogen). Must be at
+     *                    least 1. Use <code>6</code> to match the default
+     *                    behavior.
      * @param saturationSetting determines whether fragments should be saturated
-     *                          (with hydrogens or R-atoms) or unsaturated.
+     *                          (with hydrogens or R-atoms) or unsaturated. Use
+     *                          <code>Saturation.UNSATURATED_FRAGMENTS</code>
+     *                          to match the default behavior.
      * @param inclusiveMaxTreeDepth represents the maximum number of bonds that
      *                              will be split for a fragmentation; must be
-     *                              between 1 and {@link #MAX_SPLITTABLE_BONDS}.
+     *                              between 1 and {@link #MAX_SPLITTABLE_BONDS}. Use
+     *                              <code>27</code> to match the default behavior.
      * @param preserveStereo signals whether to attempt to copy stereochemical
      *                       information from the original molecule to the
      *                       generated fragments. <strong>Warning:</strong> This
      *                       process is not reliable and can lead to incorrect
-     *                       stereochemistry in the resulting fragments.
+     *                       stereochemistry in the resulting fragments. Use
+     *                       <code>false</code> to match the default behavior.
      */
     public ExhaustiveFragmenter(
             SmilesGenerator smilesGenerator,
@@ -356,7 +397,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
     public void setMinimumFragmentSize(int minFragSize) {
         if (minFragSize <= 0) {
             throw new IllegalArgumentException(
-                    "Minimum fragment size must be a positive integer (>= 1)" +
+                    "Minimum fragment size must be a positive integer (>= 1)." +
                     " Provided: " + minFragSize
             );
         }
@@ -422,10 +463,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <p>
      * <strong>Note on Stereochemistry and SMILES:</strong>
      * For stereochemical information to be included in the SMILES strings
-     * returned by {@link #getFragments()}, the `smilesGenerator` used by this
+     * returned by {@link #getFragments()}, the {@link SmilesGenerator} used by this
      * fragmenter must be configured with the {@link SmiFlavor#Stereo} flag.
      * If the flag is not set, the SMILES will not contain stereochemistry,
-     * even if this setting is enabled and the underlying `IAtomContainer` objects
+     * even if this setting is enabled and the underlying {@link IAtomContainer} objects
      * have stereo elements.
      * </p>
      *
@@ -439,9 +480,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
     /**
      * Generates fragments for the given molecule.
      * The generated fragments are stored internally and can be retrieved via:
-     * - {@link #getFragments()} (SMILES representation)
-     * - {@link #getFragmentsAsContainers()} (IAtomContainer representation)
-     * <p>
+     * <ul>
+     * <li>{@link #getFragments()} (SMILES representation)</li>
+     * <li>{@link #getFragmentsAsContainers()} (IAtomContainer representation)</li>
+     * </ul>
      * The fragments of an earlier call are discarded first, so if this method
      * throws an exception, the getters return empty arrays.
      * Fragments whose SMILES code cannot be generated by the
@@ -470,6 +512,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @return the unique fragments mapped by their SMILES codes.
      * @throws CDKException if the molecule has more than
      *                      {@link #MAX_SPLITTABLE_BONDS} splittable bonds.
+     * @throws NullPointerException if the molecule is null.
      */
     private Map<String, IAtomContainer> run(IAtomContainer atomContainer) throws CDKException {
         if (atomContainer == null) {
@@ -585,8 +628,13 @@ public class ExhaustiveFragmenter implements IFragmenter {
     }
 
     /**
-     * Detects and returns the bonds, which will be split by an exhaustive
-     * fragmentation.
+     * Detects and returns the bonds which will be split by an exhaustive
+     * fragmentation. A bond is splittable if it is a single bond, is not part
+     * of a ring, and each of its two atoms is not a hydrogen atom and is
+     * bonded to at least one further atom besides the other atom of that bond
+     * that is not a hydrogen atom. Hydrogen atoms (atomic number 1, including
+     * deuterium and tritium) are ignored, so the result does not depend on
+     * whether hydrogen atoms are implicit or explicit.
      * <p>
      * An exhaustive fragmentation enumerates all 2^n - 1 combinations of the
      * n splittable bonds, so this method is useful to check beforehand whether
@@ -631,7 +679,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 if (ringSearch.cyclic(atomContainer.indexOf(bond.getBegin()),
                         atomContainer.indexOf(bond.getEnd()))) isInRing = true;
 
-                // lets see if it is a terminal bond
+                // let's see if it is a terminal bond
                 for (IAtom atom : bond.atoms()) {
                     if (!isNonTerminalEndpoint(atomContainer, bond, atom)) {
                         isTerminal = true;
@@ -645,6 +693,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
         return splittableBondSet.toArray(new IBond[0]);
     }
 
+    /**
+     * Checks whether the given atom of the given bond allows the bond to be
+     * split. This is the case if the atom is not a hydrogen atom and has at
+     * least one further neighbor outside the bond that is not a hydrogen atom.
+     *
+     * @param atomContainer the molecule.
+     * @param bond the candidate bond.
+     * @param atom one of the atoms of the candidate bond.
+     * @return whether this atom allows the bond to be split.
+     */
     private static boolean isNonTerminalEndpoint(IAtomContainer atomContainer, IBond bond, IAtom atom) {
         if (Objects.equals(atom.getAtomicNumber(), IAtom.H)) return false;
 
@@ -659,16 +717,16 @@ public class ExhaustiveFragmenter implements IFragmenter {
     }
 
     /**
-     * Generates a subset from the given array `nums`, determined by the binary
-     * representation of `index`. Each bit in `index` indicates whether the
-     * corresponding element in `nums` is included in the subset. The order of
-     * elements does not matter (i.e., `[1, 2]` and `[2, 1]` are equivalent).
+     * Generates a subset from the given array {@code nums}, determined by the binary
+     * representation of {@code index}. Each bit in {@code index} indicates whether the
+     * corresponding element in {@code nums} is included in the subset. The order of
+     * elements does not matter (i.e., {@code [1, 2]} and {@code [2, 1]} are equivalent).
      *
-     * <p>The total number of possible subsets is (2^n) - 1, where `n` is the
-     * length of `nums`. Subsets are generated using bitwise operations, where
-     * each `1` bit in `index` selects the corresponding element from `nums`.</p>
+     * <p>The total number of possible subsets is (2^n) - 1, where {@code n} is the
+     * length of {@code nums}. Subsets are generated using bitwise operations, where
+     * each {@code 1} bit in {@code index} selects the corresponding element from {@code nums}.</p>
      *
-     * <p>Example output for `nums = [1, 2, 3]`:</p>
+     * <p>Example output for {@code nums = [1, 2, 3]}:</p>
      * <pre>
      *   index = 1  → [1]
      *   index = 2  → [2]
@@ -679,7 +737,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *   index = 7  → [1, 2, 3]
      * </pre>
      *
-     * <p>Example bitwise selection for `index = 5` (`101` in binary):</p>
+     * <p>Example bitwise selection for {@code index = 5} ({@code 101} in binary):</p>
      * <pre>
      * index (binary)   nums    result
      *      1        →   1   →  [1]
@@ -688,11 +746,11 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * </pre>
      *
      * @param index an integer whose binary representation determines the subset
-     *              elements. A `1` bit at position `j` means `nums[j]` is
+     *              elements. A {@code 1} bit at position {@code j} means {@code nums[j]} is
      *              included.
      * @param nums the array from which to generate subsets. Duplicate values
-     *             in `nums` may result in duplicate subset entries.
-     * @return An array containing the subset corresponding to `index`.
+     *             in {@code nums} may result in duplicate subset entries.
+     * @return An array containing the subset corresponding to {@code index}.
      * @throws IllegalArgumentException if {@code index} has a {@code 1} bit at
      *                                  a position {@code j >= nums.length}.
      */
@@ -781,7 +839,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      *
      * @param cpyCurrentAtom atom in the new atom container that is connected by
      *                       the bond to be copied.
-     * @param cpyNbor the neighbour of `cpyCurrentAtom` that is connected by the
+     * @param cpyNbor the neighbor of {@code cpyCurrentAtom} that is connected by the
      *                bond one wants to copy.
      * @param origBond the bond in the original molecule.
      * @param atomContainer the new atom container to which the bond is to
@@ -800,8 +858,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 origBond.getOrder());
         cpyBond.setDisplay(origBond.getDisplay());
         cpyBond.setIsAromatic(origBond.isAromatic());
-        // Setting is in ring is possible here because we always detect rings
-        // in the process of detecting the splittable bonds.
+        // the ring search for the splittable bonds does not set ring flags,
+        // so this copies whatever flag the input has; it stays valid because
+        // ring bonds are never split and splitting creates no rings
         cpyBond.setIsInRing(origBond.isInRing());
         return cpyBond;
     }
@@ -813,17 +872,18 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <p>
      * This method iterates through the stereochemical elements of the original
      * molecule (e.g., chiral centers, cis/trans bonds) and copies only those
-     * that are fully contained within the new fragment. A stereochemical element
+     * whose focus and carriers are fully contained within the new fragment. A stereochemical element
      * is considered fully contained if all of its defining atoms and bonds
      * are present in the fragment, based on the provided atom and bond maps.
      * </p>
+     * <p>
      * <strong>Warning:</strong> This process is not reliable and can lead to
      * incorrect stereochemistry in the fragment. When a chiral
      * center is broken during fragmentation, the new fragment may be
      * incorrectly assigned as chiral even if it is not anymore because some of
      * its substituents are now equal.
      * <p>
-     * <strong>Example:</strong>the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
+     * <strong>Example:</strong> the chiral molecule {@code CC[C@@H](Cl)CCCC} will i.a.
      * produce the fragment {@code CC[C@@H](Cl)CC} where the stereo configuration is
      * preserved but the structure is actually not chiral anymore.
      * </p>
@@ -837,7 +897,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * @param origToCpyBondMap a mapping of bonds from the original molecule to
      *                         their corresponding bonds in the new fragment.
      */
-    private void attemptCopyStereoInformation(
+    private void copyStereoInformation(
             IAtomContainer origMol,
             IAtomContainer fragmentContainer,
             Map<IAtom, IAtom> origToCpyAtomMap,
@@ -853,10 +913,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 if (!origToCpyAtomMap.containsKey(origFocus)) {
                     focusIsPresent = false;
                 }
-            } else if (origFocus instanceof IBond) {
-                if (!origToCpyBondMap.containsKey(origFocus)) {
-                    focusIsPresent = false;
-                }
+            } else if (origFocus instanceof IBond && !origToCpyBondMap.containsKey(origFocus)) {
+                focusIsPresent = false;
             }
 
             for (IChemObject iChemObject : elem.getCarriers()) {
@@ -865,11 +923,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
                         carriersArePresent = false;
                         break;
                     }
-                } else if (iChemObject instanceof IBond) {
-                    if (!origToCpyBondMap.containsKey(iChemObject)) {
-                        carriersArePresent = false;
-                        break;
-                    }
+                } else if (iChemObject instanceof IBond && !origToCpyBondMap.containsKey(iChemObject)) {
+                    carriersArePresent = false;
+                    break;
                 }
             }
 
@@ -988,7 +1044,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                     }
                 }
                 if (this.preserveStereo) {
-                    attemptCopyStereoInformation(
+                    copyStereoInformation(
                             origMol,
                             fragmentContainer,
                             origToCpyAtomMap,
@@ -1006,11 +1062,18 @@ public class ExhaustiveFragmenter implements IFragmenter {
      * <p>
      * <strong>Note on Stereochemistry:</strong>
      * Stereochemistry information will only be included in the returned SMILES
-     * strings if the `SmilesGenerator` used by this fragmenter was configured
+     * strings if the {@link SmilesGenerator} used by this fragmenter was configured
      * with the {@link SmiFlavor#Stereo} flag.
      * </p>
+     * <p>
+     * The SMILES codes are in the same order as the fragments returned by
+     * {@link #getFragmentsAsContainers()}, i.e. the SMILES code at an index
+     * is the one of the fragment at that index.
      *
-     * @return a String[] of the fragments.
+     * @return a String[] of the fragments of the molecule given to the last
+     *         call of {@link #generateFragments(IAtomContainer)}.
+     * @throws NullPointerException if {@link #generateFragments(IAtomContainer)}
+     *                              has not been called yet.
      */
     @Override
     public String[] getFragments() {
@@ -1024,9 +1087,14 @@ public class ExhaustiveFragmenter implements IFragmenter {
     }
 
     /**
-     * Get the fragments generated as {@link IAtomContainer} objects.
+     * Get the fragments generated as {@link IAtomContainer} objects. They
+     * are in the same order as the SMILES codes returned by
+     * {@link #getFragments()}.
      *
-     * @return a IAtomContainer[] of the fragments.
+     * @return an IAtomContainer[] of the fragments of the molecule given to the
+     *         last call of {@link #generateFragments(IAtomContainer)}.
+     * @throws NullPointerException if {@link #generateFragments(IAtomContainer)}
+     *                              has not been called yet.
      */
     @Override
     public IAtomContainer[] getFragmentsAsContainers() {
