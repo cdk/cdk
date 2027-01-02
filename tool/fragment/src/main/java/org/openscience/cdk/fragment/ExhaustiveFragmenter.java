@@ -553,6 +553,18 @@ public class ExhaustiveFragmenter implements IFragmenter {
             // Process each fragment
             for (IAtomContainer partContainer : parts) {
 
+                // Skip fragments below the size requirement before their
+                // SMILES code is generated
+                int numberOfAtoms = 0;
+                for (IAtom atom : partContainer.atoms()) {
+                    if (!(atom instanceof IPseudoAtom)) {
+                        numberOfAtoms++;
+                    }
+                }
+                if (numberOfAtoms < minFragSize) {
+                    continue;
+                }
+
                 // Generate a unique SMILES representation of the fragment;
                 // a fragment without one is skipped, not the whole molecule
                 String tmpSmiles;
@@ -565,27 +577,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
                     continue;
                 }
 
-                int numberOfAtoms = 0;
-                for (IAtom atom : partContainer.atoms()) {
-
-                    if (atom instanceof IPseudoAtom) {
-                        continue;
-                    }
-                    numberOfAtoms++;
-                }
-
-                // Store the fragment if it meets the size requirement and is
-                // unique
-                if (numberOfAtoms >= minFragSize) {
-                    if (fragments.size() == Integer.MAX_VALUE) {
-                        throw new ArithmeticException(
-                            "The maximum size to store the current amount of " +
-                            "molecules would exceed the maximum value for an " +
-                            "integer and overflow"
-                        );
-                    }
-                    fragments.putIfAbsent(tmpSmiles, partContainer);
-                }
+                // Store the fragment if it is unique
+                fragments.putIfAbsent(tmpSmiles, partContainer);
             }
         }
         return fragments;
@@ -620,7 +613,6 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
         // do ring detection
         RingSearch ringSearch = new RingSearch(atomContainer);
-        IAtomContainer allRingsContainer = ringSearch.ringFragments();
 
         // find the splittable bonds
         ArrayList<IBond> splittableBondSet = new ArrayList<>(
@@ -634,8 +626,10 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 boolean isInRing = false;
                 boolean isTerminal = false;
 
-                // lets see if it's in a ring
-                if (allRingsContainer.contains(bond)) isInRing = true;
+                // let's see if it's in a ring; this is the same test that
+                // RingSearch.ringFragments() uses, without a linear search
+                if (ringSearch.cyclic(atomContainer.indexOf(bond.getBegin()),
+                        atomContainer.indexOf(bond.getEnd()))) isInRing = true;
 
                 // lets see if it is a terminal bond
                 for (IAtom atom : bond.atoms()) {
@@ -909,7 +903,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
         for (int i = 0; i < origMol.getAtomCount(); i++) {
             IAtom currPotentialStartAtom = origMol.getAtom(i);
-            if (!visitedOriginalAtoms[origMol.indexOf(currPotentialStartAtom)]) {
+            if (!visitedOriginalAtoms[i]) {
                 IAtomContainer fragmentContainer =
                         origMol.getBuilder().newInstance(IAtomContainer.class);
                 Map<IAtom, IAtom> origToCpyAtomMap = new HashMap<>(
@@ -923,7 +917,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                 Map<IAtom, Integer> splitCountsCpyAtoms = new HashMap<>();
 
                 dfsStack.push(currPotentialStartAtom);
-                visitedOriginalAtoms[origMol.indexOf(currPotentialStartAtom)] = true;
+                visitedOriginalAtoms[i] = true;
                 IAtom cpyStartAtom = copyAtom(currPotentialStartAtom, origMol, fragmentContainer);
                 origToCpyAtomMap.put(currPotentialStartAtom, cpyStartAtom);
 
@@ -950,8 +944,8 @@ public class ExhaustiveFragmenter implements IFragmenter {
                                 dfsStack.push(origNbor);
                             } else {
                                 IAtom cpyNbor = origToCpyAtomMap.get(origNbor);
-                                // Add bond only if not already present
-                                if (fragmentContainer.getBond(cpyCurrentAtom, cpyNbor) == null) {
+                                // Add bond only if not already copied
+                                if (!origToCpyBondMap.containsKey(origBond)) {
                                     IBond cpyBond = copyBond(
                                             cpyCurrentAtom,
                                             cpyNbor,
@@ -1024,7 +1018,9 @@ public class ExhaustiveFragmenter implements IFragmenter {
             throw new NullPointerException("It is mandatory to generate " +
                     "fragments before getting them");
         }
-        return (new ArrayList<>(fragMap.keySet())).toArray(new String[0]);
+        // keySet() and values() of the same unmodified HashMap iterate in the
+        // same order, so the two getters return matching arrays
+        return fragMap.keySet().toArray(new String[0]);
     }
 
     /**
@@ -1038,7 +1034,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
             throw new NullPointerException("It is mandatory to generate " +
                     "fragments before getting them");
         }
-        return (new ArrayList<>(fragMap.values())).toArray(new IAtomContainer[0]);
+        return fragMap.values().toArray(new IAtomContainer[0]);
     }
 
 }
