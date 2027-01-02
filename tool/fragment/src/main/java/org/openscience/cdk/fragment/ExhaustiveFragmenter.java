@@ -122,6 +122,10 @@ import java.util.Set;
  * <li>It is crucial to understand that the uniqueness is based solely on the
  * canonical SMILES string, not on the exact atom-by-atom identity or origin
  * within the original molecule.</li>
+ * <li>Mass numbers (isotopes) are kept in the fragments, but the default
+ * {@link SmilesGenerator} does not write them, so fragments that differ only
+ * in isotopes are deduplicated. Use a {@link SmilesGenerator} with
+ * {@link SmiFlavor#AtomicMass} to distinguish them.</li>
  * </ul>
  * <p>
  * <strong>Example Usage:</strong>
@@ -723,30 +727,41 @@ public class ExhaustiveFragmenter implements IFragmenter {
             tmpRAtom.setAttachPointNum(1);
             tmpRAtom.setImplicitHydrogenCount(0);
             mol.addAtom(tmpRAtom);
-            mol.addBond(atom.getBuilder().newInstance(
-                    IBond.class,
-                    atom, tmpRAtom,
-                    IBond.Order.SINGLE
-            ));
+            // the container may wrap the added atom, so use the instance it holds
+            IAtom rAtom = mol.getAtom(mol.getAtomCount() - 1);
+            mol.newBond(atom, rAtom, IBond.Order.SINGLE);
         }
     }
 
     /**
      * Creates a copy of an atom and adds it to the specified atom container.
+     * The atomic number, mass number, implicit hydrogen count, formal charge,
+     * aromaticity, valency, atom type name, and single electrons (radicals) of
+     * the atom are copied.
      *
      * @param originalAtom the atom to be copied.
+     * @param originalMol the molecule containing {@code originalAtom}.
      * @param atomContainer the destination container where the copied atom will
      *                      be added.
-     * @return A new atom with the same properties as `originalAtom`, added to
-     *         `atomContainer`.
+     * @return A new atom with the same properties as {@code originalAtom},
+     *         added to {@code atomContainer}.
      */
-    private static IAtom copyAtom(IAtom originalAtom, IAtomContainer atomContainer) {
+    private static IAtom copyAtom(
+            IAtom originalAtom,
+            IAtomContainer originalMol,
+            IAtomContainer atomContainer
+    ) {
         IAtom copiedAtom = atomContainer.newAtom(originalAtom.getAtomicNumber(),
                 originalAtom.getImplicitHydrogenCount());
         copiedAtom.setIsAromatic(originalAtom.isAromatic());
         copiedAtom.setValency(originalAtom.getValency());
         copiedAtom.setAtomTypeName(originalAtom.getAtomTypeName());
         copiedAtom.setFormalCharge(originalAtom.getFormalCharge());
+        copiedAtom.setMassNumber(originalAtom.getMassNumber());
+        int copiedAtomIndex = atomContainer.getAtomCount() - 1;
+        for (int i = 0; i < originalMol.getConnectedSingleElectronsCount(originalAtom); i++) {
+            atomContainer.addSingleElectron(copiedAtomIndex);
+        }
         return copiedAtom;
     }
 
@@ -892,7 +907,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
 
                 dfsStack.push(currPotentialStartAtom);
                 visitedOriginalAtoms[origMol.indexOf(currPotentialStartAtom)] = true;
-                IAtom cpyStartAtom = copyAtom(currPotentialStartAtom, fragmentContainer);
+                IAtom cpyStartAtom = copyAtom(currPotentialStartAtom, origMol, fragmentContainer);
                 origToCpyAtomMap.put(currPotentialStartAtom, cpyStartAtom);
 
                 while (!dfsStack.isEmpty()) {
@@ -906,7 +921,7 @@ public class ExhaustiveFragmenter implements IFragmenter {
                         if (!isThisABondToSplit) {
                             if (!origToCpyAtomMap.containsKey(origNbor)) {
                                 visitedOriginalAtoms[origMol.indexOf(origNbor)] = true;
-                                IAtom cpyNbor = copyAtom(origNbor, fragmentContainer);
+                                IAtom cpyNbor = copyAtom(origNbor, origMol, fragmentContainer);
                                 origToCpyAtomMap.put(origNbor, cpyNbor);
                                 IBond cpyBond = copyBond(
                                         cpyCurrentAtom,
