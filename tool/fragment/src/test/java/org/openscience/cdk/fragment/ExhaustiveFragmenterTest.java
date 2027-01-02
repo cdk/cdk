@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.openscience.cdk.exception.CDKException;
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
@@ -468,6 +469,22 @@ class ExhaustiveFragmenterTest {
     }
 
     /**
+     * Tests that {@link ExhaustiveFragmenter#getSplittableBonds(IAtomContainer)}
+     * returns no bonds for an empty molecule, which
+     * {@link ExhaustiveFragmenter#generateFragments(IAtomContainer)} accepts
+     * without fragments, so the recommended check of the number of
+     * splittable bonds works for empty molecules as well.
+     */
+    @Test
+    void testGetSplittableBondsEmptyMolecule() throws Exception {
+        IAtomContainer mol = SilentChemObjectBuilder.getInstance().newAtomContainer();
+        Assertions.assertEquals(0, ExhaustiveFragmenter.getSplittableBonds(mol).length);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
+        fragmenter.generateFragments(mol);
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+    }
+
+    /**
      * Tests the {@link ExhaustiveFragmenter#getSplittableBonds(IAtomContainer)} method
      * for ethylbenzene, which should have one splittable bond (the bond between the phenyl and ethyl groups).
      */
@@ -524,6 +541,111 @@ class ExhaustiveFragmenterTest {
         ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter();
         Assertions.assertThrows(NullPointerException.class, fragmenter::getFragments);
         Assertions.assertThrows(NullPointerException.class, fragmenter::getFragmentsAsContainers);
+    }
+
+    /**
+     * A failed fragmentation leaves no fragments behind, neither on the first
+     * call nor after an earlier successful call.
+     */
+    @Test
+    void testFailedGenerationLeavesNoFragments() throws Exception {
+        IAtomContainer invalid = smilesParser.parseSmiles("CCCCCCCC");
+        invalid.getAtom(3).setImplicitHydrogenCount(null);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(invalid));
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+        Assertions.assertEquals(0, fragmenter.getFragmentsAsContainers().length);
+
+        fragmenter.generateFragments(smilesParser.parseSmiles("CCCCCCCC"));
+        Assertions.assertNotEquals(0, fragmenter.getFragments().length);
+        Assertions.assertThrows(NullPointerException.class, () -> fragmenter.generateFragments(invalid));
+        Assertions.assertEquals(0, fragmenter.getFragments().length);
+        Assertions.assertEquals(0, fragmenter.getFragmentsAsContainers().length);
+    }
+
+    /**
+     * A fragment whose SMILES code cannot be generated is skipped, and the
+     * fragmentation continues with the other fragments.
+     */
+    @Test
+    void testFragmentWithoutSmilesIsSkipped() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("c1ccccc1CCC1CCCCC1");
+        // a SMILES generator without aromatic symbols cannot write aromatic
+        // bonds with unset bond orders, so it fails for all fragments that
+        // contain the benzene ring
+        for (IBond bond : mol.bonds()) {
+            if (bond.isAromatic()) {
+                bond.setOrder(IBond.Order.UNSET);
+            }
+        }
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                new SmilesGenerator(SmiFlavor.Unique),
+                6,
+                ExhaustiveFragmenter.Saturation.HYDROGEN_SATURATED_FRAGMENTS,
+                ExhaustiveFragmenter.MAX_SPLITTABLE_BONDS,
+                false
+        );
+        fragmenter.generateFragments(mol);
+        // cyclohexane, methylcyclohexane, and ethylcyclohexane
+        Assertions.assertEquals(
+                new HashSet<>(Arrays.asList("C1CCCCC1", "CC1CCCCC1", "CCC1CCCCC1")),
+                new HashSet<>(Arrays.asList(fragmenter.getFragments())));
+        Assertions.assertEquals(3, fragmenter.getFragmentsAsContainers().length);
+    }
+
+    /**
+     * Mass numbers are copied to the fragments, so isotope labels, including
+     * those of explicit deuterium atoms, are kept. They appear in the SMILES
+     * codes if the SMILES generator has {@link SmiFlavor#AtomicMass}.
+     */
+    @Test
+    void testFragmentsKeepMassNumbers() throws Exception {
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(
+                new SmilesGenerator(SmiFlavor.Unique | SmiFlavor.AtomicMass),
+                1,
+                ExhaustiveFragmenter.Saturation.UNSATURATED_FRAGMENTS,
+                27,
+                false
+        );
+        fragmenter.generateFragments(smilesParser.parseSmiles("CC[13CH2]CCCCC"));
+        Set<String> fragments = new HashSet<>(Arrays.asList(fragmenter.getFragments()));
+        Assertions.assertTrue(fragments.contains("[13CH2]"), fragments.toString());
+        boolean foundIsotope = false;
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            for (IAtom atom : fragment.atoms()) {
+                if (atom.getMassNumber() != null) {
+                    Assertions.assertEquals(13, atom.getMassNumber());
+                    foundIsotope = true;
+                }
+            }
+        }
+        Assertions.assertTrue(foundIsotope);
+
+        fragmenter.generateFragments(smilesParser.parseSmiles("[2H]CCCCCCC"));
+        Assertions.assertTrue(Arrays.stream(fragmenter.getFragments()).anyMatch(smi -> smi.contains("[2H]")),
+                Arrays.toString(fragmenter.getFragments()));
+    }
+
+    /**
+     * Single electrons (radicals) are copied to the fragments.
+     */
+    @Test
+    void testFragmentsKeepSingleElectrons() throws Exception {
+        IAtomContainer mol = smilesParser.parseSmiles("CCCCCCC");
+        mol.addSingleElectron(3);
+        ExhaustiveFragmenter fragmenter = new ExhaustiveFragmenter(1);
+        fragmenter.generateFragments(mol);
+        boolean foundRadical = false;
+        for (IAtomContainer fragment : fragmenter.getFragmentsAsContainers()) {
+            Assertions.assertTrue(fragment.getSingleElectronCount() <= 1);
+            if (fragment.getSingleElectronCount() == 1) {
+                IAtom radicalAtom = fragment.getSingleElectron(0).getAtom();
+                Assertions.assertTrue(fragment.contains(radicalAtom));
+                Assertions.assertEquals(2, radicalAtom.getImplicitHydrogenCount());
+                foundRadical = true;
+            }
+        }
+        Assertions.assertTrue(foundRadical);
     }
 
     /**
@@ -673,6 +795,28 @@ class ExhaustiveFragmenterTest {
                 new int[]{10, 20, 30, 40},
                 ExhaustiveFragmenter.generateSubset(15, nums)
         );
+    }
+
+    /**
+     * Tests that {@code generateSubset} rejects indices with bits beyond the
+     * given array instead of filling the subset with zeros, and accepts all
+     * bits, including the sign bit, for arrays of 32 or more elements.
+     */
+    @Test
+    void testGenerateSubsetRejectsBitsBeyondNums() {
+        int[] nums = {10, 20, 30, 40};
+        for (int index : new int[]{16, 17, 31, Integer.MIN_VALUE, -1}) {
+            Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> ExhaustiveFragmenter.generateSubset(index, nums),
+                    "index " + index);
+        }
+        Assertions.assertArrayEquals(new int[0], ExhaustiveFragmenter.generateSubset(0, new int[0]));
+
+        int[] many = new int[Integer.SIZE];
+        for (int i = 0; i < many.length; i++) {
+            many[i] = i;
+        }
+        Assertions.assertArrayEquals(new int[]{0, 31}, ExhaustiveFragmenter.generateSubset(Integer.MIN_VALUE | 1, many));
     }
 
     /**
